@@ -527,100 +527,88 @@ function MembershipDashboard({ activeFeature = "Tiered memberships" }: { activeF
     setFormMode(null);
   };
 
+  const kpis = [
+    { label: "Active members", value: "482" },
+    { label: "Wallet reserves", value: "₹14.2L" },
+    { label: "Plans", value: `${rows.length}` },
+  ];
+
   return (
-      <div className="overflow-hidden rounded-[1.75rem] border border-white/70 bg-white/45 shadow-[0_22px_70px_rgba(82,58,138,0.10)] backdrop-blur-xl ring-1 ring-white/50">
-      {/* Top Banner */}
-      <div className="border-b border-[var(--aura-border)] bg-gradient-to-r from-[#18181B] via-[#2A1E4A] to-[var(--aura-purple)] p-5 text-white lg:p-6">
-        <div className="flex flex-wrap items-center justify-between gap-4">
-          <div>
-            <span className="inline-flex items-center gap-1.5 rounded-full bg-white/15 px-3 py-1 text-[11px] font-semibold text-white backdrop-blur-sm">
-              <Crown className="h-3.5 w-3.5 text-amber-300" />
-              Aura Loyalty &amp; Membership Hub
-            </span>
-             <h3 className="mt-2 text-xl font-bold tracking-tight lg:text-2xl">{activeFeature}</h3>
-            <p className="text-xs text-white/70">Create, edit and manage loyalty records from the selected module.</p>
+    <AppFrame title="Memberships" breadcrumb={`Memberships / ${activeFeature}`} activeNav="Memberships" toolbar={
+      <button type="button" onClick={startCreate} className="hidden items-center gap-1 rounded-lg bg-[var(--aura-purple)] px-2 py-1 text-[10px] font-bold text-white sm:flex">
+        <Plus className="h-3 w-3" aria-hidden="true" /> New plan
+      </button>
+    }>
+      <div className="space-y-2">
+        {formMode && (
+          <div className="rounded-xl border border-[var(--aura-purple)]/15 bg-white p-2.5">
+            <div className="mb-2 flex items-center justify-between gap-2">
+              <div>
+                <p className="text-[11px] font-bold text-[var(--aura-heading)]">{formMode === "create" ? "Create" : "Edit"} {activeFeature}</p>
+                <p className="text-[9px] text-[var(--aura-muted)]">This CRUD form belongs to the selected loyalty card.</p>
+              </div>
+              <button type="button" onClick={() => setFormMode(null)} className="shrink-0 rounded-md border border-[var(--aura-border)]/70 px-2 py-1 text-[10px] font-semibold text-[var(--aura-muted)]">Cancel</button>
+            </div>
+            <div className="grid gap-1.5 sm:grid-cols-3">
+              <input value={draft.name} onChange={(e) => setDraft({ ...draft, name: e.target.value })} placeholder="Name" className="rounded-lg border border-[var(--aura-border)]/70 bg-[#FBFAFF] px-2.5 py-1.5 text-[11px] outline-none focus:border-[var(--aura-purple)]" />
+              <input value={draft.value} onChange={(e) => setDraft({ ...draft, value: e.target.value })} placeholder="Price / value" className="rounded-lg border border-[var(--aura-border)]/70 bg-[#FBFAFF] px-2.5 py-1.5 text-[11px] outline-none focus:border-[var(--aura-purple)]" />
+              <input value={draft.detail} onChange={(e) => setDraft({ ...draft, detail: e.target.value })} placeholder="Benefit / detail" className="rounded-lg border border-[var(--aura-border)]/70 bg-[#FBFAFF] px-2.5 py-1.5 text-[11px] outline-none focus:border-[var(--aura-purple)]" />
+              <button type="button" onClick={saveDraft} className="rounded-lg bg-[var(--aura-purple)] px-3 py-1.5 text-[11px] font-bold text-white shadow-sm sm:col-span-3">{formMode === "create" ? "Create record" : "Save changes"}</button>
+            </div>
           </div>
-          <div className="flex flex-col items-end gap-2">
-            <div className="flex flex-wrap justify-end gap-1.5">
-              <button type="button" onClick={startCreate} className="rounded-lg bg-white px-3 py-1.5 text-[11px] font-bold text-[var(--aura-purple)]">Create</button>
-              <button type="button" onClick={startEdit} disabled={rows.length === 0} className="rounded-lg bg-white/15 px-3 py-1.5 text-[11px] font-bold text-white ring-1 ring-white/20 disabled:opacity-40">Edit</button>
-              <button type="button" onClick={deleteRow} disabled={rows.length === 0} className="rounded-lg bg-red-500/20 px-3 py-1.5 text-[11px] font-bold text-white ring-1 ring-red-200/20 disabled:opacity-40">Delete</button>
-            </div>
-            <div className="flex items-center gap-3">
-              <div className="rounded-xl bg-white/10 p-3 text-center backdrop-blur-sm border border-white/10">
-                <p className="text-xl font-bold tabular-nums">482</p>
-                <p className="text-[10px] text-white/70 uppercase tracking-wider">Active Members</p>
-              </div>
-              <div className="rounded-xl bg-white/10 p-3 text-center backdrop-blur-sm border border-white/10">
-                <p className="text-xl font-bold text-amber-300 tabular-nums">₹14.2L</p>
-                <p className="text-[10px] text-white/70 uppercase tracking-wider">Wallet Reserves</p>
-              </div>
-            </div>
+        )}
+
+        <div className="flex items-center justify-between gap-2">
+          <div className="min-w-0">
+            <p className="text-[9px] font-bold uppercase tracking-[0.14em] text-[var(--aura-purple)]">Loyalty program</p>
+            <p className="truncate text-sm font-bold text-[var(--aura-heading)]">{activeFeature}</p>
+          </div>
+          <div className="flex shrink-0 items-center gap-1">
+            <button type="button" onClick={startEdit} disabled={rows.length === 0} className="rounded-md border border-[var(--aura-border)]/70 bg-white px-2 py-1 text-[10px] font-semibold text-[var(--aura-heading)] transition hover:border-[var(--aura-purple)]/30 disabled:opacity-40">Edit</button>
+            <button type="button" onClick={deleteRow} disabled={rows.length === 0} className="rounded-md border border-red-100 bg-red-50 px-2 py-1 text-[10px] font-semibold text-red-700 transition hover:bg-red-100 disabled:opacity-40">Delete</button>
           </div>
         </div>
-      </div>
 
-      {formMode && (
-        <div className="border-b border-white/45 bg-white/25 p-4">
-          <div className="mb-3 flex items-center justify-between gap-2">
-            <div>
-              <p className="text-xs font-bold text-[var(--aura-heading)]">{formMode === "create" ? "Create" : "Edit"} {activeFeature}</p>
-              <p className="text-[10px] text-[var(--aura-muted)]">This CRUD form belongs to the selected loyalty card.</p>
+        <div className="grid grid-cols-3 gap-1.5">
+          {kpis.map((kpi) => (
+            <div key={kpi.label} className="rounded-lg border border-[var(--aura-border)]/60 bg-white px-2 py-1.5">
+              <p className="truncate text-[9px] uppercase tracking-wide text-[var(--aura-muted)]">{kpi.label}</p>
+              <p className="mt-0.5 text-sm font-bold text-[var(--aura-heading)] tabular-nums">{kpi.value}</p>
             </div>
-            <button type="button" onClick={() => setFormMode(null)} className="rounded-lg border border-[var(--aura-border)] px-2 py-1 text-[10px] font-semibold text-[var(--aura-muted)]">Cancel</button>
-          </div>
-          <div className="grid gap-2 sm:grid-cols-3">
-            <input value={draft.name} onChange={(e) => setDraft({ ...draft, name: e.target.value })} placeholder="Name" className="rounded-lg border border-white/55 bg-white/35 px-3 py-2 text-xs outline-none backdrop-blur-sm focus:border-[var(--aura-purple)]" />
-            <input value={draft.value} onChange={(e) => setDraft({ ...draft, value: e.target.value })} placeholder="Price / value" className="rounded-lg border border-white/55 bg-white/35 px-3 py-2 text-xs outline-none backdrop-blur-sm focus:border-[var(--aura-purple)]" />
-            <input value={draft.detail} onChange={(e) => setDraft({ ...draft, detail: e.target.value })} placeholder="Benefit / detail" className="rounded-lg border border-white/55 bg-white/35 px-3 py-2 text-xs outline-none backdrop-blur-sm focus:border-[var(--aura-purple)]" />
-            <button type="button" onClick={saveDraft} className="rounded-lg bg-[var(--aura-purple)] px-3 py-2 text-xs font-bold text-white shadow-sm sm:col-span-3">{formMode === "create" ? "Create record" : "Save changes"}</button>
-          </div>
+          ))}
         </div>
-      )}
 
-      <div className="overflow-x-auto p-5 lg:p-6">
-        <table className="w-full text-left text-xs">
-          <thead>
-            <tr className="border-b border-[var(--aura-border)] text-[10px] font-semibold uppercase tracking-wider text-[var(--aura-muted)]">
-              <th className="pb-2">Name</th>
-              <th className="hidden pb-2 sm:table-cell">Module</th>
-              <th className="pb-2 text-center">Value</th>
-              <th className="pb-2 text-right">Status</th>
-            </tr>
-          </thead>
-          <tbody className="divide-y divide-[var(--aura-border)]">
-            {rows.map(([name, value, detail], index) => (
-              <tr key={`${name}-${index}`} onClick={() => setSelectedRow(index)} className={`cursor-pointer transition-colors duration-200 ${selectedRow === index ? "bg-[#D8C6FF]/75 hover:bg-[#CDB8FF]/85" : "hover:bg-[#E5D8FF]/70"}`}>
-                <td className="py-3 pr-2">
-                  <p className="font-semibold leading-tight text-[var(--aura-heading)]">{name}</p>
-                  <p className="text-[10px] text-[var(--aura-muted)]">{detail}</p>
-                </td>
-                <td className="hidden py-3 sm:table-cell">
-                  <span className="rounded-md bg-[var(--aura-lavender)] px-2 py-0.5 text-[10px] font-medium text-[var(--aura-purple)]">{activeFeature}</span>
-                </td>
-                <td className="py-3 text-center">
-                  <span className="font-bold text-[var(--aura-heading)] tabular-nums">{value}</span>
-                </td>
-                <td className="py-3 text-right">
-                  <span className="inline-flex items-center gap-1 rounded-md bg-emerald-50 px-2 py-0.5 text-[10px] font-bold text-emerald-700">
-                    <CheckCircle2 className="h-2.5 w-2.5" />
-                    Active
-                  </span>
-                </td>
-              </tr>
-            ))}
-          </tbody>
-        </table>
-      </div>
+        <div className="overflow-hidden rounded-xl border border-[var(--aura-border)]/70 bg-white">
+          <div className="flex items-center justify-between border-b border-[var(--aura-border)]/60 bg-[#FBFAFF] px-3 py-1.5 text-[9px] font-bold uppercase tracking-wider text-[var(--aura-muted)]">
+            <span>Plan</span>
+            <span>Value</span>
+          </div>
+          {rows.map(([name, value, detail], index) => (
+            <div
+              key={`${name}-${index}`}
+              onClick={() => setSelectedRow(index)}
+              className={`flex cursor-pointer items-center justify-between gap-2 border-b border-[var(--aura-border)]/40 px-3 py-2 last:border-0 transition-colors ${selectedRow === index ? "bg-[var(--aura-lavender)]/45" : "hover:bg-[#FBFAFF]"}`}
+            >
+              <div className="min-w-0">
+                <p className="truncate text-[11px] font-semibold text-[var(--aura-heading)]">{name}</p>
+                <p className="truncate text-[10px] text-[var(--aura-muted)]">{detail}</p>
+              </div>
+              <div className="flex shrink-0 items-center gap-2">
+                <span className="text-[11px] font-bold text-[var(--aura-heading)] tabular-nums">{value}</span>
+                <span className="inline-flex items-center gap-1 rounded-md bg-emerald-50 px-1.5 py-0.5 text-[9px] font-bold text-emerald-700">
+                  <CheckCircle2 className="h-2.5 w-2.5" aria-hidden="true" /> Active
+                </span>
+              </div>
+            </div>
+          ))}
+        </div>
 
-      <div className="flex flex-wrap items-center justify-between gap-2 border-t border-white/45 bg-white/25 px-5 py-3 text-[11px] text-[var(--aura-body)]">
-        <span className="flex min-w-0 items-center gap-1.5">
-          <Gift className="h-3.5 w-3.5 text-[var(--aura-purple)]" />
-          Selected: {rows[selectedRow]?.[0] ?? "No record"} · Loyalty CRUD frontend preview
-        </span>
-        <button type="button" onClick={startCreate} className="font-semibold text-emerald-600">Create</button>
+        <p className="flex items-start gap-1.5 rounded-lg bg-[#FBFAFF] px-2.5 py-2 text-[10px] leading-relaxed text-[var(--aura-muted)]">
+          <Gift className="mt-0.5 h-3 w-3 shrink-0 text-[var(--aura-purple)]" aria-hidden="true" />
+          Selected {rows[selectedRow]?.[0] ?? "no record"} · Loyalty CRUD frontend preview · Auto renewals on
+        </p>
       </div>
-    </div>
+    </AppFrame>
   );
 }
 

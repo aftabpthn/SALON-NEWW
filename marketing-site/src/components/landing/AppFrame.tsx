@@ -1,5 +1,5 @@
 import {
-  Calendar, User, Receipt, Users, BarChart3, Search, Settings, LayoutDashboard, ChevronDown, Send, Boxes,
+  Calendar, User, Receipt, Users, BarChart3, Search, Settings, LayoutDashboard, ChevronDown, Send, Boxes, Crown,
 } from "lucide-react";
 
 const APP_NAV = [
@@ -8,6 +8,7 @@ const APP_NAV = [
   { icon: User, label: "Clients" },
   { icon: Receipt, label: "Billing" },
   { icon: Boxes, label: "Inventory" },
+  { icon: Crown, label: "Memberships" },
   { icon: Send, label: "Marketing" },
   { icon: Users, label: "Team" },
   { icon: BarChart3, label: "Reports" },
