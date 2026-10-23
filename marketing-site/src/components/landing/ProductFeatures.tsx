@@ -76,12 +76,27 @@ const SCREENSHOTS: Record<string, string> = {
   Waitlist: "/media/screenshots/waitlist.png",
   "Online booking": "/media/screenshots/dashboard-overview.png",
   "Appointment reminders": "/media/screenshots/appointments-calendar.png",
+  "GST invoices": "/media/screenshots/invoice-details.png",
+  "Discounts & packages": "/media/screenshots/invoice-return-panel.png",
+  Memberships: "/media/screenshots/memberships-overview.png",
+  "Multiple payment methods": "/media/screenshots/payment-modes-dashboard.png",
+  "Split payments": "/media/screenshots/split-payment-dashboard.png",
+  Tips: "/media/screenshots/tip-register-dashboard.png",
+  "Refunds & payment history": "/media/screenshots/invoice-action-history.png",
 };
 
-function ScreenshotGallery({ activeFeature = "Real-time calendar" }: { activeFeature?: string }) {
+function ScreenshotGallery({
+  activeFeature = "Real-time calendar",
+  features,
+}: {
+  activeFeature?: string;
+  features?: { label: string }[];
+}) {
   const src = SCREENSHOTS[activeFeature];
-  const list = Object.entries(SCREENSHOTS);
   if (!src) return <CalendarMockup activeFeature={activeFeature} />;
+  const list = (features ? features.map((f) => f.label) : Object.keys(SCREENSHOTS)).filter(
+    (label) => SCREENSHOTS[label]
+  );
   return (
     <div className="overflow-hidden rounded-[1.75rem] border border-white/70 bg-white/60 shadow-[0_22px_70px_rgba(82,58,138,0.12)] ring-1 ring-white/60 backdrop-blur-xl">
       <div className="flex items-center gap-2 border-b border-white/60 bg-white/50 px-4 py-2.5">
@@ -109,12 +124,12 @@ function ScreenshotGallery({ activeFeature = "Real-time calendar" }: { activeFea
         />
       </div>
       <div className="flex gap-1.5 overflow-x-auto border-t border-white/60 bg-white/40 px-3 py-2.5">
-        {list.map(([label, img]) => (
+        {list.map((label) => (
           <span
             key={label}
             title={label}
             className={`h-1.5 shrink-0 rounded-full transition-all ${
-              img === src ? "w-6 bg-[var(--aura-purple)]" : "w-3 bg-[var(--aura-purple)]/20"
+              SCREENSHOTS[label] === src ? "w-6 bg-[var(--aura-purple)]" : "w-3 bg-[var(--aura-purple)]/20"
             }`}
           />
         ))}
@@ -1074,7 +1089,7 @@ function ProductSection({
             <div className="pointer-events-none absolute -top-4 left-4 z-10 hidden rounded-full border border-white/70 bg-white/75 px-3 py-1.5 text-[11px] font-semibold text-[var(--aura-heading)] shadow-[0_12px_40px_rgba(82,58,138,0.10)] backdrop-blur-md sm:block">
               {activeFeature}
             </div>
-            {isAppointmentSection ? <ScreenshotGallery activeFeature={activeFeature} /> : isBillingSection ? <POSMockup activeFeature={activeFeature} /> : isCrmSection ? <ClientMockup activeFeature={activeFeature} /> : isStaffSection ? <StaffMockup activeFeature={activeFeature} /> : <Mockup />}
+            {isAppointmentSection || isBillingSection ? <ScreenshotGallery activeFeature={activeFeature} features={section.features} /> : isCrmSection ? <ClientMockup activeFeature={activeFeature} /> : isStaffSection ? <StaffMockup activeFeature={activeFeature} /> : <Mockup />}
           </div>
         </div>
       </Container>
