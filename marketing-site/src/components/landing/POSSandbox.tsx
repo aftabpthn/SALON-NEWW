@@ -1,8 +1,9 @@
 "use client";
 
 import { useState } from "react";
-import { Receipt, Trash2, CheckCircle2, Printer } from "lucide-react";
+import { Trash2, CheckCircle2, Printer } from "lucide-react";
 import { Container } from "@/components/ui/Container";
+import { AppFrame } from "./AppFrame";
 import { LandingDecor } from "./LandingDecor";
 
 type ServiceItem = {
@@ -93,57 +94,56 @@ export function POSSandbox() {
           </div>
 
           {/* Right Live Clickable POS Sandbox UI */}
-          <div className="shadow-breathe overflow-hidden rounded-[1.75rem] border border-white/70 bg-white/60 p-5 backdrop-blur-xl ring-1 ring-white/50 md:p-6">
-            <div className="flex items-center justify-between border-b border-white/45 pb-4">
-              <div className="flex items-center gap-2">
-                <Receipt className="h-5 w-5 text-[var(--aura-purple)]" />
-                <div>
-                  <span className="text-base font-bold text-[var(--aura-heading)]">Express Front Desk Terminal</span>
-                  <p className="text-[10px] text-[var(--aura-muted)]">Walk-in customer · Gold member preview</p>
+          <AppFrame
+            title="Express billing"
+            breadcrumb="Billing / Walk-in checkout"
+            activeNav="Billing"
+            toolbar={
+              <button
+                type="button"
+                onClick={() => setGstEnabled((value) => !value)}
+                aria-pressed={gstEnabled}
+                className={`flex items-center gap-1 rounded-lg border px-2 py-1 text-[10px] font-semibold transition-colors ${gstEnabled ? "border-[var(--aura-purple)]/25 bg-[var(--aura-lavender)]/60 text-[var(--aura-purple)]" : "border-[var(--aura-border)]/70 bg-white text-[var(--aura-muted)]"}`}
+              >
+                <span className={`h-1.5 w-1.5 rounded-full ${gstEnabled ? "bg-[var(--aura-purple)]" : "bg-[var(--aura-muted)]/40"}`} />
+                GST 18%
+              </button>
+            }
+          >
+            <div className="grid gap-2 sm:grid-cols-2">
+              <div className="rounded-lg border border-[var(--aura-border)]/60 bg-white p-2.5">
+                <div className="mb-2 flex items-center justify-between">
+                  <span className="text-[10px] font-bold uppercase tracking-wider text-[var(--aura-muted)]">Tap to add</span>
+                  <span className="rounded-full bg-[var(--aura-lavender)]/60 px-1.5 py-0.5 text-[9px] font-bold text-[var(--aura-purple)]">Gold member</span>
                 </div>
-              </div>
-              <label className="flex items-center gap-2 text-xs font-semibold text-[var(--aura-heading)] cursor-pointer">
-                <input
-                  type="checkbox"
-                  checked={gstEnabled}
-                  onChange={(e) => setGstEnabled(e.target.checked)}
-                  className="rounded border-[var(--aura-border)] text-[var(--aura-purple)] focus:ring-[var(--aura-purple)]"
-                />
-                <span>GST (18%)</span>
-              </label>
-            </div>
-
-            <div className="mt-4 grid gap-4 md:grid-cols-2">
-              {/* Service Catalog Picker */}
-              <div>
-                  <p className="text-[11px] font-bold uppercase tracking-wider text-[var(--aura-body)] mb-2">Tap to Add Service</p>
-                <div className="space-y-2 max-h-[260px] overflow-y-auto pr-1">
+                <div className="space-y-1">
                   {AVAILABLE_SERVICES.map((item) => (
                     <button
                       key={item.id}
                       type="button"
                       onClick={() => addItem(item)}
-                      className="w-full flex items-center justify-between rounded-xl border border-white/45 bg-white/25 p-3 text-left shadow-xs backdrop-blur-sm transition-all hover:border-[var(--aura-purple)]/40 hover:bg-white/40"
+                      className="flex w-full items-center justify-between gap-1.5 rounded-md bg-[#FBFAFF] px-1.5 py-1.5 text-left transition-colors hover:bg-[var(--aura-lavender)]/40"
                     >
-                      <div>
-                        <p className="text-xs font-bold text-[var(--aura-heading)]">{item.name}</p>
-                        <p className="text-[10px] text-[var(--aura-body)]">{item.category}</p>
-                      </div>
-                      <span className="text-xs font-bold text-[var(--aura-purple)] flex items-center gap-1">
-                        +₹{item.price}
+                      <span className="min-w-0">
+                        <span className="block truncate text-[10px] font-semibold text-[var(--aura-heading)]">{item.name}</span>
+                        <span className="block text-[9px] text-[var(--aura-muted)]">{item.category}</span>
                       </span>
+                      <span className="shrink-0 text-[10px] font-bold text-[var(--aura-purple)]">+₹{item.price}</span>
                     </button>
                   ))}
                 </div>
-                <div className="mt-3 rounded-xl border border-white/45 bg-white/25 p-3 backdrop-blur-sm">
-                  <p className="mb-2 text-[11px] font-bold uppercase tracking-wider text-[var(--aura-body)]">Payment Mode</p>
-                  <div className="grid grid-cols-4 gap-1.5">
+                <div className="mt-2 border-t border-[var(--aura-border)]/60 pt-2">
+                  <div className="mb-1.5 flex items-center justify-between">
+                    <span className="text-[10px] font-bold uppercase tracking-wider text-[var(--aura-muted)]">Payment</span>
+                    <span className="text-[9px] text-[var(--aura-muted)]">Walk-in</span>
+                  </div>
+                  <div className="grid grid-cols-4 gap-1">
                     {["UPI", "Cash", "Card", "Split"].map((mode) => (
                       <button
                         key={mode}
                         type="button"
                         onClick={() => { setPaymentMode(mode); setPrinted(false); }}
-                        className={`rounded-lg border px-2 py-1.5 text-[10px] font-bold transition-colors ${paymentMode === mode ? "border-[var(--aura-purple)] bg-[var(--aura-purple)] text-white" : "border-[var(--aura-border)] bg-white text-[var(--aura-heading)] hover:bg-[var(--aura-lavender)]"}`}
+                        className={`rounded-md border px-1 py-1 text-[9px] font-bold transition-colors ${paymentMode === mode ? "border-[var(--aura-purple)] bg-[var(--aura-purple)] text-white" : "border-[var(--aura-border)]/70 bg-[#FBFAFF] text-[var(--aura-body)] hover:bg-[var(--aura-lavender)]/40"}`}
                       >
                         {mode}
                       </button>
@@ -152,42 +152,38 @@ export function POSSandbox() {
                 </div>
               </div>
 
-              {/* Cart & Billing Summary */}
-              <div className="flex flex-col justify-between rounded-xl bg-white/25 border border-white/45 p-4 shadow-xs backdrop-blur-sm">
-                <div>
-                  <div className="flex items-center justify-between border-b border-[var(--aura-border)] pb-2 mb-3">
-                    <span className="text-xs font-bold text-[var(--aura-heading)]">Customer Bill</span>
-                    <span className="text-[10px] text-[var(--aura-muted)]">{cart.length} items</span>
-                  </div>
-
-                  <div className="space-y-2 max-h-[140px] overflow-y-auto pr-1">
-                    {cart.map((item, idx) => (
-                      <div key={`${item.id}-${idx}`} className="flex items-center justify-between text-xs">
-                        <span className="truncate pr-2 text-[var(--aura-heading)] font-medium">{item.name}</span>
-                        <div className="flex items-center gap-2 shrink-0">
-                          <span className="font-bold text-[var(--aura-heading)]">₹{item.price}</span>
-                          <button
-                            type="button"
-                            onClick={() => removeItem(idx)}
-                            className="text-red-500 hover:text-red-700"
-                            aria-label={`Remove ${item.name}`}
-                          >
-                            <Trash2 className="h-3 w-3" />
-                          </button>
-                        </div>
-                      </div>
-                    ))}
-                  </div>
+              <div className="flex flex-col rounded-lg border border-[var(--aura-border)]/60 bg-white p-2.5">
+                <div className="mb-1.5 flex items-center justify-between border-b border-[var(--aura-border)]/60 pb-1.5">
+                  <span className="text-[10px] font-bold uppercase tracking-wider text-[var(--aura-muted)]">Current bill</span>
+                  <span className="text-[9px] font-semibold text-[var(--aura-muted)]">{cart.length} items</span>
+                </div>
+                <div className="max-h-[118px] space-y-1 overflow-y-auto pr-0.5">
+                  {cart.map((item, idx) => (
+                    <div key={`${item.id}-${idx}`} className="flex items-center justify-between gap-1.5 text-[10px]">
+                      <span className="truncate text-[var(--aura-heading)]">{item.name}</span>
+                      <span className="flex shrink-0 items-center gap-1.5">
+                        <span className="font-bold text-[var(--aura-heading)]">₹{item.price}</span>
+                        <button
+                          type="button"
+                          onClick={() => removeItem(idx)}
+                          className="text-[var(--aura-muted)] transition-colors hover:text-red-500"
+                          aria-label={`Remove ${item.name}`}
+                        >
+                          <Trash2 className="h-3 w-3" />
+                        </button>
+                      </span>
+                    </div>
+                  ))}
                 </div>
 
-                <div className="mt-4 pt-3 border-t border-[var(--aura-border)] space-y-1.5 text-xs">
-                  <div className="mb-2 flex flex-wrap gap-1.5">
+                <div className="mt-auto space-y-1 border-t border-[var(--aura-border)]/60 pt-1.5 text-[10px]">
+                  <div className="flex flex-wrap gap-1">
                     {[0, 10, 15].map((value) => (
                       <button
                         key={value}
                         type="button"
                         onClick={() => { setDiscount(value); setPrinted(false); }}
-                        className={`rounded-md px-2 py-1 text-[10px] font-bold ${discount === value ? "bg-[var(--aura-purple)] text-white" : "bg-white text-[var(--aura-purple)] ring-1 ring-[var(--aura-border)]"}`}
+                        className={`rounded px-1.5 py-0.5 text-[9px] font-bold ${discount === value ? "bg-[var(--aura-purple)] text-white" : "bg-[#FBFAFF] text-[var(--aura-purple)] ring-1 ring-[var(--aura-border)]/70"}`}
                       >
                         {value === 0 ? "No discount" : `${value}% off`}
                       </button>
@@ -209,7 +205,7 @@ export function POSSandbox() {
                       <span className="font-semibold text-[var(--aura-heading)]">₹{gstAmount.toLocaleString("en-IN")}</span>
                     </div>
                   )}
-                  <div className="flex justify-between text-sm font-bold text-[var(--aura-heading)] pt-1 border-t border-[var(--aura-border)]">
+                  <div className="flex items-center justify-between border-t border-[var(--aura-border)]/60 pt-1 text-xs font-bold text-[var(--aura-heading)]">
                     <span>Total</span>
                     <span className="text-[var(--aura-purple)]">₹{total.toLocaleString("en-IN")}</span>
                   </div>
@@ -217,15 +213,15 @@ export function POSSandbox() {
                   <button
                     type="button"
                     onClick={() => { setPrinted(true); setShowReceipt(true); }}
-                    className="mt-3 flex w-full items-center justify-center gap-2 rounded-[var(--aura-radius-btn)] bg-[var(--aura-purple)] py-2.5 text-xs font-semibold text-white shadow-xs transition-all hover:bg-[var(--aura-purple-hover)]"
+                    className="mt-1 flex w-full items-center justify-center gap-1.5 rounded-lg bg-[var(--aura-purple)] py-1.5 text-[10px] font-semibold text-white shadow-xs transition-all hover:bg-[var(--aura-purple-hover)]"
                   >
-                    <Printer className="h-3.5 w-3.5" />
-                    <span>{printed ? "Invoice Generated & WhatsApp Sent!" : "Complete Bill (Generate & Print)"}</span>
+                    <Printer className="h-3 w-3" />
+                    <span>{printed ? "Invoice sent to WhatsApp!" : "Complete bill"}</span>
                   </button>
 
                   {printed && (
-                    <p className="text-[10px] text-emerald-700 font-semibold text-center flex items-center justify-center gap-1 mt-1">
-                      <CheckCircle2 className="h-3 w-3" /> {paymentMode} payment captured · invoice sent to WhatsApp
+                    <p className="flex items-center justify-center gap-1 text-center text-[9px] font-semibold text-emerald-700">
+                      <CheckCircle2 className="h-2.5 w-2.5" /> {paymentMode} captured · invoice queued
                     </p>
                   )}
                 </div>
@@ -233,31 +229,31 @@ export function POSSandbox() {
             </div>
 
             {showReceipt && (
-              <div className="mt-4 rounded-xl border border-white/45 bg-white/25 p-4 backdrop-blur-sm">
-                <div className="mb-3 flex items-center justify-between">
+              <div className="mt-2 rounded-lg border border-[var(--aura-border)]/60 bg-white p-2.5">
+                <div className="mb-1.5 flex items-center justify-between">
                   <div>
-                    <p className="text-xs font-bold text-[var(--aura-heading)]">Receipt Preview</p>
-                    <p className="text-[10px] text-[var(--aura-muted)]">INV-AUR-2084 · {paymentMode} · WhatsApp queued</p>
+                    <p className="text-[10px] font-bold text-[var(--aura-heading)]">Receipt preview</p>
+                    <p className="text-[9px] text-[var(--aura-muted)]">INV-AUR-2084 · {paymentMode} · WhatsApp queued</p>
                   </div>
-                  <button type="button" onClick={() => setShowReceipt(false)} className="rounded-lg border border-[var(--aura-border)] bg-white px-2 py-1 text-[10px] font-bold text-[var(--aura-muted)]">Close</button>
+                  <button type="button" onClick={() => setShowReceipt(false)} className="rounded-md border border-[var(--aura-border)]/70 bg-[#FBFAFF] px-1.5 py-0.5 text-[9px] font-bold text-[var(--aura-muted)]">Close</button>
                 </div>
-                <div className="grid gap-2 text-xs sm:grid-cols-3">
-                  <div className="rounded-lg bg-white/35 p-2 backdrop-blur-sm">
-                    <p className="text-[10px] text-[var(--aura-muted)]">Amount Paid</p>
-                    <p className="font-bold text-[var(--aura-heading)]">₹{total.toLocaleString("en-IN")}</p>
+                <div className="grid grid-cols-3 gap-1.5">
+                  <div className="rounded-md bg-[#FBFAFF] p-1.5">
+                    <p className="text-[9px] text-[var(--aura-muted)]">Paid</p>
+                    <p className="text-[10px] font-bold text-[var(--aura-heading)]">₹{total.toLocaleString("en-IN")}</p>
                   </div>
-                  <div className="rounded-lg bg-white/35 p-2 backdrop-blur-sm">
-                    <p className="text-[10px] text-[var(--aura-muted)]">GST</p>
-                    <p className="font-bold text-[var(--aura-heading)]">₹{gstAmount.toLocaleString("en-IN")}</p>
+                  <div className="rounded-md bg-[#FBFAFF] p-1.5">
+                    <p className="text-[9px] text-[var(--aura-muted)]">GST</p>
+                    <p className="text-[10px] font-bold text-[var(--aura-heading)]">₹{gstAmount.toLocaleString("en-IN")}</p>
                   </div>
-                  <div className="rounded-lg bg-white/35 p-2 backdrop-blur-sm">
-                    <p className="text-[10px] text-[var(--aura-muted)]">Discount</p>
-                    <p className="font-bold text-[var(--aura-heading)]">₹{discountAmount.toLocaleString("en-IN")}</p>
+                  <div className="rounded-md bg-[#FBFAFF] p-1.5">
+                    <p className="text-[9px] text-[var(--aura-muted)]">Discount</p>
+                    <p className="text-[10px] font-bold text-[var(--aura-heading)]">₹{discountAmount.toLocaleString("en-IN")}</p>
                   </div>
                 </div>
               </div>
             )}
-          </div>
+          </AppFrame>
         </div>
       </Container>
     </section>
