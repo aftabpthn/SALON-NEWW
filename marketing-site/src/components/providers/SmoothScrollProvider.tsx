@@ -15,6 +15,8 @@ export function SmoothScrollProvider({ children }: { children: React.ReactNode }
       touchMultiplier: 2,
     });
 
+    (window as unknown as { __lenis?: Lenis }).__lenis = lenis;
+
     lenis.on("scroll", ScrollTrigger.update);
 
     const tick = (time: number) => lenis.raf(time * 1000);
@@ -25,9 +27,31 @@ export function SmoothScrollProvider({ children }: { children: React.ReactNode }
     ScrollTrigger.addEventListener("refresh", onRefresh);
     ScrollTrigger.refresh();
 
+    let lastHeight = document.documentElement.scrollHeight;
+    let resizeFrame = 0;
+    const syncHeight = () => {
+      const height = document.documentElement.scrollHeight;
+      if (height === lastHeight) return;
+      lastHeight = height;
+      cancelAnimationFrame(resizeFrame);
+      resizeFrame = requestAnimationFrame(() => {
+        lenis.resize();
+        ScrollTrigger.refresh();
+      });
+    };
+    const heightObserver = new ResizeObserver(syncHeight);
+    heightObserver.observe(document.body);
+    window.addEventListener("load", syncHeight);
+    const heightTimers = [window.setTimeout(syncHeight, 600), window.setTimeout(syncHeight, 2000)];
+
     return () => {
       gsap.ticker.remove(tick);
       ScrollTrigger.removeEventListener("refresh", onRefresh);
+      heightObserver.disconnect();
+      window.removeEventListener("load", syncHeight);
+      cancelAnimationFrame(resizeFrame);
+      heightTimers.forEach(clearTimeout);
+      delete (window as unknown as { __lenis?: Lenis }).__lenis;
       lenis.destroy();
       ScrollTrigger.getAll().forEach((t) => t.kill());
     };
