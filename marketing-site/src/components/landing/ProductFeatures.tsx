@@ -99,15 +99,17 @@ function ScreenshotGallery({
     (label) => SCREENSHOTS[label]
   );
   return (
-    <div className="overflow-hidden rounded-[1.75rem] border border-white/70 bg-white/60 shadow-[0_22px_70px_rgba(82,58,138,0.12)] ring-1 ring-white/60 backdrop-blur-xl">
-      <div className="flex items-center gap-2 border-b border-white/60 bg-white/50 px-4 py-2.5">
+    <div className="overflow-hidden rounded-[1.75rem] border border-white/70 bg-white/70 shadow-[0_22px_70px_rgba(82,58,138,0.12)] ring-1 ring-white/60 backdrop-blur-xl">
+      <div className="flex items-center gap-2 border-b border-[var(--aura-border)]/60 bg-white/60 px-4 py-2.5">
         <span className="flex gap-1.5" aria-hidden="true">
           <span className="h-2.5 w-2.5 rounded-full bg-[#ff5f57]" />
           <span className="h-2.5 w-2.5 rounded-full bg-[#febc2e]" />
           <span className="h-2.5 w-2.5 rounded-full bg-[#28c840]" />
         </span>
         <span className="truncate text-[11px] font-semibold text-[var(--aura-heading)]">
-          AuraShine CRM · {activeFeature}
+          AuraShine CRM
+          <span className="mx-1 text-[var(--aura-muted)]/60">/</span>
+          <span className="font-medium text-[var(--aura-muted)]">{activeFeature}</span>
         </span>
         <span className="ml-auto hidden rounded-full bg-[var(--aura-lavender)]/70 px-2 py-0.5 text-[9px] font-bold uppercase tracking-wider text-[var(--aura-purple)] sm:inline">
           Live
@@ -124,7 +126,7 @@ function ScreenshotGallery({
           priority={false}
         />
       </div>
-      <div className="flex gap-1.5 overflow-x-auto border-t border-white/60 bg-white/40 px-3 py-2.5">
+      <div className="flex gap-1.5 overflow-x-auto border-t border-[var(--aura-border)]/60 bg-white px-3 py-2.5">
         {list.map((label) => (
           <span
             key={label}
