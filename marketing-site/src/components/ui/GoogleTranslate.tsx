@@ -148,7 +148,7 @@ function getCurrentGoogleLanguage() {
   return LANGUAGES.some((item) => item.code === language) ? language ?? "en" : "en";
 }
 
-export function GoogleTranslate({ id = "google_translate_element", tone = "dark" }: { id?: string; tone?: "dark" | "light" }) {
+export function GoogleTranslate({ id = "google_translate_element", tone = "dark", compact = false }: { id?: string; tone?: "dark" | "light"; compact?: boolean }) {
   const [language, setLanguage] = useState("en");
   const [ready, setReady] = useState(true);
   const [open, setOpen] = useState(false);
@@ -268,17 +268,18 @@ export function GoogleTranslate({ id = "google_translate_element", tone = "dark"
         aria-expanded={open}
         aria-label="Translate page"
         className={cn(
-          "inline-flex h-11 min-w-[7.75rem] items-center justify-between gap-2 rounded-lg border px-3 text-sm font-medium shadow-[var(--aura-shadow-xs)] transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 disabled:cursor-wait disabled:opacity-65",
+          "inline-flex h-11 items-center rounded-lg border text-sm font-medium shadow-[var(--aura-shadow-xs)] transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 disabled:cursor-wait disabled:opacity-65",
+          compact ? "w-11 justify-center px-0" : "min-w-[7.75rem] justify-between gap-2 px-3",
           tone === "dark"
             ? "border-white/16 bg-white/10 text-white hover:bg-white/16 focus-visible:ring-white/70 focus-visible:ring-offset-[#2D176F]"
             : "border-[var(--aura-border)] bg-white text-[var(--aura-heading)] hover:bg-[var(--aura-off-white)] focus-visible:ring-[var(--aura-purple)]"
         )}
       >
-        <span className="inline-flex min-w-0 items-center gap-2 truncate">
+        <span className={cn("inline-flex min-w-0 items-center gap-2 truncate", compact && "gap-0")}>
           <Globe2 className={cn("h-4 w-4 shrink-0", tone === "dark" ? "text-white/90" : "text-[var(--aura-purple)]")} aria-hidden="true" />
-          <span className="truncate">{selected?.nativeName ?? "Translate"}</span>
+          <span className={cn("truncate", compact && "hidden")}>{selected?.nativeName ?? "Translate"}</span>
         </span>
-        <ChevronDown className={cn("h-3.5 w-3.5 shrink-0 transition-transform", tone === "dark" ? "text-white/70" : "text-[var(--aura-muted)]", open && "rotate-180")} aria-hidden="true" />
+        <ChevronDown className={cn("h-3.5 w-3.5 shrink-0 transition-transform", compact && "hidden", tone === "dark" ? "text-white/70" : "text-[var(--aura-muted)]", open && "rotate-180")} aria-hidden="true" />
       </button>
 
       {open && (
