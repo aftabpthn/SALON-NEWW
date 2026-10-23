@@ -10,6 +10,7 @@ import {
   Receipt, CreditCard, Percent, Gift, Wallet, ArrowLeftRight, BadgeDollarSign, History,
   User, Heart, Star, StickyNote, Cake, ShoppingBag,
   Fingerprint, CalendarDays, Target, Coins, FileText, BarChart3, Repeat, Shield, ArrowRight,
+  Search, Settings, LayoutDashboard, ChevronDown, MoreHorizontal, Plus, Sparkles,
 } from "lucide-react";
 
 /* ── Scroll Reveal Hook ── */
@@ -521,6 +522,95 @@ function POSMockup({ activeFeature = "GST invoices" }: { activeFeature?: string 
   );
 }
 
+/* ── Realistic CRM app shell ── */
+const APP_NAV = [
+  { icon: LayoutDashboard, label: "Dashboard" },
+  { icon: Calendar, label: "Appointments" },
+  { icon: User, label: "Clients" },
+  { icon: Receipt, label: "Billing" },
+  { icon: Users, label: "Team" },
+  { icon: BarChart3, label: "Reports" },
+] as const;
+
+type AppNavLabel = (typeof APP_NAV)[number]["label"];
+
+function AppFrame({
+  title,
+  breadcrumb,
+  activeNav,
+  toolbar,
+  children,
+}: {
+  title: string;
+  breadcrumb: string;
+  activeNav: AppNavLabel;
+  toolbar?: React.ReactNode;
+  children: React.ReactNode;
+}) {
+  return (
+    <div className="overflow-hidden rounded-[1.75rem] border border-white/70 bg-white/70 shadow-[0_22px_70px_rgba(82,58,138,0.12)] ring-1 ring-white/60 backdrop-blur-xl">
+      <div className="flex items-center gap-2 border-b border-[var(--aura-border)]/60 bg-white/60 px-4 py-2.5">
+        <span className="flex gap-1.5" aria-hidden="true">
+          <span className="h-2.5 w-2.5 rounded-full bg-[#ff5f57]" />
+          <span className="h-2.5 w-2.5 rounded-full bg-[#febc2e]" />
+          <span className="h-2.5 w-2.5 rounded-full bg-[#28c840]" />
+        </span>
+        <span className="truncate text-[11px] font-semibold text-[var(--aura-heading)]">
+          AuraShine CRM
+          <span className="mx-1 text-[var(--aura-muted)]/60">/</span>
+          <span className="font-medium text-[var(--aura-muted)]">{breadcrumb}</span>
+        </span>
+        <span className="ml-auto hidden rounded-full bg-[var(--aura-lavender)]/70 px-2 py-0.5 text-[9px] font-bold uppercase tracking-wider text-[var(--aura-purple)] sm:inline">
+          Live
+        </span>
+      </div>
+
+      <div className="flex bg-[#FBFAFF]">
+        <aside className="flex w-11 shrink-0 flex-col items-center gap-1 border-r border-[var(--aura-border)]/60 bg-white py-2.5">
+          <span className="mb-1 grid h-6 w-6 place-items-center rounded-lg bg-gradient-to-br from-[var(--aura-purple)] to-[#9B7BFF] text-[10px] font-black text-white">
+            A
+          </span>
+          {APP_NAV.map(({ icon: Icon, label }) => {
+            const active = label === activeNav;
+            return (
+              <span
+                key={label}
+                title={label}
+                className={`grid h-7 w-7 place-items-center rounded-lg transition-colors ${active ? "bg-[var(--aura-lavender)] text-[var(--aura-purple)] ring-1 ring-[var(--aura-purple)]/15" : "text-[var(--aura-muted)]"}`}
+              >
+                <Icon className="h-3.5 w-3.5" aria-hidden="true" />
+              </span>
+            );
+          })}
+          <span className="mt-auto grid h-7 w-7 place-items-center rounded-lg text-[var(--aura-muted)]">
+            <Settings className="h-3.5 w-3.5" aria-hidden="true" />
+          </span>
+        </aside>
+
+        <div className="min-w-0 flex-1">
+          <div className="flex items-center gap-2 border-b border-[var(--aura-border)]/60 bg-white px-3 py-2">
+            <span className="truncate text-[11px] font-bold text-[var(--aura-heading)]">{title}</span>
+            <div className="ml-auto flex items-center gap-1.5">
+              {toolbar}
+              <span className="hidden items-center gap-1 rounded-lg border border-[var(--aura-border)]/70 bg-[#FBFAFF] px-2 py-1 text-[10px] text-[var(--aura-muted)] sm:flex">
+                <Search className="h-3 w-3" aria-hidden="true" />
+                Search
+              </span>
+              <span className="hidden items-center gap-1 rounded-lg border border-[var(--aura-border)]/70 bg-white px-2 py-1 text-[10px] font-semibold text-[var(--aura-body)] md:flex">
+                Bandra <ChevronDown className="h-3 w-3" aria-hidden="true" />
+              </span>
+              <span className="grid h-6 w-6 shrink-0 place-items-center rounded-full bg-[var(--aura-lavender)] text-[9px] font-bold text-[var(--aura-purple)]">
+                AS
+              </span>
+            </div>
+          </div>
+          <div className="min-h-[334px] p-3">{children}</div>
+        </div>
+      </div>
+    </div>
+  );
+}
+
 function ClientMockup({ activeFeature = "Visit history" }: { activeFeature?: string }) {
   const [activeClientIndex, setActiveClientIndex] = useState(0);
   const clientTrackRef = useRef<HTMLDivElement>(null);
@@ -658,112 +748,150 @@ function ClientMockup({ activeFeature = "Visit history" }: { activeFeature?: str
 
   if (panel) {
     return (
-      <div className="min-h-[442px] overflow-hidden rounded-[1.75rem] border border-white/70 bg-white/45 shadow-[0_22px_70px_rgba(82,58,138,0.10)] backdrop-blur-xl ring-1 ring-white/50">
-        <div className="flex items-center justify-between border-b border-white/45 bg-white/25 px-5 py-3">
-          <span className="text-xs font-semibold text-[var(--aura-heading)]">{panel.title}</span>
-          <span className="text-[10px] text-[var(--aura-muted)]">{panel.meta}</span>
-        </div>
-        <div className="space-y-3 p-4">
-          <div className={`rounded-2xl bg-gradient-to-r ${panel.accent} p-4 text-white shadow-lg shadow-[var(--aura-purple)]/10`}>
-            <p className="text-[10px] font-semibold uppercase tracking-wider text-white/70">Smart client insight</p>
-            <p className="mt-1 text-lg font-bold">{panel.summary}</p>
-          </div>
-          {panel.rows.map(([label, value, detail]) => (
-            <div key={label} className="flex items-center justify-between rounded-xl border border-white/45 bg-white/25 px-3 py-3 backdrop-blur-sm">
-              <div className="min-w-0">
-                <p className="text-xs font-semibold text-[var(--aura-heading)]">{label}</p>
-                <p className="truncate text-[10px] text-[var(--aura-muted)]">{detail}</p>
-              </div>
-              <span className="shrink-0 text-xs font-bold text-[var(--aura-heading)] tabular-nums">{value}</span>
+      <AppFrame title="Clients" breadcrumb={`Clients / ${panel.title}`} activeNav="Clients" toolbar={
+        <span className="hidden items-center gap-1 rounded-lg bg-[var(--aura-purple)] px-2 py-1 text-[10px] font-bold text-white sm:flex">
+          <Plus className="h-3 w-3" aria-hidden="true" /> New client
+        </span>
+      }>
+        <div className="space-y-2.5">
+          <div className="flex items-start gap-2.5 rounded-xl border border-[var(--aura-purple)]/12 bg-[var(--aura-lavender)]/40 p-3">
+            <span className="grid h-7 w-7 shrink-0 place-items-center rounded-lg bg-white text-[var(--aura-purple)] ring-1 ring-[var(--aura-purple)]/10">
+              <Sparkles className="h-3.5 w-3.5" aria-hidden="true" />
+            </span>
+            <div className="min-w-0">
+              <p className="text-[9px] font-bold uppercase tracking-[0.14em] text-[var(--aura-purple)]">{panel.meta} · Smart insight</p>
+              <p className="mt-0.5 truncate text-sm font-bold text-[var(--aura-heading)]">{panel.summary}</p>
             </div>
-          ))}
-          <div className="rounded-xl border border-dashed border-[var(--aura-border)] px-3 py-3 text-[11px] text-[var(--aura-muted)]">
-            {panel.footer}
+            <span className="ml-auto shrink-0 rounded-md bg-white px-1.5 py-0.5 text-[9px] font-bold text-[var(--aura-purple)] ring-1 ring-[var(--aura-purple)]/10">Auto</span>
           </div>
+
+          <div className="overflow-hidden rounded-xl border border-[var(--aura-border)]/70 bg-white">
+            <div className="flex items-center justify-between border-b border-[var(--aura-border)]/60 bg-[#FBFAFF] px-3 py-1.5 text-[9px] font-bold uppercase tracking-wider text-[var(--aura-muted)]">
+              <span>Attribute</span>
+              <span>Value</span>
+            </div>
+            {panel.rows.map(([label, value, detail]) => (
+              <div key={label} className="flex items-center justify-between gap-3 border-b border-[var(--aura-border)]/40 px-3 py-2.5 last:border-0">
+                <div className="min-w-0">
+                  <p className="truncate text-[11px] font-semibold text-[var(--aura-heading)]">{label}</p>
+                  <p className="truncate text-[10px] text-[var(--aura-muted)]">{detail}</p>
+                </div>
+                <span className="shrink-0 text-[11px] font-bold text-[var(--aura-heading)] tabular-nums">{value}</span>
+              </div>
+            ))}
+          </div>
+
+          <p className="flex items-start gap-1.5 rounded-lg bg-[#FBFAFF] px-2.5 py-2 text-[10px] leading-relaxed text-[var(--aura-muted)]">
+            <span className="mt-1 h-1 w-1 shrink-0 rounded-full bg-[var(--aura-purple)]/50" aria-hidden="true" />
+            {panel.footer}
+          </p>
         </div>
-      </div>
+      </AppFrame>
     );
   }
 
   return (
-    <div className="min-h-[442px] overflow-hidden rounded-[1.75rem] border border-white/70 bg-white/45 shadow-[0_22px_70px_rgba(82,58,138,0.10)] backdrop-blur-xl ring-1 ring-white/50">
-      <div className="flex items-center justify-between border-b border-white/45 bg-white/25 px-5 py-3">
-        <span className="text-xs font-semibold text-[var(--aura-heading)]">Client Profile</span>
-        <div className="flex items-center gap-2">
-          <span className="text-[10px] text-[var(--aura-muted)]">Swipe clients</span>
-          <div className="hidden items-center gap-1 md:flex">
-            <button
-              type="button"
-              onClick={() => scrollToClient(activeClientIndex - 1)}
-              className="text-lg font-bold leading-none text-[var(--aura-purple)] transition hover:-translate-y-0.5 hover:text-[var(--aura-heading)]"
-              aria-label="Previous client"
-            >
-              ‹
-            </button>
-            <button
-              type="button"
-              onClick={() => scrollToClient(activeClientIndex + 1)}
-              className="text-lg font-bold leading-none text-[var(--aura-purple)] transition hover:-translate-y-0.5 hover:text-[var(--aura-heading)]"
-              aria-label="Next client"
-            >
-              ›
-            </button>
-          </div>
-        </div>
-      </div>
-      <div ref={clientTrackRef} className="flex snap-x snap-mandatory gap-3 overflow-x-auto p-4 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
+    <AppFrame title="Client Profile" breadcrumb={`Clients / ${clients[activeClientIndex].name}`} activeNav="Clients" toolbar={
+      <span className="hidden items-center gap-1 rounded-lg bg-[var(--aura-purple)] px-2 py-1 text-[10px] font-bold text-white sm:flex">
+        <Plus className="h-3 w-3" aria-hidden="true" /> New client
+      </span>
+    }>
+      <div ref={clientTrackRef} className="flex snap-x snap-mandatory gap-2 overflow-x-auto [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
         {clients.map((client) => (
-          <div key={client.id} className="w-full shrink-0 snap-center rounded-2xl border border-white/45 bg-white/25 p-3 backdrop-blur-sm">
-            <div className="mb-4 flex items-center justify-between gap-3">
-              <div className="flex min-w-0 items-center gap-3">
-                <div className="grid h-11 w-11 shrink-0 place-items-center rounded-full bg-[var(--aura-lavender)] text-sm font-bold text-[var(--aura-purple)]">{client.initials}</div>
-                <div className="min-w-0">
-                  <p className="truncate text-sm font-semibold text-[var(--aura-heading)]">{client.name}</p>
-                  <p className="truncate text-[11px] text-[var(--aura-muted)]">{client.meta}</p>
+          <div key={client.id} className="w-full shrink-0 snap-center">
+            <div className="flex items-start gap-2.5 rounded-xl border border-[var(--aura-border)]/70 bg-white p-3">
+              <div className="grid h-10 w-10 shrink-0 place-items-center rounded-full bg-gradient-to-br from-[var(--aura-purple)] to-[#9B7BFF] text-[11px] font-bold text-white">{client.initials}</div>
+              <div className="min-w-0 flex-1">
+                <div className="flex items-center gap-1.5">
+                  <p className="truncate text-sm font-bold text-[var(--aura-heading)]">{client.name}</p>
+                  <span className="shrink-0 rounded bg-[var(--aura-lavender)] px-1.5 py-0.5 text-[9px] font-bold text-[var(--aura-purple)]">ID {client.id}</span>
+                </div>
+                <p className="truncate text-[10px] text-[var(--aura-muted)]">{client.meta}</p>
+                <div className="mt-1.5 flex flex-wrap gap-1">
+                  {client.tags.map((tag) => (
+                    <span key={tag} className="rounded border border-[var(--aura-border)]/60 bg-[#FBFAFF] px-1.5 py-0.5 text-[9px] font-medium text-[var(--aura-body)]">{tag}</span>
+                  ))}
                 </div>
               </div>
-              <span className="shrink-0 text-[10px] text-[var(--aura-muted)]">ID {client.id}</span>
+              <MoreHorizontal className="h-4 w-4 shrink-0 text-[var(--aura-muted)]" aria-hidden="true" />
             </div>
 
-            <div className="mb-3 grid grid-cols-3 gap-2">
+            <div className="mt-2 flex items-center gap-1 border-b border-[var(--aura-border)]/60 px-1">
+              {["Overview", "Visits", "Notes", "Wallet"].map((tab, tabIndex) => (
+                <span
+                  key={tab}
+                  className={`-mb-px border-b-2 px-2 pb-1.5 text-[10px] font-semibold ${tabIndex === 0 ? "border-[var(--aura-purple)] text-[var(--aura-purple)]" : "border-transparent text-[var(--aura-muted)]"}`}
+                >
+                  {tab}
+                </span>
+              ))}
+            </div>
+
+            <div className="mt-2 grid grid-cols-3 gap-1.5">
               {client.stats.map(([val, lbl]) => (
-                <div key={lbl} className="rounded-xl bg-white/25 p-2.5 text-center backdrop-blur-sm">
-                  <p className="text-sm font-bold text-[var(--aura-heading)] tabular-nums">{val}</p>
-                  <p className="text-[9px] text-[var(--aura-muted)]">{lbl}</p>
+                <div key={lbl} className="rounded-lg border border-[var(--aura-border)]/60 bg-white px-2 py-1.5">
+                  <p className="truncate text-[9px] uppercase tracking-wide text-[var(--aura-muted)]">{lbl}</p>
+                  <p className="mt-0.5 text-sm font-bold text-[var(--aura-heading)] tabular-nums">{val}</p>
                 </div>
               ))}
             </div>
 
-            <div className="mb-3 flex flex-wrap gap-1.5">
-              {client.tags.map((tag) => (
-                <span key={tag} className="rounded-md bg-[var(--aura-lavender)] px-2 py-1 text-[10px] font-medium text-[var(--aura-purple)]">{tag}</span>
-              ))}
-            </div>
-
-            <div className="space-y-1.5">
-              <p className="text-[10px] font-semibold uppercase tracking-wider text-[var(--aura-muted)]">Recent Visits</p>
+            <div className="mt-2 overflow-hidden rounded-xl border border-[var(--aura-border)]/70 bg-white">
+              <div className="flex items-center justify-between border-b border-[var(--aura-border)]/60 bg-[#FBFAFF] px-3 py-1.5">
+                <span className="text-[9px] font-bold uppercase tracking-wider text-[var(--aura-muted)]">Recent visits</span>
+                <span className="text-[9px] font-semibold text-[var(--aura-purple)]">View all</span>
+              </div>
+              <div className="flex items-center justify-between gap-2 px-3 py-1 text-[9px] font-semibold uppercase tracking-wide text-[var(--aura-muted)]">
+                <span className="flex-1">Service</span>
+                <span className="w-12 text-right">Date</span>
+                <span className="w-14 text-right">Amount</span>
+              </div>
               {client.visits.map(([date, svc, amt]) => (
-                <div key={`${client.id}-${date}`} className="flex items-center justify-between rounded-lg bg-white/25 px-3 py-2 backdrop-blur-sm">
-                  <div><p className="text-[11px] font-medium text-[var(--aura-heading)]">{svc}</p><p className="text-[10px] text-[var(--aura-muted)]">{date}</p></div>
-                  <span className="text-[11px] font-bold text-[var(--aura-heading)] tabular-nums">{amt}</span>
+                <div key={`${client.id}-${date}`} className="flex items-center justify-between gap-2 border-t border-[var(--aura-border)]/40 px-3 py-2">
+                  <span className="min-w-0 flex-1 truncate text-[11px] font-medium text-[var(--aura-heading)]">{svc}</span>
+                  <span className="w-12 shrink-0 text-right text-[10px] text-[var(--aura-muted)]">{date}</span>
+                  <span className="w-14 shrink-0 text-right text-[11px] font-bold text-[var(--aura-heading)] tabular-nums">{amt}</span>
                 </div>
               ))}
             </div>
           </div>
         ))}
       </div>
-      <div className="flex justify-center gap-1.5 border-t border-white/45 bg-white/25 px-5 py-2">
-        {clients.map((client, index) => (
+
+      <div className="mt-2 flex items-center justify-between">
+        <span className="text-[10px] text-[var(--aura-muted)]">
+          Client {activeClientIndex + 1} of {clients.length}
+        </span>
+        <div className="flex items-center gap-1.5">
+          {clients.map((client, index) => (
+            <button
+              type="button"
+              key={client.id}
+              onClick={() => scrollToClient(index)}
+              className={`h-1.5 rounded-full transition-all ${index === activeClientIndex ? "w-4 bg-[var(--aura-purple)]" : "w-1.5 bg-[var(--aura-border)]"}`}
+              aria-label={`Show client ${index + 1}`}
+            />
+          ))}
+          <span className="mx-1 h-3.5 w-px bg-[var(--aura-border)]" aria-hidden="true" />
           <button
             type="button"
-            key={client.id}
-            onClick={() => scrollToClient(index)}
-            className={`h-1.5 rounded-full transition-all ${index === activeClientIndex ? "w-5 bg-[var(--aura-purple)]" : "w-1.5 bg-[var(--aura-border)]"}`}
-            aria-label={`Show client ${index + 1}`}
-          />
-        ))}
+            onClick={() => scrollToClient(activeClientIndex - 1)}
+            className="grid h-6 w-6 place-items-center rounded-md border border-[var(--aura-border)]/70 bg-white text-sm font-bold leading-none text-[var(--aura-purple)] transition hover:border-[var(--aura-purple)]/30 hover:bg-[var(--aura-lavender)]/40"
+            aria-label="Previous client"
+          >
+            ‹
+          </button>
+          <button
+            type="button"
+            onClick={() => scrollToClient(activeClientIndex + 1)}
+            className="grid h-6 w-6 place-items-center rounded-md border border-[var(--aura-border)]/70 bg-white text-sm font-bold leading-none text-[var(--aura-purple)] transition hover:border-[var(--aura-purple)]/30 hover:bg-[var(--aura-lavender)]/40"
+            aria-label="Next client"
+          >
+            ›
+          </button>
+        </div>
       </div>
-    </div>
+    </AppFrame>
   );
 }
 
@@ -859,66 +987,99 @@ function StaffMockup({ activeFeature = "Attendance tracking" }: { activeFeature?
     },
   };
   const dashboard = dashboards[activeFeature as keyof typeof dashboards] ?? dashboards["Attendance tracking"];
+  const progressValues = dashboard.rows.map((m) => Math.round((m.value / m.target) * 100));
+  const avgProgress = Math.round(progressValues.reduce((sum, value) => sum + value, 0) / progressValues.length);
+  const exceptions = dashboard.rows.filter((m) =>
+    ["Review", "Pending", "Limited", "Needs Push", "Gap 1h", "On Break"].includes(m.status)
+  ).length;
+  const kpis = [
+    { label: "Staff on duty", value: `${dashboard.rows.length}` },
+    { label: "Avg completion", value: `${avgProgress}%` },
+    { label: "Exceptions", value: `${exceptions}` },
+  ];
   return (
-    <div className="min-h-[336px] overflow-hidden rounded-[1.75rem] border border-white/70 bg-white/45 shadow-[0_22px_70px_rgba(82,58,138,0.10)] backdrop-blur-xl ring-1 ring-white/50">
-      <div className="flex items-center justify-between border-b border-white/45 bg-white/25 px-5 py-3">
-        <span className="text-xs font-semibold text-[var(--aura-heading)]">Team Dashboard</span>
-        <span className="text-[10px] text-[var(--aura-muted)]">{dashboard.label}</span>
-      </div>
-      <div className="space-y-2 p-4">
-        <div className={`flex items-center justify-between rounded-2xl bg-gradient-to-r ${dashboard.accent} p-3.5 text-white shadow-lg shadow-[var(--aura-purple)]/10`}>
-          <div>
-            <p className="text-[10px] font-semibold uppercase tracking-wider text-white/70">Smart team control</p>
-            <p className="mt-1 text-base font-bold">{dashboard.summary}</p>
+    <AppFrame title="Team" breadcrumb={`Team / ${dashboard.label}`} activeNav="Team" toolbar={
+      <>
+        <span className="hidden items-center gap-1 rounded-lg border border-[var(--aura-border)]/70 bg-white px-2 py-1 text-[10px] font-semibold text-[var(--aura-body)] sm:flex">
+          Today <ChevronDown className="h-3 w-3" aria-hidden="true" />
+        </span>
+        <span className="hidden items-center gap-1 rounded-lg bg-[var(--aura-purple)] px-2 py-1 text-[10px] font-bold text-white sm:flex">
+          <Plus className="h-3 w-3" aria-hidden="true" /> Add
+        </span>
+      </>
+    }>
+      <div className="space-y-2">
+        <div className="flex items-center justify-between gap-2">
+          <div className="min-w-0">
+            <p className="text-[9px] font-bold uppercase tracking-[0.14em] text-[var(--aura-purple)]">Team snapshot</p>
+            <p className="truncate text-sm font-bold text-[var(--aura-heading)]">{dashboard.summary}</p>
           </div>
-          <span className="rounded-full bg-white/20 px-2.5 py-1 text-[9px] font-bold ring-1 ring-white/25">Live</span>
+          <span className="shrink-0 rounded-full bg-emerald-50 px-2 py-0.5 text-[9px] font-bold text-emerald-700 ring-1 ring-emerald-600/15">Live</span>
         </div>
-        {dashboard.rows.map((m) => {
-          const percent = Math.round((m.value / m.target) * 100);
-          const isMoney = "money" in m && m.money;
-          const suffix = "suffix" in m ? m.suffix : "";
-          const current = isMoney ? `₹${m.value.toLocaleString("en-IN")}` : `${m.value}${suffix ? ` ${suffix}` : ""}`;
-          const target = isMoney ? `₹${m.target.toLocaleString("en-IN")}` : `${m.target}${suffix ? ` ${suffix}` : ""}`;
-          const statusTone = ["On Floor", "Covered", "On Track", "Ahead", "Payable", "Ready", "Excellent", "Good", "Top Rated", "Fast", "Booked", "Allowed"].includes(m.status)
-            ? "bg-emerald-50 text-emerald-700"
-            : m.status === "Review" || m.status === "Pending" || m.status === "Needs Push" || m.status === "Gap 1h" || m.status === "On Break"
-              ? "bg-amber-50 text-amber-700"
-              : "bg-[var(--aura-lavender)] text-[var(--aura-purple)]";
 
-          return (
-          <div key={m.name} className="rounded-xl border border-white/45 bg-white/25 p-3 shadow-sm shadow-[var(--aura-purple)]/5 backdrop-blur-sm">
-            <div className="flex items-center justify-between mb-2">
-              <div className="flex items-center gap-2">
-                <div className="grid h-8 w-8 place-items-center rounded-xl bg-[var(--aura-lavender)] text-[10px] font-bold text-[var(--aura-purple)] ring-1 ring-[var(--aura-purple)]/10">
-                  {m.name.split(" ").map(w => w[0]).join("")}
-                </div>
-                <div className="min-w-0">
-                  <p className="text-xs font-semibold text-[var(--aura-heading)]">{m.name}</p>
-                  <p className="truncate text-[10px] text-[var(--aura-muted)]">{m.role} · {m.detail}</p>
-                </div>
-              </div>
-              <span className={`shrink-0 rounded-md px-2 py-0.5 text-[9px] font-bold ${statusTone}`}>
-                {m.status}
-              </span>
+        <div className="grid grid-cols-3 gap-1.5">
+          {kpis.map((kpi) => (
+            <div key={kpi.label} className="rounded-lg border border-[var(--aura-border)]/60 bg-white px-2 py-1.5">
+              <p className="truncate text-[9px] uppercase tracking-wide text-[var(--aura-muted)]">{kpi.label}</p>
+              <p className="mt-0.5 text-sm font-bold text-[var(--aura-heading)] tabular-nums">{kpi.value}</p>
             </div>
-            <div className="flex items-center gap-2">
-              <div className="flex-1 h-1.5 rounded-full bg-[var(--aura-lavender)] overflow-hidden">
-                <div
-                  className={`h-full rounded-full bg-gradient-to-r ${dashboard.accent}`}
-                  style={{ width: `${percent}%` }}
-                />
-              </div>
-              <span className="text-[10px] font-semibold text-[var(--aura-body)] tabular-nums">{current}/{target}</span>
-              <span className="text-[10px] font-bold text-emerald-600 tabular-nums">{percent}%</span>
-            </div>
-          </div>
-          );
-        })}
-        <div className="rounded-xl border border-dashed border-[var(--aura-border)] px-3 py-2.5 text-[11px] text-[var(--aura-muted)]">
-          {dashboard.footer}
+          ))}
         </div>
+
+        <div className="overflow-hidden rounded-xl border border-[var(--aura-border)]/70 bg-white">
+          <div className="flex items-center justify-between border-b border-[var(--aura-border)]/60 bg-[#FBFAFF] px-3 py-1.5 text-[9px] font-bold uppercase tracking-wider text-[var(--aura-muted)]">
+            <span>Team member</span>
+            <span>Progress</span>
+          </div>
+          {dashboard.rows.map((m) => {
+            const percent = Math.round((m.value / m.target) * 100);
+            const isMoney = "money" in m && m.money;
+            const suffix = "suffix" in m ? m.suffix : "";
+            const current = isMoney ? `₹${m.value.toLocaleString("en-IN")}` : `${m.value}${suffix ? ` ${suffix}` : ""}`;
+            const target = isMoney ? `₹${m.target.toLocaleString("en-IN")}` : `${m.target}${suffix ? ` ${suffix}` : ""}`;
+            const positive = ["On Floor", "Covered", "On Track", "Ahead", "Payable", "Ready", "Excellent", "Good", "Top Rated", "Fast", "Booked", "Allowed"].includes(m.status);
+            const warning = ["Review", "Pending", "Needs Push", "Gap 1h", "On Break"].includes(m.status);
+            const statusTone = positive
+              ? "bg-emerald-50 text-emerald-700"
+              : warning
+                ? "bg-amber-50 text-amber-700"
+                : "bg-[var(--aura-lavender)] text-[var(--aura-purple)]";
+
+            return (
+              <div key={m.name} className="border-b border-[var(--aura-border)]/40 px-3 py-2 last:border-0">
+                <div className="mb-1.5 flex items-center gap-2">
+                  <div className="grid h-7 w-7 shrink-0 place-items-center rounded-lg bg-[var(--aura-lavender)] text-[9px] font-bold text-[var(--aura-purple)] ring-1 ring-[var(--aura-purple)]/10">
+                    {m.name.split(" ").map((w) => w[0]).join("")}
+                  </div>
+                  <div className="min-w-0 flex-1">
+                    <p className="truncate text-[11px] font-semibold text-[var(--aura-heading)]">{m.name}</p>
+                    <p className="truncate text-[10px] text-[var(--aura-muted)]">{m.role} · {m.detail}</p>
+                  </div>
+                  <span className={`shrink-0 rounded-md px-1.5 py-0.5 text-[9px] font-bold ${statusTone}`}>
+                    {m.status}
+                  </span>
+                </div>
+                <div className="flex items-center gap-2">
+                  <div className="h-1.5 flex-1 overflow-hidden rounded-full bg-[var(--aura-lavender)]">
+                    <div
+                      className={`h-full rounded-full bg-gradient-to-r ${dashboard.accent}`}
+                      style={{ width: `${percent}%` }}
+                    />
+                  </div>
+                  <span className="shrink-0 text-[9px] font-semibold text-[var(--aura-body)] tabular-nums">{current}/{target}</span>
+                  <span className="w-7 shrink-0 text-right text-[9px] font-bold text-emerald-600 tabular-nums">{percent}%</span>
+                </div>
+              </div>
+            );
+          })}
+        </div>
+
+        <p className="flex items-start gap-1.5 rounded-lg bg-[#FBFAFF] px-2.5 py-2 text-[10px] leading-relaxed text-[var(--aura-muted)]">
+          <span className="mt-1 h-1 w-1 shrink-0 rounded-full bg-[var(--aura-purple)]/50" aria-hidden="true" />
+          {dashboard.footer}
+        </p>
       </div>
-    </div>
+    </AppFrame>
   );
 }
 
