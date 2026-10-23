@@ -313,179 +313,169 @@ function InventoryMockup({ activeFeature = "Live stock tracking" }: { activeFeat
   const panel = panels[activeFeature as keyof typeof panels];
   const panelRows = panel ? (customRows[activeFeature] ?? panel.rows) : [];
 
+  const totalUnits = stockItems.reduce((sum, item) => sum + item.inStock, 0);
+  const kpis = [
+    { label: "SKUs", value: `${stockItems.length}` },
+    { label: "Low / out", value: `${lowStockCount}` },
+    { label: "Units", value: `${totalUnits}` },
+  ];
+  const actionButtons = (
+    <>
+      <button type="button" onClick={startEdit} disabled={isStockLedger ? !selectedItem : panelRows.length === 0} className="rounded-md border border-[var(--aura-border)]/70 bg-white px-2 py-1 text-[10px] font-semibold text-[var(--aura-heading)] transition hover:border-[var(--aura-purple)]/30 disabled:opacity-40">Edit</button>
+      <button type="button" onClick={deleteItem} disabled={isStockLedger ? !selectedItem : panelRows.length === 0} className="rounded-md border border-red-100 bg-red-50 px-2 py-1 text-[10px] font-semibold text-red-700 transition hover:bg-red-100 disabled:opacity-40">Delete</button>
+    </>
+  );
+
   return (
-    <div className="min-h-[362px] overflow-hidden rounded-[1.75rem] border border-white/70 bg-white/45 shadow-[0_22px_70px_rgba(82,58,138,0.10)] backdrop-blur-xl ring-1 ring-white/50">
-      {/* Header */}
-      <div className="flex flex-wrap items-center justify-between gap-3 border-b border-white/45 bg-white/25 px-5 py-3.5">
-        <div>
-          <div className="flex items-center gap-2">
-            <Boxes className="h-4 w-4 text-[var(--aura-purple)]" />
-            <span className="text-xs font-semibold text-[var(--aura-heading)]">Real-Time Stock Ledger</span>
-          </div>
-          <span className="text-[10px] text-[var(--aura-muted)]">Automatic consumption deducted upon checkout</span>
-        </div>
-        <div className="flex flex-wrap gap-1.5">
-          <button type="button" onClick={startCreate} className="rounded-lg bg-[var(--aura-purple)] px-2.5 py-1 text-[11px] font-semibold text-white shadow-sm">{isStockLedger ? "Add Item" : "Create"}</button>
-          <button type="button" onClick={startEdit} disabled={isStockLedger ? !selectedItem : panelRows.length === 0} className="rounded-lg border border-[var(--aura-border)] bg-white px-2.5 py-1 text-[11px] font-semibold text-[var(--aura-heading)] disabled:opacity-40">{isStockLedger ? "Edit Stock" : "Edit"}</button>
-          <button type="button" onClick={deleteItem} disabled={isStockLedger ? !selectedItem : panelRows.length === 0} className="rounded-lg border border-red-100 bg-red-50 px-2.5 py-1 text-[11px] font-semibold text-red-700 disabled:opacity-40">Delete</button>
-        </div>
-      </div>
-
-      {formMode && (
-        <div className="border-b border-white/45 bg-white/25 p-4">
-          <div className="mb-3 flex items-center justify-between gap-2">
-            <div>
-              <p className="text-xs font-bold text-[var(--aura-heading)]">{isStockLedger ? (formMode === "create" ? "Create inventory item" : "Edit selected stock") : `${formMode === "create" ? "Create" : "Edit"} ${activeFeature}`}</p>
-              <p className="text-[10px] text-[var(--aura-muted)]">{isStockLedger ? "Change name, stock, price, SKU, type and unit from the frontend preview." : "This create/edit form belongs to the selected feature card."}</p>
+    <AppFrame title="Inventory" breadcrumb={`Inventory / ${activeFeature}`} activeNav="Inventory" toolbar={
+      <button type="button" onClick={startCreate} className="hidden items-center gap-1 rounded-lg bg-[var(--aura-purple)] px-2 py-1 text-[10px] font-bold text-white sm:flex">
+        <Plus className="h-3 w-3" aria-hidden="true" /> {isStockLedger ? "Add item" : "Create"}
+      </button>
+    }>
+      <div className="space-y-2">
+        {formMode && (
+          <div className="rounded-xl border border-[var(--aura-purple)]/15 bg-white p-2.5">
+            <div className="mb-2 flex items-center justify-between gap-2">
+              <div>
+                <p className="text-[11px] font-bold text-[var(--aura-heading)]">{isStockLedger ? (formMode === "create" ? "Create inventory item" : "Edit selected stock") : `${formMode === "create" ? "Create" : "Edit"} ${activeFeature}`}</p>
+                <p className="text-[9px] text-[var(--aura-muted)]">{isStockLedger ? "Change name, stock, price, SKU, type and unit from the frontend preview." : "This create/edit form belongs to the selected feature card."}</p>
+              </div>
+              <button type="button" onClick={() => setFormMode(null)} className="shrink-0 rounded-md border border-[var(--aura-border)]/70 px-2 py-1 text-[10px] font-semibold text-[var(--aura-muted)]">Cancel</button>
             </div>
-            <button type="button" onClick={() => setFormMode(null)} className="rounded-lg border border-[var(--aura-border)] px-2 py-1 text-[10px] font-semibold text-[var(--aura-muted)]">Cancel</button>
+            {isStockLedger ? (
+              <div className="grid gap-1.5 sm:grid-cols-2">
+                <input value={draft.name} onChange={(e) => setDraft({ ...draft, name: e.target.value })} placeholder="Product name" className="rounded-lg border border-[var(--aura-border)]/70 bg-[#FBFAFF] px-2.5 py-1.5 text-[11px] outline-none focus:border-[var(--aura-purple)]" />
+                <input value={draft.sku} onChange={(e) => setDraft({ ...draft, sku: e.target.value })} placeholder="SKU" className="rounded-lg border border-[var(--aura-border)]/70 bg-[#FBFAFF] px-2.5 py-1.5 text-[11px] outline-none focus:border-[var(--aura-purple)]" />
+                <select value={draft.category} onChange={(e) => setDraft({ ...draft, category: e.target.value })} className="rounded-lg border border-[var(--aura-border)]/70 bg-[#FBFAFF] px-2.5 py-1.5 text-[11px] outline-none focus:border-[var(--aura-purple)]">
+                  <option>Retail</option>
+                  <option>In-Salon</option>
+                </select>
+                <input value={draft.cost} onChange={(e) => setDraft({ ...draft, cost: e.target.value })} placeholder="Price / cost" className="rounded-lg border border-[var(--aura-border)]/70 bg-[#FBFAFF] px-2.5 py-1.5 text-[11px] outline-none focus:border-[var(--aura-purple)]" />
+                <input type="number" value={draft.inStock} onChange={(e) => setDraft({ ...draft, inStock: e.target.value })} placeholder="Current stock" className="rounded-lg border border-[var(--aura-border)]/70 bg-[#FBFAFF] px-2.5 py-1.5 text-[11px] outline-none focus:border-[var(--aura-purple)]" />
+                <input type="number" value={draft.minStock} onChange={(e) => setDraft({ ...draft, minStock: e.target.value })} placeholder="Minimum stock" className="rounded-lg border border-[var(--aura-border)]/70 bg-[#FBFAFF] px-2.5 py-1.5 text-[11px] outline-none focus:border-[var(--aura-purple)]" />
+                <input value={draft.unit} onChange={(e) => setDraft({ ...draft, unit: e.target.value })} placeholder="Unit: bottle / tube / ml" className="rounded-lg border border-[var(--aura-border)]/70 bg-[#FBFAFF] px-2.5 py-1.5 text-[11px] outline-none focus:border-[var(--aura-purple)]" />
+                <button type="button" onClick={saveDraft} className="rounded-lg bg-[var(--aura-purple)] px-3 py-1.5 text-[11px] font-bold text-white shadow-sm">{formMode === "create" ? "Create item" : "Save changes"}</button>
+              </div>
+            ) : (
+              <div className="grid gap-1.5 sm:grid-cols-2">
+                <input value={recordDraft.label} onChange={(e) => setRecordDraft({ ...recordDraft, label: e.target.value })} placeholder="Record name" className="rounded-lg border border-[var(--aura-border)]/70 bg-[#FBFAFF] px-2.5 py-1.5 text-[11px] outline-none focus:border-[var(--aura-purple)]" />
+                <input value={recordDraft.value} onChange={(e) => setRecordDraft({ ...recordDraft, value: e.target.value })} placeholder="Value" className="rounded-lg border border-[var(--aura-border)]/70 bg-[#FBFAFF] px-2.5 py-1.5 text-[11px] outline-none focus:border-[var(--aura-purple)]" />
+                <input value={recordDraft.detail} onChange={(e) => setRecordDraft({ ...recordDraft, detail: e.target.value })} placeholder="Detail" className="rounded-lg border border-[var(--aura-border)]/70 bg-[#FBFAFF] px-2.5 py-1.5 text-[11px] outline-none focus:border-[var(--aura-purple)] sm:col-span-2" />
+                <button type="button" onClick={saveDraft} className="rounded-lg bg-[var(--aura-purple)] px-3 py-1.5 text-[11px] font-bold text-white shadow-sm sm:col-span-2">{formMode === "create" ? `Create ${activeFeature}` : "Save changes"}</button>
+              </div>
+            )}
           </div>
-          {isStockLedger ? (
-            <div className="grid gap-2 sm:grid-cols-2">
-              <input value={draft.name} onChange={(e) => setDraft({ ...draft, name: e.target.value })} placeholder="Product name" className="rounded-lg border border-white/55 bg-white/35 px-3 py-2 text-xs outline-none backdrop-blur-sm focus:border-[var(--aura-purple)]" />
-              <input value={draft.sku} onChange={(e) => setDraft({ ...draft, sku: e.target.value })} placeholder="SKU" className="rounded-lg border border-white/55 bg-white/35 px-3 py-2 text-xs outline-none backdrop-blur-sm focus:border-[var(--aura-purple)]" />
-              <select value={draft.category} onChange={(e) => setDraft({ ...draft, category: e.target.value })} className="rounded-lg border border-white/55 bg-white/35 px-3 py-2 text-xs outline-none backdrop-blur-sm focus:border-[var(--aura-purple)]">
-                <option>Retail</option>
-                <option>In-Salon</option>
-              </select>
-              <input value={draft.cost} onChange={(e) => setDraft({ ...draft, cost: e.target.value })} placeholder="Price / cost" className="rounded-lg border border-white/55 bg-white/35 px-3 py-2 text-xs outline-none backdrop-blur-sm focus:border-[var(--aura-purple)]" />
-              <input type="number" value={draft.inStock} onChange={(e) => setDraft({ ...draft, inStock: e.target.value })} placeholder="Current stock" className="rounded-lg border border-white/55 bg-white/35 px-3 py-2 text-xs outline-none backdrop-blur-sm focus:border-[var(--aura-purple)]" />
-              <input type="number" value={draft.minStock} onChange={(e) => setDraft({ ...draft, minStock: e.target.value })} placeholder="Minimum stock" className="rounded-lg border border-white/55 bg-white/35 px-3 py-2 text-xs outline-none backdrop-blur-sm focus:border-[var(--aura-purple)]" />
-              <input value={draft.unit} onChange={(e) => setDraft({ ...draft, unit: e.target.value })} placeholder="Unit: bottle / tube / ml" className="rounded-lg border border-white/55 bg-white/35 px-3 py-2 text-xs outline-none backdrop-blur-sm focus:border-[var(--aura-purple)]" />
-              <button type="button" onClick={saveDraft} className="rounded-lg bg-[var(--aura-purple)] px-3 py-2 text-xs font-bold text-white shadow-sm">{formMode === "create" ? "Create item" : "Save changes"}</button>
-            </div>
-          ) : (
-            <div className="grid gap-2 sm:grid-cols-2">
-              <input value={recordDraft.label} onChange={(e) => setRecordDraft({ ...recordDraft, label: e.target.value })} placeholder="Record name" className="rounded-lg border border-white/55 bg-white/35 px-3 py-2 text-xs outline-none backdrop-blur-sm focus:border-[var(--aura-purple)]" />
-              <input value={recordDraft.value} onChange={(e) => setRecordDraft({ ...recordDraft, value: e.target.value })} placeholder="Value" className="rounded-lg border border-white/55 bg-white/35 px-3 py-2 text-xs outline-none backdrop-blur-sm focus:border-[var(--aura-purple)]" />
-              <input value={recordDraft.detail} onChange={(e) => setRecordDraft({ ...recordDraft, detail: e.target.value })} placeholder="Detail" className="rounded-lg border border-white/55 bg-white/35 px-3 py-2 text-xs outline-none backdrop-blur-sm focus:border-[var(--aura-purple)] sm:col-span-2" />
-              <button type="button" onClick={saveDraft} className="rounded-lg bg-[var(--aura-purple)] px-3 py-2 text-xs font-bold text-white shadow-sm sm:col-span-2">{formMode === "create" ? `Create ${activeFeature}` : "Save changes"}</button>
-            </div>
-          )}
-        </div>
-      )}
+        )}
 
-      {panel ? (
-        <>
-          <div className="border-b border-white/45 bg-white/20 px-4 py-3">
-            <div className="rounded-xl bg-[var(--aura-lavender)]/60 px-3 py-2.5">
-              <p className="text-[10px] font-semibold uppercase tracking-wider text-[var(--aura-purple)]">Smart inventory control</p>
-              <p className="mt-0.5 text-sm font-bold text-[var(--aura-heading)]">{panel.summary}</p>
+        {panel ? (
+          <>
+            <div className="flex items-center justify-between gap-2">
+              <div className="min-w-0">
+                <p className="text-[9px] font-bold uppercase tracking-[0.14em] text-[var(--aura-purple)]">{panel.title} · {panel.meta}</p>
+                <p className="truncate text-sm font-bold text-[var(--aura-heading)]">{panel.summary}</p>
+              </div>
+              <div className="flex shrink-0 items-center gap-1">{actionButtons}</div>
             </div>
-          </div>
 
-          <div className="overflow-x-auto p-4">
-            <table className="w-full text-left text-xs">
-              <thead>
-                <tr className="border-b border-[var(--aura-border)] text-[10px] font-semibold uppercase tracking-wider text-[var(--aura-muted)]">
-                  <th className="pb-2">Record</th>
-                  <th className="pb-2">Detail</th>
-                  <th className="pb-2 text-center">Value</th>
-                  <th className="pb-2 text-right">Status</th>
-                </tr>
-              </thead>
-              <tbody className="divide-y divide-[var(--aura-border)]">
-                {panelRows.map(([label, value, detail], index) => (
-                  <tr key={`${label}-${index}`} onClick={() => setSelectedPanelRow(index)} className={`cursor-pointer transition-colors duration-200 ${selectedPanelRow === index ? "bg-[#D8C6FF]/75 hover:bg-[#CDB8FF]/85" : "hover:bg-[#E5D8FF]/70"}`}>
-                    <td className="py-2.5 pr-2">
-                      <p className="font-semibold leading-tight text-[var(--aura-heading)]">{label}</p>
-                      <p className="text-[10px] text-[var(--aura-muted)]">{detail}</p>
-                    </td>
-                    <td className="py-2.5">
-                      <span className="rounded-md bg-[var(--aura-lavender)] px-2 py-0.5 text-[10px] font-medium text-[var(--aura-purple)]">
-                        {panel.meta}
-                      </span>
-                    </td>
-                    <td className="py-2.5 text-center">
-                      <span className="font-bold text-[var(--aura-heading)] tabular-nums">{value}</span>
-                    </td>
-                    <td className="py-2.5 text-right">
-                      <span className="inline-flex items-center gap-1 rounded-md bg-emerald-50 px-2 py-0.5 text-[10px] font-bold text-emerald-700">
-                        <span className="h-1.5 w-1.5 rounded-full bg-emerald-500" />
-                        Active
-                      </span>
-                    </td>
-                  </tr>
-                ))}
-              </tbody>
-            </table>
-          </div>
+            <div className="overflow-hidden rounded-xl border border-[var(--aura-border)]/70 bg-white">
+              <div className="flex items-center justify-between border-b border-[var(--aura-border)]/60 bg-[#FBFAFF] px-3 py-1.5 text-[9px] font-bold uppercase tracking-wider text-[var(--aura-muted)]">
+                <span>Record</span>
+                <span>Value</span>
+              </div>
+              {panelRows.map(([label, value, detail], index) => (
+                <div
+                  key={`${label}-${index}`}
+                  onClick={() => setSelectedPanelRow(index)}
+                  className={`flex cursor-pointer items-center justify-between gap-2 border-b border-[var(--aura-border)]/40 px-3 py-2 last:border-0 transition-colors ${selectedPanelRow === index ? "bg-[var(--aura-lavender)]/45" : "hover:bg-[#FBFAFF]"}`}
+                >
+                  <div className="min-w-0">
+                    <p className="truncate text-[11px] font-semibold text-[var(--aura-heading)]">{label}</p>
+                    <p className="truncate text-[10px] text-[var(--aura-muted)]">{detail}</p>
+                  </div>
+                  <div className="shrink-0 text-right">
+                    <p className="text-[11px] font-bold text-[var(--aura-heading)] tabular-nums">{value}</p>
+                    <span className="inline-flex items-center gap-1 text-[9px] font-semibold text-emerald-700">
+                      <span className="h-1 w-1 rounded-full bg-emerald-500" aria-hidden="true" /> Active
+                    </span>
+                  </div>
+                </div>
+              ))}
+            </div>
 
-          <div className="flex items-center justify-between border-t border-white/45 bg-white/25 px-4 py-2.5 text-[11px] text-[var(--aura-body)]">
-            <span className="flex items-center gap-1.5">
-              <Truck className="h-3.5 w-3.5 text-[var(--aura-purple)]" />
+            <p className="flex items-start gap-1.5 rounded-lg bg-[#FBFAFF] px-2.5 py-2 text-[10px] leading-relaxed text-[var(--aura-muted)]">
+              <span className="mt-1 h-1 w-1 shrink-0 rounded-full bg-[var(--aura-purple)]/50" aria-hidden="true" />
               {panel.footer}
-            </span>
-            <button type="button" onClick={startCreate} className="font-semibold text-emerald-600">Create</button>
-          </div>
-        </>
-      ) : (
-        <>
+            </p>
+          </>
+        ) : (
+          <>
+            <div className="flex items-center justify-between gap-2">
+              <div className="min-w-0">
+                <p className="text-[9px] font-bold uppercase tracking-[0.14em] text-[var(--aura-purple)]">Real-time stock ledger</p>
+                <p className="truncate text-sm font-bold text-[var(--aura-heading)]">Auto consumption on checkout</p>
+              </div>
+              <div className="flex shrink-0 items-center gap-1">{actionButtons}</div>
+            </div>
 
-      {/* Stock Table */}
-      <div className="overflow-x-auto p-4">
-        <table className="w-full text-left text-xs">
-          <thead>
-            <tr className="border-b border-[var(--aura-border)] text-[10px] font-semibold uppercase tracking-wider text-[var(--aura-muted)]">
-              <th className="pb-2">Product &amp; SKU</th>
-              <th className="hidden pb-2 sm:table-cell">Type</th>
-              <th className="pb-2 text-center">Stock</th>
-              <th className="pb-2 text-right">Status</th>
-            </tr>
-          </thead>
-          <tbody className="divide-y divide-[var(--aura-border)]">
-            {stockItems.map((item) => (
-              <tr key={item.sku} onClick={() => setSelectedSku(item.sku)} className={`group cursor-pointer transition-colors duration-200 ${selectedSku === item.sku ? "bg-[#D8C6FF]/75 hover:bg-[#CDB8FF]/85" : "hover:bg-[#E5D8FF]/70"}`}>
-                <td className="py-2.5 pr-2">
-                  <p className="font-semibold text-[var(--aura-heading)] leading-tight">{item.name}</p>
-                  <p className="text-[10px] text-[var(--aura-muted)]">{item.sku} · {item.cost} / {item.unit}</p>
-                </td>
-                <td className="hidden py-2.5 sm:table-cell">
-                  <span className="rounded-md bg-[var(--aura-lavender)] px-2 py-0.5 text-[10px] font-medium text-[var(--aura-purple)]">
-                    {item.category}
-                  </span>
-                </td>
-                <td className="py-2.5 text-center">
-                  <span className="font-bold text-[var(--aura-heading)] tabular-nums">{item.inStock}</span>
-                  <span className="text-[10px] text-[var(--aura-muted)]"> / {item.minStock} min {item.unit}</span>
-                </td>
-                <td className="py-2.5 text-right">
-                  {item.status === "In Stock" && (
-                    <span className="inline-flex items-center gap-1 rounded-md bg-emerald-50 px-2 py-0.5 text-[10px] font-bold text-emerald-700">
-                      <span className="h-1.5 w-1.5 rounded-full bg-emerald-500" />
-                      In Stock
-                    </span>
-                  )}
-                  {item.status === "Low Stock" && (
-                    <span className="inline-flex items-center gap-1 rounded-md bg-amber-50 px-2 py-0.5 text-[10px] font-bold text-amber-700">
-                      <AlertTriangle className="h-2.5 w-2.5" />
-                      Low Stock
-                    </span>
-                  )}
-                  {item.status === "Out of Stock" && (
-                    <span className="inline-flex items-center gap-1 rounded-md bg-red-50 px-2 py-0.5 text-[10px] font-bold text-red-700">
-                      <TrendingDown className="h-2.5 w-2.5" />
-                      Reorder
-                    </span>
-                  )}
-                </td>
-              </tr>
-            ))}
-          </tbody>
-        </table>
-      </div>
+            <div className="grid grid-cols-3 gap-1.5">
+              {kpis.map((kpi) => (
+                <div key={kpi.label} className="rounded-lg border border-[var(--aura-border)]/60 bg-white px-2 py-1.5">
+                  <p className="truncate text-[9px] uppercase tracking-wide text-[var(--aura-muted)]">{kpi.label}</p>
+                  <p className="mt-0.5 text-sm font-bold text-[var(--aura-heading)] tabular-nums">{kpi.value}</p>
+                </div>
+              ))}
+            </div>
 
-      {/* Footer Alert */}
-      <div className="flex flex-wrap items-center justify-between gap-2 border-t border-white/45 bg-white/25 px-4 py-2.5 text-[11px] text-[var(--aura-body)]">
-        <span className="flex min-w-0 items-center gap-1.5">
-          <Truck className="h-3.5 w-3.5 text-[var(--aura-purple)]" />
-          Selected: {selectedItem?.sku ?? "No item"} · CRUD changes are frontend preview
-        </span>
-        <span className="font-semibold text-emerald-600">Expected Tomorrow</span>
+            <div className="overflow-hidden rounded-xl border border-[var(--aura-border)]/70 bg-white">
+              <div className="flex items-center justify-between border-b border-[var(--aura-border)]/60 bg-[#FBFAFF] px-3 py-1.5 text-[9px] font-bold uppercase tracking-wider text-[var(--aura-muted)]">
+                <span>Product</span>
+                <span>Stock</span>
+              </div>
+              {stockItems.map((item) => (
+                <div
+                  key={item.sku}
+                  onClick={() => setSelectedSku(item.sku)}
+                  className={`flex cursor-pointer items-center justify-between gap-2 border-b border-[var(--aura-border)]/40 px-3 py-2 last:border-0 transition-colors ${selectedSku === item.sku ? "bg-[var(--aura-lavender)]/45" : "hover:bg-[#FBFAFF]"}`}
+                >
+                  <div className="min-w-0 flex-1">
+                    <p className="truncate text-[11px] font-semibold text-[var(--aura-heading)]">{item.name}</p>
+                    <p className="flex items-center gap-1.5 truncate text-[9px] text-[var(--aura-muted)]">
+                      <span className="shrink-0 rounded bg-[var(--aura-lavender)]/70 px-1 py-0.5 font-semibold text-[var(--aura-purple)]">{item.category}</span>
+                      {item.sku} · {item.cost}/{item.unit}
+                    </p>
+                  </div>
+                  <div className="flex shrink-0 items-center gap-2">
+                    <span className="text-right text-[10px] text-[var(--aura-muted)] tabular-nums">
+                      <span className="text-[11px] font-bold text-[var(--aura-heading)]">{item.inStock}</span>/{item.minStock}
+                    </span>
+                    {item.status === "In Stock" && (
+                      <span className="inline-flex items-center gap-1 rounded-md bg-emerald-50 px-1.5 py-0.5 text-[9px] font-bold text-emerald-700">
+                        <span className="h-1 w-1 rounded-full bg-emerald-500" aria-hidden="true" /> In stock
+                      </span>
+                    )}
+                    {item.status === "Low Stock" && (
+                      <span className="inline-flex items-center gap-1 rounded-md bg-amber-50 px-1.5 py-0.5 text-[9px] font-bold text-amber-700">
+                        <AlertTriangle className="h-2.5 w-2.5" aria-hidden="true" /> Low
+                      </span>
+                    )}
+                    {item.status === "Out of Stock" && (
+                      <span className="inline-flex items-center gap-1 rounded-md bg-red-50 px-1.5 py-0.5 text-[9px] font-bold text-red-700">
+                        <TrendingDown className="h-2.5 w-2.5" aria-hidden="true" /> Reorder
+                      </span>
+                    )}
+                  </div>
+                </div>
+              ))}
+            </div>
+
+            <p className="flex items-start gap-1.5 rounded-lg bg-[#FBFAFF] px-2.5 py-2 text-[10px] leading-relaxed text-[var(--aura-muted)]">
+              <Truck className="mt-0.5 h-3 w-3 shrink-0 text-[var(--aura-purple)]" aria-hidden="true" />
+              Selected {selectedItem?.sku ?? "no item"} · CRUD changes are frontend preview · Expected tomorrow
+            </p>
+          </>
+        )}
       </div>
-        </>
-      )}
-    </div>
+    </AppFrame>
   );
 }
 
