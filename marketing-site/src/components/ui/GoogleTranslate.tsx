@@ -268,7 +268,7 @@ export function GoogleTranslate({ id = "google_translate_element", tone = "dark"
         aria-expanded={open}
         aria-label="Translate page"
         className={cn(
-          "inline-flex h-11 items-center rounded-lg border text-sm font-medium shadow-[var(--aura-shadow-xs)] transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 disabled:cursor-wait disabled:opacity-65",
+          "inline-flex h-11 items-center rounded-lg border text-sm font-semibold shadow-[var(--aura-shadow-xs)] transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 disabled:cursor-wait disabled:opacity-65 xl:h-12",
           compact ? "w-11 justify-center px-0" : "min-w-[7.75rem] justify-between gap-2 px-3",
           tone === "dark"
             ? "border-white/16 bg-white/10 text-white hover:bg-white/16 focus-visible:ring-white/70 focus-visible:ring-offset-[#2D176F]"

@@ -138,8 +138,8 @@ function NavDropdown({ item, pathname }: { item: NavItem; pathname: string }) {
         onClick={() => setOpen(!open)}
         aria-expanded={open}
         className={cn(
-          "flex items-center gap-1.5 whitespace-nowrap rounded-lg px-2.5 py-2.5 text-[14px] font-bold leading-none transition-colors xl:text-[14.5px] min-[1600px]:text-[15px]",
-          active ? "bg-white/15 text-white" : "text-white/85 hover:bg-white/10 hover:text-white"
+          "flex h-10 items-center gap-1.5 whitespace-nowrap rounded-lg px-3 py-2 text-[15px] font-extrabold leading-none transition-colors xl:h-11 xl:px-3.5 xl:text-[16px] min-[1600px]:text-[17px]",
+          active ? "bg-white/15 text-white" : "text-white hover:bg-white/12"
         )}
       >
         {t(item.labelKey, item.label)}
@@ -218,7 +218,7 @@ export function Navbar() {
         )}
       >
         <div className="nav-zigzag-edge" aria-hidden="true" />
-        <nav className="relative z-10 mx-auto flex h-32 max-w-[82rem] items-center justify-between px-4 sm:px-6 lg:px-6 lg:pr-[9rem] xl:px-8 xl:pr-[9rem] 2xl:px-10" aria-label={t("a11y.primaryNavigation")}>
+        <nav className="relative z-10 mx-auto flex h-32 max-w-[86rem] items-center justify-between px-4 sm:px-6 lg:h-36 lg:px-6 lg:pr-[9rem] xl:h-40 xl:px-8 xl:pr-[9rem] 2xl:px-10" aria-label={t("a11y.primaryNavigation")}>
           {/* Logo */}
           <Link href="/" className="flex shrink-0 h-full group self-start">
             <img
@@ -240,7 +240,7 @@ export function Navbar() {
                   href={item.href!}
                   aria-current={isRouteActive(pathname, item.href!) ? "page" : undefined}
                   className={cn(
-                    "whitespace-nowrap rounded-lg px-2.5 py-2.5 text-[14px] font-bold leading-none transition-colors xl:text-[14.5px] min-[1600px]:text-[15px]",
+                    "flex h-10 items-center whitespace-nowrap rounded-lg px-3 py-2 text-[15px] font-extrabold leading-none transition-colors xl:h-11 xl:px-3.5 xl:text-[16px] min-[1600px]:text-[17px]",
                     isRouteActive(pathname, item.href!)
                       ? "bg-white/15 text-white"
                       : "text-white/85 hover:bg-white/10 hover:text-white"
@@ -258,7 +258,7 @@ export function Navbar() {
               <GoogleTranslate id="google_translate_desktop" compact />
             </div>
 
-            <LiquidButton asChild size="lg" className="rounded-full bg-white px-4 text-[15px] font-semibold text-[#2D176F] hover:bg-[var(--aura-lavender)]">
+            <LiquidButton asChild size="lg" className="h-11 rounded-full bg-white px-5 text-[16px] font-bold text-[#2D176F] hover:bg-[var(--aura-lavender)] xl:h-12 xl:text-[17px]">
               <Link href={CTA_LINKS.demo}>
                 {t("navigation.demo")}
                 <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
@@ -300,7 +300,7 @@ export function Navbar() {
           onClick={() => window.dispatchEvent(new Event("aura:open-chat"))}
           onMouseEnter={() => window.dispatchEvent(new Event("aura:open-chat"))}
           onFocus={() => window.dispatchEvent(new Event("aura:open-chat"))}
-          className="absolute inset-y-0 right-0 hidden items-center gap-2.5 pl-6 pr-5 text-[15px] font-semibold text-white/90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-white/70 xl:pr-7 lg:flex"
+          className="absolute inset-y-0 right-0 hidden items-center gap-2.5 pl-6 pr-5 text-[16px] font-extrabold text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-white/70 xl:pr-7 lg:flex"
           aria-label="Open Aura AI assistant"
         >
           <span className="relative grid h-9 w-9 place-items-center rounded-full bg-gradient-to-tr from-[#6366F1] via-[#4F46E5] to-[#7C3AED]">
