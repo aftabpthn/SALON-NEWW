@@ -16,6 +16,7 @@ import { InteractiveFAQ } from "@/components/landing/InteractiveFAQ";
 import { LeadCallbackSection } from "@/components/landing/LeadCallbackSection";
 import { CityDirectorySection } from "@/components/landing/CityDirectorySection";
 import { CTASection } from "@/components/landing/CTASection";
+import { VideoDemo } from "@/components/landing/VideoDemo";
 import { ScrollRevealInitializer } from "@/components/ui/ScrollRevealInitializer";
 
 export function HomePageDeferredSections() {
@@ -25,6 +26,7 @@ export function HomePageDeferredSections() {
       <TrustStrip />
       <ValuePillarsSection />
       <IndustriesGridSection />
+      <VideoDemo />
       <ProblemSection />
       <ProductFeatures />
       <AdvancedFeatures />

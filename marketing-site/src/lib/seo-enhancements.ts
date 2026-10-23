@@ -104,6 +104,7 @@ export const SEGMENT_PAGES = [
   { slug: "bridal-salon-software", name: "Bridal Salon Software", audience: "bridal makeup and premium styling teams" },
   { slug: "salon-chain-software", name: "Salon Chain Software", audience: "multi-branch salon chains" },
   { slug: "barber-shop-software", name: "Barber Shop Software", audience: "barber shops and men's grooming studios" },
+  { slug: "mens-grooming-beard-studio-software", name: "Men's Grooming & Beard Studio Software", audience: "men's grooming studios and beard barbershops" },
   { slug: "hair-salon-software", name: "Hair Salon Software", audience: "hair salons and styling studios" },
   { slug: "beauty-salon-software", name: "Beauty Salon Software", audience: "beauty salons and parlours" },
   { slug: "bridal-makeup-studio-software", name: "Bridal Makeup Studio Software", audience: "bridal makeup studios" },

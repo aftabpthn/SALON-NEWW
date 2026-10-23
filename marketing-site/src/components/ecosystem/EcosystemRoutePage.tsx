@@ -24,11 +24,19 @@ export function EcosystemRoutePage({ route }: { route: EcosystemRoute }) {
   const panel = copy.tour.roles[role];
   return (
     <>
-      <section className="relative overflow-hidden bg-aura-bg pb-20">
+      <section className="relative overflow-hidden bg-aura-bg pb-20 pt-16 md:pt-24">
         <div className="absolute inset-0 opacity-50 [background-image:linear-gradient(rgba(18,63,92,.055)_1px,transparent_1px),linear-gradient(90deg,rgba(18,63,92,.055)_1px,transparent_1px)] [background-size:72px_72px]" aria-hidden="true" />
         <Container size="wide" className="relative z-10">
-          <div className="grid items-center gap-10 lg:grid-cols-[.78fr_1.22fr] lg:gap-14">
-            <div><p className="text-[11px] font-bold uppercase tracking-[.2em] text-aura-primary">{page.eyebrow}</p><h1 className="mt-5 font-display text-[clamp(3.2rem,7vw,7rem)] leading-[1.02] tracking-[-.04em] text-aura-text">{page.title}</h1><p className="mt-7 max-w-xl text-base leading-8 text-aura-text-secondary md:text-lg">{page.body}</p><div className="mt-8 flex flex-col gap-3 sm:flex-row"><Link href={CTA_LINKS.demo} className="inline-flex min-h-12 items-center justify-center gap-2 rounded-full bg-aura-primary px-6 text-sm font-semibold text-white">{copy.common.demo}<ArrowRight className="h-4 w-4" aria-hidden="true" /></Link><Link href="/workflows" className="inline-flex min-h-12 items-center justify-center rounded-full border border-aura-border-strong bg-white/60 px-6 text-sm font-semibold text-aura-text">{copy.ecosystem.roles.flow.label}</Link></div></div>
+          <div className="grid items-center gap-10 lg:grid-cols-[1.02fr_0.98fr] lg:gap-12">
+            <div><p className="text-[11px] font-bold uppercase tracking-[.2em] text-aura-primary">{page.eyebrow}</p><h1 className="mt-14 text-[clamp(2.6rem,5.6vw,5.6rem)] md:mt-[6.25rem] leading-[1.04] tracking-[-.03em] text-aura-text" style={{ fontFamily: "var(--font-editorial), Georgia, 'Times New Roman', serif" }}>
+              {page.titleLines
+                ? page.titleLines.map((line) => (
+                    <span key={line} className="block">
+                      {line}
+                    </span>
+                  ))
+                : page.title}
+            </h1><p className="mt-7 max-w-xl text-base leading-8 text-aura-text-secondary md:text-lg">{page.body}</p><div className="mt-8 flex flex-col gap-3 sm:flex-row"><Link href={CTA_LINKS.demo} className="inline-flex min-h-12 items-center justify-center gap-2 rounded-full bg-aura-primary px-6 text-sm font-semibold text-white">{copy.common.demo}<ArrowRight className="h-4 w-4" aria-hidden="true" /></Link><Link href="/workflows" className="inline-flex min-h-12 items-center justify-center rounded-full border border-aura-border-strong bg-white/60 px-6 text-sm font-semibold text-aura-text">{copy.ecosystem.roles.flow.label}</Link></div></div>
             <div className="min-w-0 rounded-[1.75rem] bg-aura-surface-muted p-3 sm:p-5"><ProductShell role={role} label={panel.label} eyebrow={panel.eyebrow} title={panel.title} body={panel.body} points={panel.points} note={panel.note} disclosure={page.disclosure} /></div>
           </div>
         </Container>

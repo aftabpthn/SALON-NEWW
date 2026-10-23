@@ -1,5 +1,6 @@
 "use client";
 
+import Image from "next/image";
 import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
 import { Container } from "@/components/ui/Container";
@@ -63,6 +64,62 @@ function FeaturePill({
         <span className="flex items-center gap-2.5 text-sm text-[var(--aura-body)]">{content}</span>
       )}
     </li>
+  );
+}
+
+/* ── Real Product Screenshots ── */
+const SCREENSHOTS: Record<string, string> = {
+  "Real-time calendar": "/media/screenshots/appointments-calendar.png",
+  "Staff availability": "/media/screenshots/staff-availability.png",
+  "Walk-in management": "/media/screenshots/walk-in.png",
+  "Easy rescheduling": "/media/screenshots/reschedule-booking.png",
+  Waitlist: "/media/screenshots/waitlist.png",
+  "Online booking": "/media/screenshots/dashboard-overview.png",
+  "Appointment reminders": "/media/screenshots/appointments-calendar.png",
+};
+
+function ScreenshotGallery({ activeFeature = "Real-time calendar" }: { activeFeature?: string }) {
+  const src = SCREENSHOTS[activeFeature];
+  const list = Object.entries(SCREENSHOTS);
+  if (!src) return <CalendarMockup activeFeature={activeFeature} />;
+  return (
+    <div className="overflow-hidden rounded-[1.75rem] border border-white/70 bg-white/60 shadow-[0_22px_70px_rgba(82,58,138,0.12)] ring-1 ring-white/60 backdrop-blur-xl">
+      <div className="flex items-center gap-2 border-b border-white/60 bg-white/50 px-4 py-2.5">
+        <span className="flex gap-1.5" aria-hidden="true">
+          <span className="h-2.5 w-2.5 rounded-full bg-[#ff5f57]" />
+          <span className="h-2.5 w-2.5 rounded-full bg-[#febc2e]" />
+          <span className="h-2.5 w-2.5 rounded-full bg-[#28c840]" />
+        </span>
+        <span className="truncate text-[11px] font-semibold text-[var(--aura-heading)]">
+          AuraShine CRM · {activeFeature}
+        </span>
+        <span className="ml-auto hidden rounded-full bg-[var(--aura-lavender)]/70 px-2 py-0.5 text-[9px] font-bold uppercase tracking-wider text-[var(--aura-purple)] sm:inline">
+          Live
+        </span>
+      </div>
+      <div className="relative aspect-[16/10] w-full bg-white">
+        <Image
+          key={src}
+          src={src}
+          alt={`AuraShine CRM — ${activeFeature}`}
+          fill
+          sizes="(max-width: 1024px) 100vw, 50vw"
+          className="object-cover object-left-top"
+          priority={false}
+        />
+      </div>
+      <div className="flex gap-1.5 overflow-x-auto border-t border-white/60 bg-white/40 px-3 py-2.5">
+        {list.map(([label, img]) => (
+          <span
+            key={label}
+            title={label}
+            className={`h-1.5 shrink-0 rounded-full transition-all ${
+              img === src ? "w-6 bg-[var(--aura-purple)]" : "w-3 bg-[var(--aura-purple)]/20"
+            }`}
+          />
+        ))}
+      </div>
+    </div>
   );
 }
 
@@ -1017,7 +1074,7 @@ function ProductSection({
             <div className="pointer-events-none absolute -top-4 left-4 z-10 hidden rounded-full border border-white/70 bg-white/75 px-3 py-1.5 text-[11px] font-semibold text-[var(--aura-heading)] shadow-[0_12px_40px_rgba(82,58,138,0.10)] backdrop-blur-md sm:block">
               {activeFeature}
             </div>
-            {isAppointmentSection ? <CalendarMockup activeFeature={activeFeature} /> : isBillingSection ? <POSMockup activeFeature={activeFeature} /> : isCrmSection ? <ClientMockup activeFeature={activeFeature} /> : isStaffSection ? <StaffMockup activeFeature={activeFeature} /> : <Mockup />}
+            {isAppointmentSection ? <ScreenshotGallery activeFeature={activeFeature} /> : isBillingSection ? <POSMockup activeFeature={activeFeature} /> : isCrmSection ? <ClientMockup activeFeature={activeFeature} /> : isStaffSection ? <StaffMockup activeFeature={activeFeature} /> : <Mockup />}
           </div>
         </div>
       </Container>

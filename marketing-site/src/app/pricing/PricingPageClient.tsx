@@ -7,6 +7,7 @@ import Link from "next/link";
 import { PRICING_PLANS, PRICING_FAQ, CTA_LINKS } from "@/lib/constants";
 import { Container } from "@/components/ui/Container";
 import { Button } from "@/components/ui/Button";
+import { LiquidButton } from "@/components/ui/liquid-glass-button";
 import { LandingDecor } from "@/components/landing/LandingDecor";
 import { useLanguage } from "@/components/providers/LanguageProvider";
 import { PRICING_COMPARISON_HI, PRICING_FAQ_HI, PRICING_FEATURES_HI } from "@/lib/translations";
@@ -232,12 +233,20 @@ export default function PricingPage() {
                   </div>
 
                   {/* CTA */}
-                  <a href={CTA_LINKS.trial} className="block mt-8">
-                    <Button variant={isFeatured ? "primary" : "outline"} className="w-full">
-                      {tierIndex === 2 ? t("pricing.sales") : t("pricing.start")}
-                      {isFeatured && <ArrowRight className="w-4 h-4 ml-1" />}
-                    </Button>
-                  </a>
+                  {isFeatured ? (
+                    <LiquidButton asChild size="xl" className="mt-8 w-full rounded-full bg-[var(--aura-purple)] font-bold text-white hover:bg-[var(--aura-purple-hover)]">
+                      <a href={CTA_LINKS.trial}>
+                        {tierIndex === 2 ? t("pricing.sales") : t("pricing.start")}
+                        <ArrowRight className="ml-1 h-4 w-4" aria-hidden="true" />
+                      </a>
+                    </LiquidButton>
+                  ) : (
+                    <a href={CTA_LINKS.trial} className="block mt-8">
+                      <Button variant="outline" className="w-full">
+                        {tierIndex === 2 ? t("pricing.sales") : t("pricing.start")}
+                      </Button>
+                    </a>
+                  )}
                 </div>
               );
 

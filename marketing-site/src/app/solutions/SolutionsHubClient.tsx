@@ -18,14 +18,24 @@ import { SEGMENT_PAGES } from "@/lib/seo-enhancements";
 import { SEGMENT_CONTENT } from "@/lib/segment-content";
 
 const CATEGORIES = [
-  { id: "all", label: "All Solutions (35)", icon: Sparkles },
-  { id: "hair", label: "Hair & Grooming", icon: Scissors, slugs: ["hair-salon-software", "barber-shop-software", "unisex-salon-software", "blow-dry-bar-software", "luxury-salon-software", "booth-renter-software"] },
+  { id: "all", label: "All Solutions", icon: Sparkles },
+  { id: "hair", label: "Hair & Grooming", icon: Scissors, slugs: ["hair-salon-software", "barber-shop-software", "mens-grooming-beard-studio-software", "unisex-salon-software", "blow-dry-bar-software", "luxury-salon-software", "booth-renter-software"] },
   { id: "beauty", label: "Beauty & Brows", icon: Sparkles, slugs: ["beauty-salon-software", "bridal-salon-software", "bridal-makeup-studio-software", "nail-salon-software", "lash-brow-studio-software", "tanning-salon-software"] },
   { id: "spa", label: "Spa & Holistic", icon: Flower2, slugs: ["spa-software", "ayurvedic-spa-software", "wellness-center-software", "massage-therapy-software", "float-spa-software", "hotel-resort-spa-software"] },
   { id: "clinical", label: "Clinics & Aesthetics", icon: Stethoscope, slugs: ["skin-clinic-software", "medspa-software", "hair-clinic-software", "laser-clinic-software", "cosmetic-dentistry-software", "permanent-makeup-software", "scalp-micropigmentation-software", "weight-loss-clinic-software"] },
   { id: "specialized", label: "Specialized & Mobile", icon: Dog, slugs: ["tattoo-studio-software", "pet-grooming-software", "mobile-beauty-software", "kids-salon-software"] },
   { id: "enterprise", label: "Chains & Academies", icon: Building2, slugs: ["salon-chain-software", "franchise-salon-software", "home-salon-business-software", "salon-academy-software", "nail-art-academy-software"] },
 ];
+
+const categoryCount = (slugs?: readonly string[]) =>
+  slugs
+    ? slugs.filter((slug) =>
+        SEGMENT_PAGES.some((s) => s.slug === slug) &&
+        SEGMENT_CONTENT.some((item) => item.slug === slug)
+      ).length
+    : SEGMENT_PAGES.filter((s) => SEGMENT_CONTENT.some((item) => item.slug === s.slug)).length;
+
+const TOTAL_SOLUTIONS = categoryCount();
 
 export function SolutionsHubClient() {
   const [selectedCategory, setSelectedCategory] = useState("all");
@@ -73,7 +83,7 @@ export function SolutionsHubClient() {
           <Breadcrumbs crumbs={crumbs} />
           <span className="inline-flex items-center gap-2 rounded-full border border-[var(--aura-purple)]/15 bg-white/80 px-4 py-1.5 text-xs font-bold uppercase tracking-[.16em] text-[var(--aura-purple)] shadow-[0_10px_30px_rgba(111,79,216,0.08)] backdrop-blur-md">
             <Sparkles className="h-3.5 w-3.5" />
-            35 Purpose-Built Industry Solutions
+            {TOTAL_SOLUTIONS} Purpose-Built Industry Solutions
           </span>
           <h1 className="mx-auto mt-6 max-w-4xl text-balance text-[clamp(2.25rem,5vw,3.75rem)] font-bold leading-[1.06] tracking-[-0.04em] text-[var(--aura-heading)]">
             One connected operating system, shaped for your exact business
@@ -121,7 +131,7 @@ export function SolutionsHubClient() {
                   }`}
                 >
                   <Icon className="h-3.5 w-3.5" />
-                  {category.label}
+                  {category.label} ({categoryCount(category.slugs)})
                 </button>
               );
             })}

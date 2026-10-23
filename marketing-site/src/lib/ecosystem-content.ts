@@ -5,6 +5,8 @@ type RoleContent = {
   label: string;
   eyebrow: string;
   title: string;
+  /** Optional explicit line breaks for display headings (one entry per line). */
+  titleLines?: string[];
   body: string;
   points: string[];
   note: string;
@@ -18,7 +20,7 @@ type LocaleContent = {
   workflow: { eyebrow: string; title: string; body: string; steps: Array<{ title: string; body: string; tag: string }>; note: string };
   chapters: { eyebrow: string; title: string; body: string; owner: RoleContent; customer: RoleContent; staff: RoleContent };
   tour: { eyebrow: string; title: string; body: string; disclosure: string; roles: Record<EcosystemRole, RoleContent> };
-  route: Record<EcosystemRoute, { eyebrow: string; title: string; body: string; disclosure: string; sections: RouteSection[] }>;
+  route: Record<EcosystemRoute, { eyebrow: string; title: string; titleLines?: string[]; body: string; disclosure: string; sections: RouteSection[] }>;
   common: { explore: string; demo: string; qualification: string; productView: string; active: string };
 };
 
@@ -93,7 +95,7 @@ export const ECOSYSTEM_CONTENT: Record<"en" | "hi", LocaleContent> = {
         { title: "Manage the booking", body: "Plans change. The booking should be manageable.", items: ["Cancellation", "Rescheduling", "Rebooking", "Upcoming and past visit context"] },
         { title: "Personal records", body: "Useful history without exposing owner controls.", items: ["Read-only wallet", "Read-only membership", "Invoice history", "Payment history", "Consultation assistance with provider disclosure"], note: "No claim of full offline, realtime, push or complete iOS support. Consultation assistance depends on configured-provider and fallback behaviour." },
       ] },
-      staff: { eyebrow: "Staff App", title: "A workday app with clear permission boundaries", body: "Staff can see the day, manage personal work items and understand permitted performance context while owners retain policy control.", disclosure: "Current capability story · Android attendance qualification applies", sections: [
+      staff: { eyebrow: "Staff App", title: "A workday app with clear permission boundaries", titleLines: ["A workday app", "with clear", "permissions", "boundaries"], body: "Staff can see the day, manage personal work items and understand permitted performance context while owners retain policy control.", disclosure: "Current capability story · Android attendance qualification applies", sections: [
         { title: "Start the day", body: "Know the shift before the first client arrives.", items: ["Staff login", "Daily command centre", "Appointments", "Roster", "Tasks and notifications"] },
         { title: "Time and availability", body: "Keep attendance and leave records practical.", items: ["Android secure attendance when enabled", "Attendance and overtime", "Shift swaps", "Leave requests", "Selected queued actions"], note: "Secure attendance is Android-only and policy/configuration dependent. Queued actions do not mean full offline operation." },
         { title: "Work and communication", body: "Share enough commercial context to be useful, not uncontrolled.", items: ["Permission-gated service and product attribution", "Targets and performance", "Chat", "Owner controls"] , note: "Full Client 360 actions and appointment execution controls are not presented as confirmed Staff App capabilities." },

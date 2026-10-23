@@ -87,14 +87,16 @@ export function Footer() {
           
           {/* Brand + Newsletter */}
           <div className="lg:col-span-4 space-y-4">
-            <Link href="/" className="flex items-center gap-2.5">
-              <span className="grid h-9 w-9 place-items-center rounded-xl bg-gradient-to-tr from-purple-600 to-indigo-500 font-bold text-white text-base shadow-md">
-                A
-              </span>
-              <span className="text-xl font-bold tracking-tight text-white">Aura Salon OS</span>
+            <Link href="/" className="flex items-center">
+              <img
+                src="/logo.png"
+                alt="Aura Salon OS"
+                className="h-14 w-auto"
+                aria-hidden="true"
+              />
             </Link>
             <p className="text-xs text-white/70 leading-relaxed max-w-sm">
-              The connected salon &amp; spa operating system. Automate online bookings, 3-click GST billing, staff payroll, inventory recipes, and 2-way WhatsApp marketing.
+              The connected salon & spa operating system. Automate online bookings, 3-click GST billing, staff payroll, inventory recipes, and 2-way WhatsApp marketing.
             </p>
 
             {/* Newsletter Box */}
@@ -149,7 +151,7 @@ export function Footer() {
 
             <div>
               <h3 className="text-xs font-bold uppercase tracking-wider text-[#FFFFFF] mb-3">
-                About &amp; Resources
+                About & Resources
               </h3>
               <ul className="space-y-1.5 text-xs text-white/70">
                 <li><Link href="/about" className="hover:text-purple-300 transition-colors">About Us</Link></li>
@@ -180,7 +182,7 @@ export function Footer() {
                 <li><Link href="/compare" className="hover:text-purple-300 transition-colors">Compare Software</Link></li>
                 <li><Link href="/contact" className="hover:text-purple-300 transition-colors">Franchise Partner</Link></li>
                 <li><Link href="/contact" className="hover:text-purple-300 transition-colors">Affiliate Program</Link></li>
-                <li><Link href="/privacy" className="hover:text-purple-300 transition-colors">Data Privacy &amp; Security</Link></li>
+                <li><Link href="/privacy" className="hover:text-purple-300 transition-colors">Data Privacy & Security</Link></li>
                 <li><Link href="/terms" className="hover:text-purple-300 transition-colors">Terms of Service</Link></li>
               </ul>
             </div>
@@ -217,7 +219,7 @@ export function Footer() {
         <div className="py-6 border-b border-white/10 flex flex-wrap items-center justify-between gap-4 text-xs text-white/60">
           <div className="flex items-center gap-2">
             <Globe className="h-4 w-4 text-purple-400" />
-            <span className="font-semibold text-[#FFFFFF]">Serving Salons &amp; Spas Across:</span>
+            <span className="font-semibold text-[#FFFFFF]">Serving Salons & Spas Across:</span>
           </div>
           <div className="flex flex-wrap items-center gap-x-4 gap-y-1">
             {COUNTRIES.map((country, idx) => (
@@ -231,7 +233,7 @@ export function Footer() {
 
         {/* Bottom Copyright Bar */}
         <div className="pt-6 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-white/50">
-          <p>© {new Date().getFullYear()} Aura Salon OS. All rights reserved. Made for Indian &amp; Global Salons.</p>
+          <p>© {new Date().getFullYear()} Aura. All rights reserved. Made for Indian & Global Salons.</p>
           <div className="flex items-center gap-5">
             <Link href="/privacy" className="hover:text-white transition-colors">Privacy Policy</Link>
             <Link href="/terms" className="hover:text-white transition-colors">Terms of Use</Link>

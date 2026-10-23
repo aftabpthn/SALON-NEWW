@@ -97,11 +97,15 @@ export function MobileMenu({ open, onClose, links, ctaLinks, pathname }: MobileM
           className="flex h-full flex-col overflow-y-auto px-5 pb-[max(1.5rem,env(safe-area-inset-bottom))]"
           style={{ paddingTop: "calc(5rem + env(safe-area-inset-top))" }}
         >
-          {/* Brand + Language */}
+{/* Brand + Language */}
           <div className="mb-6 flex items-center justify-between border-b border-[var(--aura-border)] pb-5">
             <div className="flex items-center gap-2">
-              <span className="grid h-7 w-7 place-items-center rounded-lg bg-[var(--aura-purple)] text-white text-xs font-semibold">A</span>
-              <span className="text-base font-semibold text-[var(--aura-heading)]">Aura</span>
+              <img
+                src="/logo.png"
+                alt="Aura Salon POS"
+                className="h-12 w-auto"
+                aria-hidden="true"
+              />
             </div>
             <div className="flex items-center gap-2">
               <GoogleTranslate id="google_translate_mobile" tone="light" />

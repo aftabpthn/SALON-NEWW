@@ -3,12 +3,13 @@
 import { useEffect, useState, useRef } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { Menu, X, ChevronDown, ArrowRight } from "lucide-react";
+import { Menu, X, ChevronDown, ArrowRight, Bot } from "lucide-react";
 import { CTA_LINKS } from "@/lib/constants";
 import { cn } from "@/lib/utils";
 import { MobileMenu } from "./MobileMenu";
 import { useLanguage } from "@/components/providers/LanguageProvider";
 import { GoogleTranslate } from "@/components/ui/GoogleTranslate";
+import { LiquidButton } from "@/components/ui/liquid-glass-button";
 
 /* ── Navigation Structure ──
    Maps old destinations into the new IA:
@@ -38,7 +39,7 @@ const NAV_ITEMS: NavItem[] = [
       { label: "Nails, Lash & PMU Studios", labelKey: "nav.beauty-clinics", href: "/solutions/nail-salon-software", description: "Infill recall, digital consent waivers & photo dossiers" },
       { label: "Skin, Laser & Medspa Clinics", labelKey: "nav.medspa-clinics", href: "/solutions/skin-clinic-software", description: "Fitzpatrick charts, treatment series & clinical notes" },
       { label: "Tattoo, Pet & Mobile Studios", labelKey: "nav.specialized-studios", href: "/solutions/tattoo-studio-software", description: "Consent forms, breed size engine & travel buffers" },
-      { label: "Browse All 35+ Industry Solutions →", labelKey: "nav.all-solutions", href: "/solutions", description: "Explore the complete industry vertical suite" },
+      { label: "Browse All 36+ Industry Solutions →", labelKey: "nav.all-solutions", href: "/solutions", description: "Explore the complete industry vertical suite" },
     ],
   },
   {
@@ -137,7 +138,7 @@ function NavDropdown({ item, pathname }: { item: NavItem; pathname: string }) {
         onClick={() => setOpen(!open)}
         aria-expanded={open}
         className={cn(
-          "flex items-center gap-1 px-3 py-2 text-[13.5px] font-medium transition-colors rounded-lg",
+          "flex items-center gap-1 px-3 py-2 text-[13.5px] font-bold transition-colors rounded-lg",
           active ? "bg-white/12 text-white" : "text-white/74 hover:bg-white/10 hover:text-white"
         )}
       >
@@ -167,7 +168,7 @@ function NavDropdown({ item, pathname }: { item: NavItem; pathname: string }) {
                       : "hover:bg-[var(--aura-off-white)]"
                   )}
                 >
-                  <span className={cn("text-sm font-medium", childActive ? "text-[var(--aura-purple)]" : "text-[var(--aura-heading)]")}>
+                  <span className={cn("text-sm font-bold", childActive ? "text-[var(--aura-purple)]" : "text-[var(--aura-heading)]")}>
                     {t(child.labelKey, child.label)}
                   </span>
                   {child.description && (
@@ -214,21 +215,18 @@ export function Navbar() {
       <header
         className={cn(
           "fixed inset-x-0 top-0 z-[9997] transition-all duration-300",
-          scrolled
-            ? "bg-[#2D176F]/95 backdrop-blur-xl border-b border-white/10 shadow-[0_14px_40px_rgba(45,23,111,0.18)]"
-            : "bg-[#2D176F] border-b border-white/10"
         )}
       >
-        <nav className="mx-auto flex h-16 max-w-[82rem] items-center justify-between px-4 sm:px-6 lg:px-10" aria-label={t("a11y.primaryNavigation")}>
+        <div className="nav-zigzag-edge" aria-hidden="true" />
+        <nav className="relative z-10 mx-auto flex h-32 max-w-[82rem] items-center justify-between px-4 sm:px-6 lg:px-10 lg:pr-[9.5rem] xl:pr-[10.5rem]" aria-label={t("a11y.primaryNavigation")}>
           {/* Logo */}
-          <Link href="/" className="flex shrink-0 items-center gap-2.5 group">
-            <span
-              className="grid h-8 w-8 place-items-center rounded-xl bg-white font-semibold text-[#2D176F] text-sm shadow-[0_10px_26px_rgba(0,0,0,0.14)] transition-transform duration-200 group-hover:scale-105"
+          <Link href="/" className="flex shrink-0 h-full group self-start">
+            <img
+              src="/logo.png"
+              alt="Aura Salon POS"
+              className="h-full w-auto object-cover transition-transform duration-200 group-hover:scale-105 filter contrast-110 drop-shadow-[0_4px_12px_rgba(0,0,0,0.4)]"
               aria-hidden="true"
-            >
-              A
-            </span>
-            <span className="text-lg font-semibold tracking-tight text-white">Aura</span>
+            />
           </Link>
 
           {/* Desktop Navigation */}
@@ -242,7 +240,7 @@ export function Navbar() {
                   href={item.href!}
                   aria-current={isRouteActive(pathname, item.href!) ? "page" : undefined}
                   className={cn(
-                    "px-3 py-2 text-[13.5px] font-medium transition-colors rounded-lg",
+                    "px-3 py-2 text-[13.5px] font-bold transition-colors rounded-lg",
                     isRouteActive(pathname, item.href!)
                       ? "bg-white/12 text-white"
                       : "text-white/74 hover:bg-white/10 hover:text-white"
@@ -258,13 +256,13 @@ export function Navbar() {
           <div className="hidden shrink-0 items-center gap-3 lg:flex">
             <GoogleTranslate id="google_translate_desktop" />
 
-            <Link
-              href={CTA_LINKS.demo}
-              className="inline-flex min-h-11 items-center gap-2 rounded-full bg-white px-4 py-2 text-sm font-semibold text-[#2D176F] shadow-[0_14px_34px_rgba(0,0,0,0.18)] transition-all duration-300 hover:-translate-y-0.5 hover:bg-[var(--aura-lavender)] hover:shadow-[0_18px_44px_rgba(0,0,0,0.22)]"
-            >
-              {t("navigation.demo")}
-              <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
-            </Link>
+            <LiquidButton asChild size="lg" className="rounded-full bg-white px-5 font-semibold text-[#2D176F] hover:bg-[var(--aura-lavender)]">
+              <Link href={CTA_LINKS.demo}>
+                {t("navigation.demo")}
+                <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
+              </Link>
+            </LiquidButton>
+
           </div>
 
           {/* Mobile hamburger */}
@@ -292,7 +290,23 @@ export function Navbar() {
             </button>
           </div>
         </nav>
-        <div className="nav-zigzag-edge" aria-hidden="true" />
+
+        {/* Aura AI — flush against the viewport right edge, outside the
+            container padding, full header height (desktop only). */}
+        <button
+          type="button"
+          onClick={() => window.dispatchEvent(new Event("aura:open-chat"))}
+          onMouseEnter={() => window.dispatchEvent(new Event("aura:open-chat"))}
+          onFocus={() => window.dispatchEvent(new Event("aura:open-chat"))}
+          className="absolute inset-y-0 right-0 hidden items-center gap-2.5 pl-6 pr-5 text-[13.5px] font-semibold text-white/90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-white/70 xl:pr-7 lg:flex"
+          aria-label="Open Aura AI assistant"
+        >
+          <span className="relative grid h-9 w-9 place-items-center rounded-full bg-gradient-to-tr from-[#6366F1] via-[#4F46E5] to-[#7C3AED]">
+            <Bot className="h-5 w-5" aria-hidden="true" />
+            <span className="absolute -right-0.5 -top-0.5 h-2 w-2 rounded-full border-2 border-[#2D176F] bg-emerald-400" aria-hidden="true" />
+          </span>
+          Aura AI
+        </button>
       </header>
 
       <MobileMenu

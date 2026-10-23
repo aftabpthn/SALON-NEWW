@@ -1,27 +1,166 @@
+"use client";
+
+import { useRef, useEffect } from "react";
+import { Canvas, useFrame, useThree } from "@react-three/fiber";
+import {
+  Float,
+  MeshDistortMaterial,
+  Html,
+  useGLTF,
+} from "@react-three/drei";
+import * as THREE from "three";
+import { useGSAP } from "@gsap/react";
+import gsap from "gsap";
+import { ScrollTrigger } from "gsap/ScrollTrigger";
 import Link from "next/link";
 import { ArrowRight, Star, Sparkles, CheckCircle2, TrendingUp, Calendar, UserCheck } from "lucide-react";
 import { Container } from "@/components/ui/Container";
 import { CTA_LINKS } from "@/lib/constants";
+import { LiquidButton } from "@/components/ui/liquid-glass-button";
 import { LandingDecor } from "./LandingDecor";
+import { TextReveal } from "@/components/ui/TextReveal";
+import { MagneticElement } from "@/components/ui/MagneticElement";
 
-export function Hero() {
+gsap.registerPlugin(ScrollTrigger);
+
+function HeroBackground() {
+  const { size, viewport } = useThree();
+  const time = useRef(0);
+
+  useFrame((_, delta) => {
+    time.current += delta * 0.3;
+  });
 
   return (
+    <>
+      <Float
+        speed={0.5}
+        rotationIntensity={0.3}
+        floatIntensity={0.5}
+      >
+        <mesh position={[-2, 1.5, -3]} scale={1.2}>
+          <sphereGeometry args={[1, 32, 32]} />
+          <MeshDistortMaterial
+            color="#5D3FC2"
+            distort={0.3}
+            speed={0.4}
+            transparent
+            opacity={0.15}
+          />
+        </mesh>
+      </Float>
+
+      <Float
+        speed={0.7}
+        rotationIntensity={0.5}
+        floatIntensity={0.8}
+      >
+        <mesh position={[3, -1, -4]} scale={0.8}>
+          <torusGeometry args={[0.8, 0.3, 16, 32]} />
+          <MeshDistortMaterial
+            color="#7B57EA"
+            distort={0.4}
+            speed={0.6}
+            transparent
+            opacity={0.12}
+          />
+        </mesh>
+      </Float>
+
+      <Float
+        speed={0.4}
+        rotationIntensity={0.2}
+        floatIntensity={0.4}
+      >
+        <mesh position={[0, -2, -5]} scale={1.5}>
+          <icosahedronGeometry args={[1, 0]} />
+          <MeshDistortMaterial
+            color="#2D176F"
+            distort={0.2}
+            speed={0.3}
+            transparent
+            opacity={0.08}
+          />
+        </mesh>
+      </Float>
+
+      <mesh position={[0, 0, -8]} scale={15}>
+        <planeGeometry args={[1, 1]} />
+        <meshBasicMaterial
+          color="#5D3FC2"
+          transparent
+          opacity={0.02}
+          side={THREE.DoubleSide}
+        />
+      </mesh>
+    </>
+  );
+}
+
+function HeroThreeScene() {
+  return (
+    <Canvas
+      className="absolute inset-0 -z-10"
+      camera={{ position: [0, 0, 5], fov: 45 }}
+      gl={{ antialias: true, alpha: true, preserveDrawingBuffer: false }}
+      style={{ touchAction: "none" }}
+    >
+      <ambientLight intensity={0.6} />
+      <directionalLight position={[5, 10, 7]} intensity={0.8} />
+      <directionalLight position={[-5, -5, -5]} intensity={0.4} />
+      <HeroBackground />
+      <Html
+        as="div"
+        className="pointer-events-none absolute inset-0"
+        style={{ width: "100%", height: "100%" }}
+      >
+        <div
+          className="absolute -top-44 left-1/2 h-[620px] w-[92%] max-w-6xl -translate-x-1/2 rounded-full bg-[radial-gradient(ellipse_at_center,rgba(111,79,216,0.22),rgba(217,197,255,0.18)_36%,transparent_72%)] blur-3xl"
+          aria-hidden="true"
+        />
+      </Html>
+    </Canvas>
+  );
+}
+
+function ScrollIndicator() {
+  const ref = useRef<HTMLDivElement>(null);
+
+  useGSAP(() => {
+    if (!ref.current) return;
+    gsap.to(ref.current, {
+      y: 10,
+      duration: 1.5,
+      ease: "power2.inOut",
+      yoyo: true,
+      repeat: -1,
+    });
+  }, []);
+
+  return (
+    <div
+      ref={ref}
+      className="absolute bottom-8 left-1/2 -translate-x-1/2 flex flex-col items-center gap-2 text-[var(--aura-body)]/50 text-xs"
+      aria-hidden="true"
+    >
+      <div className="w-6 h-10 rounded-[9999px] border border-[var(--aura-purple)]/30 flex justify-center pt-2">
+        <div className="w-1 h-2 rounded-full bg-[var(--aura-purple)]" />
+      </div>
+      <span>Scroll</span>
+    </div>
+  );
+}
+
+export function Hero() {
+  return (
     <section className="relative overflow-hidden border-b border-white/70 bg-[radial-gradient(circle_at_50%_0%,rgba(255,255,255,0.96)_0%,rgba(255,255,255,0.58)_18%,transparent_35%),linear-gradient(135deg,#FFFCF8_0%,#F4EDFF_42%,#DED0FF_100%)] pt-20 pb-14 text-[var(--aura-heading)] sm:pt-24 sm:pb-16 md:pt-28 md:pb-24 lg:pt-32 lg:pb-28">
-      {/* Background ambient lighting */}
-      <div
-        className="pointer-events-none absolute -top-44 left-1/2 h-[620px] w-[92%] max-w-6xl -translate-x-1/2 rounded-full bg-[radial-gradient(ellipse_at_center,rgba(111,79,216,0.22),rgba(217,197,255,0.18)_36%,transparent_72%)] blur-3xl"
-        aria-hidden="true"
-      />
+      <HeroThreeScene />
       <LandingDecor variant="hero" />
 
       <Container size="wide" className="relative z-10">
         <div className="flex flex-col items-center text-center">
-          
           {/* Rating Badges Strip */}
-          <div
-            className="mb-8 flex flex-wrap items-center justify-center gap-2.5 sm:gap-3"
-          >
+          <div className="mb-8 flex flex-wrap items-center justify-center gap-2.5 sm:gap-3">
             {/* Capterra */}
             <div className="inline-flex items-center gap-2 rounded-full border border-white/70 bg-white/72 px-3.5 py-1.5 shadow-[0_10px_26px_rgba(82,58,138,0.08)] backdrop-blur-md ring-1 ring-[var(--aura-purple)]/8">
               <span className="font-semibold text-xs text-[var(--aura-heading)]">Capterra</span>
@@ -62,46 +201,55 @@ export function Hero() {
             </div>
           </div>
 
-          {/* Main Headline */}
-          <h1
-            className="max-w-4xl text-[clamp(2.25rem,10vw,3.15rem)] font-extrabold leading-[1.03] tracking-[-0.045em] text-[var(--aura-heading)] sm:text-[clamp(2.55rem,5.5vw,4.95rem)] sm:leading-[1.05]"
-          >
-            Automate, Manage and Grow Your Salon &amp; Med Spas with{" "}
-            <span className="text-[#5D3FC2] sm:bg-gradient-to-r sm:from-[#5D3FC2] sm:via-[#7B57EA] sm:to-[#2D176F] sm:bg-clip-text sm:text-transparent">
-              Aura
-            </span>
+          {/* Main Headline - TextReveal */}
+          <h1 className="max-w-4xl text-[clamp(2.25rem,10vw,3.15rem)] font-extrabold leading-[1.03] tracking-[-0.045em] text-[var(--aura-heading)] sm:text-[clamp(2.55rem,5.5vw,4.95rem)] sm:leading-[1.05]">
+            <TextReveal
+              text="Automate, Manage and Grow Your Salon & Med Spas with "
+              as="span"
+              className="block"
+              delay={0.2}
+              stagger={0.1}
+            />
+            <TextReveal
+              text="Aura"
+              as="span"
+              className="block text-[#5D3FC2] sm:bg-gradient-to-r sm:from-[#5D3FC2] sm:via-[#7B57EA] sm:to-[#2D176F] sm:bg-clip-text sm:text-transparent"
+              delay={0.5}
+              stagger={0.15}
+            />
           </h1>
 
           {/* Subtitle */}
-          <p
-            className="mt-6 max-w-2xl text-base leading-7 text-[var(--aura-body)] md:text-lg md:leading-8"
-          >
+          <p className="mt-6 max-w-2xl text-base leading-7 text-[var(--aura-body)] md:text-lg md:leading-8">
             Stop juggling, start scaling. Aura all-in-one salon software automates your entire business operations — bookings, GST billing, staff payroll, client CRM, and marketing — equipping you with the time and resources to reach new heights.
           </p>
 
-          {/* Action CTAs */}
-          <div
-            className="mt-8 flex w-full max-w-md flex-col gap-3.5 sm:w-auto sm:max-w-none sm:flex-row sm:items-center"
-          >
-            <Link
-              href={CTA_LINKS.demo}
-              className="inline-flex h-12 items-center justify-center gap-2 rounded-full bg-[var(--aura-purple)] px-8 text-base font-bold text-white shadow-[0_14px_42px_rgba(93,63,194,0.28)] transition-all duration-300 hover:-translate-y-0.5 hover:bg-[var(--aura-purple-hover)] hover:shadow-[0_20px_54px_rgba(93,63,194,0.36)] active:translate-y-0 focus-visible:outline-white focus-visible:ring-4 focus-visible:ring-[var(--aura-purple-ring)] motion-reduce:transition-none motion-reduce:hover:translate-y-0"
-            >
-              BOOK A DEMO
-              <ArrowRight className="h-4 w-4" aria-hidden="true" />
-            </Link>
-            <Link
-              href="/features"
-              className="inline-flex h-12 items-center justify-center gap-2 rounded-full border border-white/70 bg-white/66 px-8 text-base font-semibold text-[var(--aura-heading)] shadow-sm ring-1 ring-[var(--aura-purple)]/10 backdrop-blur-md transition-all duration-300 hover:-translate-y-0.5 hover:border-white hover:bg-white/82 hover:text-[var(--aura-purple-hover)] active:translate-y-0 motion-reduce:transition-none motion-reduce:hover:translate-y-0"
-            >
-              Explore Features
-            </Link>
+          {/* Action CTAs - MagneticElement */}
+          <div className="mt-8 flex w-full max-w-md flex-col gap-3.5 sm:w-auto sm:max-w-none sm:flex-row sm:items-center">
+            <MagneticElement strength={0.4} className="block">
+              <LiquidButton
+                asChild
+                size="xl"
+                className="h-12 rounded-full bg-[var(--aura-purple)] px-8 text-base font-bold text-white shadow-[0_14px_42px_rgba(93,63,194,0.28)] hover:bg-[var(--aura-purple-hover)] focus-visible:outline-white focus-visible:ring-4 focus-visible:ring-[var(--aura-purple-ring)]"
+              >
+                <Link href={CTA_LINKS.demo}>
+                  BOOK A DEMO
+                  <ArrowRight className="h-4 w-4" aria-hidden="true" />
+                </Link>
+              </LiquidButton>
+            </MagneticElement>
+            <MagneticElement strength={0.3} className="block">
+              <Link
+                href="/features"
+                className="inline-flex h-12 items-center justify-center gap-2 rounded-full border border-white/70 bg-white/66 px-8 text-base font-semibold text-[var(--aura-heading)] shadow-sm ring-1 ring-[var(--aura-purple)]/10 backdrop-blur-md transition-all duration-300 hover:-translate-y-0.5 hover:border-white hover:bg-white/82 hover:text-[var(--aura-purple-hover)] active:translate-y-0 motion-reduce:transition-none motion-reduce:hover:translate-y-0"
+              >
+                Explore Features
+              </Link>
+            </MagneticElement>
           </div>
 
           {/* Trust Guarantees */}
-          <div
-            className="mt-6 flex flex-wrap items-center justify-center gap-x-4 gap-y-2 text-xs font-medium text-[var(--aura-body)]"
-          >
+          <div className="mt-6 flex flex-wrap items-center justify-center gap-x-4 gap-y-2 text-xs font-medium text-[var(--aura-body)]">
             <span className="flex items-center gap-1.5">
               <CheckCircle2 className="h-3.5 w-3.5 text-emerald-400" />
               No credit card required
@@ -119,15 +267,12 @@ export function Hero() {
           </div>
 
           {/* Interactive Hero Dashboard Frame */}
-          <div
-            className="relative mt-12 w-full max-w-5xl md:mt-16"
-          >
+          <div className="relative mt-12 w-full max-w-5xl md:mt-16">
             {/* Soft backdrop glow */}
             <div className="absolute left-1/2 top-1/2 h-[350px] w-[85%] -translate-x-1/2 -translate-y-1/2 rounded-full bg-purple-500/20 blur-[90px] pointer-events-none" />
 
             {/* Hero Main Card */}
             <div className="relative z-10 overflow-hidden rounded-3xl border border-white/20 bg-[linear-gradient(145deg,rgba(29,18,54,0.96),rgba(38,21,83,0.92)_52%,rgba(18,12,35,0.96))] p-4 text-left shadow-[0_32px_90px_rgba(20,5,40,0.45),inset_0_1px_0_rgba(255,255,255,0.12)] backdrop-blur-xl sm:p-6 md:p-8">
-              
               {/* Card Header */}
               <div className="flex flex-wrap items-center justify-between gap-4 border-b border-white/10 pb-5">
                 <div className="flex items-center gap-3">
@@ -154,7 +299,6 @@ export function Hero() {
 
               {/* Grid of live mockup modules */}
               <div className="mt-6 grid gap-4 md:grid-cols-3">
-                
                 {/* 1. Quick Booking & Timeslots */}
                 <div className="rounded-2xl border border-white/10 bg-white/5 p-4 backdrop-blur-md">
                   <div className="flex items-center justify-between text-xs text-purple-200 mb-3">
@@ -197,7 +341,7 @@ export function Hero() {
                   </div>
                   <p className="text-2xl font-extrabold text-white">₹48,920</p>
                   <p className="text-[11px] text-purple-200/70 mt-0.5">18 Completed bills · 100% GST compliant</p>
-                  
+
                   {/* Mini revenue visual bar */}
                   <div className="mt-3 flex items-end gap-1.5 h-10 pt-2">
                     {[35, 55, 45, 75, 60, 85, 95].map((h, i) => (
@@ -235,7 +379,6 @@ export function Hero() {
                     💬 <span className="font-semibold text-white">WhatsApp AI:</span> &ldquo;Birthday special voucher sent! 🎁&rdquo;
                   </div>
                 </div>
-
               </div>
 
               {/* Bottom Quick Feature Tags */}
@@ -251,13 +394,13 @@ export function Hero() {
                   href="/demo"
                   className="font-bold text-amber-300 hover:text-amber-200 transition-colors inline-flex items-center gap-1 text-xs"
                 >
-                  See full demo -&gt;
+                  See full demo &rarr;
                 </Link>
               </div>
-
             </div>
-
           </div>
+
+          <ScrollIndicator />
         </div>
       </Container>
     </section>

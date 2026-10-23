@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { Fraunces } from "next/font/google";
 import "./globals.css";
 import { StaticNavbar } from "@/components/layout/StaticNavbar";
 import { NavbarDeferredLoader } from "@/components/layout/NavbarDeferredLoader";
@@ -6,8 +7,20 @@ import { StaticFooter } from "@/components/layout/StaticFooter";
 import { FooterDeferredLoader } from "@/components/layout/FooterDeferredLoader";
 import { SkipLink } from "@/components/ui/SkipLink";
 import { DeferredMarketingWidgets } from "@/components/ui/DeferredMarketingWidgets";
+import { SmoothScrollProvider } from "@/components/providers/SmoothScrollProvider";
+import { CustomCursor } from "@/components/ui/CustomCursor";
 import { softwareAppJsonLd, organizationJsonLd, websiteJsonLd } from "@/lib/seo";
 import { SITE_URL } from "@/lib/site";
+
+/* Editorial display serif — used for hero/feature headings (opt-in via
+   .font-editorial). Body text stays on Inter (--aura-font). */
+const editorial = Fraunces({
+  subsets: ["latin"],
+  weight: ["600", "700"],
+  style: ["normal", "italic"],
+  display: "swap",
+  variable: "--font-editorial",
+});
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
@@ -79,7 +92,7 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en-IN" className="h-full" data-scroll-behavior="smooth" suppressHydrationWarning>
+    <html lang="en-IN" className={`h-full ${editorial.variable}`} data-scroll-behavior="smooth" suppressHydrationWarning>
       <head>
         <link rel="preconnect" href="https://translate.google.com" />
         <link rel="preconnect" href="https://translate.googleapis.com" />
@@ -87,23 +100,26 @@ export default function RootLayout({
         <link rel="dns-prefetch" href="https://translate.google.com" />
         <link rel="dns-prefetch" href="https://translate.googleapis.com" />
         <link rel="dns-prefetch" href="https://www.gstatic.com" />
-        {jsonLdScripts.map((ld, i) => (
-          <script
-            key={i}
-            type="application/ld+json"
-            dangerouslySetInnerHTML={{ __html: JSON.stringify(ld) }}
-          />
-        ))}
       </head>
-      <body className="min-h-full flex flex-col font-sans antialiased">
-        <SkipLink />
-          <DeferredMarketingWidgets />
-          <StaticNavbar />
-          <NavbarDeferredLoader />
-          <main id="main-content" className="flex-1">{children}</main>
-          <StaticFooter />
-          <FooterDeferredLoader />
-      </body>
+<body className="min-h-full flex flex-col font-sans antialiased">
+         {/* Structured data lives at the top of <body>, not <head>: browser
+             extensions that inject a <script> into <head> shift head children
+             and break SSR/client attribute reconciliation. JSON-LD is valid
+             in <body> for Google. */}
+         {jsonLdScripts.map((ld) => (
+           <script key={ld["@type"]} type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(ld) }} />
+         ))}
+         <SmoothScrollProvider>
+           <SkipLink />
+           <CustomCursor />
+           <DeferredMarketingWidgets />
+           <StaticNavbar />
+           <NavbarDeferredLoader />
+           <main id="main-content" className="flex-1">{children}</main>
+           <StaticFooter />
+           <FooterDeferredLoader />
+         </SmoothScrollProvider>
+       </body>
     </html>
   );
 }

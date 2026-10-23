@@ -37,6 +37,29 @@ import { LandingDecor } from "@/components/landing/LandingDecor";
 
 const STEP_ICONS = [Smartphone, Calendar, UserCheck, FileText, Receipt, Package, Award, BarChart3];
 
+/* Soft tinted card gradients — each card gets its own hue instead of plain white */
+const CARD_TINTS = [
+  "linear-gradient(158deg,#F7F3FF 0%,#F0E9FF 52%,#E6DAFF 100%)",
+  "linear-gradient(158deg,#F0F7FF 0%,#E4F0FF 52%,#D8E9FF 100%)",
+  "linear-gradient(158deg,#F1FBF5 0%,#E3F6EC 52%,#D4F0E1 100%)",
+  "linear-gradient(158deg,#FFF7EE 0%,#FFEDDB 52%,#FFE3CC 100%)",
+  "linear-gradient(158deg,#FFF1F7 0%,#FFE4EF 52%,#FFD9E8 100%)",
+] as const;
+
+const CARD_TINT_BORDERS = ["#E2D8FB", "#CFE0F9", "#CDEAD9", "#FADFC1", "#F9D2E2"] as const;
+
+const CARD_TINT_SHADOWS = [
+  "0 20px 50px rgba(111,79,216,0.14)",
+  "0 20px 50px rgba(56,118,214,0.14)",
+  "0 20px 50px rgba(22,163,74,0.13)",
+  "0 20px 50px rgba(217,119,6,0.13)",
+  "0 20px 50px rgba(219,39,119,0.13)",
+] as const;
+
+const tintFor = (index: number) => CARD_TINTS[index % CARD_TINTS.length];
+const borderFor = (index: number) => CARD_TINT_BORDERS[index % CARD_TINT_BORDERS.length];
+const shadowFor = (index: number) => CARD_TINT_SHADOWS[index % CARD_TINT_SHADOWS.length];
+
 const EXPERIENCES: Array<{
   route: EcosystemRoute;
   role: EcosystemRole;
@@ -614,14 +637,27 @@ export function PlatformClient() {
           </div>
 
           <div className="grid gap-6 lg:grid-cols-3 max-w-6xl mx-auto">
-            {EXPERIENCES.map(({ route, role, href, icon: Icon, color, badge, tagline }) => {
+            {EXPERIENCES.map(({ route, role, href, icon: Icon, color, badge, tagline }, expIndex) => {
               const exp = copy.route[route];
               const tour = copy.tour.roles[role];
               return (
                 <Link
                   key={route}
                   href={href}
-                  className="feature-card-hover group flex flex-col rounded-3xl border border-[var(--aura-border)] bg-white p-7 md:p-8 cursor-pointer transition-all duration-300 hover:shadow-[0_20px_50px_rgba(111,79,216,0.12)] hover:border-[var(--aura-purple)]/30"
+                  style={{
+                    backgroundImage: tintFor(expIndex),
+                    borderColor: borderFor(expIndex),
+                    boxShadow: `0 10px 30px ${borderFor(expIndex)}66`,
+                  }}
+                  className="feature-card-hover group flex flex-col rounded-3xl border p-7 md:p-8 cursor-pointer transition-all duration-300 hover:-translate-y-1"
+                  onMouseEnter={(e) => {
+                    e.currentTarget.style.boxShadow = shadowFor(expIndex);
+                    e.currentTarget.style.borderColor = "var(--aura-purple)";
+                  }}
+                  onMouseLeave={(e) => {
+                    e.currentTarget.style.boxShadow = `0 10px 30px ${borderFor(expIndex)}66`;
+                    e.currentTarget.style.borderColor = borderFor(expIndex);
+                  }}
                 >
                   <div className="flex items-center justify-between mb-5">
                     <div
@@ -686,10 +722,15 @@ export function PlatformClient() {
                 <div
                   key={step.title}
                   onClick={() => setActiveTimelineStep(index)}
+                  style={{
+                    backgroundImage: isSelected
+                      ? `linear-gradient(158deg,${tintFor(index)},${borderFor(index)})`
+                      : tintFor(index),
+                    borderColor: isSelected ? "var(--aura-purple)" : borderFor(index),
+                    boxShadow: isSelected ? `0 16px 40px ${borderFor(index)}99` : `0 6px 18px ${borderFor(index)}55`,
+                  }}
                   className={`group relative rounded-2xl border p-5 transition-all duration-300 cursor-pointer ${
-                    isSelected
-                      ? "border-[var(--aura-purple)] bg-white shadow-[0_16px_40px_rgba(111,79,216,0.14)] -translate-y-1"
-                      : "border-[var(--aura-border)] bg-white/70 hover:bg-white hover:border-[var(--aura-purple)]/30 hover:-translate-y-0.5"
+                    isSelected ? "-translate-y-1" : "hover:-translate-y-0.5"
                   }`}
                 >
                   <div className="flex items-center justify-between mb-3">
@@ -784,7 +825,8 @@ export function PlatformClient() {
               return (
                 <div
                   key={idx}
-                  className="rounded-2xl border border-[var(--aura-border)] bg-white overflow-hidden transition-all duration-200"
+                  style={{ backgroundImage: tintFor(idx), borderColor: borderFor(idx) }}
+                  className="rounded-2xl border overflow-hidden transition-all duration-200"
                 >
                   <button
                     type="button"
@@ -815,7 +857,7 @@ export function PlatformClient() {
             </span>
           </div>
           <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-5 max-w-6xl mx-auto">
-            {FAMILY_LINKS.map(({ route, href, icon: Icon, desc }) => {
+            {FAMILY_LINKS.map(({ route, href, icon: Icon, desc }, famIndex) => {
               const linkedPage = copy.route[route];
               const active = route === "platform";
               return (
@@ -823,10 +865,14 @@ export function PlatformClient() {
                   key={route}
                   href={href}
                   aria-current={active ? "page" : undefined}
+                  style={{
+                    backgroundImage: active ? "var(--aura-lavender)" : tintFor(famIndex + 2),
+                    borderColor: active ? "var(--aura-purple)" : borderFor(famIndex + 2),
+                  }}
                   className={`group flex min-h-24 items-center gap-3.5 rounded-2xl border p-4 transition-all duration-300 ${
                     active
-                      ? "border-[var(--aura-purple)]/50 bg-[var(--aura-lavender)] shadow-[0_8px_24px_rgba(111,79,216,0.12)]"
-                      : "border-[var(--aura-border)] bg-white hover:border-[var(--aura-purple)]/30 hover:-translate-y-0.5 hover:shadow-md"
+                      ? "shadow-[0_8px_24px_rgba(111,79,216,0.12)]"
+                      : "hover:border-[var(--aura-purple)]/40 hover:-translate-y-0.5 hover:shadow-md"
                   }`}
                 >
                   <span

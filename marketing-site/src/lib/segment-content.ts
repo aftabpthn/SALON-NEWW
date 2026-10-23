@@ -265,6 +265,55 @@ export const SEGMENT_CONTENT: SegmentContent[] = [
     ],
   },
   {
+    slug: "mens-grooming-beard-studio-software",
+    icon: Brush,
+    tagline: "Trim, colour and beard rituals — booked, billed and repeated.",
+    intro:
+      "Aura helps men's grooming and beard studios run short, high-frequency appointments with beard-shape records, product attach at the chair and automatic rebooking after every visit.",
+    stats: [
+      { value: "45s", label: "Per-service billing" },
+      { value: "100%", label: "Beard profile history" },
+      { value: "-31%", label: "No-show grooming slots" },
+      { value: "+22%", label: "Retail attach at billing" },
+    ],
+    challenges: [
+      {
+        title: "Same shape, redrawn every visit",
+        problem: "Barbers keep beard and fade preferences in their head, so clients explain it again each time.",
+        fix: "Beard profile, fade line and patch notes open on the chair screen before the trim starts.",
+      },
+      {
+        title: "Retail never gets suggested",
+        problem: "Pomades, beard oils and washes sit on the shelf while clients leave with nothing.",
+        fix: "Billing suggests products linked to the service done, with one-tap add to the bill.",
+      },
+      {
+        title: "Grooming lapses into months",
+        problem: "Clients book once, disappear for months, then churn entirely.",
+        fix: "Service-interval reminders and win-back lists bring them back on schedule.",
+      },
+    ],
+    outcomes: [
+      "Beard shape, fade and patch notes per client",
+      "Quick-service POS with UPI, card and cash splits",
+      "Grooming product attach suggestions at billing",
+      "Interval-based rebooking and win-back campaigns",
+    ],
+    faqs: [
+      {
+        question: "Can a client book a specific barber and slot?",
+        answer:
+          "Yes. Publish barber-wise availability so regulars lock in their favourite chair while new clients see the shortest wait.",
+      },
+      {
+        question: "Does it work for walk-in heavy evenings?",
+        answer:
+          "Yes. Digital queue tokens, live wait time and one-tap billing keep peak walk-in hours moving.",
+      },
+      SHARED_FAQ_TAIL("Men's grooming studio"),
+    ],
+  },
+  {
     slug: "hair-salon-software",
     icon: Zap,
     tagline: "Stylists booked. Colour stock exact. Clients returning.",
