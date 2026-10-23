@@ -3,8 +3,11 @@
 import { useRef, useEffect, useState } from "react";
 import { useGSAP } from "@gsap/react";
 import gsap from "gsap";
+import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { Play, Volume2, VolumeX, Maximize2, Minimize2, ChevronDown } from "lucide-react";
 import { Container } from "@/components/ui/Container";
+
+gsap.registerPlugin(ScrollTrigger);
 
 export function VideoDemo() {
   const videoRef = useRef<HTMLVideoElement>(null);
@@ -17,20 +20,17 @@ export function VideoDemo() {
 
   useGSAP(() => {
     if (!containerRef.current) return;
-    const ctx = gsap.context(() => {
-      gsap.from(containerRef.current!, {
-        y: 60,
-        opacity: 0,
-        duration: 1.2,
-        ease: "power4.out",
-        scrollTrigger: {
-          trigger: containerRef.current,
-          start: "top 80%",
-          toggleActions: "play none none reverse",
-        },
-      });
-    }, containerRef);
-    return () => ctx.revert();
+    gsap.from(containerRef.current, {
+      y: 60,
+      opacity: 0,
+      duration: 1.2,
+      ease: "power4.out",
+      scrollTrigger: {
+        trigger: containerRef.current,
+        start: "top 80%",
+        toggleActions: "play none none reverse",
+      },
+    });
   }, []);
 
   const togglePlay = () => {
@@ -114,7 +114,6 @@ export function VideoDemo() {
 
         <div className="mx-auto max-w-5xl">
           <div className="relative group">
-            {/* Browser Frame */}
             <div className="rounded-t-2xl bg-zinc-900/80 border border-zinc-700/50 backdrop-blur-xl p-3">
               <div className="flex items-center gap-2">
                 <div className="flex gap-1.5">
@@ -139,7 +138,6 @@ export function VideoDemo() {
               </div>
             </div>
 
-            {/* Video Player */}
             <div className="relative rounded-b-2xl overflow-hidden bg-black border border-zinc-700/50 border-t-0">
               <video
                 ref={videoRef}
@@ -151,12 +149,17 @@ export function VideoDemo() {
                 onEnded={handleVideoEnd}
                 onPlay={() => setIsPlaying(true)}
                 onPause={() => setIsPlaying(false)}
+                onError={(e) => {
+                  console.warn("Video load error:", e);
+                }}
               >
                 <source src="/demo-video.mp4" type="video/mp4" />
-                Your browser does not support the video tag.
+                <div className="absolute inset-0 flex items-center justify-center bg-zinc-900 text-zinc-400 p-8 text-center">
+                  <p>Demo video not available</p>
+                  <p className="text-sm mt-2">Add /public/demo-video.mp4 to enable</p>
+                </div>
               </video>
 
-              {/* Play/Pause Overlay */}
               {!isPlaying && (
                 <button
                   onClick={togglePlay}
@@ -169,7 +172,6 @@ export function VideoDemo() {
                 </button>
               )}
 
-              {/* Controls Overlay */}
               {showControls && (
                 <div className="absolute bottom-0 left-0 right-0 bg-gradient-to-t from-black/90 to-transparent p-4 opacity-0 transition-opacity duration-300 group-hover:opacity-100">
                   <div className="flex items-center justify-between gap-4">
@@ -219,7 +221,6 @@ export function VideoDemo() {
             </div>
           </div>
 
-          {/* Caption */}
           <div className="mt-8 text-center">
             <p className="text-zinc-400 text-sm md:text-base">
               Real Aura dashboard — no mockups, no staged data. See live bookings, revenue,
@@ -228,7 +229,6 @@ export function VideoDemo() {
           </div>
         </div>
 
-        {/* Feature Highlights Row */}
         <div className="mt-16 grid grid-cols-2 md:grid-cols-4 gap-6">
           {[
             { icon: "📅", title: "Smart Booking", desc: "AI-powered scheduling" },

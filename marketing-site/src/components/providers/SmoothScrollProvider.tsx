@@ -1,7 +1,6 @@
 "use client";
 
-import { useEffect, useRef } from "react";
-import { useGSAP } from "@gsap/react";
+import { useLayoutEffect } from "react";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import Lenis from "lenis";
@@ -9,42 +8,30 @@ import Lenis from "lenis";
 gsap.registerPlugin(ScrollTrigger);
 
 export function SmoothScrollProvider({ children }: { children: React.ReactNode }) {
-  const containerRef = useRef<HTMLDivElement>(null);
-  const lenisRef = useRef<Lenis | null>(null);
-
-  useEffect(() => {
+  useLayoutEffect(() => {
     const lenis = new Lenis({
       lerp: 0.08,
       smoothWheel: true,
       touchMultiplier: 2,
     });
-    lenisRef.current = lenis;
 
-    function raf(time: number) {
-      lenis.raf(time);
-      requestAnimationFrame(raf);
-    }
-    requestAnimationFrame(raf);
+    lenis.on("scroll", ScrollTrigger.update);
 
-    ScrollTrigger.addEventListener("refresh", () => lenis.resize());
-    ScrollTrigger.defaults({ scroller: "[data-scroll-container]" });
+    const tick = (time: number) => lenis.raf(time * 1000);
+    gsap.ticker.add(tick);
+    gsap.ticker.lagSmoothing(0);
 
-    document.documentElement.dataset.scrollContainer = "";
+    const onRefresh = () => lenis.resize();
+    ScrollTrigger.addEventListener("refresh", onRefresh);
+    ScrollTrigger.refresh();
 
     return () => {
+      gsap.ticker.remove(tick);
+      ScrollTrigger.removeEventListener("refresh", onRefresh);
       lenis.destroy();
       ScrollTrigger.getAll().forEach((t) => t.kill());
     };
   }, []);
 
-  useGSAP(() => {
-    if (!containerRef.current) return;
-    ScrollTrigger.refresh();
-  }, []);
-
-  return (
-    <div ref={containerRef} data-scroll-container className="relative z-0">
-      {children}
-    </div>
-  );
+  return <div className="relative z-0">{children}</div>;
 }

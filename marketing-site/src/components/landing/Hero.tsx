@@ -5,7 +5,6 @@ import { Canvas, useFrame, useThree } from "@react-three/fiber";
 import {
   Float,
   MeshDistortMaterial,
-  Html,
   useGLTF,
 } from "@react-three/drei";
 import * as THREE from "three";
@@ -109,16 +108,6 @@ function HeroThreeScene() {
       <directionalLight position={[5, 10, 7]} intensity={0.8} />
       <directionalLight position={[-5, -5, -5]} intensity={0.4} />
       <HeroBackground />
-      <Html
-        as="div"
-        className="pointer-events-none absolute inset-0"
-        style={{ width: "100%", height: "100%" }}
-      >
-        <div
-          className="absolute -top-44 left-1/2 h-[620px] w-[92%] max-w-6xl -translate-x-1/2 rounded-full bg-[radial-gradient(ellipse_at_center,rgba(111,79,216,0.22),rgba(217,197,255,0.18)_36%,transparent_72%)] blur-3xl"
-          aria-hidden="true"
-        />
-      </Html>
     </Canvas>
   );
 }
@@ -155,6 +144,11 @@ export function Hero() {
   return (
     <section className="relative overflow-hidden border-b border-white/70 bg-[radial-gradient(circle_at_50%_0%,rgba(255,255,255,0.96)_0%,rgba(255,255,255,0.58)_18%,transparent_35%),linear-gradient(135deg,#FFFCF8_0%,#F4EDFF_42%,#DED0FF_100%)] pt-20 pb-14 text-[var(--aura-heading)] sm:pt-24 sm:pb-16 md:pt-28 md:pb-24 lg:pt-32 lg:pb-28">
       <HeroThreeScene />
+      {/* Ambient gradient glow (moved from Html in Canvas to avoid React root unmount issue) */}
+      <div
+        className="pointer-events-none absolute -top-44 left-1/2 h-[620px] w-[92%] max-w-6xl -translate-x-1/2 rounded-full bg-[radial-gradient(ellipse_at_center,rgba(111,79,216,0.22),rgba(217,197,255,0.18)_36%,transparent_72%)] blur-3xl -z-10"
+        aria-hidden="true"
+      />
       <LandingDecor variant="hero" />
 
       <Container size="wide" className="relative z-10">

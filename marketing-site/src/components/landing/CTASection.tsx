@@ -6,8 +6,8 @@ import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import Link from "next/link";
 import { ArrowRight, Check, Sparkles } from "lucide-react";
-import { Canvas, useFrame } from "@react-three/fiber";
-import { Float, MeshDistortMaterial, Html } from "@react-three/drei";
+import { Canvas } from "@react-three/fiber";
+import { Float, MeshDistortMaterial } from "@react-three/drei";
 import * as THREE from "three";
 import { CTA_LINKS } from "@/lib/constants";
 import { Container } from "@/components/ui/Container";
@@ -74,16 +74,6 @@ function CTAThreeScene() {
       <directionalLight position={[5, 10, 7]} intensity={0.6} />
       <directionalLight position={[-5, -5, -5]} intensity={0.3} />
       <CTABackgroundOrbs />
-      <Html
-        as="div"
-        className="pointer-events-none absolute inset-0"
-        style={{ width: "100%", height: "100%" }}
-      >
-        <div
-          className="absolute inset-0 bg-[linear-gradient(135deg,rgba(93,63,194,0.08)_0%,rgba(123,87,234,0.05)_50%,rgba(155,127,230,0.03)_100%)]"
-          aria-hidden="true"
-        />
-      </Html>
     </Canvas>
   );
 }
@@ -115,11 +105,11 @@ export function CTASection() {
     if (!sectionRef.current) return;
     const ctx = gsap.context(() => {
       // Section parallax
-      gsap.to(sectionRef.current, {
+      gsap.to(sectionRef.current!, {
         yPercent: 10,
         ease: "none",
         scrollTrigger: {
-          trigger: sectionRef.current,
+          trigger: sectionRef.current!,
           start: "top bottom",
           end: "bottom top",
           scrub: 1,
@@ -133,6 +123,13 @@ export function CTASection() {
     <section ref={sectionRef} className="relative py-24 md:py-32 overflow-hidden bg-gradient-to-br from-[#1D1B2F] via-[#1A1230] to-[#0D0A14]">
       {/* Three.js Background */}
       <CTAThreeScene />
+      {/* Gradient mesh (moved from Html in Canvas) */}
+      <div
+        className="absolute inset-0 pointer-events-none -z-10"
+        aria-hidden="true"
+      >
+        <div className="absolute inset-0 bg-[linear-gradient(135deg,rgba(93,63,194,0.08)_0%,rgba(123,87,234,0.05)_50%,rgba(155,127,230,0.03)_100%)]" />
+      </div>
 
       {/* Parallax gradient mesh layers */}
       <ParallaxLayer speed={0.15}>

@@ -1,6 +1,6 @@
 "use client";
 
-import { useRef, useEffect } from "react";
+import { useRef, useEffect, useState } from "react";
 import { useGSAP } from "@gsap/react";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
@@ -244,8 +244,6 @@ function StatCard({ metric, index }: { metric: StatMetric; index: number }) {
     </div>
   );
 }
-
-import { useState } from "react";
 
 export function Stats() {
   const sectionRef = useRef<HTMLDivElement>(null);
