@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
 import { Container } from "@/components/ui/Container";
+import { AppFrame } from "./AppFrame";
 import { LandingDecor } from "./LandingDecor";
 import {
   TrendingUp,
@@ -175,59 +176,56 @@ function AnalyticsMockup() {
   };
 
   return (
-    <div className="relative rounded-[var(--aura-radius-xl)] border border-white/50 bg-white/30 shadow-[0_24px_80px_rgba(109,63,209,0.16)] backdrop-blur-xl ring-1 ring-white/35 overflow-hidden">
-      {/* Top Bar */}
-      <div className="flex flex-wrap items-center justify-between gap-3 border-b border-white/45 bg-white/25 px-5 py-4">
-        <div>
-          <div className="flex items-center gap-2">
-            <span className="h-2.5 w-2.5 rounded-full bg-emerald-500 animate-pulse" />
-            <h3 className="text-sm font-bold text-[var(--aura-heading)]">Executive Salon Performance</h3>
+    <AppFrame
+      title="Performance overview"
+      breadcrumb="Reports / Executive pulse"
+      activeNav="Reports"
+      toolbar={
+        <div className="flex items-center gap-1">
+          <div className="flex rounded-lg border border-[var(--aura-border)]/70 bg-[#FBFAFF] p-0.5">
+            {(["monthly", "yearly"] as const).map((value) => (
+              <button
+                key={value}
+                type="button"
+                aria-pressed={period === value}
+                onClick={() => setPeriod(value)}
+                className={`rounded-md px-1.5 py-0.5 text-[9px] font-bold capitalize transition-colors ${period === value ? "bg-[var(--aura-purple)] text-white" : "text-[var(--aura-muted)]"}`}
+              >
+                {value}
+              </button>
+            ))}
           </div>
-          <p className="text-[11px] text-[var(--aura-muted)]">{activeData.detail} &bull; Bandra West Branch</p>
-        </div>
-        <div className="flex items-center gap-2">
-          <button
-            type="button"
-            onClick={() => setPeriod("monthly")}
-            className={`rounded-lg border px-2.5 py-1 text-xs font-semibold ${period === "monthly" ? "border-[var(--aura-purple)] bg-[var(--aura-purple)] text-white" : "border-[var(--aura-border)] bg-white text-[var(--aura-heading)]"}`}
-          >Monthly</button>
-          <button
-            type="button"
-            onClick={() => setPeriod("yearly")}
-            className={`rounded-lg border px-2.5 py-1 text-xs font-semibold ${period === "yearly" ? "border-[var(--aura-purple)] bg-[var(--aura-purple)] text-white" : "border-[var(--aura-border)] bg-white text-[var(--aura-heading)]"}`}
-          >Yearly</button>
           <div className="relative">
             <button
               type="button"
               onClick={() => setShowExportMenu((open) => !open)}
-              className="rounded-lg bg-[var(--aura-purple)] px-2.5 py-1 text-xs font-semibold text-white"
+              className="rounded-lg bg-[var(--aura-purple)] px-2 py-1 text-[9px] font-bold text-white"
             >
-              Export GST Report
+              Export
             </button>
             {showExportMenu && (
-              <div className="absolute right-0 top-full z-10 mt-2 w-56 overflow-hidden rounded-xl border border-white/50 bg-white/80 text-left shadow-[0_24px_80px_rgba(109,63,209,0.16)] backdrop-blur-xl ring-1 ring-white/35">
+              <div className="absolute right-0 top-full z-30 mt-1 w-48 overflow-hidden rounded-lg border border-[var(--aura-border)]/70 bg-white text-left shadow-lg">
                 {exportOptions.map((option) => (
                   <button
                     key={option.format}
                     type="button"
                     onClick={() => selectExport(option.format)}
-                    className="flex w-full items-start justify-between gap-3 border-b border-[var(--aura-border)] px-3 py-2.5 text-left last:border-b-0 hover:bg-[var(--aura-lavender)]/50"
+                    className="flex w-full items-center justify-between gap-2 border-b border-[var(--aura-border)]/60 px-2 py-1.5 text-left last:border-b-0 hover:bg-[var(--aura-lavender)]/40"
                   >
-                    <span>
-                      <span className="block text-xs font-bold text-[var(--aura-heading)]">{option.label}</span>
-                      <span className="block text-[10px] text-[var(--aura-muted)]">{option.detail}</span>
+                    <span className="min-w-0">
+                      <span className="block truncate text-[10px] font-bold text-[var(--aura-heading)]">{option.label}</span>
+                      <span className="block truncate text-[9px] text-[var(--aura-muted)]">{option.detail}</span>
                     </span>
-                    <span className="rounded-md bg-[var(--aura-lavender)] px-1.5 py-0.5 text-[9px] font-bold text-[var(--aura-purple)]">{option.format}</span>
+                    <span className="rounded bg-[var(--aura-lavender)] px-1 py-0.5 text-[8px] font-bold text-[var(--aura-purple)]">{option.format}</span>
                   </button>
                 ))}
               </div>
             )}
           </div>
         </div>
-      </div>
-
-      {/* 8 Genuine Supported Metric Cards Grid */}
-      <div className="grid grid-cols-2 gap-3 p-5 sm:grid-cols-4">
+      }
+    >
+      <div className="grid grid-cols-2 gap-1.5 sm:grid-cols-4">
         {metrics.map(({ label, Icon, color, monthly, yearly }) => {
           const data = period === "monthly" ? monthly : yearly;
           const selected = activeMetric === label;
@@ -236,64 +234,61 @@ function AnalyticsMockup() {
               key={label}
               type="button"
               onClick={() => setActiveMetric(label)}
-              className={`rounded-xl border p-3.5 text-left backdrop-blur-sm transition-all ${selected ? "border-[var(--aura-purple)]/30 bg-white/40 shadow-md ring-1 ring-white/35" : "border-white/45 bg-white/25 hover:border-[var(--aura-purple)]/30 hover:bg-white/35"}`}
+              className={`rounded-lg border p-1.5 text-left transition-all ${selected ? "border-[var(--aura-purple)]/30 bg-[var(--aura-lavender)]/30 ring-1 ring-[var(--aura-purple)]/10" : "border-[var(--aura-border)]/60 bg-white hover:border-[var(--aura-purple)]/25"}`}
             >
-              <div className="flex items-center justify-between text-[var(--aura-muted)] mb-1">
-                <span className="text-[11px] font-semibold uppercase tracking-wider">{label}</span>
-                <Icon className={`h-3.5 w-3.5 ${color}`} />
+              <div className="flex items-center justify-between gap-1 text-[var(--aura-muted)]">
+                <span className="truncate text-[8px] font-bold uppercase tracking-wider">{label}</span>
+                <Icon className={`h-3 w-3 shrink-0 ${color}`} />
               </div>
-              <p className={`text-lg font-bold tabular-nums ${label === "Net Profit Est." ? "text-emerald-700" : "text-[var(--aura-heading)]"}`}>{data.value}</p>
-              <span className={`text-[10px] ${data.note.includes("+") || data.note.includes("Margin") || data.note.includes("Controlled") ? "font-bold text-emerald-600" : "text-[var(--aura-muted)]"}`}>{data.note}</span>
+              <p className={`mt-0.5 truncate text-[13px] font-bold tabular-nums ${label === "Net Profit Est." ? "text-emerald-700" : "text-[var(--aura-heading)]"}`}>{data.value}</p>
+              <span className={`block truncate text-[8px] ${data.note.includes("+") || data.note.includes("Margin") || data.note.includes("Controlled") ? "font-semibold text-emerald-600" : "text-[var(--aura-muted)]"}`}>{data.note}</span>
             </button>
           );
         })}
       </div>
 
-      {/* Metric Breakdown */}
-      <div className="border-t border-[var(--aura-border)] p-5">
-        <div className="mb-3 flex flex-wrap items-center justify-between gap-2">
-          <h4 className="text-xs font-bold uppercase tracking-wider text-[var(--aura-heading)]">{activeMetric} Breakdown</h4>
-          <div className="flex flex-wrap items-center gap-2">
-            <span className="rounded-lg bg-[var(--aura-lavender)] px-2.5 py-1 text-[10px] font-bold text-[var(--aura-purple)]">{period === "monthly" ? "Monthly" : "Yearly"} view</span>
+      <div className="mt-2 rounded-lg border border-[var(--aura-border)]/60 bg-white p-2.5">
+        <div className="mb-2 flex flex-wrap items-center justify-between gap-1.5">
+          <span className="text-[10px] font-bold text-[var(--aura-heading)]">{activeMetric} breakdown</span>
+          <div className="flex items-center gap-1">
+            <span className="rounded bg-[var(--aura-lavender)]/60 px-1.5 py-0.5 text-[8px] font-bold uppercase tracking-wider text-[var(--aura-purple)]">{period === "monthly" ? "Monthly" : "Yearly"}</span>
             <div className="relative">
               <button
                 type="button"
                 onClick={() => setShowExportDetails((open) => !open)}
-                className="rounded-lg border border-[var(--aura-border)] bg-white px-2.5 py-1 text-[10px] font-semibold text-[var(--aura-muted)] transition-colors hover:border-[var(--aura-purple)]/30 hover:text-[var(--aura-purple)]"
+                className="max-w-[9rem] truncate rounded border border-[var(--aura-border)]/70 bg-[#FBFAFF] px-1.5 py-0.5 text-[9px] font-semibold text-[var(--aura-muted)] transition-colors hover:text-[var(--aura-purple)]"
               >
                 {exportStatus}
               </button>
               {showExportDetails && (
-                <div className="absolute right-0 top-full z-10 mt-2 w-60 rounded-xl border border-white/50 bg-white/80 p-3 text-left shadow-[0_24px_80px_rgba(109,63,209,0.16)] backdrop-blur-xl ring-1 ring-white/35">
-                  <p className="text-xs font-bold text-[var(--aura-heading)]">Download ready</p>
-                  <p className="mt-1 text-[10px] text-[var(--aura-muted)]">{period === "monthly" ? "Monthly" : "Yearly"} GST report prepared as {lastExportFormat}.</p>
-                  <div className="mt-3 grid grid-cols-2 gap-2">
-                    <button type="button" onClick={downloadGstReport} className="rounded-lg bg-[var(--aura-purple)] px-2 py-1.5 text-[10px] font-bold text-white">Download</button>
-                    <button type="button" onClick={previewGstReport} className="rounded-lg border border-[var(--aura-border)] px-2 py-1.5 text-[10px] font-bold text-[var(--aura-heading)]">Preview</button>
+                <div className="absolute right-0 top-full z-30 mt-1 w-52 rounded-lg border border-[var(--aura-border)]/70 bg-white p-2 text-left shadow-lg">
+                  <p className="text-[10px] font-bold text-[var(--aura-heading)]">Download ready</p>
+                  <p className="mt-0.5 text-[9px] text-[var(--aura-muted)]">{period === "monthly" ? "Monthly" : "Yearly"} GST report prepared as {lastExportFormat}.</p>
+                  <div className="mt-1.5 grid grid-cols-2 gap-1">
+                    <button type="button" onClick={downloadGstReport} className="rounded bg-[var(--aura-purple)] px-1.5 py-1 text-[9px] font-bold text-white">Download</button>
+                    <button type="button" onClick={previewGstReport} className="rounded border border-[var(--aura-border)]/70 px-1.5 py-1 text-[9px] font-bold text-[var(--aura-heading)]">Preview</button>
                   </div>
                 </div>
               )}
             </div>
           </div>
         </div>
-        <div className="space-y-3">
+        <div className="space-y-1.5">
           {activeData.rows.map(([name, value, detail], index) => (
-            <div key={name} className="flex flex-col gap-1 sm:flex-row sm:items-center sm:justify-between text-xs">
-              <div className="min-w-0 sm:w-1/3">
-                <p className="font-semibold text-[var(--aura-heading)] truncate">{name}</p>
-                <p className="text-[10px] text-[var(--aura-muted)]">{detail}</p>
+            <div key={name} className="flex items-center gap-2 text-[10px]">
+              <div className="w-24 shrink-0 sm:w-32">
+                <p className="truncate font-semibold text-[var(--aura-heading)]">{name}</p>
+                <p className="truncate text-[9px] text-[var(--aura-muted)]">{detail}</p>
               </div>
-              <div className="flex flex-1 items-center gap-3">
-                <div className="h-2 flex-1 rounded-full bg-[var(--aura-lavender)] overflow-hidden">
-                  <div className="h-full rounded-full bg-[var(--aura-purple)]" style={{ width: `${85 - index * 22}%` }} />
-                </div>
-                <span className="font-bold text-[var(--aura-heading)] tabular-nums sm:w-24 text-right">{value}</span>
+              <div className="h-1.5 flex-1 overflow-hidden rounded-full bg-[var(--aura-lavender)]/70">
+                <div className="h-full rounded-full bg-[var(--aura-purple)]" style={{ width: `${85 - index * 22}%` }} />
               </div>
+              <span className="w-16 shrink-0 text-right font-bold tabular-nums text-[var(--aura-heading)]">{value}</span>
             </div>
           ))}
         </div>
       </div>
-    </div>
+    </AppFrame>
   );
 }
 
