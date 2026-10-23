@@ -4,6 +4,7 @@ import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import { Container } from "@/components/ui/Container";
 import { LandingDecor } from "./LandingDecor";
+import { AppFrame } from "./AppFrame";
 import {
   Boxes,
   AlertTriangle,
@@ -18,8 +19,9 @@ import {
   Gift,
   CreditCard,
   Clock,
-  Send,
   MessageSquare,
+  ChevronDown,
+  Plus,
   Cake,
   UserCheck,
   Star,
@@ -725,65 +727,77 @@ function MarketingAutomationMockup({ activeFeature = "WhatsApp campaigns" }: { a
     },
   };
   const dashboard = dashboards[activeFeature as keyof typeof dashboards] ?? dashboards["WhatsApp campaigns"];
+  const channels = new Set(dashboard.campaigns.flatMap((camp) => camp.channel.split(" + "))).size;
+  const kpis = [
+    { label: "Active journeys", value: `${dashboard.campaigns.length}` },
+    { label: "Performance", value: dashboard.metric },
+    { label: "Channels", value: `${channels}` },
+  ];
 
   return (
-    <div className="overflow-hidden rounded-[1.75rem] border border-white/70 bg-white/45 shadow-[0_22px_70px_rgba(82,58,138,0.10)] backdrop-blur-xl ring-1 ring-white/50">
-      {/* Top Bar */}
-      <div className="border-b border-white/45 bg-white/25 px-5 py-4">
-        <div className="flex flex-wrap items-center justify-between gap-3">
-          <div className="flex items-center gap-2">
-            <Send className="h-4 w-4 text-[var(--aura-purple)]" />
-            <div>
-              <span className="text-xs font-semibold text-[var(--aura-heading)]">{dashboard.title}</span>
-              <p className="text-[10px] text-[var(--aura-muted)]">{dashboard.summary}</p>
-            </div>
+    <AppFrame title="Marketing" breadcrumb={`Marketing / ${dashboard.title}`} activeNav="Marketing" toolbar={
+      <>
+        <span className="hidden items-center gap-1 rounded-lg border border-[var(--aura-border)]/70 bg-white px-2 py-1 text-[10px] font-semibold text-[var(--aura-body)] sm:flex">
+          This week <ChevronDown className="h-3 w-3" aria-hidden="true" />
+        </span>
+        <span className="hidden items-center gap-1 rounded-lg bg-[var(--aura-purple)] px-2 py-1 text-[10px] font-bold text-white sm:flex">
+          <Plus className="h-3 w-3" aria-hidden="true" /> New
+        </span>
+      </>
+    }>
+      <div className="space-y-2">
+        <div className="flex items-center justify-between gap-2">
+          <div className="min-w-0">
+            <p className="text-[9px] font-bold uppercase tracking-[0.14em] text-[var(--aura-purple)]">Automation snapshot</p>
+            <p className="truncate text-sm font-bold text-[var(--aura-heading)]">{dashboard.summary}</p>
           </div>
-          <div className="flex items-center gap-2">
-            <span className="rounded-xl bg-white px-3 py-2 text-center text-xs font-bold text-[var(--aura-purple)] shadow-sm ring-1 ring-[var(--aura-border)]">{dashboard.metric}</span>
-            <span className="inline-flex items-center gap-1 rounded-md bg-emerald-50 px-2 py-0.5 text-[10px] font-bold text-emerald-700">
-              <span className="h-1.5 w-1.5 rounded-full bg-emerald-500 animate-pulse" />
-              AI Scheduler Running
-            </span>
-          </div>
+          <span className="shrink-0 rounded-full bg-emerald-50 px-2 py-0.5 text-[9px] font-bold text-emerald-700 ring-1 ring-emerald-600/15">AI running</span>
         </div>
-      </div>
 
-      {/* Campaigns list */}
-      <div className="p-4 space-y-3">
-        {dashboard.campaigns.map((camp) => (
-          <div
-            key={camp.title}
-            className="rounded-xl border border-white/45 bg-white/25 p-3.5 backdrop-blur-sm transition-all hover:border-[var(--aura-purple)]/40 hover:bg-white/35 hover:shadow-sm"
-          >
-            <div className="flex items-start justify-between gap-3 mb-2">
-              <div>
-                <div className="flex items-center gap-2">
-                  <p className="text-xs font-bold text-[var(--aura-heading)]">{camp.title}</p>
-                  <span className="rounded-md bg-[var(--aura-lavender)] px-1.5 py-0.5 text-[9px] font-semibold text-[var(--aura-purple)]">
-                    {camp.badge}
-                  </span>
-                </div>
-                <p className="text-[11px] text-[var(--aura-body)] mt-0.5">
-                  Trigger: <span className="font-medium text-[var(--aura-heading)]">{camp.trigger}</span> &bull; Target: {camp.audience}
-                </p>
-              </div>
-              <span className="inline-flex items-center gap-1 rounded-md bg-emerald-100/70 px-2 py-0.5 text-[10px] font-bold text-emerald-800 shrink-0">
-                {camp.channel}
-              </span>
+        <div className="grid grid-cols-3 gap-1.5">
+          {kpis.map((kpi) => (
+            <div key={kpi.label} className="rounded-lg border border-[var(--aura-border)]/60 bg-white px-2 py-1.5">
+              <p className="truncate text-[9px] uppercase tracking-wide text-[var(--aura-muted)]">{kpi.label}</p>
+              <p className="mt-0.5 truncate text-[11px] font-bold text-[var(--aura-heading)] tabular-nums">{kpi.value}</p>
             </div>
+          ))}
+        </div>
 
-            <div className="flex items-center justify-between pt-2 border-t border-[var(--aura-border)] text-[11px]">
-              <span className="text-[var(--aura-muted)]">Performance:</span>
-              <span className="font-semibold text-emerald-700">{camp.roi}</span>
-            </div>
+        <div className="overflow-hidden rounded-xl border border-[var(--aura-border)]/70 bg-white">
+          <div className="flex items-center justify-between border-b border-[var(--aura-border)]/60 bg-[#FBFAFF] px-3 py-1.5 text-[9px] font-bold uppercase tracking-wider text-[var(--aura-muted)]">
+            <span>Automation</span>
+            <span>Result</span>
           </div>
-        ))}
+          {dashboard.campaigns.map((camp) => (
+            <div key={camp.title} className="border-b border-[var(--aura-border)]/40 px-3 py-2 last:border-0">
+              <div className="flex items-start justify-between gap-2">
+                <div className="flex min-w-0 items-start gap-2">
+                  <span className="mt-0.5 grid h-6 w-6 shrink-0 place-items-center rounded-md bg-[var(--aura-lavender)] text-[var(--aura-purple)]">
+                    <MessageSquare className="h-3 w-3" aria-hidden="true" />
+                  </span>
+                  <div className="min-w-0">
+                    <div className="flex items-center gap-1.5">
+                      <p className="truncate text-[11px] font-semibold text-[var(--aura-heading)]">{camp.title}</p>
+                      <span className="shrink-0 rounded bg-[#FBFAFF] px-1.5 py-0.5 text-[9px] font-bold text-[var(--aura-purple)] ring-1 ring-[var(--aura-border)]/70">{camp.badge}</span>
+                    </div>
+                    <p className="truncate text-[10px] text-[var(--aura-muted)]">{camp.trigger} · {camp.audience}</p>
+                  </div>
+                </div>
+                <div className="w-[132px] shrink-0 text-right">
+                  <p className="truncate text-[10px] font-bold text-emerald-700">{camp.roi}</p>
+                  <p className="truncate text-[9px] text-[var(--aura-muted)]">{camp.channel}</p>
+                </div>
+              </div>
+            </div>
+          ))}
+        </div>
+
+        <p className="flex items-start gap-1.5 rounded-lg bg-[#FBFAFF] px-2.5 py-2 text-[10px] leading-relaxed text-[var(--aura-muted)]">
+          <span className="mt-1 h-1 w-1 shrink-0 rounded-full bg-[var(--aura-purple)]/50" aria-hidden="true" />
+          {dashboard.footer}
+        </p>
       </div>
-      <div className="flex items-center justify-between border-t border-white/45 bg-white/25 px-5 py-3 text-[11px] text-[var(--aura-body)]">
-        <span>{dashboard.footer}</span>
-        <span className="font-semibold text-[var(--aura-purple)]">Auto optimized</span>
-      </div>
-    </div>
+    </AppFrame>
   );
 }
 
