@@ -484,7 +484,7 @@ export function AnalyticsAndPlatform() {
         className="relative scroll-mt-24 overflow-hidden border-t border-white/70 bg-gradient-to-br from-[#F1E9FF] via-[#E5D8FF] to-[#D7C3FF] py-10 md:py-11"
       >
         <LandingDecor variant="warm" />
-        <Container className="relative z-10">
+        <div className="relative z-10 w-full px-4 sm:px-6 lg:px-10">
           <div className="flex flex-col items-stretch gap-8 lg:flex-row lg:items-center lg:justify-start lg:gap-0">
             <div
               className="mx-auto max-w-2xl shrink-0 text-center lg:mx-0 lg:w-[480px] lg:max-w-none lg:text-left xl:w-[520px] 2xl:w-[560px]"
@@ -515,7 +515,7 @@ export function AnalyticsAndPlatform() {
             </div>
 
             <div
-              className="min-w-0 lg:ml-auto lg:mr-[-2rem] xl:mr-[-3rem] 2xl:mr-[-4rem]"
+              className="min-w-0 lg:ml-auto"
               style={{
                 opacity: analyticsVisible ? 1 : 0,
                 transform: analyticsVisible ? "translateY(0)" : "translateY(24px)",
@@ -525,7 +525,7 @@ export function AnalyticsAndPlatform() {
               <AnalyticsMockup />
             </div>
           </div>
-        </Container>
+        </div>
       </section>
 
       {/* ── SECTION 2: WHY AURA (6 CARDS) ── */}
