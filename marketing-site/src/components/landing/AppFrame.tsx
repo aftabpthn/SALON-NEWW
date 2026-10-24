@@ -48,8 +48,8 @@ export function AppFrame({
       </div>
 
       <div className="flex bg-[#FBFAFF]">
-        <aside className="flex w-11 shrink-0 flex-col items-center gap-1 border-r border-[var(--aura-border)]/60 bg-white py-2.5">
-          <span className="mb-1 grid h-6 w-6 place-items-center rounded-lg bg-gradient-to-br from-[var(--aura-purple)] to-[#9B7BFF] text-[10px] font-black text-white">
+        <aside className="flex w-11 shrink-0 flex-col items-center gap-1 border-r border-white/10 bg-gradient-to-b from-[#241A5E] via-[#2D176F] to-[#231457] py-2.5">
+          <span className="mb-1 grid h-6 w-6 place-items-center rounded-lg bg-white text-[10px] font-black text-[#2D176F] shadow-sm">
             A
           </span>
           {APP_NAV.map(({ icon: Icon, label }) => {
@@ -58,35 +58,35 @@ export function AppFrame({
               <span
                 key={label}
                 title={label}
-                className={`grid h-7 w-7 place-items-center rounded-lg transition-colors ${active ? "bg-[var(--aura-lavender)] text-[var(--aura-purple)] ring-1 ring-[var(--aura-purple)]/15" : "text-[var(--aura-muted)]"}`}
+                className={`grid h-7 w-7 place-items-center rounded-lg transition-colors ${active ? "bg-white/20 text-white shadow-[inset_0_1px_0_rgba(255,255,255,0.25)] ring-1 ring-white/25" : "text-white/60 hover:bg-white/10 hover:text-white"}`}
               >
                 <Icon className="h-3.5 w-3.5" aria-hidden="true" />
               </span>
             );
           })}
-          <span className="mt-auto grid h-7 w-7 place-items-center rounded-lg text-[var(--aura-muted)]">
+          <span className="mt-auto grid h-7 w-7 place-items-center rounded-lg text-white/60">
             <Settings className="h-3.5 w-3.5" aria-hidden="true" />
           </span>
         </aside>
 
         <div className="min-w-0 flex-1">
-          <div className="flex items-center gap-2 border-b border-[var(--aura-border)]/60 bg-white px-3 py-2">
-            <span className="truncate text-[11px] font-bold text-[var(--aura-heading)]">{title}</span>
+          <div className="flex items-center gap-2 border-b border-white/10 bg-gradient-to-r from-[#1F164C] to-[#2D176F] px-3 py-2">
+            <span className="truncate text-[11px] font-bold text-white">{title}</span>
             <div className="ml-auto flex items-center gap-1.5">
               {toolbar}
-              <span className="hidden items-center gap-1 rounded-lg border border-[var(--aura-border)]/70 bg-[#FBFAFF] px-2 py-1 text-[10px] text-[var(--aura-muted)] sm:flex">
+              <span className="hidden items-center gap-1 rounded-lg border border-white/15 bg-white/10 px-2 py-1 text-[10px] text-white/80 sm:flex">
                 <Search className="h-3 w-3" aria-hidden="true" />
                 Search
               </span>
-              <span className="hidden items-center gap-1 rounded-lg border border-[var(--aura-border)]/70 bg-white px-2 py-1 text-[10px] font-semibold text-[var(--aura-body)] md:flex">
+              <span className="hidden items-center gap-1 rounded-lg border border-white/15 bg-white/10 px-2 py-1 text-[10px] font-semibold text-white md:flex">
                 Bandra <ChevronDown className="h-3 w-3" aria-hidden="true" />
               </span>
-              <span className="grid h-6 w-6 shrink-0 place-items-center rounded-full bg-[var(--aura-lavender)] text-[9px] font-bold text-[var(--aura-purple)]">
+              <span className="grid h-6 w-6 shrink-0 place-items-center rounded-full bg-white/15 text-[9px] font-bold text-white ring-1 ring-white/20">
                 AS
               </span>
             </div>
           </div>
-          <div className="min-h-[334px] p-3">{children}</div>
+          <div className="min-h-[334px] bg-[#FBFAFF] p-3">{children}</div>
         </div>
       </div>
     </div>
