@@ -485,7 +485,7 @@ export function AnalyticsAndPlatform() {
       >
         <LandingDecor variant="warm" />
         <Container className="relative z-10">
-          <div className="grid items-center gap-8 lg:grid-cols-[0.6fr_1.4fr] lg:gap-[320px] xl:gap-[420px] 2xl:gap-[520px]">
+          <div className="grid items-center gap-8 lg:grid-cols-[460px_1fr] lg:gap-[180px] xl:grid-cols-[500px_1fr] xl:gap-[240px] 2xl:grid-cols-[540px_1fr] 2xl:gap-[300px]">
             <div
               className="mx-auto max-w-2xl text-center lg:mx-0 lg:max-w-xl lg:text-left"
               style={{
