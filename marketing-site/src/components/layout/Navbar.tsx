@@ -214,10 +214,10 @@ export function Navbar() {
     <>
       <header
         className={cn(
-          "fixed inset-x-0 top-0 z-[9997] transition-all duration-300",
+          "fixed inset-x-0 top-0 z-[9997] transition-all duration-300 bg-gradient-to-r from-[#1F164C] to-[#2D176F] shadow-[0_10px_40px_rgba(20,14,64,0.18)]",
         )}
       >
-        <div className="nav-zigzag-edge" aria-hidden="true" />
+        <div className="nav-zigzag-edge hidden" aria-hidden="true" />
         <nav className="relative z-10 mx-auto flex h-32 max-w-[86rem] items-center justify-between px-4 sm:px-6 lg:h-36 lg:px-6 lg:pr-[9rem] xl:h-40 xl:px-8 xl:pr-[9rem] 2xl:px-10" aria-label={t("a11y.primaryNavigation")}>
           {/* Logo */}
           <Link href="/" className="flex shrink-0 h-full items-center self-center group">
