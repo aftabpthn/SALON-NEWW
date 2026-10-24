@@ -409,10 +409,11 @@ function OnePlatformVisual() {
           <div className="platform-hub-in">
             <div className="platform-hub relative grid h-36 w-36 place-items-center rounded-[2.25rem] bg-[linear-gradient(135deg,#7B57EA,#5F3FD2)] text-white shadow-[0_22px_74px_rgba(118,81,216,0.44)] ring-1 ring-white/35 transition-transform hover:scale-105">
               <div className="absolute inset-0 rounded-[2.25rem] bg-[radial-gradient(circle_at_30%_20%,rgba(255,255,255,0.28),transparent_44%)]" aria-hidden="true" />
-              <div className="text-center">
-                <span className="relative font-bold text-[2.1rem] tracking-tight">AURA</span>
-                <p className="relative mt-1 text-[10px] font-semibold uppercase tracking-widest text-white/80">Salon OS</p>
-              </div>
+              <img
+                src="/logo.png"
+                alt="Aura Salon OS"
+                className="relative h-16 w-auto object-contain drop-shadow-[0_10px_40px_rgba(45,23,111,0.45)]"
+              />
             </div>
           </div>
         </div>
@@ -442,11 +443,12 @@ function OnePlatformVisual() {
 
       {/* Mobile Grid Presentation */}
       <div className="md:hidden">
-        <div className="mb-6 mx-auto grid h-20 w-20 place-items-center rounded-2xl bg-[var(--aura-purple)] text-white shadow-lg text-center">
-          <div>
-            <span className="font-bold text-xl">AURA</span>
-            <p className="text-[8px] font-semibold uppercase tracking-wider text-white/80">Salon OS</p>
-          </div>
+        <div className="mb-6 mx-auto grid h-20 w-20 place-items-center rounded-2xl bg-[linear-gradient(135deg,#7B57EA,#5F3FD2)] text-white shadow-lg">
+          <img
+            src="/logo.png"
+            alt="Aura Salon OS"
+            className="h-10 w-auto object-contain"
+          />
         </div>
         <div className="grid grid-cols-2 gap-2.5">
           {MODULES.map((mod) => {
