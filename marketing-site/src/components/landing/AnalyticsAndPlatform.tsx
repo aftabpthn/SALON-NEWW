@@ -497,7 +497,7 @@ export function AnalyticsAndPlatform() {
               <span className="inline-block text-xs font-semibold uppercase tracking-[.14em] text-[var(--aura-purple)] mb-2">
                 Real-Time Intelligence
               </span>
-              <h2 className="text-[clamp(2.15rem,4.4vw,3.35rem)] font-bold leading-[1.02] tracking-[-0.04em] text-[var(--aura-heading)] text-balance">
+              <h2 className="text-[clamp(2.15rem,4.4vw,3.35rem)] font-bold leading-[1.02] tracking-[-0.04em] text-[var(--aura-heading)] text-balance text-center">
                 Know what&apos;s happening<br />
                 before you<br />
                 ask.
