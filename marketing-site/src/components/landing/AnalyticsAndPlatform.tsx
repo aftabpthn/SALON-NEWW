@@ -498,12 +498,12 @@ export function AnalyticsAndPlatform() {
                 Real-Time Intelligence
               </span>
               <h2 className="text-[clamp(2.15rem,4.4vw,3.35rem)] font-bold leading-[1.02] tracking-[-0.04em] text-[var(--aura-heading)] text-balance">
-                Know what&apos;s happening before you ask.
+                Know what&apos;s<br />
+                happening before<br />
+                you ask.
               </h2>
               <p className="mt-4 text-sm md:text-base leading-relaxed text-[var(--aura-body)] text-pretty">
-                Get an instant, unified pulse on revenue,<br />
-                staff occupancy, client retention, and margin<br />
-                directly on your phone or desktop.
+                Get an instant, unified pulse on revenue, staff occupancy, client retention, and margin directly on your phone or desktop.
               </p>
               <div className="mt-5 flex flex-wrap justify-center gap-2 lg:justify-start">
                 {ANALYTICS_CHIPS.map((chip) => (
