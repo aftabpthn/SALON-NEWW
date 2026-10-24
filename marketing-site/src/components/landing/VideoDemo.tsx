@@ -103,7 +103,7 @@ export function VideoDemo() {
           <p className="font-serif italic text-base md:text-lg text-[var(--aura-purple)] font-medium mb-3">
             Product Walkthrough
           </p>
-          <h2 className="text-[clamp(2.2rem,4.5vw,3.4rem)] font-extrabold tracking-[-0.04em] text-white leading-tight">
+          <h2 className="text-[clamp(2.2rem,4.5vw,3.4rem)] font-extrabold tracking-[-0.04em] !text-white leading-tight">
             See Aura in Action
           </h2>
           <p className="mt-4 max-w-2xl mx-auto text-lg text-zinc-400">
