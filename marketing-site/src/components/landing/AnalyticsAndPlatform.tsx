@@ -481,7 +481,7 @@ export function AnalyticsAndPlatform() {
       {/* ── SECTION 1: ANALYTICS ── */}
       <section
         ref={analyticsRef}
-        className="relative scroll-mt-24 overflow-hidden border-t border-white/70 bg-gradient-to-br from-[#F1E9FF] via-[#E5D8FF] to-[#D7C3FF] py-10 md:py-11"
+        className="relative scroll-mt-24 overflow-hidden border-t border-white/70 bg-gradient-to-br from-[#F1E9FF] via-[#E5D8FF] to-[#D7C3FF] py-8 md:py-9"
       >
         <LandingDecor variant="warm" />
         <Container className="relative z-10">
@@ -494,18 +494,18 @@ export function AnalyticsAndPlatform() {
                 transition: "opacity 0.55s ease-out, transform 0.55s ease-out",
               }}
             >
-              <span className="inline-block text-xs font-semibold uppercase tracking-[.14em] text-[var(--aura-purple)] mb-2">
+              <span className="inline-block text-xs font-semibold uppercase tracking-[.14em] text-[var(--aura-purple)] mb-1.5">
                 Real-Time Intelligence
               </span>
-              <h2 className="text-[clamp(2.15rem,4.4vw,3.35rem)] font-bold leading-[1.02] tracking-[-0.04em] text-[var(--aura-heading)] text-balance">
+              <h2 className="text-[clamp(2.15rem,4.4vw,3.35rem)] font-bold leading-[1.0] tracking-[-0.04em] text-[var(--aura-heading)] text-balance">
                 Know what&apos;s happening before you ask.
               </h2>
-              <p className="mt-4 text-sm md:text-base leading-relaxed text-[var(--aura-body)] text-pretty">
+              <p className="mt-3 text-sm md:text-base leading-relaxed text-[var(--aura-body)] text-pretty">
                 Get an instant, unified pulse on revenue, staff occupancy, client retention, and margin directly on your phone or desktop.
               </p>
-              <div className="mt-5 flex flex-wrap justify-center gap-2 lg:justify-start">
+              <div className="mt-4 flex flex-wrap justify-center gap-2 lg:justify-start">
                 {ANALYTICS_CHIPS.map((chip) => (
-                  <span key={chip} className="rounded-full border border-white/70 bg-white/45 px-3 py-1.5 text-[11px] font-bold text-[var(--aura-purple)] shadow-[0_10px_28px_rgba(109,63,209,0.10)] backdrop-blur-xl ring-1 ring-white/40">
+                  <span key={chip} className="rounded-full border border-white/70 bg-white/45 px-2.5 py-1 text-[11px] font-bold text-[var(--aura-purple)] shadow-[0_10px_28px_rgba(109,63,209,0.10)] backdrop-blur-xl ring-1 ring-white/40">
                     {chip}
                   </span>
                 ))}
