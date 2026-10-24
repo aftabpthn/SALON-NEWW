@@ -485,7 +485,7 @@ export function AnalyticsAndPlatform() {
       >
         <LandingDecor variant="warm" />
         <Container className="relative z-10">
-          <div className="flex flex-col items-stretch gap-8 lg:flex-row lg:items-center lg:justify-between lg:gap-0">
+          <div className="flex flex-col items-stretch gap-8 lg:flex-row lg:items-center lg:justify-start lg:gap-0">
             <div
               className="mx-auto max-w-2xl shrink-0 text-center lg:mx-0 lg:w-[480px] lg:max-w-none lg:text-left xl:w-[520px] 2xl:w-[560px]"
               style={{
@@ -515,7 +515,7 @@ export function AnalyticsAndPlatform() {
             </div>
 
             <div
-              className="min-w-0 ml-auto"
+              className="min-w-0 lg:ml-auto lg:mr-[-2rem] xl:mr-[-3rem] 2xl:mr-[-4rem]"
               style={{
                 opacity: analyticsVisible ? 1 : 0,
                 transform: analyticsVisible ? "translateY(0)" : "translateY(24px)",
