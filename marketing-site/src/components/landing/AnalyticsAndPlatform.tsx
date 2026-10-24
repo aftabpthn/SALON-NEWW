@@ -407,13 +407,11 @@ function OnePlatformVisual() {
         {/* Center Aura Hub */}
         <div className="absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 z-20">
           <div className="platform-hub-in">
-            <div className="platform-hub relative grid h-40 w-40 place-items-center rounded-full transition-transform hover:scale-105">
-              <img
-                src="/logo.png"
-                alt="Aura Salon OS"
-                className="relative h-32 w-32 object-contain drop-shadow-[0_20px_80px_rgba(45,23,111,0.6)]"
-              />
-            </div>
+            <img
+              src="/logo.png"
+              alt="Aura Salon OS"
+              className="relative h-44 w-auto object-contain drop-shadow-[0_28px_110px_rgba(45,23,111,0.7)] transition-transform hover:scale-105"
+            />
           </div>
         </div>
 
@@ -442,11 +440,11 @@ function OnePlatformVisual() {
 
       {/* Mobile Grid Presentation */}
       <div className="md:hidden">
-        <div className="mb-6 mx-auto grid h-28 w-28 place-items-center rounded-full">
+        <div className="mb-6 mx-auto flex justify-center">
           <img
             src="/logo.png"
             alt="Aura Salon OS"
-            className="h-24 w-24 object-contain drop-shadow-[0_16px_60px_rgba(45,23,111,0.55)]"
+            className="h-36 w-auto object-contain drop-shadow-[0_24px_80px_rgba(45,23,111,0.68)]"
           />
         </div>
         <div className="grid grid-cols-2 gap-2.5">
@@ -487,7 +485,7 @@ export function AnalyticsAndPlatform() {
       >
         <LandingDecor variant="warm" />
         <Container className="relative z-10">
-          <div className="grid items-center gap-8 lg:grid-cols-[0.78fr_1.22fr] lg:gap-10">
+          <div className="grid items-center gap-8 lg:grid-cols-[0.78fr_1.22fr] lg:gap-[100px]">
             <div
               className="mx-auto max-w-2xl text-center lg:mx-0 lg:max-w-xl lg:text-left"
               style={{
