@@ -499,7 +499,8 @@ export function AnalyticsAndPlatform() {
               </span>
               <h2 className="text-[clamp(2.15rem,4.4vw,3.35rem)] font-bold leading-[1.02] tracking-[-0.04em] text-[var(--aura-heading)] text-balance">
                 Know what&apos;s happening<br />
-                before you ask.
+                before you<br />
+                ask.
               </h2>
               <p className="mt-4 text-sm md:text-base leading-relaxed text-[var(--aura-body)] text-pretty">
                 Get an instant, unified pulse on revenue, staff occupancy, client retention, and margin directly on your phone or desktop.
