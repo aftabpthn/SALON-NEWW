@@ -1106,7 +1106,7 @@ function ProductSection({
       <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_18%_18%,rgba(243,240,255,0.95),transparent_34%),radial-gradient(circle_at_82%_52%,rgba(111,79,216,0.10),transparent_30%)]" aria-hidden="true" />
       <LandingDecor variant={index % 2 === 0 ? "soft" : "warm"} />
       <Container className="relative z-10">
-        <div className={`grid min-w-0 items-center gap-8 rounded-[2rem] border border-white/65 bg-white/20 p-4 shadow-[0_18px_80px_rgba(82,58,138,0.07)] backdrop-blur-sm sm:p-5 md:p-8 lg:gap-16 lg:grid-cols-2 lg:p-10 ${reversed ? "lg:[direction:rtl]" : ""}`}>
+        <div className={`grid min-w-0 items-center gap-8 lg:gap-16 lg:grid-cols-2 ${reversed ? "lg:[direction:rtl]" : ""}`}>
           {/* Text */}
           <div
             className={`min-w-0 ${reversed ? "lg:[direction:ltr]" : ""}`}
