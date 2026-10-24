@@ -823,7 +823,7 @@ export function AdvancedFeatures() {
         <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_16%_22%,rgba(243,240,255,0.95),transparent_34%),radial-gradient(circle_at_84%_42%,rgba(111,79,216,0.11),transparent_31%)]" aria-hidden="true" />
         <LandingDecor variant="soft" />
         <Container className="relative z-10">
-          <div className="grid min-w-0 items-center gap-8 rounded-[2rem] border border-white/65 bg-white/20 p-4 shadow-[0_18px_80px_rgba(82,58,138,0.07)] backdrop-blur-sm sm:p-5 md:p-8 lg:gap-20 lg:grid-cols-2 lg:p-10">
+          <div className="grid min-w-0 items-center gap-8 lg:gap-20 lg:grid-cols-2">
             {/* Text column */}
             <div
               style={{
@@ -958,7 +958,7 @@ export function AdvancedFeatures() {
         <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_22%_30%,rgba(243,240,255,0.95),transparent_34%),radial-gradient(circle_at_86%_70%,rgba(111,79,216,0.10),transparent_32%)]" aria-hidden="true" />
         <LandingDecor variant="soft" />
         <Container className="relative z-10">
-          <div className="grid min-w-0 items-center gap-8 rounded-[2rem] border border-white/65 bg-white/20 p-4 shadow-[0_18px_80px_rgba(82,58,138,0.07)] backdrop-blur-sm sm:p-5 md:p-8 lg:gap-20 lg:grid-cols-2 lg:p-10">
+          <div className="grid min-w-0 items-center gap-8 lg:gap-20 lg:grid-cols-2">
             {/* Text column */}
             <div
               style={{
