@@ -505,7 +505,7 @@ export function AnalyticsAndPlatform() {
               </p>
               <div className="mt-4 flex flex-wrap justify-center gap-2 lg:justify-start">
                 {ANALYTICS_CHIPS.map((chip) => (
-                  <span key={chip} className="inline-flex min-w-[9rem] justify-center rounded-full border border-white/70 bg-white/45 px-3 py-1 text-[11px] font-bold text-[var(--aura-purple)] shadow-[0_10px_28px_rgba(109,63,209,0.10)] backdrop-blur-xl ring-1 ring-white/40 whitespace-nowrap">
+                  <span key={chip} className="inline-flex min-w-[10.5rem] justify-center rounded-full border border-white/70 bg-white/45 px-4 py-1 text-[11px] font-bold text-[var(--aura-purple)] shadow-[0_10px_28px_rgba(109,63,209,0.10)] backdrop-blur-xl ring-1 ring-white/40 whitespace-nowrap">
                     {chip}
                   </span>
                 ))}
