@@ -515,7 +515,7 @@ export function AnalyticsAndPlatform() {
             </div>
 
             <div
-              className="min-w-0 flex-1"
+              className="min-w-0 ml-auto"
               style={{
                 opacity: analyticsVisible ? 1 : 0,
                 transform: analyticsVisible ? "translateY(0)" : "translateY(24px)",
