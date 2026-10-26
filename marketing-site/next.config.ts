@@ -30,6 +30,7 @@ const nextConfig: NextConfig = {
     root: appDir,
   },
   experimental: {
+    cpus: 2,
     staticGenerationRetryCount: 3,
     staticGenerationMaxConcurrency: 4,
     staticGenerationMinPagesPerWorker: 75,
