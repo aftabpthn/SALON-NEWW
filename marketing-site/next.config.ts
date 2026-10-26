@@ -29,6 +29,11 @@ const nextConfig: NextConfig = {
   turbopack: {
     root: appDir,
   },
+  experimental: {
+    staticGenerationRetryCount: 3,
+    staticGenerationMaxConcurrency: 4,
+    staticGenerationMinPagesPerWorker: 75,
+  },
 };
 
 export default nextConfig;
