@@ -4,35 +4,35 @@
 
 ## Main Pages
 
-- [Home](https://marketing-site-lake-pi.vercel.app/)
-- [Features](https://marketing-site-lake-pi.vercel.app/features)
-- [Pricing](https://marketing-site-lake-pi.vercel.app/pricing)
-- [Demo](https://marketing-site-lake-pi.vercel.app/demo)
-- [Contact](https://marketing-site-lake-pi.vercel.app/contact)
-- [FAQ](https://marketing-site-lake-pi.vercel.app/faq)
+- [Home](https://aurashinecrm.com/)
+- [Features](https://aurashinecrm.com/features)
+- [Pricing](https://aurashinecrm.com/pricing)
+- [Demo](https://aurashinecrm.com/demo)
+- [Contact](https://aurashinecrm.com/contact)
+- [FAQ](https://aurashinecrm.com/faq)
 
 ## Product Areas
 
-- [Appointments](https://marketing-site-lake-pi.vercel.app/features/appointments)
-- [Billing and POS](https://marketing-site-lake-pi.vercel.app/features/billing)
-- [Client CRM](https://marketing-site-lake-pi.vercel.app/features/client-crm)
-- [Inventory](https://marketing-site-lake-pi.vercel.app/features/inventory)
-- [Marketing AI](https://marketing-site-lake-pi.vercel.app/features/marketing-ai)
-- [Staff Management](https://marketing-site-lake-pi.vercel.app/features/staff-management)
+- [Appointments](https://aurashinecrm.com/features/appointments)
+- [Billing and POS](https://aurashinecrm.com/features/billing)
+- [Client CRM](https://aurashinecrm.com/features/client-crm)
+- [Inventory](https://aurashinecrm.com/features/inventory)
+- [Marketing AI](https://aurashinecrm.com/features/marketing-ai)
+- [Staff Management](https://aurashinecrm.com/features/staff-management)
 
 ## Business Pages
 
-- [Salon POS Software](https://marketing-site-lake-pi.vercel.app/salon-pos-software)
-- [Salon CRM Software](https://marketing-site-lake-pi.vercel.app/salon-crm-software)
-- [Salon Management Software](https://marketing-site-lake-pi.vercel.app/salon-management-software)
-- [Spa Management Software](https://marketing-site-lake-pi.vercel.app/spa-management-software)
+- [Salon POS Software](https://aurashinecrm.com/salon-pos-software)
+- [Salon CRM Software](https://aurashinecrm.com/salon-crm-software)
+- [Salon Management Software](https://aurashinecrm.com/salon-management-software)
+- [Spa Management Software](https://aurashinecrm.com/spa-management-software)
 
 ## Resources
 
-- [Blog](https://marketing-site-lake-pi.vercel.app/blog)
-- [Resources](https://marketing-site-lake-pi.vercel.app/resources)
-- [Use Cases](https://marketing-site-lake-pi.vercel.app/use-cases)
-- [Glossary](https://marketing-site-lake-pi.vercel.app/glossary)
+- [Blog](https://aurashinecrm.com/blog)
+- [Resources](https://aurashinecrm.com/resources)
+- [Use Cases](https://aurashinecrm.com/use-cases)
+- [Glossary](https://aurashinecrm.com/glossary)
 
 ## About Aura
 
