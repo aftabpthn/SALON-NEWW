@@ -1,6 +1,6 @@
 import { BLOG_POSTS } from "@/lib/constants";
 
-const LLMS_SITE_URL = "https://marketing-site-lake-pi.vercel.app";
+const LLMS_SITE_URL = "https://aurashinecrm.com";
 
 export const dynamic = "force-static";
 
