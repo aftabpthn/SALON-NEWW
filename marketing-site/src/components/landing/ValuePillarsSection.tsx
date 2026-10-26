@@ -1,9 +1,58 @@
 "use client";
 
+import Image from "next/image";
 import { useState } from "react";
 import { Play, Sparkles, Magnet, LineChart, TrendingUp, CheckCircle2 } from "lucide-react";
 import { Container } from "@/components/ui/Container";
 import { LandingDecor } from "./LandingDecor";
+
+const PILLARS = [
+  {
+    icon: Magnet,
+    label: "Loyalty",
+    title: "Enhance Customer Engagement",
+    description:
+      "Loyalty programs, smart packages, memberships, and digital wallet credits that keep your clients excited and recurring.",
+    image: "/images/value-pillars/customer-engagement.jpg",
+    alt: "A hairstylist consulting a client in a salon",
+    labelClass: "bg-[var(--aura-purple)] shadow-[0_10px_26px_rgba(111,79,216,0.32)]",
+    iconClass: "text-purple-200",
+    points: [
+      "Automated loyalty points per ₹100 spent",
+      "Tiered VIP memberships with instant perks",
+    ],
+  },
+  {
+    icon: LineChart,
+    label: "Insights",
+    title: "Drive Business With Data",
+    description:
+      "Get real-time insights and track progress, staff time, product consumption, and net profit margins across all chairs.",
+    image: "/images/value-pillars/business-data.jpg",
+    alt: "A salon receptionist working at the front desk computer",
+    labelClass: "bg-indigo-600 shadow-[0_10px_26px_rgba(79,70,229,0.32)]",
+    iconClass: "text-indigo-200",
+    points: [
+      "Chair occupancy & service turnaround metrics",
+      "Recipe-level inventory consumption tracking",
+    ],
+  },
+  {
+    icon: TrendingUp,
+    label: "Growth",
+    title: "Increase Revenue",
+    description:
+      "Automate marketing, boost average ticket size, and recover lost clients with 2-way WhatsApp nudges and smart upsells.",
+    image: "/images/value-pillars/revenue-growth.jpg",
+    alt: "A client paying at a salon checkout with a card reader",
+    labelClass: "bg-emerald-600 shadow-[0_10px_26px_rgba(5,150,105,0.32)]",
+    iconClass: "text-emerald-200",
+    points: [
+      "Automated birthday & anniversary triggers",
+      "Smart waitlist auto-fills last-minute cancellations",
+    ],
+  },
+];
 
 export function ValuePillarsSection() {
   const [isPlaying, setIsPlaying] = useState(false);
@@ -12,7 +61,7 @@ export function ValuePillarsSection() {
     <section className="relative bg-[#FCFBF8] py-20 md:py-28 overflow-hidden">
       <LandingDecor variant="quiet" />
       <Container className="relative z-10">
-        
+
         {/* Section Heading */}
         <div className="mx-auto max-w-3xl text-center">
           <p className="font-serif italic text-base md:text-lg text-[var(--aura-purple)] font-medium mb-3">
@@ -29,7 +78,7 @@ export function ValuePillarsSection() {
         {/* Video / Interactive Player Preview */}
         <div className="mt-14 mx-auto max-w-4xl">
           <div className="relative overflow-hidden rounded-3xl border border-[var(--aura-border)] bg-gradient-to-tr from-[#1E0D36] to-[#3B145E] p-6 sm:p-10 text-white shadow-[0_24px_70px_rgba(45,18,77,0.18)]">
-            
+
             {/* Ambient inner glow */}
             <div className="absolute -right-20 -top-20 h-64 w-64 rounded-full bg-purple-500/30 blur-3xl" />
             <div className="absolute -left-20 -bottom-20 h-64 w-64 rounded-full bg-amber-500/20 blur-3xl" />
@@ -81,76 +130,50 @@ export function ValuePillarsSection() {
 
         {/* 3 Core Value Pillar Cards */}
         <div className="mt-14 grid gap-8 sm:grid-cols-2 lg:grid-cols-3 max-w-6xl mx-auto">
-          
-          {/* Pillar 1: Enhance Customer Engagement */}
-          <div className="group rounded-3xl border border-[var(--aura-border)] bg-white p-8 shadow-[0_4px_20px_rgba(0,0,0,0.03)] transition-all duration-300 hover:-translate-y-1 hover:border-[var(--aura-purple)]/30 hover:shadow-[0_20px_45px_rgba(111,79,216,0.08)]">
-            <div className="flex h-16 w-16 items-center justify-center rounded-2xl bg-purple-50 border border-purple-100 text-[var(--aura-purple)] transition-colors group-hover:bg-[var(--aura-purple)] group-hover:text-white">
-              <Magnet className="h-8 w-8" />
-            </div>
-            <h3 className="mt-6 text-xl font-bold text-[var(--aura-heading)]">
-              Enhance Customer Engagement
-            </h3>
-            <p className="mt-2 text-sm text-[var(--aura-body)] leading-relaxed">
-              Loyalty programs, smart packages, memberships, and digital wallet credits that keep your clients excited and recurring.
-            </p>
-            <ul className="mt-4 space-y-2 border-t border-[var(--aura-border)] pt-4 text-xs font-medium text-[var(--aura-heading)]">
-              <li className="flex items-center gap-2">
-                <CheckCircle2 className="h-3.5 w-3.5 text-emerald-600 shrink-0" />
-                Automated loyalty points per ₹100 spent
-              </li>
-              <li className="flex items-center gap-2">
-                <CheckCircle2 className="h-3.5 w-3.5 text-emerald-600 shrink-0" />
-                Tiered VIP memberships with instant perks
-              </li>
-            </ul>
-          </div>
+          {PILLARS.map(({ icon: Icon, label, title, description, image, alt, labelClass, iconClass, points }) => (
+            <div
+              key={title}
+              className="group flex h-full flex-col overflow-hidden rounded-3xl border border-[var(--aura-border)] bg-white shadow-[0_4px_20px_rgba(0,0,0,0.03)] transition-all duration-300 hover:-translate-y-1 hover:border-[var(--aura-purple)]/30 hover:shadow-[0_20px_45px_rgba(111,79,216,0.08)]"
+            >
+              <div className="relative aspect-[16/9] overflow-hidden bg-[var(--aura-lavender)]">
+                <Image
+                  src={image}
+                  alt={alt}
+                  fill
+                  sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
+                  className="object-cover transition-transform duration-700 ease-out group-hover:scale-[1.05]"
+                />
+                <div className="absolute inset-0 bg-gradient-to-t from-[#241247]/72 via-[#241247]/12 to-transparent" />
 
-          {/* Pillar 2: Drive Business With Data */}
-          <div className="group rounded-3xl border border-[var(--aura-border)] bg-white p-8 shadow-[0_4px_20px_rgba(0,0,0,0.03)] transition-all duration-300 hover:-translate-y-1 hover:border-[var(--aura-purple)]/30 hover:shadow-[0_20px_45px_rgba(111,79,216,0.08)]">
-            <div className="flex h-16 w-16 items-center justify-center rounded-2xl bg-indigo-50 border border-indigo-100 text-indigo-600 transition-colors group-hover:bg-indigo-600 group-hover:text-white">
-              <LineChart className="h-8 w-8" />
-            </div>
-            <h3 className="mt-6 text-xl font-bold text-[var(--aura-heading)]">
-              Drive Business With Data
-            </h3>
-            <p className="mt-2 text-sm text-[var(--aura-body)] leading-relaxed">
-              Get real-time insights and track progress, staff time, product consumption, and net profit margins across all chairs.
-            </p>
-            <ul className="mt-4 space-y-2 border-t border-[var(--aura-border)] pt-4 text-xs font-medium text-[var(--aura-heading)]">
-              <li className="flex items-center gap-2">
-                <CheckCircle2 className="h-3.5 w-3.5 text-emerald-600 shrink-0" />
-                Chair occupancy &amp; service turnaround metrics
-              </li>
-              <li className="flex items-center gap-2">
-                <CheckCircle2 className="h-3.5 w-3.5 text-emerald-600 shrink-0" />
-                Recipe-level inventory consumption tracking
-              </li>
-            </ul>
-          </div>
+                <span className={`absolute left-4 top-4 z-10 inline-flex rounded-full px-2.5 py-1 text-[9px] font-bold uppercase tracking-[0.14em] text-white ${labelClass}`}>
+                  {label}
+                </span>
 
-          {/* Pillar 3: Increase Revenue */}
-          <div className="group rounded-3xl border border-[var(--aura-border)] bg-white p-8 shadow-[0_4px_20px_rgba(0,0,0,0.03)] transition-all duration-300 hover:-translate-y-1 hover:border-[var(--aura-purple)]/30 hover:shadow-[0_20px_45px_rgba(111,79,216,0.08)]">
-            <div className="flex h-16 w-16 items-center justify-center rounded-2xl bg-emerald-50 border border-emerald-100 text-emerald-600 transition-colors group-hover:bg-emerald-600 group-hover:text-white">
-              <TrendingUp className="h-8 w-8" />
-            </div>
-            <h3 className="mt-6 text-xl font-bold text-[var(--aura-heading)]">
-              Increase Revenue
-            </h3>
-            <p className="mt-2 text-sm text-[var(--aura-body)] leading-relaxed">
-              Automate marketing, boost average ticket size, and recover lost clients with 2-way WhatsApp nudges and smart upsells.
-            </p>
-            <ul className="mt-4 space-y-2 border-t border-[var(--aura-border)] pt-4 text-xs font-medium text-[var(--aura-heading)]">
-              <li className="flex items-center gap-2">
-                <CheckCircle2 className="h-3.5 w-3.5 text-emerald-600 shrink-0" />
-                Automated birthday &amp; anniversary triggers
-              </li>
-              <li className="flex items-center gap-2">
-                <CheckCircle2 className="h-3.5 w-3.5 text-emerald-600 shrink-0" />
-                Smart waitlist auto-fills last-minute cancellations
-              </li>
-            </ul>
-          </div>
+                <div className={`absolute right-4 top-4 z-10 grid h-10 w-10 place-items-center rounded-xl border border-white/25 bg-[#241247]/40 shadow-[0_12px_28px_rgba(36,18,71,0.24)] backdrop-blur-md transition-transform duration-300 group-hover:scale-105 ${iconClass}`}>
+                  <Icon className="h-4 w-4" aria-hidden="true" />
+                </div>
+              </div>
 
+              <div className="flex flex-1 flex-col p-6 md:p-7">
+                <h3 className="text-xl font-bold text-[var(--aura-heading)]">
+                  {title}
+                </h3>
+                <p className="mt-2 text-sm text-[var(--aura-body)] leading-relaxed">
+                  {description}
+                </p>
+                <div className="mt-auto pt-5">
+                  <ul className="space-y-2 border-t border-[var(--aura-border)] pt-4 text-xs font-medium text-[var(--aura-heading)]">
+                    {points.map((point) => (
+                      <li key={point} className="flex items-start gap-2">
+                        <CheckCircle2 className="mt-px h-3.5 w-3.5 shrink-0 text-emerald-600" aria-hidden="true" />
+                        {point}
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+              </div>
+            </div>
+          ))}
         </div>
 
       </Container>

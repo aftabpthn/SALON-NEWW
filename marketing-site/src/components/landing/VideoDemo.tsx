@@ -1,13 +1,56 @@
 "use client";
 
 import { useRef, useEffect, useState } from "react";
+import Image from "next/image";
 import { useGSAP } from "@gsap/react";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
-import { Play, Volume2, VolumeX, Maximize2, Minimize2, ChevronDown } from "lucide-react";
+import {
+  Bot,
+  Boxes,
+  CalendarCheck,
+  ChevronDown,
+  CreditCard,
+  Maximize2,
+  Minimize2,
+  Play,
+  Volume2,
+  VolumeX,
+} from "lucide-react";
 import { Container } from "@/components/ui/Container";
 
 gsap.registerPlugin(ScrollTrigger);
+
+const CAPABILITIES = [
+  {
+    icon: CalendarCheck,
+    title: "Smart Booking",
+    desc: "AI-powered scheduling",
+    image: "/images/video-demo/booking.jpg",
+    alt: "Salon receptionist helping a client at the front desk",
+  },
+  {
+    icon: CreditCard,
+    title: "GST Billing",
+    desc: "3-click POS checkout",
+    image: "/images/video-demo/billing.jpg",
+    alt: "Point-of-sale receipt printing at checkout",
+  },
+  {
+    icon: Boxes,
+    title: "Inventory",
+    desc: "Recipe-based tracking",
+    image: "/images/video-demo/inventory.jpg",
+    alt: "Hair care products organized on salon shelves",
+  },
+  {
+    icon: Bot,
+    title: "AI Assistant",
+    desc: "WhatsApp automation",
+    image: "/images/video-demo/ai-assistant.jpg",
+    alt: "Close-up of a smartphone chat conversation",
+  },
+] as const;
 
 export function VideoDemo() {
   const videoRef = useRef<HTMLVideoElement>(null);
@@ -229,23 +272,36 @@ export function VideoDemo() {
           </div>
         </div>
 
-        <div className="mt-16 grid grid-cols-2 md:grid-cols-4 gap-6">
-          {[
-            { icon: "📅", title: "Smart Booking", desc: "AI-powered scheduling" },
-            { icon: "💳", title: "GST Billing", desc: "3-click POS checkout" },
-            { icon: "📦", title: "Inventory", desc: "Recipe-based tracking" },
-            { icon: "🤖", title: "AI Assistant", desc: "WhatsApp automation" },
-          ].map((item, i) => (
-            <div
-              key={i}
-              className="group relative p-6 rounded-2xl bg-zinc-900/50 border border-zinc-700/50 hover:border-[var(--aura-purple)]/50 transition-all"
-            >
-              <div className="text-3xl mb-3">{item.icon}</div>
-              <h3 className="font-bold text-white mb-1">{item.title}</h3>
-              <p className="text-zinc-400 text-sm">{item.desc}</p>
-              <div className="absolute bottom-0 left-0 right-0 h-0.5 bg-gradient-to-r from-transparent via-[var(--aura-purple)] to-transparent opacity-0 group-hover:opacity-100 transition-opacity" />
-            </div>
-          ))}
+        <div className="mt-16 grid grid-cols-2 gap-4 md:grid-cols-4 md:gap-6">
+          {CAPABILITIES.map((item) => {
+            const Icon = item.icon;
+
+            return (
+              <div
+                key={item.title}
+                className="group relative overflow-hidden rounded-2xl border border-zinc-700/50 bg-zinc-900/50 transition-all duration-300 hover:-translate-y-1 hover:border-[var(--aura-purple)]/50 hover:bg-zinc-900/80"
+              >
+                <div className="relative aspect-video overflow-hidden bg-zinc-800">
+                  <Image
+                    src={item.image}
+                    alt={item.alt}
+                    fill
+                    sizes="(min-width: 768px) 25vw, 50vw"
+                    className="object-cover opacity-90 transition-transform duration-700 ease-out group-hover:scale-[1.04]"
+                  />
+                  <div className="absolute inset-0 bg-gradient-to-t from-zinc-950 via-zinc-950/15 to-transparent" />
+                  <div className="absolute left-4 top-4 flex h-9 w-9 items-center justify-center rounded-lg border border-white/15 bg-black/35 text-white shadow-lg backdrop-blur-md">
+                    <Icon className="h-4 w-4" aria-hidden="true" />
+                  </div>
+                </div>
+                <div className="p-4 md:p-5">
+                  <h3 className="mb-1 text-[15px] font-bold text-white md:text-base">{item.title}</h3>
+                  <p className="text-sm leading-relaxed text-zinc-400">{item.desc}</p>
+                </div>
+                <div className="absolute bottom-0 left-0 right-0 h-0.5 bg-gradient-to-r from-transparent via-[var(--aura-purple)] to-transparent opacity-0 transition-opacity group-hover:opacity-100" />
+              </div>
+            );
+          })}
         </div>
       </Container>
     </section>
