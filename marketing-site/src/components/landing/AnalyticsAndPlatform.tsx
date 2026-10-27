@@ -517,7 +517,7 @@ export function AnalyticsAndPlatform() {
               }}
             >
               {/* Person pointing to text content (Female Expert - Prominent Half Card Size) */}
-              <div className="pointer-events-none absolute -top-28 sm:-top-36 md:-top-44 right-0 sm:right-4 md:right-6 z-20 w-56 sm:w-72 md:w-88 lg:w-[26rem] drop-shadow-[0_20px_35px_rgba(45,23,111,0.22)] select-none">
+              <div className="pointer-events-none absolute -top-40 sm:-top-52 md:-top-64 lg:-top-72 right-0 sm:right-4 md:right-6 z-20 w-56 sm:w-72 md:w-88 lg:w-[26rem] drop-shadow-[0_20px_35px_rgba(45,23,111,0.22)] select-none">
                 <Image
                   src="/images/people/smiling-woman-pointing.png"
                   alt="Aura Salon Expert"
@@ -557,7 +557,7 @@ export function AnalyticsAndPlatform() {
               }}
             >
               {/* Person pointing to visual mockup (Male Expert - Prominent Half Card Size) */}
-              <div className="pointer-events-none absolute -top-28 sm:-top-36 md:-top-44 right-2 sm:right-6 md:right-10 z-20 w-56 sm:w-72 md:w-88 lg:w-[26rem] drop-shadow-[0_22px_40px_rgba(45,23,111,0.25)] select-none">
+              <div className="pointer-events-none absolute -top-40 sm:-top-52 md:-top-64 lg:-top-72 right-2 sm:right-6 md:right-10 z-20 w-56 sm:w-72 md:w-88 lg:w-[26rem] drop-shadow-[0_22px_40px_rgba(45,23,111,0.25)] select-none">
                 <Image
                   src="/images/people/smiling-man-pointing.png"
                   alt="Aura Salon Expert"
@@ -710,7 +710,7 @@ export function AnalyticsAndPlatform() {
               }}
             >
               {/* Person pointing to text content (Female Expert - Prominent Half Card Size) */}
-              <div className="pointer-events-none absolute -top-28 sm:-top-36 md:-top-44 right-0 sm:right-4 md:right-6 z-20 w-56 sm:w-72 md:w-88 lg:w-[26rem] drop-shadow-[0_20px_35px_rgba(45,23,111,0.22)] select-none">
+              <div className="pointer-events-none absolute -top-40 sm:-top-52 md:-top-64 lg:-top-72 right-0 sm:right-4 md:right-6 z-20 w-56 sm:w-72 md:w-88 lg:w-[26rem] drop-shadow-[0_20px_35px_rgba(45,23,111,0.22)] select-none">
                 <Image
                   src="/images/people/smiling-woman-pointing.png"
                   alt="Aura Salon Expert"
@@ -752,7 +752,7 @@ export function AnalyticsAndPlatform() {
               }}
             >
               {/* Person pointing to visual mockup (Male Expert - Prominent Half Card Size) */}
-              <div className="pointer-events-none absolute -top-28 sm:-top-36 md:-top-44 right-2 sm:right-6 md:right-10 z-20 w-56 sm:w-72 md:w-88 lg:w-[26rem] drop-shadow-[0_22px_40px_rgba(45,23,111,0.25)] select-none">
+              <div className="pointer-events-none absolute -top-40 sm:-top-52 md:-top-64 lg:-top-72 right-2 sm:right-6 md:right-10 z-20 w-56 sm:w-72 md:w-88 lg:w-[26rem] drop-shadow-[0_22px_40px_rgba(45,23,111,0.25)] select-none">
                 <Image
                   src="/images/people/smiling-man-pointing.png"
                   alt="Aura Salon Expert"
