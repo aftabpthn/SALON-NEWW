@@ -380,7 +380,7 @@ const MODULE_CARDS: ModuleCardItem[] = [
     name: "Appointments",
     sub: "Smart Scheduling · Real-time Sync",
     icon3d: "/images/platform/icon_3d_appointments.png",
-    pos: "left-[50%] top-[-4%] -translate-x-1/2 -translate-y-1/2",
+    pos: "left-[50%] top-[0%]",
     enterFrom: { x: 0, y: -70 },
   },
   {
@@ -388,7 +388,7 @@ const MODULE_CARDS: ModuleCardItem[] = [
     name: "GST Billing & UPI",
     sub: "Fast & Secure · Automated Tax",
     icon3d: "/images/platform/icon_3d_gst_billing.png",
-    pos: "left-[87%] top-[19%] -translate-x-1/2 -translate-y-1/2",
+    pos: "left-[86%] top-[18%]",
     enterFrom: { x: 80, y: -45 },
   },
   {
@@ -396,7 +396,7 @@ const MODULE_CARDS: ModuleCardItem[] = [
     name: "Client CRM",
     sub: "Client 360 · Loyalty Profiles",
     icon3d: "/images/platform/icon_3d_client_crm.png",
-    pos: "left-[97%] top-[50%] -translate-x-1/2 -translate-y-1/2",
+    pos: "left-[98%] top-[50%]",
     enterFrom: { x: 90, y: 0 },
   },
   {
@@ -404,7 +404,7 @@ const MODULE_CARDS: ModuleCardItem[] = [
     name: "Staff & Payroll",
     sub: "Commission Split · Biometrics",
     icon3d: "/images/platform/icon_3d_staff_payroll.png",
-    pos: "left-[87%] top-[81%] -translate-x-1/2 -translate-y-1/2",
+    pos: "left-[86%] top-[82%]",
     enterFrom: { x: 80, y: 50 },
   },
   {
@@ -412,7 +412,7 @@ const MODULE_CARDS: ModuleCardItem[] = [
     name: "Inventory",
     sub: "WMA Stock Costing · Auto-alerts",
     icon3d: "/images/platform/icon_3d_inventory.png",
-    pos: "left-[50%] top-[104%] -translate-x-1/2 -translate-y-1/2",
+    pos: "left-[50%] top-[100%]",
     enterFrom: { x: 0, y: 80 },
   },
   {
@@ -420,7 +420,7 @@ const MODULE_CARDS: ModuleCardItem[] = [
     name: "Memberships",
     sub: "Prepaid Packages · Wallet Credits",
     icon3d: "/images/platform/icon_3d_memberships.png",
-    pos: "left-[13%] top-[81%] -translate-x-1/2 -translate-y-1/2",
+    pos: "left-[14%] top-[82%]",
     enterFrom: { x: -80, y: 50 },
   },
   {
@@ -428,7 +428,7 @@ const MODULE_CARDS: ModuleCardItem[] = [
     name: "Marketing AI",
     sub: "Automated Retention · WhatsApp",
     icon3d: "/images/platform/icon_3d_marketing_ai.png",
-    pos: "left-[3%] top-[50%] -translate-x-1/2 -translate-y-1/2",
+    pos: "left-[2%] top-[50%]",
     enterFrom: { x: -90, y: 0 },
   },
   {
@@ -436,7 +436,7 @@ const MODULE_CARDS: ModuleCardItem[] = [
     name: "Analytics",
     sub: "Live Profit · Multi-branch Pulse",
     icon3d: "/images/platform/icon_3d_analytics.png",
-    pos: "left-[13%] top-[19%] -translate-x-1/2 -translate-y-1/2",
+    pos: "left-[14%] top-[18%]",
     enterFrom: { x: -80, y: -45 },
   },
 ];
@@ -514,14 +514,14 @@ function OnePlatformVisual({ isVisible }: { isVisible?: boolean }) {
                 transition: "opacity 1.2s ease-out 0.3s",
               }}
             >
-              <path id="flow-appointments" d="M500 281 L500 35" />
-              <path id="flow-gst" d="M500 281 L870 105" />
-              <path id="flow-crm" d="M500 281 L970 281" />
-              <path id="flow-staff" d="M500 281 L870 455" />
-              <path id="flow-inventory" d="M500 281 L500 545" />
-              <path id="flow-memberships" d="M500 281 L130 455" />
-              <path id="flow-marketing" d="M500 281 L30 281" />
-              <path id="flow-analytics" d="M500 281 L130 105" />
+              <path id="flow-appointments" d="M500 281 L500 0" />
+              <path id="flow-gst" d="M500 281 L860 101" />
+              <path id="flow-crm" d="M500 281 L980 281" />
+              <path id="flow-staff" d="M500 281 L860 461" />
+              <path id="flow-inventory" d="M500 281 L500 562" />
+              <path id="flow-memberships" d="M500 281 L140 461" />
+              <path id="flow-marketing" d="M500 281 L20 281" />
+              <path id="flow-analytics" d="M500 281 L140 101" />
             </g>
 
             {/* Orbit rings around center logo */}
@@ -548,65 +548,67 @@ function OnePlatformVisual({ isVisible }: { isVisible?: boolean }) {
 
             {/* Animated Energy Particles explicitly shooting outward FROM Logo TO each Box */}
             <circle r="5" fill="#FDE047" filter="url(#svgGlow)">
-              <animateMotion dur="3.2s" repeatCount="indefinite" path="M500 281 L500 35" keyPoints="0;1" keyTimes="0;1" />
+              <animateMotion dur="3.2s" repeatCount="indefinite" path="M500 281 L500 0" keyPoints="0;1" keyTimes="0;1" />
             </circle>
             <circle r="5" fill="#C084FC" filter="url(#svgGlow)">
-              <animateMotion dur="3.4s" repeatCount="indefinite" path="M500 281 L870 105" keyPoints="0;1" keyTimes="0;1" />
+              <animateMotion dur="3.4s" repeatCount="indefinite" path="M500 281 L860 101" keyPoints="0;1" keyTimes="0;1" />
             </circle>
             <circle r="5" fill="#60A5FA" filter="url(#svgGlow)">
-              <animateMotion dur="3.1s" repeatCount="indefinite" path="M500 281 L970 281" keyPoints="0;1" keyTimes="0;1" />
+              <animateMotion dur="3.1s" repeatCount="indefinite" path="M500 281 L980 281" keyPoints="0;1" keyTimes="0;1" />
             </circle>
             <circle r="5" fill="#34D399" filter="url(#svgGlow)">
-              <animateMotion dur="3.5s" repeatCount="indefinite" path="M500 281 L870 455" keyPoints="0;1" keyTimes="0;1" />
+              <animateMotion dur="3.5s" repeatCount="indefinite" path="M500 281 L860 461" keyPoints="0;1" keyTimes="0;1" />
             </circle>
             <circle r="5" fill="#F472B6" filter="url(#svgGlow)">
-              <animateMotion dur="3.3s" repeatCount="indefinite" path="M500 281 L500 545" keyPoints="0;1" keyTimes="0;1" />
+              <animateMotion dur="3.3s" repeatCount="indefinite" path="M500 281 L500 562" keyPoints="0;1" keyTimes="0;1" />
             </circle>
             <circle r="5" fill="#A78BFA" filter="url(#svgGlow)">
-              <animateMotion dur="3.6s" repeatCount="indefinite" path="M500 281 L130 455" keyPoints="0;1" keyTimes="0;1" />
+              <animateMotion dur="3.6s" repeatCount="indefinite" path="M500 281 L140 461" keyPoints="0;1" keyTimes="0;1" />
             </circle>
             <circle r="5" fill="#FBBF24" filter="url(#svgGlow)">
-              <animateMotion dur="3.2s" repeatCount="indefinite" path="M500 281 L30 281" keyPoints="0;1" keyTimes="0;1" />
+              <animateMotion dur="3.2s" repeatCount="indefinite" path="M500 281 L20 281" keyPoints="0;1" keyTimes="0;1" />
             </circle>
             <circle r="5" fill="#818CF8" filter="url(#svgGlow)">
-              <animateMotion dur="3.4s" repeatCount="indefinite" path="M500 281 L130 105" keyPoints="0;1" keyTimes="0;1" />
+              <animateMotion dur="3.4s" repeatCount="indefinite" path="M500 281 L140 101" keyPoints="0;1" keyTimes="0;1" />
             </circle>
 
             {/* Second staggered wave of energy dots shooting from logo to boxes */}
             <circle r="3.5" fill="#FFFFFF" filter="url(#svgGlow)">
-              <animateMotion dur="3.2s" repeatCount="indefinite" begin="-1.6s" path="M500 281 L500 35" />
+              <animateMotion dur="3.2s" repeatCount="indefinite" begin="-1.6s" path="M500 281 L500 0" />
             </circle>
             <circle r="3.5" fill="#FFFFFF" filter="url(#svgGlow)">
-              <animateMotion dur="3.4s" repeatCount="indefinite" begin="-1.7s" path="M500 281 L870 105" />
+              <animateMotion dur="3.4s" repeatCount="indefinite" begin="-1.7s" path="M500 281 L860 101" />
             </circle>
             <circle r="3.5" fill="#FFFFFF" filter="url(#svgGlow)">
-              <animateMotion dur="3.1s" repeatCount="indefinite" begin="-1.5s" path="M500 281 L970 281" />
+              <animateMotion dur="3.1s" repeatCount="indefinite" begin="-1.5s" path="M500 281 L980 281" />
             </circle>
             <circle r="3.5" fill="#FFFFFF" filter="url(#svgGlow)">
-              <animateMotion dur="3.5s" repeatCount="indefinite" begin="-1.75s" path="M500 281 L870 455" />
+              <animateMotion dur="3.5s" repeatCount="indefinite" begin="-1.75s" path="M500 281 L860 461" />
             </circle>
             <circle r="3.5" fill="#FFFFFF" filter="url(#svgGlow)">
-              <animateMotion dur="3.3s" repeatCount="indefinite" begin="-1.65s" path="M500 281 L500 545" />
+              <animateMotion dur="3.3s" repeatCount="indefinite" begin="-1.65s" path="M500 281 L500 562" />
             </circle>
             <circle r="3.5" fill="#FFFFFF" filter="url(#svgGlow)">
-              <animateMotion dur="3.6s" repeatCount="indefinite" begin="-1.8s" path="M500 281 L130 455" />
+              <animateMotion dur="3.6s" repeatCount="indefinite" begin="-1.8s" path="M500 281 L140 461" />
             </circle>
             <circle r="3.5" fill="#FFFFFF" filter="url(#svgGlow)">
-              <animateMotion dur="3.2s" repeatCount="indefinite" begin="-1.6s" path="M500 281 L30 281" />
+              <animateMotion dur="3.2s" repeatCount="indefinite" begin="-1.6s" path="M500 281 L20 281" />
             </circle>
             <circle r="3.5" fill="#FFFFFF" filter="url(#svgGlow)">
-              <animateMotion dur="3.4s" repeatCount="indefinite" begin="-1.7s" path="M500 281 L130 105" />
+              <animateMotion dur="3.4s" repeatCount="indefinite" begin="-1.7s" path="M500 281 L140 101" />
             </circle>
           </svg>
         </div>
 
         {/* Central Core: Plain Bold Aura Logo - Exact Optical & Geometric Center */}
         <div
-          className="absolute left-[50%] top-[50%] z-20 pointer-events-auto"
+          className="absolute left-1/2 top-1/2 z-20 pointer-events-auto flex items-center justify-center"
           style={{
-            transform: `translate(-50%, -50%) translate(${mousePos.x * 12}px, ${mousePos.y * 12}px) scale(${isVisible ? 1 : 0.4})`,
+            transform: isVisible
+              ? "translate(-50%, -50%)"
+              : "translate(-50%, -50%) scale(0.6)",
             opacity: isVisible ? 1 : 0,
-            transition: "transform 0.9s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.7s ease-out",
+            transition: "transform 0.85s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.6s ease-out",
           }}
         >
           <div className="relative group flex items-center justify-center">
@@ -616,10 +618,10 @@ function OnePlatformVisual({ isVisible }: { isVisible?: boolean }) {
             {/* Centered Bold Brand Logo */}
             <div className="relative flex items-center justify-center p-2 transition-transform duration-500 group-hover:scale-108">
               <Image
-                src="/images/platform/aura-dead-center-logo.png"
+                src="/images/platform/aura-emblem-center.png"
                 alt="Aura Salon OS Logo"
-                width={400}
-                height={244}
+                width={500}
+                height={225}
                 className="h-28 sm:h-32 md:h-36 w-auto object-contain filter drop-shadow-[0_22px_60px_rgba(45,23,111,0.6)] select-none"
                 priority
               />
@@ -636,7 +638,7 @@ function OnePlatformVisual({ isVisible }: { isVisible?: boolean }) {
               className={`absolute z-30 ${mod.pos}`}
               style={{
                 transform: isVisible
-                  ? `translate(-50%, -50%) translate(${mousePos.x * (i % 2 === 0 ? 8 : -8)}px, ${mousePos.y * 6}px)`
+                  ? "translate(-50%, -50%)"
                   : `translate(calc(-50% + ${mod.enterFrom.x}px), calc(-50% + ${mod.enterFrom.y}px)) scale(0.65)`,
                 opacity: isVisible ? 1 : 0,
                 transition: `transform 0.85s cubic-bezier(0.2, 0.9, 0.3, 1.2) ${delayMs}ms, opacity 0.6s ease-out ${delayMs}ms`,
