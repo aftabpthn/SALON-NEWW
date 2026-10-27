@@ -1399,21 +1399,6 @@ export function AdvancedFeatures() {
                   priority={false}
                 />
               </div>
-                transform: marketingVisible ? "translateY(0)" : "translateY(24px)",
-                transition: "opacity 0.6s ease-out 0.12s, transform 0.6s ease-out 0.12s",
-              }}
-            >
-              {/* Person pointing to visual mockup (Male Expert) */}
-              <div className="pointer-events-none absolute -top-24 sm:-top-28 md:-top-32 right-2 sm:right-6 md:right-10 z-20 w-36 sm:w-44 md:w-56 drop-shadow-[0_16px_24px_rgba(45,23,111,0.22)] select-none">
-                <Image
-                  src="/images/people/smiling-man-pointing.png"
-                  alt="Aura Salon Expert"
-                  width={400}
-                  height={240}
-                  className="w-full h-auto object-contain transform translate-y-3"
-                  priority={false}
-                />
-              </div>
 
               <div className="pointer-events-none absolute -top-4 left-4 z-10 hidden rounded-full border border-white/70 bg-white/75 px-3 py-1.5 text-[11px] font-semibold text-[var(--aura-heading)] shadow-[0_12px_40px_rgba(82,58,138,0.10)] backdrop-blur-md sm:block">
                 {activeMarketingFeature}

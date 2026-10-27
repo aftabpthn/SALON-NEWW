@@ -744,9 +744,6 @@ export function AnalyticsAndPlatform() {
           </div>
         </div>
       </section>
-          </div>
-        </div>
-      </section>
     </>
   );
 }
