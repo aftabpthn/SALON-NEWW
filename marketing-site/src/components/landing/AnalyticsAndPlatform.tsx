@@ -600,7 +600,7 @@ function OnePlatformVisual({ isVisible }: { isVisible?: boolean }) {
           </svg>
         </div>
 
-        {/* Central Core: Plain Bold Aura Logo - Exact True Center */}
+        {/* Central Core: Plain Bold Aura Logo - Exact Optical & Geometric Center */}
         <div
           className="absolute left-[50%] top-[50%] z-20 pointer-events-auto"
           style={{
@@ -616,10 +616,10 @@ function OnePlatformVisual({ isVisible }: { isVisible?: boolean }) {
             {/* Centered Bold Brand Logo */}
             <div className="relative flex items-center justify-center p-2 transition-transform duration-500 group-hover:scale-108">
               <Image
-                src="/images/platform/aura-centered-logo.png"
+                src="/images/platform/aura-perfect-glyph-center.png"
                 alt="Aura Salon OS Logo"
-                width={380}
-                height={205}
+                width={400}
+                height={190}
                 className="h-28 sm:h-32 md:h-36 w-auto object-contain filter drop-shadow-[0_22px_60px_rgba(45,23,111,0.6)] select-none"
                 priority
               />
