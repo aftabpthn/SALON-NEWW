@@ -616,10 +616,10 @@ function OnePlatformVisual({ isVisible }: { isVisible?: boolean }) {
             {/* Centered Bold Brand Logo */}
             <div className="relative flex items-center justify-center p-2 transition-transform duration-500 group-hover:scale-108">
               <Image
-                src="/images/platform/aura-perfect-glyph-center.png"
+                src="/images/platform/aura-dead-center-logo.png"
                 alt="Aura Salon OS Logo"
                 width={400}
-                height={190}
+                height={244}
                 className="h-28 sm:h-32 md:h-36 w-auto object-contain filter drop-shadow-[0_22px_60px_rgba(45,23,111,0.6)] select-none"
                 priority
               />
