@@ -2058,24 +2058,25 @@ function ProductSection({
               transition: "opacity 0.55s ease-out, transform 0.55s ease-out",
             }}
           >
-            {/* Person resting hands directly on headline */}
-            <div className="pointer-events-none absolute -top-28 sm:-top-32 md:-top-36 left-0 sm:left-2 z-20 w-52 sm:w-64 md:w-72 lg:w-80 drop-shadow-[0_16px_28px_rgba(45,23,111,0.20)] select-none">
-              <Image
-                src="/images/people/smiling-woman-pointing.png"
-                alt="Aura Salon Expert"
-                width={600}
-                height={360}
-                className="w-full h-auto object-contain"
-                priority={false}
-              />
-            </div>
-
             <span className="inline-flex rounded-full border border-[var(--aura-purple)]/15 bg-white/55 px-3 py-1 text-xs font-semibold uppercase tracking-[.14em] text-[var(--aura-purple)] mb-3 shadow-sm shadow-[var(--aura-purple)]/5">
               {section.badge}
             </span>
-            <h2 className="relative z-10 max-w-full text-[clamp(2rem,4.8vw,3.4rem)] font-bold leading-[1.03] tracking-[-0.055em] text-[var(--aura-heading)] md:max-w-xl">
-              {section.headline}
-            </h2>
+            <div className="relative">
+              {/* Person resting hands directly on start of headline */}
+              <div className="pointer-events-none absolute -top-24 sm:-top-28 md:-top-32 -left-4 sm:-left-6 z-20 w-48 sm:w-56 md:w-64 lg:w-72 drop-shadow-[0_16px_28px_rgba(45,23,111,0.20)] select-none">
+                <Image
+                  src="/images/people/smiling-woman-pointing.png"
+                  alt="Aura Salon Expert"
+                  width={600}
+                  height={360}
+                  className="w-full h-auto object-contain"
+                  priority={false}
+                />
+              </div>
+              <h2 className="relative z-10 max-w-full text-[clamp(2rem,4.8vw,3.4rem)] font-bold leading-[1.03] tracking-[-0.055em] text-[var(--aura-heading)] md:max-w-xl">
+                {section.headline}
+              </h2>
+            </div>
             <p className="mt-5 max-w-lg text-[1.02rem] leading-[1.8] text-[var(--aura-body)]">
               {section.body}
             </p>
