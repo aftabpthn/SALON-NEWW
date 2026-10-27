@@ -546,13 +546,25 @@ export function AnalyticsAndPlatform() {
             </div>
 
             <div
-              className="extreme-split-visual"
+              className="extreme-split-visual relative"
               style={{
                 opacity: analyticsVisible ? 1 : 0,
                 transform: analyticsVisible ? "translateY(0)" : "translateY(24px)",
                 transition: "opacity 0.6s ease-out 0.15s, transform 0.6s ease-out 0.15s",
               }}
             >
+              {/* Person pointing to visual mockup (Male Expert) */}
+              <div className="pointer-events-none absolute -top-24 sm:-top-28 md:-top-32 right-2 sm:right-6 md:right-10 z-20 w-36 sm:w-44 md:w-56 drop-shadow-[0_16px_24px_rgba(45,23,111,0.22)] select-none">
+                <Image
+                  src="/images/people/smiling-man-pointing.png"
+                  alt="Aura Salon Expert"
+                  width={400}
+                  height={240}
+                  className="w-full h-auto object-contain transform translate-y-3"
+                  priority={false}
+                />
+              </div>
+
               <AnalyticsMockup />
             </div>
           </div>
@@ -684,13 +696,25 @@ export function AnalyticsAndPlatform() {
         <div className="extreme-split-shell">
           <div className="extreme-split">
             <div
-              className="extreme-split-text"
+              className="extreme-split-text relative"
               style={{
                 opacity: platformVisible ? 1 : 0,
                 transform: platformVisible ? "translateY(0)" : "translateY(20px)",
                 transition: "opacity 0.55s ease-out, transform 0.55s ease-out",
               }}
             >
+              {/* Person pointing to text content (Female Expert) */}
+              <div className="pointer-events-none absolute -top-24 sm:-top-28 md:-top-32 right-2 sm:right-6 md:right-8 z-20 w-32 sm:w-40 md:w-52 drop-shadow-[0_16px_24px_rgba(45,23,111,0.20)] select-none">
+                <Image
+                  src="/images/people/smiling-woman-pointing.png"
+                  alt="Aura Salon Expert"
+                  width={400}
+                  height={240}
+                  className="w-full h-auto object-contain transform translate-y-3"
+                  priority={false}
+                />
+              </div>
+
               <span className="inline-block text-xs font-semibold uppercase tracking-[.14em] text-[var(--aura-purple)] mb-2">
                 Unified Operating System
               </span>
