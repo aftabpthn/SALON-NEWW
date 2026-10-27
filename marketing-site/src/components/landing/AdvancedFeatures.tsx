@@ -2,9 +2,10 @@
 
 import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
-import { Container } from "@/components/ui/Container";
 import { LandingDecor } from "./LandingDecor";
 import { AppFrame } from "./AppFrame";
+import { DemoToast, FormError, InlineConfirm } from "./DemoFeedback";
+import { useDemoToast } from "@/hooks/useDemoToast";
 import {
   Boxes,
   AlertTriangle,
@@ -20,7 +21,6 @@ import {
   CreditCard,
   Clock,
   MessageSquare,
-  ChevronDown,
   Plus,
   Cake,
   UserCheck,
@@ -151,10 +151,13 @@ function InventoryMockup({ activeFeature = "Live stock tracking" }: { activeFeat
   };
   const [formMode, setFormMode] = useState<"create" | "edit" | null>(null);
   const [draft, setDraft] = useState(emptyDraft);
+  const [errors, setErrors] = useState<Record<string, string>>({});
+  const [confirmDelete, setConfirmDelete] = useState<"stock" | "panel" | null>(null);
   const [customRows, setCustomRows] = useState<Record<string, string[][]>>({});
   const [selectedPanelRow, setSelectedPanelRow] = useState(0);
   const [recordDraft, setRecordDraft] = useState({ label: "", value: "", detail: "" });
-  const selectedItem = stockItems.find((item) => item.sku === selectedSku) ?? stockItems[0];
+  const { toast, notify } = useDemoToast();
+  const selectedItem = stockItems.find((item) => item.sku === selectedSku) ?? null;
   const lowStockCount = stockItems.filter((item) => item.inStock <= item.minStock).length;
   const isStockLedger = activeFeature === "Live stock tracking";
   const getStatus = (inStock: number, minStock: number) => {
@@ -163,19 +166,32 @@ function InventoryMockup({ activeFeature = "Live stock tracking" }: { activeFeat
     return "In Stock";
   };
 
+  /* eslint-disable react-hooks/set-state-in-effect -- reset transient demo form state when the active inventory feature changes */
+  useEffect(() => {
+    setFormMode(null);
+    setErrors({});
+    setConfirmDelete(null);
+    setSelectedPanelRow(0);
+    setRecordDraft({ label: "", value: "", detail: "" });
+  }, [activeFeature]);
+  /* eslint-enable react-hooks/set-state-in-effect */
+
   const startCreate = () => {
+    setErrors({});
+    setConfirmDelete(null);
     if (!isStockLedger) {
-      setRecordDraft({ label: `New ${activeFeature}`, value: "Draft", detail: `Created under ${activeFeature}` });
+      setRecordDraft({ label: "", value: "", detail: "" });
       setFormMode("create");
       return;
     }
 
-    const nextSku = `NEW-${stockItems.length + 101}`;
-    setDraft({ ...emptyDraft, name: "New Retail Serum 100ml", sku: nextSku, inStock: "8", minStock: "4", cost: "₹1,250", unit: "bottle" });
+    setDraft(emptyDraft);
     setFormMode("create");
   };
 
   const startEdit = () => {
+    setErrors({});
+    setConfirmDelete(null);
     if (!isStockLedger) {
       const row = panelRows[selectedPanelRow] ?? panelRows[0];
       if (!row) return;
@@ -199,10 +215,18 @@ function InventoryMockup({ activeFeature = "Live stock tracking" }: { activeFeat
 
   const saveDraft = () => {
     if (!isStockLedger) {
+      const nextErrors: Record<string, string> = {};
+      if (!recordDraft.label.trim()) nextErrors.label = "Record name is required.";
+      if (!recordDraft.value.trim()) nextErrors.value = "Value is required.";
+      if (Object.keys(nextErrors).length > 0) {
+        setErrors(nextErrors);
+        return;
+      }
+
       const row = [
-        recordDraft.label.trim() || `New ${activeFeature}`,
-        recordDraft.value.trim() || "Draft",
-        recordDraft.detail.trim() || `Updated under ${activeFeature}`,
+        recordDraft.label.trim(),
+        recordDraft.value.trim(),
+        recordDraft.detail.trim() || "No extra detail",
       ];
 
       setCustomRows((rowsByFeature) => {
@@ -214,21 +238,49 @@ function InventoryMockup({ activeFeature = "Live stock tracking" }: { activeFeat
         return { ...rowsByFeature, [activeFeature]: nextRows };
       });
       setFormMode(null);
+      setErrors({});
+      notify(formMode === "edit" ? "Record updated" : "Record created");
       return;
     }
 
-    const inStock = Number(draft.inStock) || 0;
-    const minStock = Number(draft.minStock) || 0;
-    const sku = draft.sku.trim() || `SKU-${stockItems.length + 101}`;
+    const nextErrors: Record<string, string> = {};
+    const name = draft.name.trim();
+    const sku = draft.sku.trim();
+    const unit = draft.unit.trim();
+    const costValue = Number(draft.cost.replace(/[^\d.]/g, ""));
+    const inStock = draft.inStock.trim() === "" ? Number.NaN : Number(draft.inStock);
+    const minStock = draft.minStock.trim() === "" ? Number.NaN : Number(draft.minStock);
+
+    if (!name) nextErrors.name = "Product name is required.";
+    if (!sku) {
+      nextErrors.sku = "SKU is required.";
+    } else if (stockItems.some((item) => item.sku.toLowerCase() === sku.toLowerCase() && !(formMode === "edit" && item.sku === selectedSku))) {
+      nextErrors.sku = "This SKU already exists.";
+    }
+    if (!unit) nextErrors.unit = "Unit is required.";
+    if (draft.cost.trim() === "" || !Number.isFinite(costValue) || costValue < 0) {
+      nextErrors.cost = "Enter a valid price.";
+    }
+    if (!Number.isInteger(inStock) || inStock < 0) {
+      nextErrors.inStock = "Enter a whole number.";
+    }
+    if (!Number.isInteger(minStock) || minStock < 0) {
+      nextErrors.minStock = "Enter a whole number.";
+    }
+    if (Object.keys(nextErrors).length > 0) {
+      setErrors(nextErrors);
+      return;
+    }
+
     const item = {
-      name: draft.name.trim() || "Unnamed Inventory Item",
+      name,
       sku,
       category: draft.category,
       inStock,
       minStock,
       status: getStatus(inStock, minStock),
-      cost: draft.cost.trim() || "₹0",
-      unit: draft.unit.trim() || "unit",
+      cost: `₹${Math.round(costValue).toLocaleString("en-IN")}`,
+      unit,
     };
 
     setStockItems((items) => (
@@ -238,26 +290,39 @@ function InventoryMockup({ activeFeature = "Live stock tracking" }: { activeFeat
     ));
     setSelectedSku(sku);
     setFormMode(null);
+    setErrors({});
+    notify(formMode === "edit" ? "Inventory item updated" : "Inventory item created");
   };
 
-  const deleteItem = () => {
-    if (!isStockLedger) {
-      setCustomRows((rowsByFeature) => {
-        const rows = rowsByFeature[activeFeature] ?? panelRows;
-        const nextRows = rows.filter((_, index) => index !== selectedPanelRow);
-        setSelectedPanelRow(Math.max(0, selectedPanelRow - 1));
-        return { ...rowsByFeature, [activeFeature]: nextRows };
-      });
-      setFormMode(null);
-      return;
-    }
+  const requestDelete = () => {
+    if (isStockLedger ? !selectedItem : panelRows.length === 0) return;
+    setFormMode(null);
+    setErrors({});
+    setConfirmDelete(isStockLedger ? "stock" : "panel");
+  };
 
+  const deleteStockItem = () => {
+    if (!selectedItem) return;
+    const deletedName = selectedItem.name;
     setStockItems((items) => {
       const remaining = items.filter((item) => item.sku !== selectedSku);
       setSelectedSku(remaining[0]?.sku ?? "");
       return remaining;
     });
-    setFormMode(null);
+    setConfirmDelete(null);
+    notify(`${deletedName} deleted`);
+  };
+
+  const deletePanelRow = () => {
+    const deletedName = panelRows[selectedPanelRow]?.[0] ?? "Record";
+    setCustomRows((rowsByFeature) => {
+      const rows = rowsByFeature[activeFeature] ?? panelRows;
+      const nextRows = rows.filter((_, index) => index !== selectedPanelRow);
+      setSelectedPanelRow(Math.max(0, Math.min(selectedPanelRow, nextRows.length - 1)));
+      return { ...rowsByFeature, [activeFeature]: nextRows };
+    });
+    setConfirmDelete(null);
+    notify(`${deletedName} deleted`);
   };
 
   const panels = {
@@ -322,45 +387,86 @@ function InventoryMockup({ activeFeature = "Live stock tracking" }: { activeFeat
   const actionButtons = (
     <>
       <button type="button" onClick={startEdit} disabled={isStockLedger ? !selectedItem : panelRows.length === 0} className="rounded-md border border-[var(--aura-border)]/70 bg-white px-2 py-1 text-[10px] font-semibold text-[var(--aura-heading)] transition hover:border-[var(--aura-purple)]/30 disabled:opacity-40">Edit</button>
-      <button type="button" onClick={deleteItem} disabled={isStockLedger ? !selectedItem : panelRows.length === 0} className="rounded-md border border-red-100 bg-red-50 px-2 py-1 text-[10px] font-semibold text-red-700 transition hover:bg-red-100 disabled:opacity-40">Delete</button>
+      <button type="button" onClick={requestDelete} disabled={isStockLedger ? !selectedItem : panelRows.length === 0} className="rounded-md border border-red-100 bg-red-50 px-2 py-1 text-[10px] font-semibold text-red-700 transition hover:bg-red-100 disabled:opacity-40">Delete</button>
     </>
   );
 
   return (
     <AppFrame title="Inventory" breadcrumb={`Inventory / ${activeFeature}`} activeNav="Inventory" toolbar={
-      <button type="button" onClick={startCreate} className="hidden items-center gap-1 rounded-lg bg-[var(--aura-purple)] px-2 py-1 text-[10px] font-bold text-white sm:flex">
-        <Plus className="h-3 w-3" aria-hidden="true" /> {isStockLedger ? "Add item" : "Create"}
+      <button type="button" onClick={startCreate} aria-label={isStockLedger ? "Add inventory item" : `Create ${activeFeature}`} className="flex items-center gap-1 rounded-lg bg-[var(--aura-purple)] px-2 py-1 text-[10px] font-bold text-white">
+        <Plus className="h-3 w-3" aria-hidden="true" /> <span className="hidden sm:inline">{isStockLedger ? "Add item" : "Create"}</span>
       </button>
     }>
       <div className="space-y-2">
+        <DemoToast toast={toast} />
+        {confirmDelete === "stock" && selectedItem && (
+          <InlineConfirm
+            title={`Delete ${selectedItem.name}?`}
+            description="This item will be removed from the stock ledger for this demo session."
+            onConfirm={deleteStockItem}
+            onCancel={() => setConfirmDelete(null)}
+          />
+        )}
+        {confirmDelete === "panel" && panelRows[selectedPanelRow] && (
+          <InlineConfirm
+            title={`Delete ${panelRows[selectedPanelRow][0]}?`}
+            description={`This record will be removed from ${activeFeature}.`}
+            onConfirm={deletePanelRow}
+            onCancel={() => setConfirmDelete(null)}
+          />
+        )}
         {formMode && (
           <div className="rounded-xl border border-[var(--aura-purple)]/15 bg-white p-2.5">
             <div className="mb-2 flex items-center justify-between gap-2">
               <div>
                 <p className="text-[11px] font-bold text-[var(--aura-heading)]">{isStockLedger ? (formMode === "create" ? "Create inventory item" : "Edit selected stock") : `${formMode === "create" ? "Create" : "Edit"} ${activeFeature}`}</p>
-                <p className="text-[9px] text-[var(--aura-muted)]">{isStockLedger ? "Change name, stock, price, SKU, type and unit from the frontend preview." : "This create/edit form belongs to the selected feature card."}</p>
+                <p className="text-[9px] text-[var(--aura-muted)]">{isStockLedger ? "Update stock, price, SKU, category and unit." : `Update this record under ${activeFeature}.`}</p>
               </div>
-              <button type="button" onClick={() => setFormMode(null)} className="shrink-0 rounded-md border border-[var(--aura-border)]/70 px-2 py-1 text-[10px] font-semibold text-[var(--aura-muted)]">Cancel</button>
+              <button type="button" onClick={() => { setFormMode(null); setErrors({}); }} className="shrink-0 rounded-md border border-[var(--aura-border)]/70 px-2 py-1 text-[10px] font-semibold text-[var(--aura-muted)]">Cancel</button>
             </div>
             {isStockLedger ? (
               <div className="grid gap-1.5 sm:grid-cols-2">
-                <input value={draft.name} onChange={(e) => setDraft({ ...draft, name: e.target.value })} placeholder="Product name" className="rounded-lg border border-[var(--aura-border)]/70 bg-[#FBFAFF] px-2.5 py-1.5 text-[11px] outline-none focus:border-[var(--aura-purple)]" />
-                <input value={draft.sku} onChange={(e) => setDraft({ ...draft, sku: e.target.value })} placeholder="SKU" className="rounded-lg border border-[var(--aura-border)]/70 bg-[#FBFAFF] px-2.5 py-1.5 text-[11px] outline-none focus:border-[var(--aura-purple)]" />
-                <select value={draft.category} onChange={(e) => setDraft({ ...draft, category: e.target.value })} className="rounded-lg border border-[var(--aura-border)]/70 bg-[#FBFAFF] px-2.5 py-1.5 text-[11px] outline-none focus:border-[var(--aura-purple)]">
+                <div>
+                  <input value={draft.name} onChange={(e) => setDraft({ ...draft, name: e.target.value })} placeholder="Product name" aria-invalid={Boolean(errors.name)} className="w-full rounded-lg border border-[var(--aura-border)]/70 bg-[#FBFAFF] px-2.5 py-1.5 text-[11px] outline-none focus:border-[var(--aura-purple)] aria-[invalid=true]:border-red-300" />
+                  <FormError>{errors.name}</FormError>
+                </div>
+                <div>
+                  <input value={draft.sku} onChange={(e) => setDraft({ ...draft, sku: e.target.value })} placeholder="SKU" aria-invalid={Boolean(errors.sku)} className="w-full rounded-lg border border-[var(--aura-border)]/70 bg-[#FBFAFF] px-2.5 py-1.5 text-[11px] outline-none focus:border-[var(--aura-purple)] aria-[invalid=true]:border-red-300" />
+                  <FormError>{errors.sku}</FormError>
+                </div>
+                <select value={draft.category} onChange={(e) => setDraft({ ...draft, category: e.target.value })} aria-label="Category" className="rounded-lg border border-[var(--aura-border)]/70 bg-[#FBFAFF] px-2.5 py-1.5 text-[11px] outline-none focus:border-[var(--aura-purple)]">
                   <option>Retail</option>
                   <option>In-Salon</option>
                 </select>
-                <input value={draft.cost} onChange={(e) => setDraft({ ...draft, cost: e.target.value })} placeholder="Price / cost" className="rounded-lg border border-[var(--aura-border)]/70 bg-[#FBFAFF] px-2.5 py-1.5 text-[11px] outline-none focus:border-[var(--aura-purple)]" />
-                <input type="number" value={draft.inStock} onChange={(e) => setDraft({ ...draft, inStock: e.target.value })} placeholder="Current stock" className="rounded-lg border border-[var(--aura-border)]/70 bg-[#FBFAFF] px-2.5 py-1.5 text-[11px] outline-none focus:border-[var(--aura-purple)]" />
-                <input type="number" value={draft.minStock} onChange={(e) => setDraft({ ...draft, minStock: e.target.value })} placeholder="Minimum stock" className="rounded-lg border border-[var(--aura-border)]/70 bg-[#FBFAFF] px-2.5 py-1.5 text-[11px] outline-none focus:border-[var(--aura-purple)]" />
-                <input value={draft.unit} onChange={(e) => setDraft({ ...draft, unit: e.target.value })} placeholder="Unit: bottle / tube / ml" className="rounded-lg border border-[var(--aura-border)]/70 bg-[#FBFAFF] px-2.5 py-1.5 text-[11px] outline-none focus:border-[var(--aura-purple)]" />
+                <div>
+                  <input value={draft.cost} onChange={(e) => setDraft({ ...draft, cost: e.target.value })} inputMode="decimal" placeholder="Price / cost" aria-invalid={Boolean(errors.cost)} className="w-full rounded-lg border border-[var(--aura-border)]/70 bg-[#FBFAFF] px-2.5 py-1.5 text-[11px] outline-none focus:border-[var(--aura-purple)] aria-[invalid=true]:border-red-300" />
+                  <FormError>{errors.cost}</FormError>
+                </div>
+                <div>
+                  <input type="number" min="0" step="1" value={draft.inStock} onChange={(e) => setDraft({ ...draft, inStock: e.target.value })} placeholder="Current stock" aria-invalid={Boolean(errors.inStock)} className="w-full rounded-lg border border-[var(--aura-border)]/70 bg-[#FBFAFF] px-2.5 py-1.5 text-[11px] outline-none focus:border-[var(--aura-purple)] aria-[invalid=true]:border-red-300" />
+                  <FormError>{errors.inStock}</FormError>
+                </div>
+                <div>
+                  <input type="number" min="0" step="1" value={draft.minStock} onChange={(e) => setDraft({ ...draft, minStock: e.target.value })} placeholder="Minimum stock" aria-invalid={Boolean(errors.minStock)} className="w-full rounded-lg border border-[var(--aura-border)]/70 bg-[#FBFAFF] px-2.5 py-1.5 text-[11px] outline-none focus:border-[var(--aura-purple)] aria-[invalid=true]:border-red-300" />
+                  <FormError>{errors.minStock}</FormError>
+                </div>
+                <div>
+                  <input value={draft.unit} onChange={(e) => setDraft({ ...draft, unit: e.target.value })} placeholder="Unit: bottle / tube / ml" aria-invalid={Boolean(errors.unit)} className="w-full rounded-lg border border-[var(--aura-border)]/70 bg-[#FBFAFF] px-2.5 py-1.5 text-[11px] outline-none focus:border-[var(--aura-purple)] aria-[invalid=true]:border-red-300" />
+                  <FormError>{errors.unit}</FormError>
+                </div>
                 <button type="button" onClick={saveDraft} className="rounded-lg bg-[var(--aura-purple)] px-3 py-1.5 text-[11px] font-bold text-white shadow-sm">{formMode === "create" ? "Create item" : "Save changes"}</button>
               </div>
             ) : (
               <div className="grid gap-1.5 sm:grid-cols-2">
-                <input value={recordDraft.label} onChange={(e) => setRecordDraft({ ...recordDraft, label: e.target.value })} placeholder="Record name" className="rounded-lg border border-[var(--aura-border)]/70 bg-[#FBFAFF] px-2.5 py-1.5 text-[11px] outline-none focus:border-[var(--aura-purple)]" />
-                <input value={recordDraft.value} onChange={(e) => setRecordDraft({ ...recordDraft, value: e.target.value })} placeholder="Value" className="rounded-lg border border-[var(--aura-border)]/70 bg-[#FBFAFF] px-2.5 py-1.5 text-[11px] outline-none focus:border-[var(--aura-purple)]" />
-                <input value={recordDraft.detail} onChange={(e) => setRecordDraft({ ...recordDraft, detail: e.target.value })} placeholder="Detail" className="rounded-lg border border-[var(--aura-border)]/70 bg-[#FBFAFF] px-2.5 py-1.5 text-[11px] outline-none focus:border-[var(--aura-purple)] sm:col-span-2" />
+                <div>
+                  <input value={recordDraft.label} onChange={(e) => setRecordDraft({ ...recordDraft, label: e.target.value })} placeholder="Record name" aria-invalid={Boolean(errors.label)} className="w-full rounded-lg border border-[var(--aura-border)]/70 bg-[#FBFAFF] px-2.5 py-1.5 text-[11px] outline-none focus:border-[var(--aura-purple)] aria-[invalid=true]:border-red-300" />
+                  <FormError>{errors.label}</FormError>
+                </div>
+                <div>
+                  <input value={recordDraft.value} onChange={(e) => setRecordDraft({ ...recordDraft, value: e.target.value })} placeholder="Value" aria-invalid={Boolean(errors.value)} className="w-full rounded-lg border border-[var(--aura-border)]/70 bg-[#FBFAFF] px-2.5 py-1.5 text-[11px] outline-none focus:border-[var(--aura-purple)] aria-[invalid=true]:border-red-300" />
+                  <FormError>{errors.value}</FormError>
+                </div>
+                <input value={recordDraft.detail} onChange={(e) => setRecordDraft({ ...recordDraft, detail: e.target.value })} placeholder="Detail (optional)" className="rounded-lg border border-[var(--aura-border)]/70 bg-[#FBFAFF] px-2.5 py-1.5 text-[11px] outline-none focus:border-[var(--aura-purple)] sm:col-span-2" />
                 <button type="button" onClick={saveDraft} className="rounded-lg bg-[var(--aura-purple)] px-3 py-1.5 text-[11px] font-bold text-white shadow-sm sm:col-span-2">{formMode === "create" ? `Create ${activeFeature}` : "Save changes"}</button>
               </div>
             )}
@@ -470,7 +576,7 @@ function InventoryMockup({ activeFeature = "Live stock tracking" }: { activeFeat
 
             <p className="flex items-start gap-1.5 rounded-lg bg-[#FBFAFF] px-2.5 py-2 text-[10px] leading-relaxed text-[var(--aura-muted)]">
               <Truck className="mt-0.5 h-3 w-3 shrink-0 text-[var(--aura-purple)]" aria-hidden="true" />
-              Selected {selectedItem?.sku ?? "no item"} · CRUD changes are frontend preview · Expected tomorrow
+              Selected {selectedItem?.sku ?? "no item"} · Saved for this demo session · Expected tomorrow
             </p>
           </>
         )}
@@ -495,20 +601,44 @@ function MembershipDashboard({ activeFeature = "Tiered memberships" }: { activeF
   const [selectedRow, setSelectedRow] = useState(0);
   const [formMode, setFormMode] = useState<"create" | "edit" | null>(null);
   const [draft, setDraft] = useState({ name: "", value: "", detail: "" });
+  const [errors, setErrors] = useState<Record<string, string>>({});
+  const [confirmDelete, setConfirmDelete] = useState(false);
+  const { toast, notify } = useDemoToast();
   const rows = rowsByFeature[activeFeature] ?? seedRows["Tiered memberships"];
 
+  /* eslint-disable react-hooks/set-state-in-effect -- reset transient demo form state when the active membership feature changes */
+  useEffect(() => {
+    setSelectedRow(0);
+    setFormMode(null);
+    setErrors({});
+    setConfirmDelete(false);
+  }, [activeFeature]);
+  /* eslint-enable react-hooks/set-state-in-effect */
+
   const startCreate = () => {
-    setDraft({ name: `New ${activeFeature}`, value: "Draft", detail: "Frontend preview record" });
+    setDraft({ name: "", value: "", detail: "" });
+    setErrors({});
+    setConfirmDelete(false);
     setFormMode("create");
   };
   const startEdit = () => {
     const row = rows[selectedRow] ?? rows[0];
     if (!row) return;
     setDraft({ name: row[0], value: row[1], detail: row[2] });
+    setErrors({});
+    setConfirmDelete(false);
     setFormMode("edit");
   };
   const saveDraft = () => {
-    const row = [draft.name.trim() || `New ${activeFeature}`, draft.value.trim() || "Draft", draft.detail.trim() || "Frontend preview record"];
+    const nextErrors: Record<string, string> = {};
+    if (!draft.name.trim()) nextErrors.name = "Plan name is required.";
+    if (!draft.value.trim()) nextErrors.value = "Price or value is required.";
+    if (Object.keys(nextErrors).length > 0) {
+      setErrors(nextErrors);
+      return;
+    }
+
+    const row = [draft.name.trim(), draft.value.trim(), draft.detail.trim() || "No extra benefit detail"];
     setRowsByFeature((current) => {
       const currentRows = current[activeFeature] ?? rows;
       const nextRows = formMode === "edit" ? currentRows.map((item, index) => (index === selectedRow ? row : item)) : [...currentRows, row];
@@ -516,15 +646,25 @@ function MembershipDashboard({ activeFeature = "Tiered memberships" }: { activeF
       return { ...current, [activeFeature]: nextRows };
     });
     setFormMode(null);
+    setErrors({});
+    notify(formMode === "edit" ? "Plan updated" : "Plan created");
+  };
+  const requestDelete = () => {
+    if (rows.length === 0) return;
+    setFormMode(null);
+    setErrors({});
+    setConfirmDelete(true);
   };
   const deleteRow = () => {
+    const deletedName = rows[selectedRow]?.[0] ?? "Plan";
     setRowsByFeature((current) => {
       const currentRows = current[activeFeature] ?? rows;
       const nextRows = currentRows.filter((_, index) => index !== selectedRow);
-      setSelectedRow(Math.max(0, selectedRow - 1));
+      setSelectedRow(Math.max(0, Math.min(selectedRow, nextRows.length - 1)));
       return { ...current, [activeFeature]: nextRows };
     });
-    setFormMode(null);
+    setConfirmDelete(false);
+    notify(`${deletedName} deleted`);
   };
 
   const kpis = [
@@ -535,25 +675,40 @@ function MembershipDashboard({ activeFeature = "Tiered memberships" }: { activeF
 
   return (
     <AppFrame title="Memberships" breadcrumb={`Memberships / ${activeFeature}`} activeNav="Memberships" toolbar={
-      <button type="button" onClick={startCreate} className="hidden items-center gap-1 rounded-lg bg-[var(--aura-purple)] px-2 py-1 text-[10px] font-bold text-white sm:flex">
-        <Plus className="h-3 w-3" aria-hidden="true" /> New plan
+      <button type="button" onClick={startCreate} aria-label="Create membership plan" className="flex items-center gap-1 rounded-lg bg-[var(--aura-purple)] px-2 py-1 text-[10px] font-bold text-white">
+        <Plus className="h-3 w-3" aria-hidden="true" /> <span className="hidden sm:inline">New plan</span>
       </button>
     }>
       <div className="space-y-2">
+        <DemoToast toast={toast} />
+        {confirmDelete && rows[selectedRow] && (
+          <InlineConfirm
+            title={`Delete ${rows[selectedRow][0]}?`}
+            description={`This plan will be removed from ${activeFeature}.`}
+            onConfirm={deleteRow}
+            onCancel={() => setConfirmDelete(false)}
+          />
+        )}
         {formMode && (
           <div className="rounded-xl border border-[var(--aura-purple)]/15 bg-white p-2.5">
             <div className="mb-2 flex items-center justify-between gap-2">
               <div>
                 <p className="text-[11px] font-bold text-[var(--aura-heading)]">{formMode === "create" ? "Create" : "Edit"} {activeFeature}</p>
-                <p className="text-[9px] text-[var(--aura-muted)]">This CRUD form belongs to the selected loyalty card.</p>
+                <p className="text-[9px] text-[var(--aura-muted)]">Update the plan name, value and benefit.</p>
               </div>
-              <button type="button" onClick={() => setFormMode(null)} className="shrink-0 rounded-md border border-[var(--aura-border)]/70 px-2 py-1 text-[10px] font-semibold text-[var(--aura-muted)]">Cancel</button>
+              <button type="button" onClick={() => { setFormMode(null); setErrors({}); }} className="shrink-0 rounded-md border border-[var(--aura-border)]/70 px-2 py-1 text-[10px] font-semibold text-[var(--aura-muted)]">Cancel</button>
             </div>
             <div className="grid gap-1.5 sm:grid-cols-3">
-              <input value={draft.name} onChange={(e) => setDraft({ ...draft, name: e.target.value })} placeholder="Name" className="rounded-lg border border-[var(--aura-border)]/70 bg-[#FBFAFF] px-2.5 py-1.5 text-[11px] outline-none focus:border-[var(--aura-purple)]" />
-              <input value={draft.value} onChange={(e) => setDraft({ ...draft, value: e.target.value })} placeholder="Price / value" className="rounded-lg border border-[var(--aura-border)]/70 bg-[#FBFAFF] px-2.5 py-1.5 text-[11px] outline-none focus:border-[var(--aura-purple)]" />
-              <input value={draft.detail} onChange={(e) => setDraft({ ...draft, detail: e.target.value })} placeholder="Benefit / detail" className="rounded-lg border border-[var(--aura-border)]/70 bg-[#FBFAFF] px-2.5 py-1.5 text-[11px] outline-none focus:border-[var(--aura-purple)]" />
-              <button type="button" onClick={saveDraft} className="rounded-lg bg-[var(--aura-purple)] px-3 py-1.5 text-[11px] font-bold text-white shadow-sm sm:col-span-3">{formMode === "create" ? "Create record" : "Save changes"}</button>
+              <div>
+                <input value={draft.name} onChange={(e) => setDraft({ ...draft, name: e.target.value })} placeholder="Plan name" aria-invalid={Boolean(errors.name)} className="w-full rounded-lg border border-[var(--aura-border)]/70 bg-[#FBFAFF] px-2.5 py-1.5 text-[11px] outline-none focus:border-[var(--aura-purple)] aria-[invalid=true]:border-red-300" />
+                <FormError>{errors.name}</FormError>
+              </div>
+              <div>
+                <input value={draft.value} onChange={(e) => setDraft({ ...draft, value: e.target.value })} placeholder="Price / value" aria-invalid={Boolean(errors.value)} className="w-full rounded-lg border border-[var(--aura-border)]/70 bg-[#FBFAFF] px-2.5 py-1.5 text-[11px] outline-none focus:border-[var(--aura-purple)] aria-[invalid=true]:border-red-300" />
+                <FormError>{errors.value}</FormError>
+              </div>
+              <input value={draft.detail} onChange={(e) => setDraft({ ...draft, detail: e.target.value })} placeholder="Benefit / detail (optional)" className="rounded-lg border border-[var(--aura-border)]/70 bg-[#FBFAFF] px-2.5 py-1.5 text-[11px] outline-none focus:border-[var(--aura-purple)]" />
+              <button type="button" onClick={saveDraft} className="rounded-lg bg-[var(--aura-purple)] px-3 py-1.5 text-[11px] font-bold text-white shadow-sm sm:col-span-3">{formMode === "create" ? "Create plan" : "Save changes"}</button>
             </div>
           </div>
         )}
@@ -565,7 +720,7 @@ function MembershipDashboard({ activeFeature = "Tiered memberships" }: { activeF
           </div>
           <div className="flex shrink-0 items-center gap-1">
             <button type="button" onClick={startEdit} disabled={rows.length === 0} className="rounded-md border border-[var(--aura-border)]/70 bg-white px-2 py-1 text-[10px] font-semibold text-[var(--aura-heading)] transition hover:border-[var(--aura-purple)]/30 disabled:opacity-40">Edit</button>
-            <button type="button" onClick={deleteRow} disabled={rows.length === 0} className="rounded-md border border-red-100 bg-red-50 px-2 py-1 text-[10px] font-semibold text-red-700 transition hover:bg-red-100 disabled:opacity-40">Delete</button>
+            <button type="button" onClick={requestDelete} disabled={rows.length === 0} className="rounded-md border border-red-100 bg-red-50 px-2 py-1 text-[10px] font-semibold text-red-700 transition hover:bg-red-100 disabled:opacity-40">Delete</button>
           </div>
         </div>
 
@@ -605,7 +760,7 @@ function MembershipDashboard({ activeFeature = "Tiered memberships" }: { activeF
 
         <p className="flex items-start gap-1.5 rounded-lg bg-[#FBFAFF] px-2.5 py-2 text-[10px] leading-relaxed text-[var(--aura-muted)]">
           <Gift className="mt-0.5 h-3 w-3 shrink-0 text-[var(--aura-purple)]" aria-hidden="true" />
-          Selected {rows[selectedRow]?.[0] ?? "no record"} · Loyalty CRUD frontend preview · Auto renewals on
+          Selected {rows[selectedRow]?.[0] ?? "no plan"} · Saved for this demo session · Auto renewals on
         </p>
       </div>
     </AppFrame>
@@ -704,26 +859,190 @@ function MarketingAutomationMockup({ activeFeature = "WhatsApp campaigns" }: { a
       ],
     },
   };
+  type Campaign = {
+    id: string;
+    title: string;
+    trigger: string;
+    audience: string;
+    channel: string;
+    roi: string;
+    badge: string;
+  };
+  type CampaignDraft = Omit<Campaign, "id">;
+
   const dashboard = dashboards[activeFeature as keyof typeof dashboards] ?? dashboards["WhatsApp campaigns"];
-  const channels = new Set(dashboard.campaigns.flatMap((camp) => camp.channel.split(" + "))).size;
+  const [campaignsByFeature, setCampaignsByFeature] = useState<Record<string, Campaign[]>>(() =>
+    Object.fromEntries(
+      Object.entries(dashboards).map(([feature, data]) => [
+        feature,
+        data.campaigns.map((campaign, index) => ({ ...campaign, id: `${feature}-${index}` })),
+      ])
+    )
+  );
+  const [selectedCampaignId, setSelectedCampaignId] = useState("");
+  const [formMode, setFormMode] = useState<"create" | "edit" | null>(null);
+  const [draft, setDraft] = useState<CampaignDraft>({
+    title: "",
+    trigger: "",
+    audience: "",
+    channel: "WhatsApp",
+    roi: "",
+    badge: "Draft",
+  });
+  const [errors, setErrors] = useState<Record<string, string>>({});
+  const [confirmDelete, setConfirmDelete] = useState(false);
+  const { toast, notify } = useDemoToast();
+  const campaigns = campaignsByFeature[activeFeature] ?? campaignsByFeature["WhatsApp campaigns"] ?? [];
+  const selectedCampaign = campaigns.find((campaign) => campaign.id === selectedCampaignId) ?? campaigns[0] ?? null;
+  const channels = new Set(campaigns.flatMap((camp) => camp.channel.split(" + "))).size;
   const kpis = [
-    { label: "Active journeys", value: `${dashboard.campaigns.length}` },
+    { label: "Active journeys", value: `${campaigns.length}` },
     { label: "Performance", value: dashboard.metric },
     { label: "Channels", value: `${channels}` },
   ];
+
+  /* eslint-disable react-hooks/set-state-in-effect -- reset transient demo form state when the active campaign feature changes */
+  useEffect(() => {
+    setFormMode(null);
+    setErrors({});
+    setConfirmDelete(false);
+    setSelectedCampaignId("");
+  }, [activeFeature]);
+  /* eslint-enable react-hooks/set-state-in-effect */
+
+  const startCreate = () => {
+    setDraft({ title: "", trigger: "", audience: "", channel: "WhatsApp", roi: "", badge: "Draft" });
+    setErrors({});
+    setConfirmDelete(false);
+    setFormMode("create");
+  };
+
+  const startEdit = () => {
+    if (!selectedCampaign) return;
+    setDraft({
+      title: selectedCampaign.title,
+      trigger: selectedCampaign.trigger,
+      audience: selectedCampaign.audience,
+      channel: selectedCampaign.channel,
+      roi: selectedCampaign.roi,
+      badge: selectedCampaign.badge,
+    });
+    setErrors({});
+    setConfirmDelete(false);
+    setFormMode("edit");
+  };
+
+  const saveDraft = () => {
+    const nextErrors: Record<string, string> = {};
+    if (!draft.title.trim()) nextErrors.title = "Campaign name is required.";
+    if (!draft.trigger.trim()) nextErrors.trigger = "Trigger is required.";
+    if (!draft.audience.trim()) nextErrors.audience = "Audience is required.";
+    if (!draft.channel.trim()) nextErrors.channel = "Channel is required.";
+    if (Object.keys(nextErrors).length > 0) {
+      setErrors(nextErrors);
+      return;
+    }
+
+    const id = formMode === "edit" && selectedCampaign
+      ? selectedCampaign.id
+      : `campaign-${Date.now()}-${Math.random().toString(36).slice(2, 7)}`;
+    const campaign: Campaign = {
+      id,
+      title: draft.title.trim(),
+      trigger: draft.trigger.trim(),
+      audience: draft.audience.trim(),
+      channel: draft.channel.trim(),
+      roi: draft.roi.trim() || "Tracking started",
+      badge: draft.badge.trim() || "Draft",
+    };
+
+    setCampaignsByFeature((current) => {
+      const currentCampaigns = current[activeFeature] ?? [];
+      const nextCampaigns = formMode === "edit"
+        ? currentCampaigns.map((existing) => (existing.id === id ? campaign : existing))
+        : [...currentCampaigns, campaign];
+      return { ...current, [activeFeature]: nextCampaigns };
+    });
+    setSelectedCampaignId(id);
+    setFormMode(null);
+    setErrors({});
+    notify(formMode === "edit" ? "Campaign updated" : "Campaign created");
+  };
+
+  const requestDelete = () => {
+    if (!selectedCampaign) return;
+    setFormMode(null);
+    setErrors({});
+    setConfirmDelete(true);
+  };
+
+  const deleteCampaign = () => {
+    if (!selectedCampaign) return;
+    const deletedTitle = selectedCampaign.title;
+    setCampaignsByFeature((current) => {
+      const currentCampaigns = current[activeFeature] ?? [];
+      const nextCampaigns = currentCampaigns.filter((campaign) => campaign.id !== selectedCampaign.id);
+      setSelectedCampaignId(nextCampaigns[0]?.id ?? "");
+      return { ...current, [activeFeature]: nextCampaigns };
+    });
+    setConfirmDelete(false);
+    notify(`${deletedTitle} deleted`);
+  };
 
   return (
     <AppFrame title="Marketing" breadcrumb={`Marketing / ${dashboard.title}`} activeNav="Marketing" toolbar={
       <>
         <span className="hidden items-center gap-1 rounded-lg border border-[var(--aura-border)]/70 bg-white px-2 py-1 text-[10px] font-semibold text-[var(--aura-body)] sm:flex">
-          This week <ChevronDown className="h-3 w-3" aria-hidden="true" />
+          This week
         </span>
-        <span className="hidden items-center gap-1 rounded-lg bg-[var(--aura-purple)] px-2 py-1 text-[10px] font-bold text-white sm:flex">
-          <Plus className="h-3 w-3" aria-hidden="true" /> New
-        </span>
+        <button type="button" onClick={startCreate} aria-label="Create campaign" className="flex items-center gap-1 rounded-lg bg-[var(--aura-purple)] px-2 py-1 text-[10px] font-bold text-white">
+          <Plus className="h-3 w-3" aria-hidden="true" /> <span className="hidden sm:inline">New</span>
+        </button>
       </>
     }>
       <div className="space-y-2">
+        <DemoToast toast={toast} />
+        {confirmDelete && selectedCampaign && (
+          <InlineConfirm
+            title={`Delete ${selectedCampaign.title}?`}
+            description={`This automation will be removed from ${activeFeature}.`}
+            onConfirm={deleteCampaign}
+            onCancel={() => setConfirmDelete(false)}
+          />
+        )}
+        {formMode && (
+          <div className="rounded-xl border border-[var(--aura-purple)]/15 bg-white p-2.5">
+            <div className="mb-2 flex items-center justify-between gap-2">
+              <div>
+                <p className="text-[11px] font-bold text-[var(--aura-heading)]">{formMode === "create" ? "Create campaign" : "Edit campaign"}</p>
+                <p className="text-[9px] text-[var(--aura-muted)]">Update the trigger, audience, channel and result.</p>
+              </div>
+              <button type="button" onClick={() => { setFormMode(null); setErrors({}); }} className="shrink-0 rounded-md border border-[var(--aura-border)]/70 px-2 py-1 text-[10px] font-semibold text-[var(--aura-muted)]">Cancel</button>
+            </div>
+            <div className="grid gap-1.5 sm:grid-cols-2">
+              <div>
+                <input value={draft.title} onChange={(e) => setDraft({ ...draft, title: e.target.value })} placeholder="Campaign name" aria-invalid={Boolean(errors.title)} className="w-full rounded-lg border border-[var(--aura-border)]/70 bg-[#FBFAFF] px-2.5 py-1.5 text-[11px] outline-none focus:border-[var(--aura-purple)] aria-[invalid=true]:border-red-300" />
+                <FormError>{errors.title}</FormError>
+              </div>
+              <div>
+                <input value={draft.trigger} onChange={(e) => setDraft({ ...draft, trigger: e.target.value })} placeholder="Trigger" aria-invalid={Boolean(errors.trigger)} className="w-full rounded-lg border border-[var(--aura-border)]/70 bg-[#FBFAFF] px-2.5 py-1.5 text-[11px] outline-none focus:border-[var(--aura-purple)] aria-[invalid=true]:border-red-300" />
+                <FormError>{errors.trigger}</FormError>
+              </div>
+              <div>
+                <input value={draft.audience} onChange={(e) => setDraft({ ...draft, audience: e.target.value })} placeholder="Audience" aria-invalid={Boolean(errors.audience)} className="w-full rounded-lg border border-[var(--aura-border)]/70 bg-[#FBFAFF] px-2.5 py-1.5 text-[11px] outline-none focus:border-[var(--aura-purple)] aria-[invalid=true]:border-red-300" />
+                <FormError>{errors.audience}</FormError>
+              </div>
+              <div>
+                <input value={draft.channel} onChange={(e) => setDraft({ ...draft, channel: e.target.value })} placeholder="Channel" aria-invalid={Boolean(errors.channel)} className="w-full rounded-lg border border-[var(--aura-border)]/70 bg-[#FBFAFF] px-2.5 py-1.5 text-[11px] outline-none focus:border-[var(--aura-purple)] aria-[invalid=true]:border-red-300" />
+                <FormError>{errors.channel}</FormError>
+              </div>
+              <input value={draft.roi} onChange={(e) => setDraft({ ...draft, roi: e.target.value })} placeholder="Result / ROI (optional)" className="rounded-lg border border-[var(--aura-border)]/70 bg-[#FBFAFF] px-2.5 py-1.5 text-[11px] outline-none focus:border-[var(--aura-purple)]" />
+              <input value={draft.badge} onChange={(e) => setDraft({ ...draft, badge: e.target.value })} placeholder="Badge" className="rounded-lg border border-[var(--aura-border)]/70 bg-[#FBFAFF] px-2.5 py-1.5 text-[11px] outline-none focus:border-[var(--aura-purple)]" />
+              <button type="button" onClick={saveDraft} className="rounded-lg bg-[var(--aura-purple)] px-3 py-1.5 text-[11px] font-bold text-white shadow-sm sm:col-span-2">{formMode === "create" ? "Create campaign" : "Save changes"}</button>
+            </div>
+          </div>
+        )}
+
         <div className="flex items-center justify-between gap-2">
           <div className="min-w-0">
             <p className="text-[9px] font-bold uppercase tracking-[0.14em] text-[var(--aura-purple)]">Automation snapshot</p>
@@ -741,33 +1060,55 @@ function MarketingAutomationMockup({ activeFeature = "WhatsApp campaigns" }: { a
           ))}
         </div>
 
+        <div className="flex items-center justify-between gap-2">
+          <p className="text-[9px] font-bold uppercase tracking-wider text-[var(--aura-muted)]">Automations</p>
+          <div className="flex shrink-0 items-center gap-1">
+            <button type="button" onClick={startEdit} disabled={!selectedCampaign} className="rounded-md border border-[var(--aura-border)]/70 bg-white px-2 py-1 text-[10px] font-semibold text-[var(--aura-heading)] transition hover:border-[var(--aura-purple)]/30 disabled:opacity-40">Edit</button>
+            <button type="button" onClick={requestDelete} disabled={!selectedCampaign} className="rounded-md border border-red-100 bg-red-50 px-2 py-1 text-[10px] font-semibold text-red-700 transition hover:bg-red-100 disabled:opacity-40">Delete</button>
+          </div>
+        </div>
+
         <div className="overflow-hidden rounded-xl border border-[var(--aura-border)]/70 bg-white">
           <div className="flex items-center justify-between border-b border-[var(--aura-border)]/60 bg-[#FBFAFF] px-3 py-1.5 text-[9px] font-bold uppercase tracking-wider text-[var(--aura-muted)]">
             <span>Automation</span>
             <span>Result</span>
           </div>
-          {dashboard.campaigns.map((camp) => (
-            <div key={camp.title} className="border-b border-[var(--aura-border)]/40 px-3 py-2 last:border-0">
-              <div className="flex items-start justify-between gap-2">
-                <div className="flex min-w-0 items-start gap-2">
-                  <span className="mt-0.5 grid h-6 w-6 shrink-0 place-items-center rounded-md bg-[var(--aura-lavender)] text-[var(--aura-purple)]">
-                    <MessageSquare className="h-3 w-3" aria-hidden="true" />
-                  </span>
-                  <div className="min-w-0">
-                    <div className="flex items-center gap-1.5">
-                      <p className="truncate text-[11px] font-semibold text-[var(--aura-heading)]">{camp.title}</p>
-                      <span className="shrink-0 rounded bg-[#FBFAFF] px-1.5 py-0.5 text-[9px] font-bold text-[var(--aura-purple)] ring-1 ring-[var(--aura-border)]/70">{camp.badge}</span>
+          {campaigns.length === 0 && (
+            <div className="px-3 py-6 text-center">
+              <p className="text-[11px] font-semibold text-[var(--aura-heading)]">No automations yet</p>
+              <p className="mt-0.5 text-[10px] text-[var(--aura-muted)]">Create one to start tracking results.</p>
+            </div>
+          )}
+          {campaigns.map((camp) => {
+            const selected = selectedCampaign?.id === camp.id;
+            return (
+              <button
+                key={camp.id}
+                type="button"
+                onClick={() => setSelectedCampaignId(camp.id)}
+                className={`block w-full border-b border-[var(--aura-border)]/40 px-3 py-2 text-left transition-colors last:border-0 ${selected ? "bg-[var(--aura-lavender)]/45" : "hover:bg-[#FBFAFF]"}`}
+              >
+                <div className="flex items-start justify-between gap-2">
+                  <div className="flex min-w-0 items-start gap-2">
+                    <span className="mt-0.5 grid h-6 w-6 shrink-0 place-items-center rounded-md bg-[var(--aura-lavender)] text-[var(--aura-purple)]">
+                      <MessageSquare className="h-3 w-3" aria-hidden="true" />
+                    </span>
+                    <div className="min-w-0">
+                      <div className="flex items-center gap-1.5">
+                        <p className="truncate text-[11px] font-semibold text-[var(--aura-heading)]">{camp.title}</p>
+                        <span className="shrink-0 rounded bg-[#FBFAFF] px-1.5 py-0.5 text-[9px] font-bold text-[var(--aura-purple)] ring-1 ring-[var(--aura-border)]/70">{camp.badge}</span>
+                      </div>
+                      <p className="truncate text-[10px] text-[var(--aura-muted)]">{camp.trigger} · {camp.audience}</p>
                     </div>
-                    <p className="truncate text-[10px] text-[var(--aura-muted)]">{camp.trigger} · {camp.audience}</p>
+                  </div>
+                  <div className="w-[132px] shrink-0 text-right">
+                    <p className="truncate text-[10px] font-bold text-emerald-700">{camp.roi}</p>
+                    <p className="truncate text-[9px] text-[var(--aura-muted)]">{camp.channel}</p>
                   </div>
                 </div>
-                <div className="w-[132px] shrink-0 text-right">
-                  <p className="truncate text-[10px] font-bold text-emerald-700">{camp.roi}</p>
-                  <p className="truncate text-[9px] text-[var(--aura-muted)]">{camp.channel}</p>
-                </div>
-              </div>
-            </div>
-          ))}
+              </button>
+            );
+          })}
         </div>
 
         <p className="flex items-start gap-1.5 rounded-lg bg-[#FBFAFF] px-2.5 py-2 text-[10px] leading-relaxed text-[var(--aura-muted)]">
@@ -822,10 +1163,11 @@ export function AdvancedFeatures() {
       <section ref={inventoryRef} className="relative overflow-hidden border-t border-white/70 bg-gradient-to-br from-[#FBF8FF] via-[#F6F1FF] to-[#EFE7FF] py-20 md:py-28">
         <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_16%_22%,rgba(243,240,255,0.95),transparent_34%),radial-gradient(circle_at_84%_42%,rgba(111,79,216,0.11),transparent_31%)]" aria-hidden="true" />
         <LandingDecor variant="soft" />
-        <Container className="relative z-10">
-          <div className="grid min-w-0 items-center gap-8 lg:gap-20 lg:grid-cols-2">
+        <div className="extreme-split-shell">
+          <div className="extreme-split">
             {/* Text column */}
             <div
+              className="extreme-split-text"
               style={{
                 opacity: inventoryVisible ? 1 : 0,
                 transform: inventoryVisible ? "translateY(0)" : "translateY(20px)",
@@ -841,7 +1183,7 @@ export function AdvancedFeatures() {
               <p className="mt-5 max-w-lg text-[1.02rem] leading-[1.8] text-[var(--aura-body)]">
                 Eliminate pilferage, track real consumption for every hair wash, color tube or facial kit, and reorder automatically before you run out.
               </p>
-              <div className="mt-6 flex flex-wrap gap-2 text-[11px] font-semibold text-[var(--aura-purple)]">
+              <div className="mt-6 flex flex-wrap justify-center gap-2 text-[11px] font-semibold text-[var(--aura-purple)] lg:justify-start">
                 <span className="rounded-full bg-white/60 px-3 py-1 ring-1 ring-white/70">Barcode-to-reorder flow</span>
                 <span className="rounded-full bg-[var(--aura-lavender)]/75 px-3 py-1 ring-1 ring-[var(--aura-purple)]/10">Low-stock clarity</span>
               </div>
@@ -871,7 +1213,7 @@ export function AdvancedFeatures() {
 
             {/* Mockup column */}
             <div
-              className="relative min-w-0"
+              className="extreme-split-visual relative"
               style={{
                 opacity: inventoryVisible ? 1 : 0,
                 transform: inventoryVisible ? "translateY(0)" : "translateY(24px)",
@@ -884,7 +1226,7 @@ export function AdvancedFeatures() {
               <InventoryMockup key={activeInventoryFeature} activeFeature={activeInventoryFeature} />
             </div>
           </div>
-        </Container>
+        </div>
       </section>
 
       {/* ── SECTION 2: MEMBERSHIPS & LOYALTY (HIGH IMPACT SHOWCASE) ── */}
@@ -894,9 +1236,10 @@ export function AdvancedFeatures() {
       >
         <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_50%_0%,rgba(243,240,255,0.95),transparent_38%),radial-gradient(circle_at_12%_78%,rgba(111,79,216,0.08),transparent_30%)]" aria-hidden="true" />
         <LandingDecor variant="warm" />
-        <Container className="relative z-10">
-          <div className="grid items-center gap-8 lg:grid-cols-[0.74fr_1.26fr] lg:gap-10 xl:gap-12">
+        <div className="extreme-split-shell">
+          <div className="extreme-split extreme-split-reversed">
             <div
+              className="extreme-split-text"
               style={{
                 opacity: membershipVisible ? 1 : 0,
                 transform: membershipVisible ? "translateY(0)" : "translateY(20px)",
@@ -937,7 +1280,7 @@ export function AdvancedFeatures() {
             </div>
 
             <div
-              className="min-w-0"
+              className="extreme-split-visual"
               style={{
                 opacity: membershipVisible ? 1 : 0,
                 transform: membershipVisible ? "translateY(0)" : "translateY(24px)",
@@ -947,7 +1290,7 @@ export function AdvancedFeatures() {
               <MembershipDashboard key={activeMembershipFeature} activeFeature={activeMembershipFeature} />
             </div>
           </div>
-        </Container>
+        </div>
       </section>
 
       {/* ── SECTION 3: MARKETING AUTOMATION (SOFT LAVENDER BACKGROUND) ── */}
@@ -957,10 +1300,11 @@ export function AdvancedFeatures() {
       >
         <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_22%_30%,rgba(243,240,255,0.95),transparent_34%),radial-gradient(circle_at_86%_70%,rgba(111,79,216,0.10),transparent_32%)]" aria-hidden="true" />
         <LandingDecor variant="soft" />
-        <Container className="relative z-10">
-          <div className="grid min-w-0 items-center gap-8 lg:gap-20 lg:grid-cols-2">
+        <div className="extreme-split-shell">
+          <div className="extreme-split">
             {/* Text column */}
             <div
+              className="extreme-split-text"
               style={{
                 opacity: marketingVisible ? 1 : 0,
                 transform: marketingVisible ? "translateY(0)" : "translateY(20px)",
@@ -976,7 +1320,7 @@ export function AdvancedFeatures() {
               <p className="mt-5 max-w-lg text-[1.02rem] leading-[1.8] text-[var(--aura-body)]">
                 Set up automated triggers that send personalised WhatsApp &amp; SMS messages based on customer visit history, birthdays, and inactivity windows.
               </p>
-              <div className="mt-6 flex flex-wrap gap-2 text-[11px] font-semibold text-[var(--aura-purple)]">
+              <div className="mt-6 flex flex-wrap justify-center gap-2 text-[11px] font-semibold text-[var(--aura-purple)] lg:justify-start">
                 <span className="rounded-full bg-white/60 px-3 py-1 ring-1 ring-white/70">Trigger-based journeys</span>
                 <span className="rounded-full bg-[var(--aura-lavender)]/75 px-3 py-1 ring-1 ring-[var(--aura-purple)]/10">WhatsApp follow-ups</span>
               </div>
@@ -1006,7 +1350,7 @@ export function AdvancedFeatures() {
 
             {/* Automation flow mockup */}
             <div
-              className="relative min-w-0"
+              className="extreme-split-visual relative"
               style={{
                 opacity: marketingVisible ? 1 : 0,
                 transform: marketingVisible ? "translateY(0)" : "translateY(24px)",
@@ -1019,7 +1363,7 @@ export function AdvancedFeatures() {
               <MarketingAutomationMockup key={activeMarketingFeature} activeFeature={activeMarketingFeature} />
             </div>
           </div>
-        </Container>
+        </div>
       </section>
     </>
   );

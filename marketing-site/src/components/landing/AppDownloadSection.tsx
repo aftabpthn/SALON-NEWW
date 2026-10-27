@@ -2,16 +2,15 @@
 
 import Link from "next/link";
 import { Apple, Play, CheckCircle2 } from "lucide-react";
-import { Container } from "@/components/ui/Container";
 
 export function AppDownloadSection() {
   return (
     <section className="relative bg-[#FCFBF8] py-20 md:py-28 overflow-hidden border-t border-[var(--aura-border)]">
-      <Container className="relative z-10">
-        <div className="grid items-center gap-12 lg:grid-cols-2 max-w-6xl mx-auto">
+      <div className="extreme-split-shell">
+        <div className="extreme-split">
           
           {/* Left Column: Text & App Store Badges */}
-          <div>
+          <div className="extreme-split-text">
             <p className="font-serif italic text-base md:text-lg text-[var(--aura-purple)] font-medium mb-3">
               Download App
             </p>
@@ -26,7 +25,7 @@ export function AppDownloadSection() {
             </p>
 
             {/* Feature Bullets */}
-            <div className="mt-6 space-y-3">
+            <div className="mt-6 space-y-3 text-left">
               <div className="flex items-center gap-3">
                 <span className="flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-emerald-100 text-emerald-700 text-xs">
                   <CheckCircle2 className="h-4 w-4" />
@@ -54,7 +53,7 @@ export function AppDownloadSection() {
             </div>
 
             {/* App Store Buttons */}
-            <div className="mt-8 flex flex-wrap items-center gap-4">
+            <div className="mt-8 flex flex-wrap items-center justify-center gap-4 lg:justify-start">
               {/* Google Play */}
               <Link
                 href="/demo"
@@ -82,12 +81,12 @@ export function AppDownloadSection() {
           </div>
 
           {/* Right Column: Phone Mockup Frame */}
-          <div className="relative flex items-center justify-center">
+          <div className="extreme-split-visual relative flex items-center justify-center lg:justify-end">
             {/* Ambient Background glow */}
             <div className="absolute h-80 w-80 rounded-full bg-[var(--aura-purple)]/15 blur-3xl" />
 
             {/* Smartphone Shell */}
-            <div className="relative z-10 w-full max-w-[320px] rounded-[2.8rem] border-[10px] border-[#1D1B20] bg-[#140C24] p-4 text-white shadow-[0_30px_90px_rgba(0,0,0,0.22)]">
+            <div className="relative z-10 w-full max-w-[300px] rounded-[2.8rem] border-[10px] border-[#1D1B20] bg-[#140C24] p-4 text-white shadow-[0_30px_90px_rgba(0,0,0,0.22)]">
               {/* Speaker / Notch */}
               <div className="mx-auto mb-4 h-4 w-28 rounded-full bg-[#1D1B20]" />
 
@@ -158,7 +157,7 @@ export function AppDownloadSection() {
           </div>
 
         </div>
-      </Container>
+      </div>
     </section>
   );
 }

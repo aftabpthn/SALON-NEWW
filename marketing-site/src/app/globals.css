@@ -882,6 +882,81 @@ button, a { touch-action: manipulation; }
   --gradient-cta: linear-gradient(135deg, #18181B 0%, #2D2640 50%, #3D2B6B 100%);
 }
 
+/* ===== EXTREME SPLIT SECTIONS ===== */
+.extreme-split-shell {
+  position: relative;
+  z-index: 10;
+  width: 100%;
+  padding-inline: 1rem;
+}
+
+@media (min-width: 640px) {
+  .extreme-split-shell { padding-inline: 1.5rem; }
+}
+
+@media (min-width: 1024px) {
+  .extreme-split-shell { padding-inline: 2.5rem; }
+}
+
+.extreme-split {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.extreme-split-text {
+  min-width: 0;
+  max-width: 42rem;
+  margin-inline: auto;
+  text-align: center;
+}
+
+.extreme-split-visual { min-width: 0; }
+
+@media (min-width: 1024px) {
+  .extreme-split {
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1.5rem;
+  }
+
+  .extreme-split-reversed { flex-direction: row-reverse; }
+
+  .extreme-split-text {
+    flex: 0 0 30rem;
+    max-width: 30rem;
+    margin-inline: 0;
+    text-align: left;
+    margin-left: 0;
+  }
+
+  .extreme-split-reversed .extreme-split-text {
+    margin-left: 0;
+    margin-right: 0;
+  }
+
+  .extreme-split-visual {
+    flex: 0 1 50%;
+    max-width: 100%;
+    margin-right: 0;
+  }
+
+  .extreme-split-reversed .extreme-split-visual {
+    margin-right: 0;
+    margin-left: 0;
+  }
+  .extreme-split-stretch { align-items: stretch; }
+}
+
+@media (min-width: 1280px) {
+  .extreme-split-text { flex-basis: 32.5rem; max-width: 32.5rem; }
+}
+
+@media (min-width: 1536px) {
+  .extreme-split-text { flex-basis: 35rem; max-width: 35rem; }
+}
+
 /* ===== MAIN SECTION CLEARANCE ===== */
 main > section:first-child {
   padding-top: calc(7rem + env(safe-area-inset-top));

@@ -1,6 +1,7 @@
 "use client";
 
 import Link from "next/link";
+import Image from "next/image";
 import { useEffect, useRef, useState } from "react";
 import { Container } from "@/components/ui/Container";
 import { AppFrame } from "./AppFrame";
@@ -65,7 +66,7 @@ function AnalyticsMockup() {
       label: "Gross Revenue",
       Icon: TrendingUp,
       color: "text-emerald-600",
-      monthly: { value: "₹2,81,560", note: "+18.4% vs last mo", detail: "This Month (1 Aug - 17 Aug)", rows: [["Hair Treatments", "₹1,18,000", "42% revenue share"], ["Facials", "₹86,800", "31% revenue share"], ["Cut & Blowdry", "₹45,440", "142 services"]] },
+      monthly: { value: "₹2,81,560", note: "+18.4% vs last mo", detail: "This Month (1 Aug - 17 Aug)", rows: [["Hair Treatments", "₹1,18,000", "42% revenue share"], ["Facials", "₹86,800", "31% revenue share"], ["Cut & Blowdry", "₹45,440", "16% revenue share"]] },
       yearly: { value: "₹38.4L", note: "+24.8% vs last yr", detail: "FY 2026 performance", rows: [["Hair Treatments", "₹14.2L", "37% annual share"], ["Facials", "₹9.6L", "25% annual share"], ["Retail Add-ons", "₹5.1L", "High margin growth"]] },
     },
     {
@@ -301,36 +302,54 @@ const WHY_AURA_CARDS = [
     title: "Salon-first, not generic ERP",
     description: "Every flow is tuned for chair turns, stylist handoffs, service recipes, packages, memberships, and front-desk speed.",
     chips: ["Chair turns", "Recipes", "Front desk"],
+    image: "/images/why-aura/salon-first.jpg",
+    alt: "Modern salon interior with styling chairs and mirrors",
+    live: { status: "Confirmed", label: "Chair 03", detail: "Ananya · 2:30 PM" },
   },
   {
     icon: Layers,
     title: "Appointments, billing, staff, stock. One flow.",
     description: "Online bookings, POS, attendance, commissions, inventory depletion, and reports stay connected without manual double-entry.",
     chips: ["Booking", "POS", "Inventory"],
+    image: "/images/why-aura/one-flow.jpg",
+    alt: "Salon receptionist helping a client at the front desk",
+    live: { status: "UPI paid", label: "INV-1042", detail: "₹1,450 · Card + UPI" },
   },
   {
     icon: IndianRupee,
     title: "Designed for Indian businesses",
     description: "GST-ready invoices, itemized tax splits, dynamic UPI QR at checkout, and WhatsApp reminders built into daily operations.",
     chips: ["GST", "UPI", "WhatsApp"],
+    image: "/images/why-aura/india-ready.jpg",
+    alt: "Contemporary salon interior in Delhi",
+    live: { status: "Ready", label: "GST invoice", detail: "UPI QR generated" },
   },
   {
     icon: Smartphone,
     title: "Simple enough for your team",
     description: "Clear, intuitive touch-friendly workflows that your receptionists and stylists can master in 15 minutes.",
     chips: ["Touch-ready", "15 min", "Staff friendly"],
+    image: "/images/why-aura/team-friendly.jpg",
+    alt: "Stylist cutting a client's hair in a salon",
+    live: { status: "Live", label: "Front desk", detail: "15 min setup" },
   },
   {
     icon: Building,
     title: "Made to grow with you",
     description: "Effortlessly scale from an independent single-outlet boutique to multi-location chains with unified owner controls.",
     chips: ["1 to many", "Owner view", "Branches"],
+    image: "/images/why-aura/grow-with-you.jpg",
+    alt: "Spacious salon with styling chairs and mirrors",
+    live: { status: "Live", label: "2 branches", detail: "Owner view" },
   },
   {
     icon: BarChart3,
     title: "Know what is profitable, every day",
     description: "See margin, staff productivity, repeat visits, and customer lifetime value without waiting for month-end spreadsheets.",
     chips: ["Margin", "Repeat visits", "Live reports"],
+    image: "/images/why-aura/profitable.jpg",
+    alt: "Stylist finishing a client's hair in a salon",
+    live: { status: "Live", label: "Today", detail: "₹1,12,400 · 39.9% margin" },
   },
 ];
 
@@ -361,7 +380,7 @@ const PLATFORM_CHIPS = ["Auto inventory", "GST posted", "Commission ready", "Liv
 
 function OnePlatformVisual() {
   return (
-    <div className="relative mx-auto w-full max-w-3xl py-4 md:py-6 lg:translate-x-8 lg:max-w-none xl:translate-x-12">
+    <div className="relative mx-auto w-full max-w-3xl py-4 md:py-6 lg:max-w-none">
       {/* Desktop Radial Visual */}
       <div className="relative hidden md:block aspect-[16/9] w-full overflow-visible">
         {/* Connected Platform Lines */}
@@ -484,10 +503,10 @@ export function AnalyticsAndPlatform() {
         className="relative scroll-mt-24 overflow-hidden border-t border-white/70 bg-gradient-to-br from-[#F1E9FF] via-[#E5D8FF] to-[#D7C3FF] py-10 md:py-11"
       >
         <LandingDecor variant="warm" />
-        <div className="relative z-10 w-full px-4 sm:px-6 lg:px-10">
-          <div className="flex flex-col items-stretch gap-8 lg:flex-row lg:items-center lg:justify-start lg:gap-0">
+        <div className="extreme-split-shell">
+          <div className="extreme-split extreme-split-reversed">
             <div
-              className="mx-auto max-w-2xl shrink-0 text-center lg:mx-0 lg:w-[480px] lg:max-w-none lg:text-left xl:w-[520px] 2xl:w-[560px]"
+              className="extreme-split-text"
               style={{
                 opacity: analyticsVisible ? 1 : 0,
                 transform: analyticsVisible ? "translateY(0)" : "translateY(20px)",
@@ -515,7 +534,7 @@ export function AnalyticsAndPlatform() {
             </div>
 
             <div
-              className="min-w-0 lg:ml-auto"
+              className="extreme-split-visual"
               style={{
                 opacity: analyticsVisible ? 1 : 0,
                 transform: analyticsVisible ? "translateY(0)" : "translateY(24px)",
@@ -574,39 +593,67 @@ export function AnalyticsAndPlatform() {
               return (
                 <div
                   key={card.title}
-                  className={`why-aura-card group relative min-h-[14.75rem] overflow-hidden rounded-[1.5rem] border p-5 shadow-[0_16px_52px_rgba(82,58,138,0.08)] backdrop-blur-xl ring-1 ring-white/50 transition-all duration-300 md:p-6 ${featured ? "border-[var(--aura-purple)]/30 bg-white/68 shadow-[0_20px_72px_rgba(111,79,216,0.15)]" : "border-white/70 bg-white/42"}`}
+                  className={`why-aura-card group relative flex h-full flex-col overflow-hidden rounded-[1.5rem] border shadow-[0_16px_52px_rgba(82,58,138,0.08)] backdrop-blur-xl ring-1 ring-white/50 transition-all duration-300 ${featured ? "border-[var(--aura-purple)]/30 bg-white/68 shadow-[0_20px_72px_rgba(111,79,216,0.15)]" : "border-white/70 bg-white/42"}`}
                   style={{
                     opacity: whyVisible ? 1 : 0,
                     transform: whyVisible ? "translateY(0)" : "translateY(20px)",
                     transition: `opacity 0.5s ease-out ${0.1 + i * 0.05}s, transform 0.5s ease-out ${0.1 + i * 0.05}s`,
                   }}
                 >
-                  <div className="pointer-events-none absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-white/90 to-transparent" />
-                  <div className="pointer-events-none absolute -right-12 -top-12 h-36 w-36 rounded-full bg-[var(--aura-purple)]/8 opacity-60 blur-3xl transition-opacity duration-300 group-hover:opacity-100" />
-                  <div className="pointer-events-none absolute -bottom-16 left-8 h-28 w-40 rounded-full bg-white/40 opacity-0 blur-3xl transition-opacity duration-300 group-hover:opacity-100" />
-                  {featured && (
-                    <div className="mb-3 flex items-center justify-between gap-3">
-                      <span className="inline-flex rounded-full bg-[var(--aura-purple)] px-2.5 py-1 text-[9px] font-bold uppercase tracking-wider text-white shadow-[0_12px_30px_rgba(111,79,216,0.24)]">
+                  <div className="pointer-events-none absolute inset-x-0 top-0 z-20 h-px bg-gradient-to-r from-transparent via-white/90 to-transparent" />
+                  <div className="pointer-events-none absolute -bottom-16 left-8 z-0 h-28 w-40 rounded-full bg-white/40 opacity-0 blur-3xl transition-opacity duration-300 group-hover:opacity-100" />
+
+                  <div className="relative aspect-[16/9] overflow-hidden bg-[var(--aura-lavender)]">
+                    <Image
+                      src={card.image}
+                      alt={card.alt}
+                      fill
+                      sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
+                      className="object-cover transition-transform duration-700 ease-out group-hover:scale-[1.05]"
+                    />
+                    <div className="absolute inset-0 bg-gradient-to-t from-[#241247]/75 via-[#241247]/15 to-transparent" />
+                    {featured && (
+                      <span className="absolute left-4 top-4 z-10 inline-flex rounded-full bg-[var(--aura-purple)] px-2.5 py-1 text-[9px] font-bold uppercase tracking-wider text-white shadow-[0_12px_30px_rgba(111,79,216,0.32)]">
                         Best fit
                       </span>
-                      <span className="h-px flex-1 bg-gradient-to-r from-[var(--aura-purple)]/25 to-transparent" />
+                    )}
+                    <div className="absolute right-4 top-4 z-10 grid h-9 w-9 place-items-center rounded-xl border border-white/30 bg-white/18 text-white shadow-[0_12px_28px_rgba(36,18,71,0.24)] backdrop-blur-md transition-transform duration-300 group-hover:scale-105 group-hover:rotate-[-2deg]">
+                      <Icon className="h-4 w-4" aria-hidden="true" />
                     </div>
-                  )}
-                  <div className="relative z-10 mb-4 grid h-11 w-11 place-items-center rounded-2xl bg-[linear-gradient(135deg,#F7F2FF,#ECE3FF)] text-[var(--aura-purple)] shadow-[inset_0_1px_0_rgba(255,255,255,0.9),0_12px_28px_rgba(111,79,216,0.10)] ring-1 ring-[var(--aura-purple)]/10 transition-transform duration-300 group-hover:scale-105 group-hover:rotate-[-2deg]">
-                    <Icon className="h-4.5 w-4.5" aria-hidden="true" />
+                    <div className="absolute inset-x-3 bottom-3 z-10 flex items-end gap-2">
+                      <div className="min-w-0 flex-1 rounded-xl border border-white/20 bg-[#241247]/60 px-2.5 py-2 text-white shadow-[0_12px_30px_rgba(15,9,35,0.28)] backdrop-blur-md transition-transform duration-300 group-hover:-translate-y-0.5">
+                        <span className="flex items-center gap-1.5 text-[9px] font-bold uppercase tracking-[0.14em] text-emerald-300">
+                          <span className="h-1.5 w-1.5 shrink-0 rounded-full bg-emerald-300 shadow-[0_0_0_3px_rgba(52,211,153,0.18)]" aria-hidden="true" />
+                          Live · {card.live.status}
+                        </span>
+                        <p className="mt-0.5 truncate text-[10px] font-bold">{card.live.label}</p>
+                        <p className="truncate text-[9px] text-white/70">{card.live.detail}</p>
+                      </div>
+                      <Link
+                        href="/demo"
+                        aria-label={`See ${card.title} live`}
+                        className="inline-flex min-h-9 shrink-0 items-center gap-0.5 rounded-lg bg-white/90 px-3 py-2 text-[10px] font-bold text-[var(--aura-purple)] shadow-[0_8px_24px_rgba(36,18,71,0.24)] transition-all duration-300 hover:-translate-y-0.5 hover:bg-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white/80"
+                      >
+                        Open
+                        <ArrowUpRight className="h-2.5 w-2.5" aria-hidden="true" />
+                      </Link>
+                    </div>
                   </div>
-                  <h3 className="relative z-10 text-base font-black text-[var(--aura-heading)] leading-snug tracking-[-0.02em] md:text-[1.05rem]">
-                    {card.title}
-                  </h3>
-                  <p className="relative z-10 mt-2.5 text-sm leading-relaxed text-[var(--aura-body)]">
-                    {card.description}
-                  </p>
-                  <div className="relative z-10 mt-4 flex flex-wrap gap-1.5">
-                    {card.chips.map((chip) => (
-                      <span key={chip} className="rounded-full border border-[var(--aura-purple)]/10 bg-[var(--aura-lavender)]/70 px-2.5 py-1 text-[10px] font-bold text-[var(--aura-purple)]">
-                        {chip}
-                      </span>
-                    ))}
+
+                  <div className="relative z-10 flex flex-1 flex-col p-5 md:p-6">
+                    <h3 className="text-base font-black text-[var(--aura-heading)] leading-snug tracking-[-0.02em] md:text-[1.05rem]">
+                      {card.title}
+                    </h3>
+                    <p className="mt-2.5 text-sm leading-relaxed text-[var(--aura-body)]">
+                      {card.description}
+                    </p>
+                    <div className="mt-auto flex flex-wrap gap-1.5 pt-4">
+                      {card.chips.map((chip) => (
+                        <span key={chip} className="rounded-full border border-[var(--aura-purple)]/10 bg-[var(--aura-lavender)]/70 px-2.5 py-1 text-[10px] font-bold text-[var(--aura-purple)]">
+                          {chip}
+                        </span>
+                      ))}
+                    </div>
                   </div>
                 </div>
               );
@@ -622,10 +669,10 @@ export function AnalyticsAndPlatform() {
         className="relative scroll-mt-24 overflow-hidden border-t border-white/70 bg-gradient-to-br from-[#F1E9FF] via-[#E5D8FF] to-[#D7C3FF] py-14 md:flex md:min-h-[calc(100svh-4.25rem)] md:items-center md:py-16"
       >
         <LandingDecor variant="warm" />
-        <Container className="relative z-10">
-          <div className="grid items-center gap-10 lg:grid-cols-[0.76fr_1.24fr] lg:gap-12 xl:gap-14">
+        <div className="extreme-split-shell">
+          <div className="extreme-split">
             <div
-              className="mx-auto max-w-2xl text-center lg:mx-0 lg:max-w-xl lg:text-left"
+              className="extreme-split-text"
               style={{
                 opacity: platformVisible ? 1 : 0,
                 transform: platformVisible ? "translateY(0)" : "translateY(20px)",
@@ -655,7 +702,7 @@ export function AnalyticsAndPlatform() {
             </div>
 
             <div
-              className="min-w-0"
+              className="extreme-split-visual"
               style={{
                 opacity: platformVisible ? 1 : 0,
                 transform: platformVisible ? "translateY(0)" : "translateY(20px)",
@@ -665,7 +712,7 @@ export function AnalyticsAndPlatform() {
               <OnePlatformVisual />
             </div>
           </div>
-        </Container>
+        </div>
       </section>
     </>
   );

@@ -2,7 +2,6 @@
 
 import { useMemo, useState } from "react";
 import { ArrowRight, Calculator } from "lucide-react";
-import { Container } from "@/components/ui/Container";
 import { CTA_LINKS } from "@/lib/constants";
 import { LandingDecor } from "./LandingDecor";
 
@@ -48,9 +47,9 @@ export function ROICalculator() {
   return (
     <section className="relative overflow-hidden bg-gradient-to-br from-[#FBF8FF] via-[#F6F1FF] to-[#EFE7FF] py-14 md:py-20">
       <LandingDecor variant="soft" />
-      <Container className="relative z-10">
-        <div className="grid items-stretch gap-10 lg:grid-cols-[.72fr_1.28fr] lg:gap-16">
-          <div className="flex h-full flex-col justify-center rounded-[var(--aura-radius-xl)] border border-white/50 bg-white/20 p-5 shadow-[0_24px_80px_rgba(109,63,209,0.10)] backdrop-blur-xl ring-1 ring-white/35 md:p-7">
+      <div className="extreme-split-shell">
+        <div className="extreme-split extreme-split-stretch">
+          <div className="extreme-split-text flex h-full flex-col justify-center rounded-[var(--aura-radius-xl)] border border-white/50 bg-white/20 p-5 shadow-[0_24px_80px_rgba(109,63,209,0.10)] backdrop-blur-xl ring-1 ring-white/35 md:p-7">
             <span className="inline-flex items-center gap-1.5 rounded-full border border-[var(--aura-purple)]/15 bg-white/65 px-3.5 py-1 text-xs font-semibold uppercase tracking-[.14em] text-[var(--aura-purple)] mb-4 backdrop-blur-sm shadow-xs">
               <Calculator className="h-3.5 w-3.5 text-[var(--aura-purple)]" />
               Value Calculator
@@ -62,13 +61,13 @@ export function ROICalculator() {
               See how automated WhatsApp reminders and streamlined front desk operations translate into recovered revenue and saved admin hours.
             </p>
 
-            <div className="mt-8 rounded-xl border border-white/50 bg-white/30 p-4 flex items-start gap-3 shadow-[0_24px_80px_rgba(109,63,209,0.16)] backdrop-blur-xl ring-1 ring-white/35">
+            <div className="mt-8 rounded-xl border border-white/50 bg-white/30 p-4 flex items-start gap-3 text-left shadow-[0_24px_80px_rgba(109,63,209,0.16)] backdrop-blur-xl ring-1 ring-white/35">
               <Calculator className="h-5 w-5 text-[var(--aura-purple)] shrink-0 mt-0.5" />
               <p className="text-xs leading-relaxed text-[var(--aura-body)]">
                 Based on averages from Indian salons using automated reminder workflows and integrated GST express checkout.
               </p>
             </div>
-            <div className="mt-4 flex flex-wrap gap-2">
+            <div className="mt-4 flex flex-wrap justify-center gap-2 lg:justify-start">
               {presets.map((preset) => (
                 <button
                   key={preset.label}
@@ -82,8 +81,8 @@ export function ROICalculator() {
             </div>
           </div>
 
-          <div className="overflow-hidden rounded-[var(--aura-radius-xl)] border border-white/50 bg-white/30 shadow-[0_24px_80px_rgba(109,63,209,0.16)] backdrop-blur-xl ring-1 ring-white/35">
-            <div className="grid gap-x-4 gap-y-2.5 p-4 sm:grid-cols-2 sm:p-5 bg-white/25 backdrop-blur-sm">
+          <div className="extreme-split-visual overflow-hidden rounded-[var(--aura-radius-xl)] border border-white/50 bg-white/30 shadow-[0_24px_80px_rgba(109,63,209,0.16)] backdrop-blur-xl ring-1 ring-white/35">
+            <div className="grid gap-x-4 gap-y-2.5 p-4 text-left sm:grid-cols-2 sm:p-5 bg-white/25 backdrop-blur-sm">
               {fields.map((field) => (
                 <label key={field.key} className="grid gap-1 text-xs font-semibold text-[var(--aura-heading)]">
                   <span>{field.label}</span>
@@ -175,7 +174,7 @@ export function ROICalculator() {
             </div>
           </div>
         </div>
-      </Container>
+      </div>
     </section>
   );
 }
