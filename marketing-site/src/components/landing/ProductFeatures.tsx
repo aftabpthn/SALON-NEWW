@@ -2104,7 +2104,7 @@ function ProductSection({
             }}
           >
             {/* Person holding / pointing to the card - alternating: 0=Man, 1=Woman, 2=Man, 3=Woman */}
-            <div className="pointer-events-none absolute -top-36 sm:-top-44 md:-top-52 lg:-top-60 right-2 sm:right-6 md:right-10 z-20 w-56 sm:w-72 md:w-88 lg:w-[26rem] drop-shadow-[0_22px_40px_rgba(45,23,111,0.25)] select-none">
+            <div className="pointer-events-none absolute -top-32 sm:-top-40 md:-top-48 lg:-top-56 right-2 sm:right-6 md:right-10 z-20 w-56 sm:w-72 md:w-88 lg:w-[26rem] drop-shadow-[0_22px_40px_rgba(45,23,111,0.25)] select-none">
               <Image
                 src={index % 2 === 0 ? "/images/people/smiling-man-pointing.png" : "/images/people/smiling-woman-pointing.png"}
                 alt="Aura Salon Expert"
