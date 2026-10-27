@@ -1,0 +1,17 @@
+{
+  "$schema": "https://opencode.ai/config.json",
+  // Git workflow commands auto-allowed — no prompt for the add/commit/push flow.
+  // Destructive ops (reset --hard, clean, rebase, force push) will still ask.
+  "permissions": [
+    { "action": "shell", "resource": "git add *", "effect": "allow" },
+    { "action": "shell", "resource": "git commit *", "effect": "allow" },
+    { "action": "shell", "resource": "git push origin *", "effect": "allow" },
+    // Force push ab bhi poochega (safety)
+    { "action": "shell", "resource": "git push *--force*", "effect": "ask" },
+    { "action": "shell", "resource": "git push * -f *", "effect": "ask" },
+    { "action": "shell", "resource": "git status *", "effect": "allow" },
+    { "action": "shell", "resource": "git log *", "effect": "allow" },
+    { "action": "shell", "resource": "git diff *", "effect": "allow" },
+    { "action": "shell", "resource": "git show *", "effect": "allow" },
+  ],
+}
