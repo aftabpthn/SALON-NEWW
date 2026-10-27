@@ -574,7 +574,7 @@ function OnePlatformVisual({ isVisible }: { isVisible?: boolean }) {
           </svg>
         </div>
 
-        {/* Central Core: Golden AS CRM Sphere & Glowing Pedestal */}
+        {/* Central Core: Plain Bold Aura Logo */}
         <div
           className="absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 z-20 pointer-events-auto"
           style={{
@@ -583,18 +583,18 @@ function OnePlatformVisual({ isVisible }: { isVisible?: boolean }) {
             transition: "transform 0.9s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.7s ease-out",
           }}
         >
-          <div className="relative group">
-            {/* Glowing rotating back-aura */}
-            <div className="absolute -inset-8 rounded-full bg-gradient-to-r from-amber-400/40 via-purple-600/35 to-indigo-500/40 blur-3xl group-hover:blur-4xl animate-pulse transition-all duration-700" />
+          <div className="relative group flex items-center justify-center">
+            {/* Soft Ambient Glow */}
+            <div className="absolute -inset-10 rounded-full bg-gradient-to-r from-amber-400/30 via-purple-600/25 to-indigo-500/30 blur-3xl group-hover:blur-4xl animate-pulse transition-all duration-700" />
             
-            {/* 3D Glass Sphere Pedestal */}
-            <div className="relative h-48 w-48 sm:h-56 sm:w-56 md:h-64 md:w-64 flex items-center justify-center">
+            {/* Bold Plain Logo */}
+            <div className="relative flex items-center justify-center py-2 px-4 transition-transform duration-500 group-hover:scale-108">
               <Image
-                src="/images/platform/clean_core.png"
-                alt="Aura Central Brain Core"
-                width={360}
-                height={360}
-                className="w-full h-full object-contain filter drop-shadow-[0_20px_50px_rgba(217,119,6,0.55)] transition-transform duration-500 group-hover:scale-105"
+                src="/logo.png"
+                alt="Aura Salon OS Logo"
+                width={320}
+                height={170}
+                className="h-28 sm:h-32 md:h-36 w-auto object-contain filter drop-shadow-[0_20px_50px_rgba(45,23,111,0.55)] select-none"
                 priority
               />
             </div>
@@ -657,7 +657,7 @@ function OnePlatformVisual({ isVisible }: { isVisible?: boolean }) {
 
       {/* Mobile Stacked Responsive Cards */}
       <div className="md:hidden">
-        {/* Central Core in Mobile */}
+        {/* Central Bold Logo in Mobile */}
         <div
           className="mb-8 mx-auto flex justify-center"
           style={{
@@ -666,14 +666,14 @@ function OnePlatformVisual({ isVisible }: { isVisible?: boolean }) {
             transition: "transform 0.6s ease-out, opacity 0.6s ease-out",
           }}
         >
-          <div className="relative h-44 w-44">
-            <div className="absolute -inset-4 rounded-full bg-gradient-to-tr from-amber-400/30 via-purple-500/25 to-pink-400/20 blur-xl animate-pulse" />
+          <div className="relative flex items-center justify-center p-2">
+            <div className="absolute -inset-6 rounded-full bg-gradient-to-tr from-amber-400/25 via-purple-500/20 to-pink-400/15 blur-2xl animate-pulse" />
             <Image
-              src="/images/platform/clean_core.png"
-              alt="Aura Central Brain Core"
+              src="/logo.png"
+              alt="Aura Salon OS Logo"
               width={260}
-              height={260}
-              className="w-full h-full object-contain filter drop-shadow-[0_16px_40px_rgba(217,119,6,0.45)]"
+              height={140}
+              className="h-28 w-auto object-contain filter drop-shadow-[0_16px_40px_rgba(45,23,111,0.5)] select-none"
               priority
             />
           </div>
