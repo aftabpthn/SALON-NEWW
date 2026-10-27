@@ -196,9 +196,9 @@ export function Hero() {
           </div>
 
           {/* Main Headline - TextReveal */}
-          <h1 className="max-w-4xl text-[clamp(2.25rem,10vw,3.15rem)] font-extrabold leading-[1.03] tracking-[-0.045em] text-[var(--aura-heading)] sm:text-[clamp(2.55rem,5.5vw,4.95rem)] sm:leading-[1.05]">
+          <h1 className="max-w-3xl text-[clamp(1.9rem,6.5vw,2.5rem)] font-extrabold leading-[1.08] tracking-[-0.035em] text-[var(--aura-heading)] sm:text-[clamp(2.2rem,3.8vw,3.4rem)] sm:leading-[1.06]">
             <TextReveal
-              text="Automate, Manage and Grow Your Salon & Med Spas with "
+              text="Automate, Manage & Grow Your Salon and Med Spa with "
               as="span"
               className="block"
               delay={0.2}
@@ -215,7 +215,7 @@ export function Hero() {
 
           {/* Subtitle */}
           <p className="mt-6 max-w-2xl text-base leading-7 text-[var(--aura-body)] md:text-lg md:leading-8">
-            Stop juggling, start scaling. Aura all-in-one salon software automates your entire business operations — bookings, GST billing, staff payroll, client CRM, and marketing — equipping you with the time and resources to reach new heights.
+            Stop juggling, start scaling. Aura&rsquo;s all-in-one salon software automates bookings, GST billing, staff payroll, client CRM and marketing — so you spend less time on admin and more time with your clients.
           </p>
 
           {/* Action CTAs - MagneticElement */}
@@ -227,7 +227,7 @@ export function Hero() {
                 className="h-12 rounded-full bg-[var(--aura-purple)] px-8 text-base font-bold text-white shadow-[0_14px_42px_rgba(93,63,194,0.28)] hover:bg-[var(--aura-purple-hover)] focus-visible:outline-white focus-visible:ring-4 focus-visible:ring-[var(--aura-purple-ring)]"
               >
                 <Link href={CTA_LINKS.demo}>
-                  BOOK A DEMO
+                  Book a Free Demo
                   <ArrowRight className="h-4 w-4" aria-hidden="true" />
                 </Link>
               </LiquidButton>
@@ -256,7 +256,7 @@ export function Hero() {
             <span className="h-1 w-1 rounded-full bg-[var(--aura-purple)]/25" aria-hidden="true" />
             <span className="flex items-center gap-1.5">
               <CheckCircle2 className="h-3.5 w-3.5 text-emerald-400" />
-              Free 100% data migration
+              100% free data migration
             </span>
           </div>
 
@@ -334,7 +334,7 @@ export function Hero() {
                     </span>
                   </div>
                   <p className="text-2xl font-extrabold text-white">₹48,920</p>
-                  <p className="text-[11px] text-purple-200/70 mt-0.5">18 Completed bills · 100% GST compliant</p>
+                  <p className="text-[11px] text-purple-200/70 mt-0.5">18 bills completed · 100% GST compliant</p>
 
                   {/* Mini revenue visual bar */}
                   <div className="mt-3 flex items-end gap-1.5 h-10 pt-2">
