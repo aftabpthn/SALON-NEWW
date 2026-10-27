@@ -380,7 +380,7 @@ const MODULE_CARDS: ModuleCardItem[] = [
     name: "Appointments",
     sub: "Smart Scheduling · Real-time Sync",
     icon3d: "/images/platform/icon_3d_appointments.png",
-    pos: "left-[50%] top-[-2%] -translate-x-1/2 -translate-y-1/2",
+    pos: "left-[50%] top-[-4%] -translate-x-1/2 -translate-y-1/2",
     enterFrom: { x: 0, y: -70 },
   },
   {
@@ -388,7 +388,7 @@ const MODULE_CARDS: ModuleCardItem[] = [
     name: "GST Billing & UPI",
     sub: "Fast & Secure · Automated Tax",
     icon3d: "/images/platform/icon_3d_gst_billing.png",
-    pos: "left-[87%] top-[20%] -translate-x-1/2 -translate-y-1/2",
+    pos: "left-[87%] top-[19%] -translate-x-1/2 -translate-y-1/2",
     enterFrom: { x: 80, y: -45 },
   },
   {
@@ -404,7 +404,7 @@ const MODULE_CARDS: ModuleCardItem[] = [
     name: "Staff & Payroll",
     sub: "Commission Split · Biometrics",
     icon3d: "/images/platform/icon_3d_staff_payroll.png",
-    pos: "left-[86%] top-[80%] -translate-x-1/2 -translate-y-1/2",
+    pos: "left-[87%] top-[81%] -translate-x-1/2 -translate-y-1/2",
     enterFrom: { x: 80, y: 50 },
   },
   {
@@ -412,7 +412,7 @@ const MODULE_CARDS: ModuleCardItem[] = [
     name: "Inventory",
     sub: "WMA Stock Costing · Auto-alerts",
     icon3d: "/images/platform/icon_3d_inventory.png",
-    pos: "left-[50%] top-[102%] -translate-x-1/2 -translate-y-1/2",
+    pos: "left-[50%] top-[104%] -translate-x-1/2 -translate-y-1/2",
     enterFrom: { x: 0, y: 80 },
   },
   {
@@ -420,7 +420,7 @@ const MODULE_CARDS: ModuleCardItem[] = [
     name: "Memberships",
     sub: "Prepaid Packages · Wallet Credits",
     icon3d: "/images/platform/icon_3d_memberships.png",
-    pos: "left-[14%] top-[80%] -translate-x-1/2 -translate-y-1/2",
+    pos: "left-[13%] top-[81%] -translate-x-1/2 -translate-y-1/2",
     enterFrom: { x: -80, y: 50 },
   },
   {
@@ -436,7 +436,7 @@ const MODULE_CARDS: ModuleCardItem[] = [
     name: "Analytics",
     sub: "Live Profit · Multi-branch Pulse",
     icon3d: "/images/platform/icon_3d_analytics.png",
-    pos: "left-[13%] top-[20%] -translate-x-1/2 -translate-y-1/2",
+    pos: "left-[13%] top-[19%] -translate-x-1/2 -translate-y-1/2",
     enterFrom: { x: -80, y: -45 },
   },
 ];
@@ -503,32 +503,32 @@ function OnePlatformVisual({ isVisible }: { isVisible?: boolean }) {
               </filter>
             </defs>
 
-            {/* Glowing lines linking core center to cards */}
+            {/* Glowing directional laser lines from center (500, 281) to each of the 8 card coordinates */}
             <g
               stroke="url(#laserGrad)"
               strokeWidth="2.5"
               strokeDasharray="6 6"
               filter="url(#svgGlow)"
               style={{
-                opacity: isVisible ? 0.8 : 0,
+                opacity: isVisible ? 0.85 : 0,
                 transition: "opacity 1.2s ease-out 0.3s",
               }}
             >
-              <path d="M500 281 L500 45" />
-              <path d="M500 281 L870 115" />
-              <path d="M500 281 L960 281" />
-              <path d="M500 281 L860 450" />
-              <path d="M500 281 L500 535" />
-              <path d="M500 281 L140 450" />
-              <path d="M500 281 L40 281" />
-              <path d="M500 281 L130 115" />
+              <path id="flow-appointments" d="M500 281 L500 35" />
+              <path id="flow-gst" d="M500 281 L870 105" />
+              <path id="flow-crm" d="M500 281 L970 281" />
+              <path id="flow-staff" d="M500 281 L870 455" />
+              <path id="flow-inventory" d="M500 281 L500 545" />
+              <path id="flow-memberships" d="M500 281 L130 455" />
+              <path id="flow-marketing" d="M500 281 L30 281" />
+              <path id="flow-analytics" d="M500 281 L130 105" />
             </g>
 
-            {/* Orbit rings around core */}
+            {/* Orbit rings around center logo */}
             <circle
               cx="500"
               cy="281"
-              r="170"
+              r="145"
               stroke="rgba(192, 132, 252, 0.45)"
               strokeWidth="1.5"
               strokeDasharray="8 6"
@@ -538,7 +538,7 @@ function OnePlatformVisual({ isVisible }: { isVisible?: boolean }) {
             <circle
               cx="500"
               cy="281"
-              r="220"
+              r="195"
               stroke="rgba(245, 158, 11, 0.35)"
               strokeWidth="1.2"
               strokeDasharray="4 8"
@@ -546,37 +546,63 @@ function OnePlatformVisual({ isVisible }: { isVisible?: boolean }) {
               className="animate-[spin_55s_linear_infinite_reverse]"
             />
 
-            {/* Traveling Data Energy Particles */}
-            <circle r="4.5" fill="#FDE047" filter="url(#svgGlow)">
-              <animateMotion dur="4.2s" repeatCount="indefinite" path="M500 281 L500 45" />
+            {/* Animated Energy Particles explicitly shooting outward FROM Logo TO each Box */}
+            <circle r="5" fill="#FDE047" filter="url(#svgGlow)">
+              <animateMotion dur="3.2s" repeatCount="indefinite" path="M500 281 L500 35" keyPoints="0;1" keyTimes="0;1" />
             </circle>
-            <circle r="4.5" fill="#C084FC" filter="url(#svgGlow)">
-              <animateMotion dur="4.6s" repeatCount="indefinite" path="M500 281 L870 115" />
+            <circle r="5" fill="#C084FC" filter="url(#svgGlow)">
+              <animateMotion dur="3.4s" repeatCount="indefinite" path="M500 281 L870 105" keyPoints="0;1" keyTimes="0;1" />
             </circle>
-            <circle r="4.5" fill="#60A5FA" filter="url(#svgGlow)">
-              <animateMotion dur="4.1s" repeatCount="indefinite" path="M500 281 L960 281" />
+            <circle r="5" fill="#60A5FA" filter="url(#svgGlow)">
+              <animateMotion dur="3.1s" repeatCount="indefinite" path="M500 281 L970 281" keyPoints="0;1" keyTimes="0;1" />
             </circle>
-            <circle r="4.5" fill="#34D399" filter="url(#svgGlow)">
-              <animateMotion dur="4.8s" repeatCount="indefinite" path="M500 281 L860 450" />
+            <circle r="5" fill="#34D399" filter="url(#svgGlow)">
+              <animateMotion dur="3.5s" repeatCount="indefinite" path="M500 281 L870 455" keyPoints="0;1" keyTimes="0;1" />
             </circle>
-            <circle r="4.5" fill="#F472B6" filter="url(#svgGlow)">
-              <animateMotion dur="4.3s" repeatCount="indefinite" path="M500 281 L500 535" />
+            <circle r="5" fill="#F472B6" filter="url(#svgGlow)">
+              <animateMotion dur="3.3s" repeatCount="indefinite" path="M500 281 L500 545" keyPoints="0;1" keyTimes="0;1" />
             </circle>
-            <circle r="4.5" fill="#A78BFA" filter="url(#svgGlow)">
-              <animateMotion dur="4.7s" repeatCount="indefinite" path="M500 281 L140 450" />
+            <circle r="5" fill="#A78BFA" filter="url(#svgGlow)">
+              <animateMotion dur="3.6s" repeatCount="indefinite" path="M500 281 L130 455" keyPoints="0;1" keyTimes="0;1" />
             </circle>
-            <circle r="4.5" fill="#FBBF24" filter="url(#svgGlow)">
-              <animateMotion dur="4.4s" repeatCount="indefinite" path="M500 281 L40 281" />
+            <circle r="5" fill="#FBBF24" filter="url(#svgGlow)">
+              <animateMotion dur="3.2s" repeatCount="indefinite" path="M500 281 L30 281" keyPoints="0;1" keyTimes="0;1" />
             </circle>
-            <circle r="4.5" fill="#818CF8" filter="url(#svgGlow)">
-              <animateMotion dur="4.5s" repeatCount="indefinite" path="M500 281 L130 115" />
+            <circle r="5" fill="#818CF8" filter="url(#svgGlow)">
+              <animateMotion dur="3.4s" repeatCount="indefinite" path="M500 281 L130 105" keyPoints="0;1" keyTimes="0;1" />
+            </circle>
+
+            {/* Second staggered wave of energy dots shooting from logo to boxes */}
+            <circle r="3.5" fill="#FFFFFF" filter="url(#svgGlow)">
+              <animateMotion dur="3.2s" repeatCount="indefinite" begin="-1.6s" path="M500 281 L500 35" />
+            </circle>
+            <circle r="3.5" fill="#FFFFFF" filter="url(#svgGlow)">
+              <animateMotion dur="3.4s" repeatCount="indefinite" begin="-1.7s" path="M500 281 L870 105" />
+            </circle>
+            <circle r="3.5" fill="#FFFFFF" filter="url(#svgGlow)">
+              <animateMotion dur="3.1s" repeatCount="indefinite" begin="-1.5s" path="M500 281 L970 281" />
+            </circle>
+            <circle r="3.5" fill="#FFFFFF" filter="url(#svgGlow)">
+              <animateMotion dur="3.5s" repeatCount="indefinite" begin="-1.75s" path="M500 281 L870 455" />
+            </circle>
+            <circle r="3.5" fill="#FFFFFF" filter="url(#svgGlow)">
+              <animateMotion dur="3.3s" repeatCount="indefinite" begin="-1.65s" path="M500 281 L500 545" />
+            </circle>
+            <circle r="3.5" fill="#FFFFFF" filter="url(#svgGlow)">
+              <animateMotion dur="3.6s" repeatCount="indefinite" begin="-1.8s" path="M500 281 L130 455" />
+            </circle>
+            <circle r="3.5" fill="#FFFFFF" filter="url(#svgGlow)">
+              <animateMotion dur="3.2s" repeatCount="indefinite" begin="-1.6s" path="M500 281 L30 281" />
+            </circle>
+            <circle r="3.5" fill="#FFFFFF" filter="url(#svgGlow)">
+              <animateMotion dur="3.4s" repeatCount="indefinite" begin="-1.7s" path="M500 281 L130 105" />
             </circle>
           </svg>
         </div>
 
-        {/* Central Core: Plain Bold Aura Logo */}
+        {/* Central Core: Plain Bold Aura Logo - Exact True Center */}
         <div
-          className="absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 z-20 pointer-events-auto"
+          className="absolute left-[50%] top-[50%] z-20 pointer-events-auto"
           style={{
             transform: `translate(-50%, -50%) translate(${mousePos.x * 12}px, ${mousePos.y * 12}px) scale(${isVisible ? 1 : 0.4})`,
             opacity: isVisible ? 1 : 0,
@@ -584,17 +610,17 @@ function OnePlatformVisual({ isVisible }: { isVisible?: boolean }) {
           }}
         >
           <div className="relative group flex items-center justify-center">
-            {/* Soft Ambient Glow */}
-            <div className="absolute -inset-10 rounded-full bg-gradient-to-r from-amber-400/30 via-purple-600/25 to-indigo-500/30 blur-3xl group-hover:blur-4xl animate-pulse transition-all duration-700" />
+            {/* Soft Ambient Radial Backlight */}
+            <div className="absolute -inset-10 rounded-full bg-gradient-to-r from-amber-400/35 via-purple-600/30 to-indigo-500/35 blur-3xl group-hover:blur-4xl animate-pulse transition-all duration-700" />
             
-            {/* Bold Plain Logo */}
-            <div className="relative flex items-center justify-center py-2 px-4 transition-transform duration-500 group-hover:scale-108">
+            {/* Centered Bold Brand Logo */}
+            <div className="relative flex items-center justify-center p-2 transition-transform duration-500 group-hover:scale-108">
               <Image
-                src="/logo.png"
+                src="/images/platform/aura-centered-logo.png"
                 alt="Aura Salon OS Logo"
-                width={320}
-                height={170}
-                className="h-28 sm:h-32 md:h-36 w-auto object-contain filter drop-shadow-[0_20px_50px_rgba(45,23,111,0.55)] select-none"
+                width={380}
+                height={205}
+                className="h-28 sm:h-32 md:h-36 w-auto object-contain filter drop-shadow-[0_22px_60px_rgba(45,23,111,0.6)] select-none"
                 priority
               />
             </div>
@@ -618,18 +644,18 @@ function OnePlatformVisual({ isVisible }: { isVisible?: boolean }) {
             >
               {/* Floating micro-bounce wrapper */}
               <div
-                className="transition-all duration-300 hover:scale-108 hover:z-40"
+                className="transition-all duration-300 hover:scale-105 hover:z-40"
                 style={{
                   animation: `platformCardFloat 4.8s ease-in-out infinite ${i * 420}ms`,
                 }}
               >
-                {/* 3D High-Gloss Glass Card with Crisp Readable Typography */}
-                <div className="group relative flex items-center gap-3 rounded-[1.3rem] border border-white/80 bg-gradient-to-b from-white/90 via-white/70 to-white/50 py-2.5 px-3.5 shadow-[0_16px_44px_rgba(111,79,216,0.18)] backdrop-blur-xl ring-1 ring-white/60 transition-all duration-300 hover:border-amber-400/70 hover:bg-white/95 hover:shadow-[0_24px_64px_rgba(111,79,216,0.30)]">
+                {/* 3D High-Gloss Glass Card with Uniform Consistent Width & Height */}
+                <div className="group relative flex w-[15.5rem] items-center gap-3.5 rounded-[1.3rem] border border-white/80 bg-gradient-to-b from-white/95 via-white/80 to-white/60 py-2.5 px-3.5 shadow-[0_16px_44px_rgba(111,79,216,0.18)] backdrop-blur-xl ring-1 ring-white/60 transition-all duration-300 hover:border-amber-400/70 hover:bg-white hover:shadow-[0_24px_64px_rgba(111,79,216,0.30)]">
                   {/* Subtle inner top highlight */}
                   <div className="pointer-events-none absolute inset-x-3 top-0 h-px bg-gradient-to-r from-transparent via-white to-transparent" />
                   
-                  {/* 3D Realistic Icon Pedestal */}
-                  <div className="relative h-11 w-11 shrink-0 flex items-center justify-center">
+                  {/* 3D Realistic Icon Pedestal - Fixed Aspect Box */}
+                  <div className="relative h-12 w-12 shrink-0 flex items-center justify-center rounded-xl bg-purple-50/70 p-1">
                     <Image
                       src={mod.icon3d}
                       alt={mod.name}
@@ -639,12 +665,12 @@ function OnePlatformVisual({ isVisible }: { isVisible?: boolean }) {
                     />
                   </div>
 
-                  {/* 100% Crisp Native Typography (Never Blurry!) */}
-                  <div className="min-w-0 pr-1">
-                    <p className="whitespace-nowrap text-[13.5px] font-black tracking-[-0.01em] text-[var(--aura-heading)] group-hover:text-[var(--aura-purple)] transition-colors">
+                  {/* 100% Crisp Native Typography (Consistent 1-Line Layout) */}
+                  <div className="min-w-0 flex-1">
+                    <p className="truncate text-[13.5px] font-black tracking-[-0.01em] text-[var(--aura-heading)] group-hover:text-[var(--aura-purple)] transition-colors">
                       {mod.name}
                     </p>
-                    <p className="whitespace-nowrap text-[10.5px] font-semibold text-[var(--aura-body)] leading-tight mt-0.5">
+                    <p className="truncate text-[10.5px] font-semibold text-[var(--aura-body)] leading-tight mt-0.5">
                       {mod.sub}
                     </p>
                   </div>
