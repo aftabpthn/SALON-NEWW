@@ -2062,8 +2062,8 @@ function ProductSection({
               {section.badge}
             </span>
             <div className="relative">
-              {/* Person resting hands directly on start of headline */}
-              <div className="pointer-events-none absolute -top-24 sm:-top-28 md:-top-32 -left-4 sm:-left-6 z-20 w-48 sm:w-56 md:w-64 lg:w-72 drop-shadow-[0_16px_28px_rgba(45,23,111,0.20)] select-none">
+              {/* Person resting hands directly on right side of headline */}
+              <div className="pointer-events-none absolute -top-24 sm:-top-28 md:-top-32 right-0 sm:right-2 md:right-4 z-20 w-48 sm:w-56 md:w-64 lg:w-72 drop-shadow-[0_16px_28px_rgba(45,23,111,0.20)] select-none">
                 <Image
                   src="/images/people/smiling-woman-pointing.png"
                   alt="Aura Salon Expert"
