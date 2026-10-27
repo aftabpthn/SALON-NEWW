@@ -928,23 +928,23 @@ button, a { touch-action: manipulation; }
     max-width: 30rem;
     margin-inline: 0;
     text-align: left;
-    margin-left: 0;
+    margin-left: 9rem;
   }
 
   .extreme-split-reversed .extreme-split-text {
     margin-left: 0;
-    margin-right: 0;
+    margin-right: 9rem;
   }
 
   .extreme-split-visual {
-    flex: 0 1 50%;
+    flex: 0 1 38%;
     max-width: 100%;
-    margin-right: 0;
+    margin-right: 9rem;
   }
 
   .extreme-split-reversed .extreme-split-visual {
     margin-right: 0;
-    margin-left: 0;
+    margin-left: 9rem;
   }
   .extreme-split-stretch { align-items: stretch; }
 }
