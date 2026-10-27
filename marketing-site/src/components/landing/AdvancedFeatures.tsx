@@ -1168,7 +1168,7 @@ export function AdvancedFeatures() {
           <div className="extreme-split">
             {/* Text column */}
             <div
-              className="extreme-split-text relative"
+              className="extreme-split-text relative pt-12 sm:pt-14 md:pt-16"
               style={{
                 opacity: inventoryVisible ? 1 : 0,
                 transform: inventoryVisible ? "translateY(0)" : "translateY(20px)",
@@ -1176,13 +1176,13 @@ export function AdvancedFeatures() {
               }}
             >
               {/* Person pointing to text content (Female Expert) */}
-              <div className="pointer-events-none absolute -top-24 sm:-top-28 md:-top-32 right-2 sm:right-6 md:right-8 z-20 w-32 sm:w-40 md:w-52 drop-shadow-[0_16px_24px_rgba(45,23,111,0.20)] select-none">
+              <div className="pointer-events-none absolute -top-4 sm:-top-6 md:-top-8 right-2 sm:right-6 md:right-8 z-20 w-32 sm:w-40 md:w-52 drop-shadow-[0_16px_24px_rgba(45,23,111,0.20)] select-none">
                 <Image
                   src="/images/people/smiling-woman-pointing.png"
                   alt="Aura Salon Expert"
                   width={400}
                   height={240}
-                  className="w-full h-auto object-contain transform translate-y-3"
+                  className="w-full h-auto object-contain"
                   priority={false}
                 />
               </div>
@@ -1264,7 +1264,7 @@ export function AdvancedFeatures() {
         <div className="extreme-split-shell">
           <div className="extreme-split extreme-split-reversed">
             <div
-              className="extreme-split-text relative"
+              className="extreme-split-text relative pt-12 sm:pt-14 md:pt-16"
               style={{
                 opacity: membershipVisible ? 1 : 0,
                 transform: membershipVisible ? "translateY(0)" : "translateY(20px)",
@@ -1272,13 +1272,13 @@ export function AdvancedFeatures() {
               }}
             >
               {/* Person pointing to text content (Female Expert) */}
-              <div className="pointer-events-none absolute -top-24 sm:-top-28 md:-top-32 right-2 sm:right-6 md:right-8 z-20 w-32 sm:w-40 md:w-52 drop-shadow-[0_16px_24px_rgba(45,23,111,0.20)] select-none">
+              <div className="pointer-events-none absolute -top-4 sm:-top-6 md:-top-8 right-2 sm:right-6 md:right-8 z-20 w-32 sm:w-40 md:w-52 drop-shadow-[0_16px_24px_rgba(45,23,111,0.20)] select-none">
                 <Image
                   src="/images/people/smiling-woman-pointing.png"
                   alt="Aura Salon Expert"
                   width={400}
                   height={240}
-                  className="w-full h-auto object-contain transform translate-y-3"
+                  className="w-full h-auto object-contain"
                   priority={false}
                 />
               </div>
@@ -1353,7 +1353,7 @@ export function AdvancedFeatures() {
           <div className="extreme-split">
             {/* Text column */}
             <div
-              className="extreme-split-text relative"
+              className="extreme-split-text relative pt-12 sm:pt-14 md:pt-16"
               style={{
                 opacity: marketingVisible ? 1 : 0,
                 transform: marketingVisible ? "translateY(0)" : "translateY(20px)",
@@ -1361,13 +1361,13 @@ export function AdvancedFeatures() {
               }}
             >
               {/* Person pointing to text content (Female Expert) */}
-              <div className="pointer-events-none absolute -top-24 sm:-top-28 md:-top-32 right-2 sm:right-6 md:right-8 z-20 w-32 sm:w-40 md:w-52 drop-shadow-[0_16px_24px_rgba(45,23,111,0.20)] select-none">
+              <div className="pointer-events-none absolute -top-4 sm:-top-6 md:-top-8 right-2 sm:right-6 md:right-8 z-20 w-32 sm:w-40 md:w-52 drop-shadow-[0_16px_24px_rgba(45,23,111,0.20)] select-none">
                 <Image
                   src="/images/people/smiling-woman-pointing.png"
                   alt="Aura Salon Expert"
                   width={400}
                   height={240}
-                  className="w-full h-auto object-contain transform translate-y-3"
+                  className="w-full h-auto object-contain"
                   priority={false}
                 />
               </div>
