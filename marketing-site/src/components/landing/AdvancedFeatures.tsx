@@ -2,6 +2,7 @@
 
 import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
+import Image from "next/image";
 import { LandingDecor } from "./LandingDecor";
 import { AppFrame } from "./AppFrame";
 import { DemoToast, FormError, InlineConfirm } from "./DemoFeedback";
@@ -1220,6 +1221,18 @@ export function AdvancedFeatures() {
                 transition: "opacity 0.6s ease-out 0.12s, transform 0.6s ease-out 0.12s",
               }}
             >
+              {/* Person pointing to visual mockup (Male Expert) */}
+              <div className="pointer-events-none absolute -top-24 sm:-top-28 md:-top-32 right-2 sm:right-6 md:right-10 z-20 w-36 sm:w-44 md:w-56 drop-shadow-[0_16px_24px_rgba(45,23,111,0.22)] select-none">
+                <Image
+                  src="/images/people/smiling-man-pointing.png"
+                  alt="Aura Salon Expert"
+                  width={400}
+                  height={240}
+                  className="w-full h-auto object-contain transform translate-y-3"
+                  priority={false}
+                />
+              </div>
+
               <div className="pointer-events-none absolute -top-4 left-4 z-10 hidden rounded-full border border-white/70 bg-white/75 px-3 py-1.5 text-[11px] font-semibold text-[var(--aura-heading)] shadow-[0_12px_40px_rgba(82,58,138,0.10)] backdrop-blur-md sm:block">
                 {activeInventoryFeature}
               </div>
@@ -1239,13 +1252,25 @@ export function AdvancedFeatures() {
         <div className="extreme-split-shell">
           <div className="extreme-split extreme-split-reversed">
             <div
-              className="extreme-split-text"
+              className="extreme-split-text relative"
               style={{
                 opacity: membershipVisible ? 1 : 0,
                 transform: membershipVisible ? "translateY(0)" : "translateY(20px)",
                 transition: "opacity 0.55s ease-out, transform 0.55s ease-out",
               }}
             >
+              {/* Person pointing to text content (Female Expert) */}
+              <div className="pointer-events-none absolute -top-24 sm:-top-28 md:-top-32 right-2 sm:right-6 md:right-8 z-20 w-32 sm:w-40 md:w-52 drop-shadow-[0_16px_24px_rgba(45,23,111,0.20)] select-none">
+                <Image
+                  src="/images/people/smiling-woman-pointing.png"
+                  alt="Aura Salon Expert"
+                  width={400}
+                  height={240}
+                  className="w-full h-auto object-contain transform translate-y-3"
+                  priority={false}
+                />
+              </div>
+
               <span className="inline-flex rounded-full border border-[var(--aura-purple)]/15 bg-white/55 px-3 py-1 text-xs font-semibold uppercase tracking-[.14em] text-[var(--aura-purple)] mb-3 shadow-sm shadow-[var(--aura-purple)]/5">
                 Memberships &amp; Loyalty
               </span>
@@ -1357,6 +1382,18 @@ export function AdvancedFeatures() {
                 transition: "opacity 0.6s ease-out 0.12s, transform 0.6s ease-out 0.12s",
               }}
             >
+              {/* Person pointing to visual mockup (Male Expert) */}
+              <div className="pointer-events-none absolute -top-24 sm:-top-28 md:-top-32 right-2 sm:right-6 md:right-10 z-20 w-36 sm:w-44 md:w-56 drop-shadow-[0_16px_24px_rgba(45,23,111,0.22)] select-none">
+                <Image
+                  src="/images/people/smiling-man-pointing.png"
+                  alt="Aura Salon Expert"
+                  width={400}
+                  height={240}
+                  className="w-full h-auto object-contain transform translate-y-3"
+                  priority={false}
+                />
+              </div>
+
               <div className="pointer-events-none absolute -top-4 left-4 z-10 hidden rounded-full border border-white/70 bg-white/75 px-3 py-1.5 text-[11px] font-semibold text-[var(--aura-heading)] shadow-[0_12px_40px_rgba(82,58,138,0.10)] backdrop-blur-md sm:block">
                 {activeMarketingFeature}
               </div>
