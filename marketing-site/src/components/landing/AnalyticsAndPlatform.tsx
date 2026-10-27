@@ -727,18 +727,6 @@ export function AnalyticsAndPlatform() {
                 transition: "opacity 0.6s ease-out 0.15s, transform 0.6s ease-out 0.15s",
               }}
             >
-              {/* Person holding mockup - Woman */}
-              <div className="pointer-events-none absolute -top-32 sm:-top-40 md:-top-48 lg:-top-56 right-2 sm:right-6 md:right-10 z-20 w-56 sm:w-72 md:w-88 lg:w-[26rem] drop-shadow-[0_22px_40px_rgba(45,23,111,0.25)] select-none">
-                <Image
-                  src="/images/people/smiling-woman-pointing.png"
-                  alt="Aura Salon Expert"
-                  width={600}
-                  height={360}
-                  className="w-full h-auto object-contain"
-                  priority={false}
-                />
-              </div>
-
               <OnePlatformVisual />
             </div>
           </div>
