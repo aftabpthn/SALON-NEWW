@@ -2058,51 +2058,54 @@ function ProductSection({
               transition: "opacity 0.55s ease-out, transform 0.55s ease-out",
             }}
           >
-            {/* Person holding / pointing to the text content (Female Expert - Prominent Half Card Size) */}
-            <div className="pointer-events-none absolute -top-40 sm:-top-52 md:-top-64 lg:-top-72 right-0 sm:right-4 md:right-6 z-20 w-56 sm:w-72 md:w-88 lg:w-[26rem] drop-shadow-[0_20px_35px_rgba(45,23,111,0.22)] select-none">
+            {/* Person holding the text card */}
+            <div className="pointer-events-none absolute -top-20 sm:-top-24 md:-top-28 lg:-top-32 left-4 sm:left-6 z-20 w-52 sm:w-64 md:w-76 lg:w-[22rem] drop-shadow-[0_20px_35px_rgba(45,23,111,0.22)] select-none">
               <Image
                 src="/images/people/smiling-woman-pointing.png"
                 alt="Aura Salon Expert"
                 width={600}
                 height={360}
-                className="w-full h-auto object-contain"
+                className="w-full h-auto object-contain transform translate-y-3"
                 priority={false}
               />
             </div>
 
-            <span className="inline-flex rounded-full border border-[var(--aura-purple)]/15 bg-white/55 px-3 py-1 text-xs font-semibold uppercase tracking-[.14em] text-[var(--aura-purple)] mb-4 shadow-sm shadow-[var(--aura-purple)]/5">
-              {section.badge}
-            </span>
-            <h2 className="max-w-full text-[clamp(2rem,4.8vw,3.4rem)] font-bold leading-[1.03] tracking-[-0.055em] text-[var(--aura-heading)] md:max-w-xl">
-              {section.headline}
-            </h2>
-            <p className="mt-5 max-w-lg text-[1.02rem] leading-[1.8] text-[var(--aura-body)]">
-              {section.body}
-            </p>
-            <div className="mt-6 flex flex-wrap justify-center gap-2 text-[11px] font-semibold text-[var(--aura-purple)] lg:justify-start">
-              <span className="rounded-full bg-white/60 px-3 py-1 ring-1 ring-white/70">Live preview</span>
-              <span className="rounded-full bg-[var(--aura-lavender)]/75 px-3 py-1 ring-1 ring-[var(--aura-purple)]/10">Front desk ready</span>
-            </div>
-            <ul className="mt-8 grid gap-2.5 sm:grid-cols-2">
-              {section.features.map(({ icon, label }) => (
-                <FeaturePill
-                  key={label}
-                  icon={icon}
-                  label={label}
-                  active={hasInteractiveFeatures && activeFeature === label}
-                  onClick={hasInteractiveFeatures ? () => setActiveFeature(label) : undefined}
-                />
-              ))}
-            </ul>
+            {/* White frosted card container held by the expert */}
+            <div className="relative z-10 rounded-[1.75rem] border border-white/70 bg-white/45 p-6 sm:p-8 md:p-10 shadow-[0_22px_70px_rgba(82,58,138,0.10)] backdrop-blur-xl ring-1 ring-white/50">
+              <span className="inline-flex rounded-full border border-[var(--aura-purple)]/15 bg-white/55 px-3 py-1 text-xs font-semibold uppercase tracking-[.14em] text-[var(--aura-purple)] mb-4 shadow-sm shadow-[var(--aura-purple)]/5">
+                {section.badge}
+              </span>
+              <h2 className="max-w-full text-[clamp(2rem,4.8vw,3.4rem)] font-bold leading-[1.03] tracking-[-0.055em] text-[var(--aura-heading)] md:max-w-xl">
+                {section.headline}
+              </h2>
+              <p className="mt-5 max-w-lg text-[1.02rem] leading-[1.8] text-[var(--aura-body)]">
+                {section.body}
+              </p>
+              <div className="mt-6 flex flex-wrap justify-center gap-2 text-[11px] font-semibold text-[var(--aura-purple)] lg:justify-start">
+                <span className="rounded-full bg-white/60 px-3 py-1 ring-1 ring-white/70">Live preview</span>
+                <span className="rounded-full bg-[var(--aura-lavender)]/75 px-3 py-1 ring-1 ring-[var(--aura-purple)]/10">Front desk ready</span>
+              </div>
+              <ul className="mt-8 grid gap-2.5 sm:grid-cols-2">
+                {section.features.map(({ icon, label }) => (
+                  <FeaturePill
+                    key={label}
+                    icon={icon}
+                    label={label}
+                    active={hasInteractiveFeatures && activeFeature === label}
+                    onClick={hasInteractiveFeatures ? () => setActiveFeature(label) : undefined}
+                  />
+                ))}
+              </ul>
 
-            <div className="mt-8 pt-2">
-              <Link
-                href="/demo"
-                className="inline-flex items-center gap-2 rounded-full bg-[var(--aura-purple)] px-6 py-3 text-xs sm:text-sm font-bold text-white shadow-md transition-all duration-300 hover:bg-[var(--aura-purple-hover)] hover:-translate-y-0.5 hover:shadow-lg"
-              >
-                Book a Demo
-                <ArrowRight className="h-4 w-4" />
-              </Link>
+              <div className="mt-8 pt-2">
+                <Link
+                  href="/demo"
+                  className="inline-flex items-center gap-2 rounded-full bg-[var(--aura-purple)] px-6 py-3 text-xs sm:text-sm font-bold text-white shadow-md transition-all duration-300 hover:bg-[var(--aura-purple-hover)] hover:-translate-y-0.5 hover:shadow-lg"
+                >
+                  Book a Demo
+                  <ArrowRight className="h-4 w-4" />
+                </Link>
+              </div>
             </div>
           </div>
 
