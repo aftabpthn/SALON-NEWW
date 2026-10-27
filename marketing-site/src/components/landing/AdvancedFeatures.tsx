@@ -1177,18 +1177,6 @@ export function AdvancedFeatures() {
                 transition: "opacity 0.55s ease-out, transform 0.55s ease-out",
               }}
             >
-              {/* Person pointing to text content (Female Expert - Prominent Half Card Size) */}
-              <div className="pointer-events-none absolute -top-40 sm:-top-52 md:-top-64 lg:-top-72 right-0 sm:right-4 md:right-6 z-20 w-56 sm:w-72 md:w-88 lg:w-[26rem] drop-shadow-[0_20px_35px_rgba(45,23,111,0.22)] select-none">
-                <Image
-                  src="/images/people/smiling-woman-pointing.png"
-                  alt="Aura Salon Expert"
-                  width={600}
-                  height={360}
-                  className="w-full h-auto object-contain"
-                  priority={false}
-                />
-              </div>
-
               <span className="inline-flex rounded-full border border-[var(--aura-purple)]/15 bg-white/55 px-3 py-1 text-xs font-semibold uppercase tracking-[.14em] text-[var(--aura-purple)] mb-4 shadow-sm shadow-[var(--aura-purple)]/5">
                 Inventory &amp; Consumption
               </span>
@@ -1235,10 +1223,10 @@ export function AdvancedFeatures() {
                 transition: "opacity 0.6s ease-out 0.12s, transform 0.6s ease-out 0.12s",
               }}
             >
-              {/* Person pointing to visual mockup (Male Expert - Prominent Half Card Size) */}
-              <div className="pointer-events-none absolute -top-40 sm:-top-52 md:-top-64 lg:-top-72 right-2 sm:right-6 md:right-10 z-20 w-56 sm:w-72 md:w-88 lg:w-[26rem] drop-shadow-[0_22px_40px_rgba(45,23,111,0.25)] select-none">
+              {/* Person holding mockup - Woman */}
+              <div className="pointer-events-none absolute -top-28 sm:-top-36 md:-top-44 right-2 sm:right-6 md:right-10 z-20 w-56 sm:w-72 md:w-88 lg:w-[26rem] drop-shadow-[0_22px_40px_rgba(45,23,111,0.25)] select-none">
                 <Image
-                  src="/images/people/smiling-man-pointing.png"
+                  src="/images/people/smiling-woman-pointing.png"
                   alt="Aura Salon Expert"
                   width={600}
                   height={360}
@@ -1275,18 +1263,6 @@ export function AdvancedFeatures() {
                 transition: "opacity 0.55s ease-out, transform 0.55s ease-out",
               }}
             >
-              {/* Person pointing to text content (Female Expert - Prominent Half Card Size) */}
-              <div className="pointer-events-none absolute -top-40 sm:-top-52 md:-top-64 lg:-top-72 right-0 sm:right-4 md:right-6 z-20 w-56 sm:w-72 md:w-88 lg:w-[26rem] drop-shadow-[0_20px_35px_rgba(45,23,111,0.22)] select-none">
-                <Image
-                  src="/images/people/smiling-woman-pointing.png"
-                  alt="Aura Salon Expert"
-                  width={600}
-                  height={360}
-                  className="w-full h-auto object-contain"
-                  priority={false}
-                />
-              </div>
-
               <span className="inline-flex rounded-full border border-[var(--aura-purple)]/15 bg-white/55 px-3 py-1 text-xs font-semibold uppercase tracking-[.14em] text-[var(--aura-purple)] mb-3 shadow-sm shadow-[var(--aura-purple)]/5">
                 Memberships &amp; Loyalty
               </span>
@@ -1328,8 +1304,8 @@ export function AdvancedFeatures() {
                 transition: "opacity 0.6s ease-out 0.15s, transform 0.6s ease-out 0.15s",
               }}
             >
-              {/* Person pointing to visual mockup (Male Expert - Prominent Half Card Size) */}
-              <div className="pointer-events-none absolute -top-40 sm:-top-52 md:-top-64 lg:-top-72 right-2 sm:right-6 md:right-10 z-20 w-56 sm:w-72 md:w-88 lg:w-[26rem] drop-shadow-[0_22px_40px_rgba(45,23,111,0.25)] select-none">
+              {/* Person holding mockup - Man */}
+              <div className="pointer-events-none absolute -top-28 sm:-top-36 md:-top-44 right-2 sm:right-6 md:right-10 z-20 w-56 sm:w-72 md:w-88 lg:w-[26rem] drop-shadow-[0_22px_40px_rgba(45,23,111,0.25)] select-none">
                 <Image
                   src="/images/people/smiling-man-pointing.png"
                   alt="Aura Salon Expert"
@@ -1349,33 +1325,23 @@ export function AdvancedFeatures() {
       {/* ── SECTION 3: MARKETING AUTOMATION (SOFT LAVENDER BACKGROUND) ── */}
       <section
         ref={marketingRef}
-        className="relative overflow-hidden border-t border-white/70 bg-gradient-to-br from-[#FBF8FF] via-[#F6F1FF] to-[#EFE7FF] py-12 md:py-20"
+        className="relative overflow-visible border-t border-white/70 bg-gradient-to-br from-[#FBF8FF] via-[#F6F1FF] to-[#EFE7FF] pt-24 pb-16 md:pt-32 md:pb-24"
       >
-        <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_22%_30%,rgba(243,240,255,0.95),transparent_34%),radial-gradient(circle_at_86%_70%,rgba(111,79,216,0.10),transparent_32%)]" aria-hidden="true" />
+        <div className="pointer-events-none absolute inset-0 overflow-hidden" aria-hidden="true">
+          <div className="absolute inset-0 bg-[radial-gradient(circle_at_22%_30%,rgba(243,240,255,0.95),transparent_34%),radial-gradient(circle_at_86%_70%,rgba(111,79,216,0.10),transparent_32%)]" />
+        </div>
         <LandingDecor variant="soft" />
         <div className="extreme-split-shell">
           <div className="extreme-split">
             {/* Text column */}
             <div
-              className="extreme-split-text relative pt-12 sm:pt-14 md:pt-16"
+              className="extreme-split-text relative"
               style={{
                 opacity: marketingVisible ? 1 : 0,
                 transform: marketingVisible ? "translateY(0)" : "translateY(20px)",
                 transition: "opacity 0.55s ease-out, transform 0.55s ease-out",
               }}
             >
-              {/* Person pointing to text content (Female Expert) */}
-              <div className="pointer-events-none absolute -top-4 sm:-top-6 md:-top-8 right-2 sm:right-6 md:right-8 z-20 w-32 sm:w-40 md:w-52 drop-shadow-[0_16px_24px_rgba(45,23,111,0.20)] select-none">
-                <Image
-                  src="/images/people/smiling-woman-pointing.png"
-                  alt="Aura Salon Expert"
-                  width={400}
-                  height={240}
-                  className="w-full h-auto object-contain"
-                  priority={false}
-                />
-              </div>
-
               <span className="inline-flex rounded-full border border-[var(--aura-purple)]/15 bg-white/55 px-3 py-1 text-xs font-semibold uppercase tracking-[.14em] text-[var(--aura-purple)] mb-4 shadow-sm shadow-[var(--aura-purple)]/5">
                 Marketing &amp; Retention
               </span>
@@ -1418,6 +1384,21 @@ export function AdvancedFeatures() {
               className="extreme-split-visual relative"
               style={{
                 opacity: marketingVisible ? 1 : 0,
+                transform: marketingVisible ? "translateY(0)" : "translateY(24px)",
+                transition: "opacity 0.6s ease-out 0.12s, transform 0.6s ease-out 0.12s",
+              }}
+            >
+              {/* Person holding mockup - Woman */}
+              <div className="pointer-events-none absolute -top-28 sm:-top-36 md:-top-44 right-2 sm:right-6 md:right-10 z-20 w-56 sm:w-72 md:w-88 lg:w-[26rem] drop-shadow-[0_22px_40px_rgba(45,23,111,0.25)] select-none">
+                <Image
+                  src="/images/people/smiling-woman-pointing.png"
+                  alt="Aura Salon Expert"
+                  width={600}
+                  height={360}
+                  className="w-full h-auto object-contain transform translate-y-3"
+                  priority={false}
+                />
+              </div>
                 transform: marketingVisible ? "translateY(0)" : "translateY(24px)",
                 transition: "opacity 0.6s ease-out 0.12s, transform 0.6s ease-out 0.12s",
               }}

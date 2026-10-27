@@ -2061,22 +2061,9 @@ function ProductSection({
             <span className="inline-flex rounded-full border border-[var(--aura-purple)]/15 bg-white/55 px-3 py-1 text-xs font-semibold uppercase tracking-[.14em] text-[var(--aura-purple)] mb-3 shadow-sm shadow-[var(--aura-purple)]/5">
               {section.badge}
             </span>
-            <div className="relative">
-              {/* Person resting hands directly on right side of headline */}
-              <div className="pointer-events-none absolute -top-24 sm:-top-28 md:-top-32 right-0 sm:right-2 md:right-4 z-20 w-48 sm:w-56 md:w-64 lg:w-72 drop-shadow-[0_16px_28px_rgba(45,23,111,0.20)] select-none">
-                <Image
-                  src="/images/people/smiling-woman-pointing.png"
-                  alt="Aura Salon Expert"
-                  width={600}
-                  height={360}
-                  className="w-full h-auto object-contain"
-                  priority={false}
-                />
-              </div>
-              <h2 className="relative z-10 max-w-full text-[clamp(2rem,4.8vw,3.4rem)] font-bold leading-[1.03] tracking-[-0.055em] text-[var(--aura-heading)] md:max-w-xl">
-                {section.headline}
-              </h2>
-            </div>
+            <h2 className="max-w-full text-[clamp(2rem,4.8vw,3.4rem)] font-bold leading-[1.03] tracking-[-0.055em] text-[var(--aura-heading)] md:max-w-xl">
+              {section.headline}
+            </h2>
             <p className="mt-5 max-w-lg text-[1.02rem] leading-[1.8] text-[var(--aura-body)]">
               {section.body}
             </p>
@@ -2107,7 +2094,7 @@ function ProductSection({
             </div>
           </div>
 
-          {/* Mockup */}
+          {/* Mockup / Visual */}
           <div
             className="extreme-split-visual relative"
             style={{
@@ -2116,10 +2103,10 @@ function ProductSection({
               transition: "opacity 0.6s ease-out 0.12s, transform 0.6s ease-out 0.12s",
             }}
           >
-            {/* Person holding / pointing to the visual/mockup (Male Expert - Prominent Half Card Size) */}
-            <div className="pointer-events-none absolute -top-40 sm:-top-52 md:-top-64 lg:-top-72 right-2 sm:right-6 md:right-10 z-20 w-56 sm:w-72 md:w-88 lg:w-[26rem] drop-shadow-[0_22px_40px_rgba(45,23,111,0.25)] select-none">
+            {/* Person holding / pointing to the card - alternating: 0=Man, 1=Woman, 2=Man, 3=Woman */}
+            <div className="pointer-events-none absolute -top-28 sm:-top-36 md:-top-44 right-2 sm:right-6 md:right-10 z-20 w-56 sm:w-72 md:w-88 lg:w-[26rem] drop-shadow-[0_22px_40px_rgba(45,23,111,0.25)] select-none">
               <Image
-                src="/images/people/smiling-man-pointing.png"
+                src={index % 2 === 0 ? "/images/people/smiling-man-pointing.png" : "/images/people/smiling-woman-pointing.png"}
                 alt="Aura Salon Expert"
                 width={600}
                 height={360}
