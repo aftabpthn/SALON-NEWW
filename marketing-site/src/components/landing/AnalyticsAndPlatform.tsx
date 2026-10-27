@@ -500,26 +500,29 @@ export function AnalyticsAndPlatform() {
       {/* ── SECTION 1: ANALYTICS ── */}
       <section
         ref={analyticsRef}
-        className="relative scroll-mt-24 overflow-hidden border-t border-white/70 bg-gradient-to-br from-[#F1E9FF] via-[#E5D8FF] to-[#D7C3FF] py-10 md:py-11"
+        className="relative scroll-mt-24 overflow-visible border-t border-white/70 bg-gradient-to-br from-[#F1E9FF] via-[#E5D8FF] to-[#D7C3FF] pt-24 pb-14 md:pt-32 md:pb-16"
       >
+        <div className="pointer-events-none absolute inset-0 overflow-hidden" aria-hidden="true">
+          <div className="absolute inset-0 bg-[radial-gradient(circle_at_50%_0%,rgba(243,240,255,0.95),transparent_38%),radial-gradient(circle_at_12%_78%,rgba(111,79,216,0.08),transparent_30%)]" />
+        </div>
         <LandingDecor variant="warm" />
         <div className="extreme-split-shell">
           <div className="extreme-split extreme-split-reversed">
             <div
-              className="extreme-split-text relative pt-12 sm:pt-14 md:pt-16"
+              className="extreme-split-text relative"
               style={{
                 opacity: analyticsVisible ? 1 : 0,
                 transform: analyticsVisible ? "translateY(0)" : "translateY(20px)",
                 transition: "opacity 0.55s ease-out, transform 0.55s ease-out",
               }}
             >
-              {/* Person pointing to text content (Female Expert) */}
-              <div className="pointer-events-none absolute -top-4 sm:-top-6 md:-top-8 right-2 sm:right-6 md:right-8 z-20 w-32 sm:w-40 md:w-52 drop-shadow-[0_16px_24px_rgba(45,23,111,0.20)] select-none">
+              {/* Person pointing to text content (Female Expert - Prominent Half Card Size) */}
+              <div className="pointer-events-none absolute -top-28 sm:-top-36 md:-top-44 right-0 sm:right-4 md:right-6 z-20 w-56 sm:w-72 md:w-88 lg:w-[26rem] drop-shadow-[0_20px_35px_rgba(45,23,111,0.22)] select-none">
                 <Image
                   src="/images/people/smiling-woman-pointing.png"
                   alt="Aura Salon Expert"
-                  width={400}
-                  height={240}
+                  width={600}
+                  height={360}
                   className="w-full h-auto object-contain"
                   priority={false}
                 />
@@ -553,13 +556,13 @@ export function AnalyticsAndPlatform() {
                 transition: "opacity 0.6s ease-out 0.15s, transform 0.6s ease-out 0.15s",
               }}
             >
-              {/* Person pointing to visual mockup (Male Expert) */}
-              <div className="pointer-events-none absolute -top-24 sm:-top-28 md:-top-32 right-2 sm:right-6 md:right-10 z-20 w-36 sm:w-44 md:w-56 drop-shadow-[0_16px_24px_rgba(45,23,111,0.22)] select-none">
+              {/* Person pointing to visual mockup (Male Expert - Prominent Half Card Size) */}
+              <div className="pointer-events-none absolute -top-28 sm:-top-36 md:-top-44 right-2 sm:right-6 md:right-10 z-20 w-56 sm:w-72 md:w-88 lg:w-[26rem] drop-shadow-[0_22px_40px_rgba(45,23,111,0.25)] select-none">
                 <Image
                   src="/images/people/smiling-man-pointing.png"
                   alt="Aura Salon Expert"
-                  width={400}
-                  height={240}
+                  width={600}
+                  height={360}
                   className="w-full h-auto object-contain transform translate-y-3"
                   priority={false}
                 />
@@ -690,26 +693,29 @@ export function AnalyticsAndPlatform() {
       {/* ── SECTION 3: ONE CONNECTED PLATFORM VISUAL ── */}
       <section
         ref={platformRef}
-        className="relative scroll-mt-24 overflow-hidden border-t border-white/70 bg-gradient-to-br from-[#F1E9FF] via-[#E5D8FF] to-[#D7C3FF] py-14 md:flex md:min-h-[calc(100svh-4.25rem)] md:items-center md:py-16"
+        className="relative scroll-mt-24 overflow-visible border-t border-white/70 bg-gradient-to-br from-[#F1E9FF] via-[#E5D8FF] to-[#D7C3FF] pt-24 pb-14 md:flex md:min-h-[calc(100svh-4.25rem)] md:items-center md:pt-32 md:pb-16"
       >
+        <div className="pointer-events-none absolute inset-0 overflow-hidden" aria-hidden="true">
+          <div className="absolute inset-0 bg-gradient-to-br from-[#F1E9FF] via-[#E5D8FF] to-[#D7C3FF]" />
+        </div>
         <LandingDecor variant="warm" />
         <div className="extreme-split-shell">
           <div className="extreme-split">
             <div
-              className="extreme-split-text relative pt-12 sm:pt-14 md:pt-16"
+              className="extreme-split-text relative"
               style={{
                 opacity: platformVisible ? 1 : 0,
                 transform: platformVisible ? "translateY(0)" : "translateY(20px)",
                 transition: "opacity 0.55s ease-out, transform 0.55s ease-out",
               }}
             >
-              {/* Person pointing to text content (Female Expert) */}
-              <div className="pointer-events-none absolute -top-4 sm:-top-6 md:-top-8 right-2 sm:right-6 md:right-8 z-20 w-32 sm:w-40 md:w-52 drop-shadow-[0_16px_24px_rgba(45,23,111,0.20)] select-none">
+              {/* Person pointing to text content (Female Expert - Prominent Half Card Size) */}
+              <div className="pointer-events-none absolute -top-28 sm:-top-36 md:-top-44 right-0 sm:right-4 md:right-6 z-20 w-56 sm:w-72 md:w-88 lg:w-[26rem] drop-shadow-[0_20px_35px_rgba(45,23,111,0.22)] select-none">
                 <Image
                   src="/images/people/smiling-woman-pointing.png"
                   alt="Aura Salon Expert"
-                  width={400}
-                  height={240}
+                  width={600}
+                  height={360}
                   className="w-full h-auto object-contain"
                   priority={false}
                 />
@@ -745,13 +751,13 @@ export function AnalyticsAndPlatform() {
                 transition: "opacity 0.6s ease-out 0.15s, transform 0.6s ease-out 0.15s",
               }}
             >
-              {/* Person pointing to visual mockup (Male Expert) */}
-              <div className="pointer-events-none absolute -top-24 sm:-top-28 md:-top-32 right-2 sm:right-6 md:right-10 z-20 w-36 sm:w-44 md:w-56 drop-shadow-[0_16px_24px_rgba(45,23,111,0.22)] select-none">
+              {/* Person pointing to visual mockup (Male Expert - Prominent Half Card Size) */}
+              <div className="pointer-events-none absolute -top-28 sm:-top-36 md:-top-44 right-2 sm:right-6 md:right-10 z-20 w-56 sm:w-72 md:w-88 lg:w-[26rem] drop-shadow-[0_22px_40px_rgba(45,23,111,0.25)] select-none">
                 <Image
                   src="/images/people/smiling-man-pointing.png"
                   alt="Aura Salon Expert"
-                  width={400}
-                  height={240}
+                  width={600}
+                  height={360}
                   className="w-full h-auto object-contain transform translate-y-3"
                   priority={false}
                 />

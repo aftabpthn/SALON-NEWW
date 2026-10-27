@@ -2041,28 +2041,30 @@ function ProductSection({
   return (
     <section
       ref={ref}
-      className={`relative overflow-hidden border-t border-white/70 py-12 md:py-20 ${index % 2 === 0 ? "bg-gradient-to-br from-[#FBF8FF] via-[#F6F1FF] to-[#EFE7FF]" : "bg-gradient-to-br from-[#F1E9FF] via-[#E5D8FF] to-[#D7C3FF]"}`}
+      className={`relative overflow-visible border-t border-white/70 pt-20 pb-12 md:pt-28 md:pb-20 ${index % 2 === 0 ? "bg-gradient-to-br from-[#FBF8FF] via-[#F6F1FF] to-[#EFE7FF]" : "bg-gradient-to-br from-[#F1E9FF] via-[#E5D8FF] to-[#D7C3FF]"}`}
     >
-      <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_18%_18%,rgba(243,240,255,0.95),transparent_34%),radial-gradient(circle_at_82%_52%,rgba(111,79,216,0.10),transparent_30%)]" aria-hidden="true" />
+      <div className="pointer-events-none absolute inset-0 overflow-hidden rounded-none" aria-hidden="true">
+        <div className="absolute inset-0 bg-[radial-gradient(circle_at_18%_18%,rgba(243,240,255,0.95),transparent_34%),radial-gradient(circle_at_82%_52%,rgba(111,79,216,0.10),transparent_30%)]" />
+      </div>
       <LandingDecor variant={index % 2 === 0 ? "soft" : "warm"} />
       <div className="extreme-split-shell">
         <div className={`extreme-split ${reversed ? "extreme-split-reversed" : ""}`}>
           {/* Text */}
           <div
-            className="extreme-split-text relative pt-12 sm:pt-14 md:pt-16"
+            className="extreme-split-text relative"
             style={{
               opacity: visible ? 1 : 0,
               transform: visible ? "translateY(0)" : "translateY(20px)",
               transition: "opacity 0.55s ease-out, transform 0.55s ease-out",
             }}
           >
-            {/* Person holding / pointing to the text content (Female Expert) */}
-            <div className="pointer-events-none absolute -top-4 sm:-top-6 md:-top-8 right-2 sm:right-6 md:right-8 z-20 w-32 sm:w-40 md:w-52 drop-shadow-[0_16px_24px_rgba(45,23,111,0.20)] select-none">
+            {/* Person holding / pointing to the text content (Female Expert - Prominent Half Card Size) */}
+            <div className="pointer-events-none absolute -top-28 sm:-top-36 md:-top-44 right-0 sm:right-4 md:right-6 z-20 w-56 sm:w-72 md:w-88 lg:w-[26rem] drop-shadow-[0_20px_35px_rgba(45,23,111,0.22)] select-none">
               <Image
                 src="/images/people/smiling-woman-pointing.png"
                 alt="Aura Salon Expert"
-                width={400}
-                height={240}
+                width={600}
+                height={360}
                 className="w-full h-auto object-contain"
                 priority={false}
               />
@@ -2113,13 +2115,13 @@ function ProductSection({
               transition: "opacity 0.6s ease-out 0.12s, transform 0.6s ease-out 0.12s",
             }}
           >
-            {/* Person holding / pointing to the visual/mockup (Male Expert) */}
-            <div className="pointer-events-none absolute -top-24 sm:-top-28 md:-top-32 right-2 sm:right-6 md:right-10 z-20 w-36 sm:w-44 md:w-56 drop-shadow-[0_16px_24px_rgba(45,23,111,0.22)] select-none">
+            {/* Person holding / pointing to the visual/mockup (Male Expert - Prominent Half Card Size) */}
+            <div className="pointer-events-none absolute -top-28 sm:-top-36 md:-top-44 right-2 sm:right-6 md:right-10 z-20 w-56 sm:w-72 md:w-88 lg:w-[26rem] drop-shadow-[0_22px_40px_rgba(45,23,111,0.25)] select-none">
               <Image
                 src="/images/people/smiling-man-pointing.png"
                 alt="Aura Salon Expert"
-                width={400}
-                height={240}
+                width={600}
+                height={360}
                 className="w-full h-auto object-contain transform translate-y-3"
                 priority={false}
               />
