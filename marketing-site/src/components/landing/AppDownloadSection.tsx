@@ -86,16 +86,31 @@ export function AppDownloadSection() {
             {/* Ambient Background glow */}
             <div className="absolute h-80 w-80 rounded-full bg-[var(--aura-purple)]/15 blur-3xl" />
 
-            {/* Smartphone Image Preview */}
-            <div className="relative z-10 w-full max-w-[340px] drop-shadow-[0_30px_90px_rgba(45,23,111,0.28)]">
-              <Image
-                src="/images/app-preview/staff-app-phone.png"
-                alt="Aura Staff Mobile App"
-                width={1024}
-                height={1536}
-                className="w-full h-auto object-contain select-none transition-transform duration-500 hover:scale-[1.02]"
-                priority
-              />
+            {/* Combined Devices Composition (Desktop + Phone) */}
+            <div className="relative z-10 flex w-full items-end justify-center lg:justify-end">
+              {/* Desktop Monitor Screen */}
+              <div className="relative w-[78%] sm:w-[75%] lg:w-[480px] xl:w-[540px] drop-shadow-[0_24px_70px_rgba(45,23,111,0.22)] transition-transform duration-500 hover:scale-[1.01]">
+                <Image
+                  src="/images/app-preview/desktop-app.png"
+                  alt="Aura Salon OS Desktop CRM and POS"
+                  width={1396}
+                  height={1003}
+                  className="w-full h-auto object-contain select-none"
+                  priority
+                />
+              </div>
+
+              {/* Smartphone Preview (beside desktop) */}
+              <div className="relative -ml-[22%] sm:-ml-[18%] lg:-ml-[20%] w-[38%] sm:w-[34%] lg:w-[210px] xl:w-[240px] z-20 drop-shadow-[0_30px_80px_rgba(20,10,50,0.38)] transition-transform duration-500 hover:scale-[1.03] hover:-translate-y-1">
+                <Image
+                  src="/images/app-preview/staff-app-phone.png"
+                  alt="Aura Staff Mobile App"
+                  width={1024}
+                  height={1536}
+                  className="w-full h-auto object-contain select-none"
+                  priority
+                />
+              </div>
             </div>
 
           </div>
