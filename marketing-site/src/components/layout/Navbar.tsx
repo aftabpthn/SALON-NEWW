@@ -218,7 +218,7 @@ export function Navbar() {
         )}
       >
         <div className="nav-zigzag-edge" aria-hidden="true" />
-        <nav className="relative z-10 mx-auto flex h-20 max-w-[86rem] items-center justify-between px-4 sm:px-6 lg:h-24 lg:px-6 lg:pr-[9rem] xl:h-28 xl:px-8 xl:pr-[9rem] 2xl:px-10" aria-label={t("a11y.primaryNavigation")}>
+        <nav className="relative z-10 mx-auto flex h-32 max-w-[86rem] items-center justify-between px-4 sm:px-6 lg:h-36 lg:px-6 lg:pr-[9rem] xl:h-40 xl:px-8 xl:pr-[9rem] 2xl:px-10" aria-label={t("a11y.primaryNavigation")}>
           {/* Logo */}
           <Link href="/" className="flex shrink-0 h-full items-center self-center group">
             <img
@@ -258,7 +258,7 @@ export function Navbar() {
               <GoogleTranslate id="google_translate_desktop" compact />
             </div>
 
-            <LiquidButton asChild size="lg" className="h-9 rounded-full bg-white px-4 text-[14px] font-bold text-[#2D176F] hover:bg-[var(--aura-lavender)] xl:h-10 xl:text-[15px]">
+            <LiquidButton asChild size="lg" className="h-11 rounded-full bg-white px-5 text-[16px] font-bold text-[#2D176F] hover:bg-[var(--aura-lavender)] xl:h-12 xl:text-[17px]">
               <Link href={CTA_LINKS.demo}>
                 {t("navigation.demo")}
                 <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
@@ -300,12 +300,12 @@ export function Navbar() {
           onClick={() => window.dispatchEvent(new Event("aura:open-chat"))}
           onMouseEnter={() => window.dispatchEvent(new Event("aura:open-chat"))}
           onFocus={() => window.dispatchEvent(new Event("aura:open-chat"))}
-          className="absolute inset-y-0 right-0 hidden items-center gap-2 pl-6 pr-5 text-[15px] font-extrabold text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-white/70 xl:pr-7 lg:flex"
+          className="absolute inset-y-0 right-0 hidden items-center gap-2.5 pl-6 pr-5 text-[16px] font-extrabold text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-white/70 xl:pr-7 lg:flex"
           aria-label="Open Aura AI assistant"
         >
-          <span className="relative grid h-7 w-7 place-items-center rounded-full bg-gradient-to-tr from-[#6366F1] via-[#4F46E5] to-[#7C3AED]">
-            <Bot className="h-3.5 w-3.5" aria-hidden="true" />
-            <span className="absolute -right-0.5 -top-0.5 h-1.5 w-1.5 rounded-full border-2 border-[#2D176F] bg-emerald-400" aria-hidden="true" />
+          <span className="relative grid h-9 w-9 place-items-center rounded-full bg-gradient-to-tr from-[#6366F1] via-[#4F46E5] to-[#7C3AED]">
+            <Bot className="h-5 w-5" aria-hidden="true" />
+            <span className="absolute -right-0.5 -top-0.5 h-2 w-2 rounded-full border-2 border-[#2D176F] bg-emerald-400" aria-hidden="true" />
           </span>
           Aura AI
         </button>
