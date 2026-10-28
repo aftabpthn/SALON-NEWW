@@ -149,12 +149,12 @@ export function CTASection() {
           <div className="absolute -bottom-20 -right-20 w-64 h-64 rounded-full bg-[var(--aura-purple)]/10 blur-3xl pointer-events-none animate-float-slow" style={{ animationDelay: "-3s" }} />
 
           {/* Badge */}
-          <span className="inline-flex items-center rounded-full border border-white/15 bg-white/8 px-3.5 py-1 text-xs font-semibold uppercase tracking-[.14em] text-[#C4B5FD] mb-6 backdrop-blur-sm relative z-10">
+          <span className="inline-flex items-center rounded-full border border-white/15 bg-white/8 px-3.5 py-1 text-xs font-semibold uppercase tracking-[.14em] text-white mb-6 backdrop-blur-sm relative z-10">
             START YOUR TRANSFORMATION
           </span>
 
           {/* Headline - Clip-path reveal */}
-          <h2 className="text-[clamp(2.5rem,6vw,5rem)] font-extrabold leading-[1.02] tracking-[-0.04em] text-white text-balance relative z-10">
+          <h2 className="text-[clamp(2.5rem,6vw,5rem)] font-extrabold leading-[1.02] tracking-[-0.04em] text-white !text-white text-balance relative z-10">
             <TextReveal
               text="Ready to transform how you run your salon?"
               as="span"
