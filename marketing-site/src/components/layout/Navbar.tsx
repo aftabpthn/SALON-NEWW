@@ -220,11 +220,11 @@ export function Navbar() {
         <div className="nav-zigzag-edge" aria-hidden="true" />
         <nav className="relative z-10 mx-auto flex h-20 max-w-[86rem] items-center justify-between px-4 sm:px-6 lg:h-24 lg:px-6 lg:pr-[9rem] xl:h-28 xl:px-8 xl:pr-[9rem] 2xl:px-10" aria-label={t("a11y.primaryNavigation")}>
           {/* Logo */}
-          <Link href="/" className="flex shrink-0 h-full group self-start">
+          <Link href="/" className="flex shrink-0 h-full items-center self-center group">
             <img
               src="/logo.png"
               alt="Aura Salon POS"
-              className="h-full w-auto object-contain transition-transform duration-200 group-hover:scale-105 filter contrast-110 drop-shadow-[0_4px_12px_rgba(0,0,0,0.4)]"
+              className="my-auto h-12 sm:h-14 lg:h-16 xl:h-[4.25rem] w-auto max-h-[80%] object-contain transition-transform duration-200 group-hover:scale-105 filter contrast-110 drop-shadow-[0_4px_12px_rgba(0,0,0,0.4)]"
               aria-hidden="true"
             />
           </Link>
