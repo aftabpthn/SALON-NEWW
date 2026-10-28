@@ -224,7 +224,7 @@ export function Navbar() {
             <img
               src="/logo.png"
               alt="Aura Salon POS"
-              className="my-auto h-12 sm:h-14 lg:h-16 xl:h-[4.25rem] w-auto object-contain transition-transform duration-200 group-hover:scale-105 filter contrast-110 drop-shadow-[0_4px_12px_rgba(0,0,0,0.4)]"
+              className="my-auto h-[calc(100%-4px)] w-auto object-contain transition-transform duration-200 group-hover:scale-105 filter contrast-110 drop-shadow-[0_4px_12px_rgba(0,0,0,0.4)]"
               aria-hidden="true"
             />
           </Link>
