@@ -79,7 +79,7 @@ export function Footer() {
   };
 
   return (
-    <footer className="aura-footer border-t border-[var(--aura-border)] bg-[#181224] text-white/80 pt-16 pb-12">
+    <footer className="aura-footer border-t border-[var(--aura-border)] bg-[#181224] text-white/80 pt-28 sm:pt-32 pb-12 relative z-10">
       <Container size="wide">
         
         {/* Top Newsletter & Brand Header */}
