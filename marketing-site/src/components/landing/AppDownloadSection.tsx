@@ -1,6 +1,7 @@
 "use client";
 
 import Link from "next/link";
+import Image from "next/image";
 import { Apple, Play, CheckCircle2 } from "lucide-react";
 
 export function AppDownloadSection() {
@@ -85,73 +86,16 @@ export function AppDownloadSection() {
             {/* Ambient Background glow */}
             <div className="absolute h-80 w-80 rounded-full bg-[var(--aura-purple)]/15 blur-3xl" />
 
-            {/* Smartphone Shell */}
-            <div className="relative z-10 w-full max-w-[300px] rounded-[2.8rem] border-[10px] border-[#1D1B20] bg-[#140C24] p-4 text-white shadow-[0_30px_90px_rgba(0,0,0,0.22)]">
-              {/* Speaker / Notch */}
-              <div className="mx-auto mb-4 h-4 w-28 rounded-full bg-[#1D1B20]" />
-
-              {/* App Screen Content */}
-              <div className="space-y-4">
-                {/* Header */}
-                <div className="flex items-center justify-between border-b border-white/10 pb-3">
-                  <div className="flex items-center gap-2">
-                    <span className="flex h-7 w-7 items-center justify-center rounded-lg bg-[var(--aura-purple)] text-xs font-bold">A</span>
-                    <div>
-                      <p className="text-xs font-bold">Aura Staff App</p>
-                      <p className="text-[9px] text-purple-200">Hi, Ananya (Lead Stylist)</p>
-                    </div>
-                  </div>
-                  <span className="h-2 w-2 rounded-full bg-emerald-400 animate-pulse" />
-                </div>
-
-                {/* Day Summary */}
-                <div className="rounded-xl bg-white/10 p-3 backdrop-blur-md">
-                  <div className="flex items-center justify-between text-[11px] text-purple-200">
-                    <span>Today&apos;s Target</span>
-                    <span className="font-bold text-amber-300">₹8,500 / ₹10,000</span>
-                  </div>
-                  <div className="mt-2 h-1.5 w-full rounded-full bg-white/15 overflow-hidden">
-                    <div className="h-full w-[85%] bg-gradient-to-r from-purple-400 to-amber-300 rounded-full" />
-                  </div>
-                </div>
-
-                {/* Next Appointment Card */}
-                <div className="rounded-xl border border-purple-400/30 bg-purple-900/30 p-3">
-                  <div className="flex items-center justify-between text-[10px] text-purple-200 mb-1">
-                    <span className="font-semibold text-emerald-300">NEXT IN 15 MIN</span>
-                    <span>11:30 AM</span>
-                  </div>
-                  <p className="text-xs font-bold text-white">Carla Watson</p>
-                  <p className="text-[10px] text-white/70">Keratin Treatment &amp; Blowdry</p>
-                  <div className="mt-2 flex items-center justify-between text-[10px] border-t border-white/10 pt-2 text-purple-200">
-                    <span>Est. Commission</span>
-                    <span className="font-bold text-emerald-400">+₹450</span>
-                  </div>
-                </div>
-
-                {/* Quick actions */}
-                <div className="grid grid-cols-2 gap-2 text-center text-[10px]">
-                  <div className="rounded-lg bg-white/5 p-2 border border-white/10">
-                    <p className="font-bold text-white">4 Bookings</p>
-                    <p className="text-[9px] text-white/60">Scheduled</p>
-                  </div>
-                  <div className="rounded-lg bg-white/5 p-2 border border-white/10">
-                    <p className="font-bold text-white">₹1,850</p>
-                    <p className="text-[9px] text-emerald-400">Earned Today</p>
-                  </div>
-                </div>
-
-                {/* Bottom nav */}
-                <div className="flex items-center justify-around border-t border-white/10 pt-2 text-[9px] text-purple-200">
-                  <span className="font-bold text-white">Schedule</span>
-                  <span>Queue</span>
-                  <span>Earnings</span>
-                  <span>Profile</span>
-                </div>
-              </div>
-
-              {/* Bottom bar */}
-              <div className="mx-auto mt-4 h-1 w-20 rounded-full bg-white/30" />
+            {/* Smartphone Image Preview */}
+            <div className="relative z-10 w-full max-w-[340px] drop-shadow-[0_30px_90px_rgba(45,23,111,0.28)]">
+              <Image
+                src="/images/app-preview/staff-app-phone.png"
+                alt="Aura Staff Mobile App"
+                width={1024}
+                height={1536}
+                className="w-full h-auto object-contain select-none transition-transform duration-500 hover:scale-[1.02]"
+                priority
+              />
             </div>
 
           </div>
