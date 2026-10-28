@@ -91,8 +91,8 @@ export function AppDownloadSection() {
               <Image
                 src="/images/app-preview/staff-app-phone.png"
                 alt="Aura Staff Mobile App"
-                width={1024}
-                height={1536}
+                width={751}
+                height={1500}
                 className="w-full h-auto object-contain select-none transition-transform duration-500 hover:scale-[1.02]"
                 priority
               />
