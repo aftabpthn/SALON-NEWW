@@ -93,13 +93,13 @@ function TestimonialCard({ review, index, isActive, isPrev, isNext }: Testimonia
   return (
     <div
       ref={cardRef}
-      className="relative overflow-hidden rounded-3xl border border-[var(--aura-border)] bg-[#FCFBF8] p-8 sm:p-12 md:p-14 shadow-[0_12px_40px_rgba(0,0,0,0.04)] transition-all duration-500"
+      className="relative overflow-hidden rounded-3xl border border-[var(--aura-border)] bg-[#FCFBF8] p-6 sm:p-8 md:p-9 max-w-4xl mx-auto shadow-[0_12px_40px_rgba(0,0,0,0.04)] transition-all duration-500"
       style={{ transformStyle: "preserve-3d" }}
     >
       {/* Top Bar with Brand and Stars */}
       <div className="flex flex-wrap items-center justify-between gap-4 border-b border-[var(--aura-border)] pb-6">
         <div className="flex items-center gap-3">
-          <span className="font-extrabold text-xl sm:text-2xl tracking-wider text-[var(--aura-heading)] uppercase">
+          <span className="font-extrabold text-base sm:text-lg tracking-wide text-[var(--aura-heading)] uppercase">
             {review.brand}
           </span>
           <span className="inline-flex items-center gap-1 rounded-full bg-emerald-50 px-2.5 py-0.5 text-[11px] font-bold text-emerald-700">
@@ -116,15 +116,15 @@ function TestimonialCard({ review, index, isActive, isPrev, isNext }: Testimonia
       </div>
 
       {/* Testimonial Quote */}
-      <div className="mt-8 relative">
+      <div className="mt-5 relative">
         <Quote className="h-10 w-10 text-[var(--aura-purple)]/15 absolute -left-2 -top-4 pointer-events-none" />
-        <p className="relative z-10 text-base sm:text-xl md:text-2xl font-medium leading-relaxed text-[var(--aura-heading)] italic">
+        <p className="relative z-10 text-sm sm:text-base md:text-lg font-medium leading-relaxed text-[var(--aura-heading)] italic">
           &ldquo;{review.text}&rdquo;
         </p>
       </div>
 
       {/* Author Footer */}
-      <div className="mt-8 flex items-center justify-between border-t border-[var(--aura-border)] pt-6">
+      <div className="mt-5 flex items-center justify-between border-t border-[var(--aura-border)] pt-4">
         <div>
           <p className="text-base font-bold text-[var(--aura-heading)]">{review.author}</p>
           <p className="text-xs text-[var(--aura-body)]">{review.role} · {review.city}</p>
@@ -217,7 +217,7 @@ export function Testimonials() {
   }, []);
 
   return (
-    <section className="relative bg-white py-20 md:py-28 overflow-hidden border-t border-[var(--aura-border)]">
+    <section className="relative bg-white py-12 md:py-16 overflow-hidden border-t border-[var(--aura-border)]">
       {/* Background gradient shift per testimonial */}
       <div
         className="absolute inset-0 pointer-events-none opacity-50"
@@ -230,7 +230,7 @@ export function Testimonials() {
 
       <Container className="relative z-10">
         {/* Header with Navigation Controls */}
-        <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-6 mb-12">
+        <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-6 mb-6">
           <div>
             <p className="font-serif italic text-base md:text-lg text-[var(--aura-purple)] font-medium mb-2">
               Reviews
