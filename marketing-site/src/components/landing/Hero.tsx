@@ -195,22 +195,9 @@ export function Hero() {
             </div>
           </div>
 
-          {/* Main Headline - TextReveal */}
-          <h1 className="max-w-3xl text-[clamp(1.9rem,6.5vw,2.5rem)] font-extrabold leading-[1.08] tracking-[-0.035em] text-[var(--aura-heading)] sm:text-[clamp(2.2rem,3.8vw,3.4rem)] sm:leading-[1.06]">
-            <TextReveal
-              text="Automate, Manage & Grow Your Salon and Med Spa with "
-              as="span"
-              className="block"
-              delay={0.2}
-              stagger={0.1}
-            />
-            <TextReveal
-              text="Aura"
-              as="span"
-              className="block text-[#5D3FC2] sm:bg-gradient-to-r sm:from-[#5D3FC2] sm:via-[#7B57EA] sm:to-[#2D176F] sm:bg-clip-text sm:text-transparent"
-              delay={0.5}
-              stagger={0.15}
-            />
+          {/* Main Headline */}
+          <h1 className="max-w-3xl text-[clamp(1.9rem,6.5vw,2.5rem)] font-extrabold leading-[1.08] tracking-[-0.035em] text-[#1D1B20] sm:text-[clamp(2.2rem,3.8vw,3.4rem)] sm:leading-[1.06]">
+            Automate, Manage &amp; Grow Your Salon and Med Spa with Aura
           </h1>
 
           {/* Subtitle */}

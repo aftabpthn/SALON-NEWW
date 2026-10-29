@@ -16,10 +16,10 @@ export function StaticNavbar() {
         </Link>
 
         <div className="hidden items-center gap-4 lg:flex">
-          <Link href="/" className="rounded-lg px-3 py-2 text-[13.5px] font-bold text-white/74 transition-colors hover:bg-white/10 hover:text-white">Home</Link>
-          <Link href="/solutions" className="rounded-lg px-3 py-2 text-[13.5px] font-bold text-white/74 transition-colors hover:bg-white/10 hover:text-white">Solutions</Link>
-          <Link href="/features" className="rounded-lg px-3 py-2 text-[13.5px] font-bold text-white/74 transition-colors hover:bg-white/10 hover:text-white">Features</Link>
-          <Link href="/pricing" className="rounded-lg px-3 py-2 text-[13.5px] font-bold text-white/74 transition-colors hover:bg-white/10 hover:text-white">Pricing</Link>
+          <Link href="/" className="rounded-lg px-3 py-2 text-[13.5px] font-bold text-white transition-colors hover:bg-white/12">Home</Link>
+          <Link href="/solutions" className="rounded-lg px-3 py-2 text-[13.5px] font-bold text-white transition-colors hover:bg-white/12">Solutions</Link>
+          <Link href="/features" className="rounded-lg px-3 py-2 text-[13.5px] font-bold text-white transition-colors hover:bg-white/12">Features</Link>
+          <Link href="/pricing" className="rounded-lg px-3 py-2 text-[13.5px] font-bold text-white transition-colors hover:bg-white/12">Pricing</Link>
           <Link href={CTA_LINKS.demo} className="inline-flex min-h-11 items-center rounded-full bg-white px-4 py-2 text-sm font-semibold text-[#2D176F] shadow-[0_14px_34px_rgba(0,0,0,0.18)] transition-all duration-200 hover:-translate-y-0.5 hover:shadow-[0_18px_42px_rgba(0,0,0,0.24)] motion-reduce:transition-none motion-reduce:hover:translate-y-0">
             Book demo
           </Link>

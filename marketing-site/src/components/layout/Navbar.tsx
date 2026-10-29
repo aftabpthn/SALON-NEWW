@@ -244,7 +244,7 @@ export function Navbar() {
                     "flex h-10 items-center whitespace-nowrap rounded-lg px-3 py-2 text-[15px] font-extrabold leading-none transition-colors xl:h-11 xl:px-3.5 xl:text-[16px] min-[1600px]:text-[17px]",
                     isRouteActive(pathname, item.href!)
                       ? "bg-white/15 text-white"
-                      : "text-white/85 hover:bg-white/10 hover:text-white"
+                      : "text-white hover:bg-white/12"
                   )}
                 >
                   {t(item.labelKey, item.label)}
