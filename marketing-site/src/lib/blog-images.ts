@@ -65,7 +65,25 @@ function hashSlug(slug: string) {
   return slug.split("").reduce((total, char) => total + char.charCodeAt(0), 0);
 }
 
+export const FIRST_PAGE_BLOG_IMAGES: Record<string, string> = {
+  "salon-profit-margin-guide": "/images/blog/1.webp",
+  "salon-premium-pricing-playbook": "/images/blog/2.webp",
+  "salon-expansion-readiness": "/images/blog/3.webp",
+  "salon-instagram-content-system": "/images/blog/4.webp",
+  "salon-campaign-calendar-guide": "/images/blog/5.webp",
+  "salon-review-response-templates": "/images/blog/6.webp",
+  "salon-appointment-capacity-planning": "/images/blog/7.webp",
+  "salon-queue-management": "/images/blog/8.webp",
+  "salon-vendor-management": "/images/blog/9.webp",
+  "salon-stylist-career-ladder": "/images/blog/10.webp",
+  "salon-staff-conflict-resolution": "/images/blog/11.webp",
+  "salon-roster-planning-guide": "/images/blog/12.webp",
+};
+
 export function getBlogImage(post: BlogPost) {
+  if (FIRST_PAGE_BLOG_IMAGES[post.slug]) {
+    return FIRST_PAGE_BLOG_IMAGES[post.slug];
+  }
   const photos = CATEGORY_PHOTOS[post.category] ?? CATEGORY_PHOTOS["Business Growth"];
   return photos[hashSlug(post.slug) % photos.length];
 }
