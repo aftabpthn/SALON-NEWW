@@ -958,9 +958,7 @@ button, a { touch-action: manipulation; }
 }
 
 /* ===== MAIN SECTION CLEARANCE ===== */
-main > section:first-child {
-  padding-top: calc(7rem + env(safe-area-inset-top));
-}
+/* main > section:first-child padding handled in sections */
 main h1, main h2 { text-wrap: balance; }
 main p { text-wrap: pretty; }
 
