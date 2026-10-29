@@ -179,7 +179,6 @@ export function Footer() {
                 <li><Link href="/demo" className="hover:text-purple-300 transition-colors">Book a Demo</Link></li>
                 <li><Link href="/for" className="hover:text-purple-300 transition-colors">For Salon Teams</Link></li>
                 <li><Link href="/salon-software" className="hover:text-purple-300 transition-colors">City Pages</Link></li>
-                <li><Link href="/compare" className="hover:text-purple-300 transition-colors">Compare Software</Link></li>
                 <li><Link href="/contact" className="hover:text-purple-300 transition-colors">Franchise Partner</Link></li>
                 <li><Link href="/contact" className="hover:text-purple-300 transition-colors">Affiliate Program</Link></li>
                 <li><Link href="/privacy" className="hover:text-purple-300 transition-colors">Data Privacy & Security</Link></li>

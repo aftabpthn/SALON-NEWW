@@ -2,7 +2,7 @@ import { MetadataRoute } from "next";
 import { SITE_URL } from "@/lib/site";
 import { BLOG_POSTS } from "@/lib/constants";
 import { CALCULATORS, CASE_STUDIES, CORE_PRODUCT_PAGES, FEATURE_DETAIL_PAGES, GLOSSARY_TERMS, HELP_TOPICS, INTEGRATIONS, PERSONAS, RESOURCE_HUBS, TEMPLATES, USE_CASES } from "@/lib/authority-assets";
-import { CITY_PAGES, COMPARISON_PAGES, SEGMENT_PAGES } from "@/lib/seo-enhancements";
+import { CITY_PAGES, SEGMENT_PAGES } from "@/lib/seo-enhancements";
 
 const BASE_URL = SITE_URL;
 
@@ -33,7 +33,6 @@ export default function sitemap(): MetadataRoute.Sitemap {
     { url: `${BASE_URL}/tools`, lastModified: new Date(), changeFrequency: "monthly" as const, priority: 0.6 },
     { url: `${BASE_URL}/templates`, lastModified: new Date(), changeFrequency: "monthly" as const, priority: 0.58 },
     { url: `${BASE_URL}/glossary`, lastModified: new Date(), changeFrequency: "monthly" as const, priority: 0.58 },
-    { url: `${BASE_URL}/compare`, lastModified: new Date(), changeFrequency: "monthly" as const, priority: 0.58 },
     { url: `${BASE_URL}/solutions`, lastModified: new Date(), changeFrequency: "monthly" as const, priority: 0.62 },
     { url: `${BASE_URL}/use-cases`, lastModified: new Date(), changeFrequency: "monthly" as const, priority: 0.58 },
     { url: `${BASE_URL}/integrations`, lastModified: new Date(), changeFrequency: "monthly" as const, priority: 0.56 },
@@ -89,13 +88,6 @@ export default function sitemap(): MetadataRoute.Sitemap {
     priority: 0.57,
   }));
 
-  const comparisonRoutes = COMPARISON_PAGES.map((item) => ({
-    url: `${BASE_URL}/compare/${item.slug}`,
-    lastModified: new Date(),
-    changeFrequency: "monthly" as const,
-    priority: 0.52,
-  }));
-
   const caseStudyRoutes = CASE_STUDIES.map((item) => ({ url: `${BASE_URL}/case-studies/${item.slug}`, lastModified: new Date(), changeFrequency: "monthly" as const, priority: 0.56 }));
   const calculatorRoutes = CALCULATORS.map((item) => ({ url: `${BASE_URL}/calculators/${item.slug}`, lastModified: new Date(), changeFrequency: "monthly" as const, priority: 0.56 }));
   const templateRoutes = TEMPLATES.map((item) => ({ url: `${BASE_URL}/templates/${item.slug}`, lastModified: new Date(), changeFrequency: "monthly" as const, priority: 0.54 }));
@@ -106,5 +98,5 @@ export default function sitemap(): MetadataRoute.Sitemap {
   const personaRoutes = PERSONAS.map((item) => ({ url: `${BASE_URL}/for/${item.slug}`, lastModified: new Date(), changeFrequency: "monthly" as const, priority: 0.51 }));
   const helpRoutes = HELP_TOPICS.map((item) => ({ url: `${BASE_URL}/help/${item.slug}`, lastModified: new Date(), changeFrequency: "monthly" as const, priority: 0.5 }));
 
-  return [...staticRoutes, ...featureRoutes, ...featureDetailRoutes, ...coreProductRoutes, ...cityRoutes, ...segmentRoutes, ...comparisonRoutes, ...caseStudyRoutes, ...calculatorRoutes, ...templateRoutes, ...glossaryRoutes, ...resourceRoutes, ...useCaseRoutes, ...integrationRoutes, ...personaRoutes, ...helpRoutes, ...blogSlugs];
+  return [...staticRoutes, ...featureRoutes, ...featureDetailRoutes, ...coreProductRoutes, ...cityRoutes, ...segmentRoutes, ...caseStudyRoutes, ...calculatorRoutes, ...templateRoutes, ...glossaryRoutes, ...resourceRoutes, ...useCaseRoutes, ...integrationRoutes, ...personaRoutes, ...helpRoutes, ...blogSlugs];
 }

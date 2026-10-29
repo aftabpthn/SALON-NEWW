@@ -1,6 +1,6 @@
 import { BLOG_POSTS } from "@/lib/constants";
 import { CALCULATORS, CASE_STUDIES, CORE_PRODUCT_PAGES, FEATURE_DETAIL_PAGES, GLOSSARY_TERMS, HELP_TOPICS, INTEGRATIONS, PERSONAS, RESOURCE_HUBS, TEMPLATES, USE_CASES } from "@/lib/authority-assets";
-import { capabilityMap, CITY_PAGES, COMPARISON_PAGES, SEGMENT_PAGES } from "@/lib/seo-enhancements";
+import { capabilityMap, CITY_PAGES, SEGMENT_PAGES } from "@/lib/seo-enhancements";
 import { SITE_URL } from "@/lib/site";
 
 export const dynamic = "force-static";
@@ -45,9 +45,6 @@ ${CITY_PAGES.map((city) => `- Salon software in ${city.name}: ${SITE_URL}/salon-
 
 ## Segment pages
 ${SEGMENT_PAGES.map((segment) => `- ${segment.name}: ${SITE_URL}/solutions/${segment.slug}`).join("\n")}
-
-## Comparison pages
-${COMPARISON_PAGES.map((item) => `- Aura vs ${item.name}: ${SITE_URL}/compare/${item.slug}`).join("\n")}
 
 ## Case studies
 ${CASE_STUDIES.map((item) => `- ${item.title}: ${SITE_URL}/case-studies/${item.slug}`).join("\n")}
