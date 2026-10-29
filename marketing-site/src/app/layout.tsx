@@ -82,6 +82,15 @@ export const metadata: Metadata = {
       "hi-IN": `${SITE_URL}?lang=hi`,
     },
   },
+  icons: {
+    icon: [
+      { url: "/icon.png", type: "image/png" },
+      { url: "/favicon.ico", sizes: "any" },
+    ],
+    apple: [
+      { url: "/apple-touch-icon.png", sizes: "180x180", type: "image/png" },
+    ],
+  },
 };
 
 const jsonLdScripts = [softwareAppJsonLd, organizationJsonLd, websiteJsonLd];
