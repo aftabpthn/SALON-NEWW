@@ -12,7 +12,7 @@ const INDUSTRIES = [
     icon: Scissors,
     tag: "Most Popular",
     gradient: "from-[#2A103D] to-[#541D82]",
-    bgImg: "https://images.unsplash.com/photo-1560066984-138dadb4c035?auto=format&fit=crop&w=600&q=80",
+    bgImg: "/images/industries/1.webp",
     href: "/platform",
   },
   {
@@ -21,7 +21,7 @@ const INDUSTRIES = [
     icon: Sparkles,
     tag: "Packages & Rooms",
     gradient: "from-[#1B362C] to-[#2E6F59]",
-    bgImg: "https://images.unsplash.com/photo-1544161515-4ab6ce6db874?auto=format&fit=crop&w=600&q=80",
+    bgImg: "/images/industries/2.webp",
     href: "/workflows",
   },
   {
@@ -30,7 +30,7 @@ const INDUSTRIES = [
     icon: Flame,
     tag: "Artist Rosters",
     gradient: "from-[#2D1D16] to-[#693E2B]",
-    bgImg: "https://images.unsplash.com/photo-1598371839696-5c5bb00bdc28?auto=format&fit=crop&w=600&q=80",
+    bgImg: "/images/industries/3.webp",
     href: "/features",
   },
   {
@@ -39,7 +39,7 @@ const INDUSTRIES = [
     icon: Stethoscope,
     tag: "Clinical CRM",
     gradient: "from-[#1B293E] to-[#2D537E]",
-    bgImg: "https://images.unsplash.com/photo-1570172619644-dfd03ed5d881?auto=format&fit=crop&w=600&q=80",
+    bgImg: "/images/industries/4.webp",
     href: "/customer-app",
   },
   {
@@ -48,7 +48,7 @@ const INDUSTRIES = [
     icon: User,
     tag: "Speed & Queue",
     gradient: "from-[#1F2421] to-[#3F4B43]",
-    bgImg: "https://images.unsplash.com/photo-1503951914875-452162b0f3f1?auto=format&fit=crop&w=600&q=80",
+    bgImg: "/images/industries/5.webp",
     href: "/owner-crm",
   },
   {
@@ -57,7 +57,7 @@ const INDUSTRIES = [
     icon: Dog,
     tag: "Pet Profiles",
     gradient: "from-[#381B2B] to-[#773359]",
-    bgImg: "https://images.unsplash.com/photo-1516734212186-a967f81ad0d7?auto=format&fit=crop&w=600&q=80",
+    bgImg: "/images/industries/6.webp",
     href: "/features/appointments",
   },
   {
@@ -66,7 +66,7 @@ const INDUSTRIES = [
     icon: HeartHandshake,
     tag: "Technician Turns",
     gradient: "from-[#3A142A] to-[#802558]",
-    bgImg: "https://images.unsplash.com/photo-1632345031435-8727f6897d53?auto=format&fit=crop&w=600&q=80",
+    bgImg: "/images/industries/7.webp",
     href: "/features/billing",
   },
   {
@@ -75,7 +75,7 @@ const INDUSTRIES = [
     icon: ShieldCheck,
     tag: "Multi-Session",
     gradient: "from-[#192A32] to-[#345B6B]",
-    bgImg: "https://images.unsplash.com/photo-1512290900672-1f41d999052b?auto=format&fit=crop&w=600&q=80",
+    bgImg: "/images/industries/8.webp",
     href: "/features/client-crm",
   },
 ];
