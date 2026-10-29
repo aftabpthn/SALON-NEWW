@@ -30,6 +30,7 @@ type NavItem = {
 };
 
 const NAV_ITEMS: NavItem[] = [
+  { label: "Home", labelKey: "nav.home", href: "/" },
   {
     label: "Solutions",
     labelKey: "navigation.solutions",

@@ -16,6 +16,7 @@ export function StaticNavbar() {
         </Link>
 
         <div className="hidden items-center gap-4 lg:flex">
+          <Link href="/" className="rounded-lg px-3 py-2 text-[13.5px] font-bold text-white/74 transition-colors hover:bg-white/10 hover:text-white">Home</Link>
           <Link href="/solutions" className="rounded-lg px-3 py-2 text-[13.5px] font-bold text-white/74 transition-colors hover:bg-white/10 hover:text-white">Solutions</Link>
           <Link href="/features" className="rounded-lg px-3 py-2 text-[13.5px] font-bold text-white/74 transition-colors hover:bg-white/10 hover:text-white">Features</Link>
           <Link href="/pricing" className="rounded-lg px-3 py-2 text-[13.5px] font-bold text-white/74 transition-colors hover:bg-white/10 hover:text-white">Pricing</Link>

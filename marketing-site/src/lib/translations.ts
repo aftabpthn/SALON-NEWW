@@ -1,5 +1,6 @@
 export const ROUTE_MESSAGES: Record<"en" | "hi", Record<string, string>> = {
   en: {
+    "nav.home": "Home",
     "common.backHome": "Back to home", "common.backBlog": "Back to journal", "common.feature": "Feature", "common.month": "/mo", "common.custom": "Custom", "common.loading": "Sending...", "common.error": "Something went wrong. Please try again.",
     "features.badge": "Features", "features.pageTitle": "Everything your salon needs", "features.pageBody": "Explore every Aura workspace—designed for real salon operations, not generic business workflows.", "features.learn": "Explore workspace",
     "feature.spotlight": "Feature spotlight", "feature.capabilities": "Capabilities", "feature.what": "What you get", "feature.whatBody": "Focused tools designed for day-to-day salon operations.", "feature.experience": "See {name} in action", "feature.experienceBody": "Book a personal walkthrough to see how {name} fits your salon.", "feature.demo": "Book a demo",
@@ -17,6 +18,7 @@ export const ROUTE_MESSAGES: Record<"en" | "hi", Record<string, string>> = {
     "overlay.close": "Close", "overlay.email": "Enter your email", "overlay.noSpam": "No spam. Unsubscribe anytime.", "overlay.whatsapp": "Need help? Chat with us", "overlay.chat": "Chat on WhatsApp", "overlay.top": "Back to top", "video.play": "Play video", "video.pause": "Pause video", "video.mute": "Mute video", "video.unmute": "Unmute video", "video.label": "Aura product walkthrough"
   },
   hi: {
+    "nav.home": "होम",
     "common.backHome": "होम पर लौटें", "common.backBlog": "जर्नल पर लौटें", "common.feature": "फ़ीचर", "common.month": "/माह", "common.custom": "कस्टम", "common.loading": "भेजा जा रहा है...", "common.error": "कुछ गड़बड़ हुई। कृपया फिर कोशिश करें।",
     "features.badge": "फ़ीचर्स", "features.pageTitle": "सैलून के हर ज़रूरी काम के लिए", "features.pageBody": "Aura के सभी वर्कस्पेस देखें—सामान्य बिज़नेस टूल नहीं, असली सैलून ऑपरेशंस के लिए बनाए गए।", "features.learn": "वर्कस्पेस देखें",
     "feature.spotlight": "फ़ीचर स्पॉटलाइट", "feature.capabilities": "क्षमताएँ", "feature.what": "आपको क्या मिलता है", "feature.whatBody": "रोज़ाना सैलून संचालन के लिए केंद्रित टूल।", "feature.experience": "{name} को काम करते देखें", "feature.experienceBody": "पर्सनल वॉकथ्रू में देखें कि {name} आपके सैलून के साथ कैसे फिट बैठता है।", "feature.demo": "डेमो बुक करें",
