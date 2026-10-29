@@ -3,7 +3,7 @@
 import { useState, useMemo } from "react";
 import Image from "next/image";
 import Link from "next/link";
-import { ArrowRight, Clock, Filter, SearchX, Sparkles } from "lucide-react";
+import { ArrowLeft, ArrowRight, Clock, SearchX, Sparkles } from "lucide-react";
 import { BLOG_POSTS } from "@/lib/constants";
 import { Container } from "@/components/ui/Container";
 import { GridBackground } from "@/components/ui/GridBackground";
@@ -12,24 +12,44 @@ import { BLOG_META_HI } from "@/lib/translations";
 import { useScrollReveal } from "@/hooks/useScrollReveal";
 import { getBlogFallbackImage, getBlogImage } from "@/lib/blog-images";
 
-const CATEGORIES = ["All", ...Array.from(new Set(BLOG_POSTS.map((p) => p.category)))];
+const POSTS_PER_PAGE = 12;
 
 export default function BlogPage() {
   const { language, t } = useLanguage();
   const reveal = useScrollReveal();
-  const [activeCategory, setActiveCategory] = useState("All");
+  const [currentPage, setCurrentPage] = useState(1);
 
-  const filtered = useMemo(
-    () => activeCategory === "All" ? BLOG_POSTS : BLOG_POSTS.filter((p) => p.category === activeCategory),
-    [activeCategory]
-  );
+  const totalPages = Math.ceil(BLOG_POSTS.length / POSTS_PER_PAGE);
 
-  const categoryLabel = (cat: string) =>
-    cat === "All"
-      ? t("blog.all")
-      : language === "hi"
-        ? BLOG_META_HI[BLOG_POSTS.find((post) => post.category === cat)?.slug ?? ""]?.category ?? cat
-        : cat;
+  const currentPosts = useMemo(() => {
+    const start = (currentPage - 1) * POSTS_PER_PAGE;
+    return BLOG_POSTS.slice(start, start + POSTS_PER_PAGE);
+  }, [currentPage]);
+
+  const handlePageChange = (page: number) => {
+    setCurrentPage(page);
+    window.scrollTo({ top: 380, behavior: "smooth" });
+  };
+
+  const getPageNumbers = () => {
+    const pages: (number | string)[] = [];
+    if (totalPages <= 7) {
+      for (let i = 1; i <= totalPages; i++) pages.push(i);
+    } else {
+      pages.push(1);
+      if (currentPage > 3) pages.push("...");
+
+      const start = Math.max(2, currentPage - 1);
+      const end = Math.min(totalPages - 1, currentPage + 1);
+      for (let i = start; i <= end; i++) {
+        pages.push(i);
+      }
+
+      if (currentPage < totalPages - 2) pages.push("...");
+      pages.push(totalPages);
+    }
+    return pages;
+  };
 
   return (
     <div ref={reveal as React.RefObject<HTMLDivElement | null>} className="overflow-x-clip">
@@ -53,43 +73,18 @@ export default function BlogPage() {
         </Container>
       </section>
 
-      <section className="relative bg-white pb-20 md:pb-28">
+      <section className="relative bg-white pb-20 md:pb-28 pt-8 md:pt-12">
         <Container>
-          <div className="mb-10 flex items-center justify-center gap-2 flex-wrap md:mb-14">
-            <Filter className="mr-1 h-4 w-4 text-[var(--aura-muted)]" aria-hidden="true" />
-            {CATEGORIES.map((cat) => {
-              const count = cat === "All" ? BLOG_POSTS.length : BLOG_POSTS.filter((p) => p.category === cat).length;
-              const isActive = activeCategory === cat;
-              return (
-                <button
-                  key={cat}
-                  onClick={() => setActiveCategory(cat)}
-                  aria-pressed={isActive}
-                  className={`inline-flex min-h-9 items-center gap-1.5 rounded-full px-4 py-1.5 text-xs font-semibold transition-all duration-300 motion-reduce:transition-none ${
-                    isActive
-                      ? "bg-[var(--aura-purple)] text-white shadow-[0_10px_26px_rgba(111,79,216,0.32)]"
-                      : "border border-[var(--aura-border)] bg-white/70 text-[var(--aura-text-secondary)] backdrop-blur hover:border-[var(--aura-border-strong)] hover:text-[var(--aura-heading)]"
-                  }`}
-                >
-                  {categoryLabel(cat)}
-                  <span className={`rounded-full px-1.5 py-0.5 text-[10px] font-bold tabular-nums ${isActive ? "bg-white/20" : "bg-[var(--aura-off-white)]"}`}>
-                    {count}
-                  </span>
-                </button>
-              );
-            })}
-          </div>
-
           <div>
-            <div key={activeCategory} className="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
-              {filtered.map((post, i) => {
+            <div key={currentPage} className="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
+              {currentPosts.map((post, i) => {
                 const translated = language === "hi" ? BLOG_META_HI[post.slug] : undefined;
-                const isFeatured = i === 0 && activeCategory === "All";
+                const isFeatured = currentPage === 1 && i === 0;
                 const image = getBlogImage(post);
                 return (
                   <article
                     key={post.slug}
-                    style={{ animationDelay: `${Math.min(i * 70, 350)}ms` }}
+                    style={{ animationDelay: `${Math.min(i * 50, 300)}ms` }}
                     className={`animate-in fade-in slide-in-from-bottom-5 fill-mode-both ${isFeatured ? "md:col-span-2 lg:col-span-3" : ""}`}
                   >
                     <Link href={`/blog/${post.slug}`} className="group block h-full focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[var(--aura-purple)]">
@@ -99,7 +94,7 @@ export default function BlogPage() {
                             src={image}
                             alt=""
                             fill
-                            priority={i < 3}
+                            priority={currentPage === 1 && i < 3}
                             sizes={isFeatured ? "(min-width: 1024px) 40vw, 100vw" : "(min-width: 1024px) 33vw, (min-width: 768px) 50vw, 100vw"}
                             onError={(event) => {
                               event.currentTarget.onerror = null;
@@ -142,7 +137,71 @@ export default function BlogPage() {
             </div>
           </div>
 
-          {filtered.length === 0 && (
+          {/* Pagination Navigation */}
+          {totalPages > 1 && (
+            <div className="mt-12 flex flex-col items-center justify-center gap-4 sm:flex-row sm:justify-between md:mt-16 border-t border-[var(--aura-border)] pt-8">
+              <p className="text-xs text-[var(--aura-muted)] font-medium">
+                Showing <span className="text-[var(--aura-heading)] font-semibold">{(currentPage - 1) * POSTS_PER_PAGE + 1}</span> to <span className="text-[var(--aura-heading)] font-semibold">{Math.min(currentPage * POSTS_PER_PAGE, BLOG_POSTS.length)}</span> of <span className="text-[var(--aura-heading)] font-semibold">{BLOG_POSTS.length}</span> articles
+              </p>
+
+              <div className="flex items-center gap-1.5 sm:gap-2">
+                {/* Prev Page Button */}
+                <button
+                  onClick={() => handlePageChange(Math.max(1, currentPage - 1))}
+                  disabled={currentPage === 1}
+                  aria-label="Previous Page"
+                  className="inline-flex h-9 items-center gap-1 rounded-xl border border-[var(--aura-border)] bg-white px-3 text-xs font-medium text-[var(--aura-heading)] shadow-sm transition-all duration-200 hover:border-[var(--aura-purple)]/40 hover:text-[var(--aura-purple)] disabled:pointer-events-none disabled:opacity-40"
+                >
+                  <ArrowLeft className="h-3.5 w-3.5" />
+                  <span className="hidden sm:inline">Prev</span>
+                </button>
+
+                {/* Page Number Buttons */}
+                <div className="flex items-center gap-1">
+                  {getPageNumbers().map((pageNum, idx) => {
+                    if (pageNum === "...") {
+                      return (
+                        <span key={`ellipsis-${idx}`} className="px-2 text-xs text-[var(--aura-muted)] select-none">
+                          ...
+                        </span>
+                      );
+                    }
+
+                    const page = pageNum as number;
+                    const isActive = page === currentPage;
+
+                    return (
+                      <button
+                        key={page}
+                        onClick={() => handlePageChange(page)}
+                        aria-current={isActive ? "page" : undefined}
+                        className={`inline-flex h-9 w-9 items-center justify-center rounded-xl text-xs font-bold transition-all duration-200 ${
+                          isActive
+                            ? "bg-[var(--aura-purple)] text-white shadow-[0_8px_20px_rgba(111,79,216,0.3)]"
+                            : "border border-[var(--aura-border)] bg-white/80 text-[var(--aura-heading)] hover:border-[var(--aura-purple)]/30 hover:bg-[var(--aura-lavender)]/50"
+                        }`}
+                      >
+                        {page}
+                      </button>
+                    );
+                  })}
+                </div>
+
+                {/* Next Page Button */}
+                <button
+                  onClick={() => handlePageChange(Math.min(totalPages, currentPage + 1))}
+                  disabled={currentPage === totalPages}
+                  aria-label="Next Page"
+                  className="inline-flex h-9 items-center gap-1 rounded-xl border border-[var(--aura-border)] bg-white px-3 text-xs font-medium text-[var(--aura-heading)] shadow-sm transition-all duration-200 hover:border-[var(--aura-purple)]/40 hover:text-[var(--aura-purple)] disabled:pointer-events-none disabled:opacity-40"
+                >
+                  <span className="hidden sm:inline">Next</span>
+                  <ArrowRight className="h-3.5 w-3.5" />
+                </button>
+              </div>
+            </div>
+          )}
+
+          {BLOG_POSTS.length === 0 && (
             <div className="rounded-[1.5rem] border border-dashed border-[var(--aura-border-strong)] bg-white/70 px-6 py-14 text-center">
               <div className="mx-auto mb-5 flex h-14 w-14 items-center justify-center rounded-full bg-[var(--aura-lavender)] ring-8 ring-[var(--aura-lavender-strong)]/50">
                 <SearchX className="h-7 w-7 text-[var(--aura-purple)]" aria-hidden="true" />
