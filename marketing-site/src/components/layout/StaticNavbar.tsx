@@ -5,7 +5,7 @@ export function StaticNavbar() {
   return (
     <header className="static-nav-fallback fixed inset-x-0 top-0 z-[9996]">
       <div className="nav-zigzag-edge" aria-hidden="true" />
-      <nav className="relative z-10 mx-auto flex h-32 max-w-[82rem] items-center justify-between px-4 sm:px-6 lg:px-10" aria-label="Primary navigation">
+      <nav className="relative z-10 mx-auto flex h-20 max-w-[86rem] lg:h-24 xl:h-28 items-center justify-between px-4 sm:px-6 lg:px-10" aria-label="Primary navigation">
         <Link href="/" className="group flex shrink-0 h-full items-center self-center rounded-xl">
           <img
             src="/logo.png"
