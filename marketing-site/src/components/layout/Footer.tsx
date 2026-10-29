@@ -165,6 +165,7 @@ export function Footer() {
                 <li><Link href="/case-studies" className="hover:text-purple-300 transition-colors">Case Studies</Link></li>
                 <li><Link href="/calculators" className="hover:text-purple-300 transition-colors">Salon Calculators</Link></li>
                 <li><Link href="/templates" className="hover:text-purple-300 transition-colors">Templates</Link></li>
+                <li><Link href="/compare" className="hover:text-purple-300 transition-colors">Why Aura (Compare)</Link></li>
                 <li><Link href="/glossary" className="hover:text-purple-300 transition-colors">Glossary</Link></li>
                 <li><Link href="/pricing" className="hover:text-purple-300 transition-colors">Pricing Plans</Link></li>
                 <li><Link href="/contact" className="hover:text-purple-300 transition-colors">Contact Support</Link></li>

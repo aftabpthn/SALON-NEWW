@@ -74,6 +74,7 @@ const NAV_ITEMS: NavItem[] = [
       { label: "18 Interactive ROI Calculators", labelKey: "nav.calculators", href: "/calculators", description: "CLV, break-even, color waste & commission calculators" },
       { label: "Salon SOPs & Policy Templates", labelKey: "nav.templates", href: "/templates", description: "Staff attendance policies, GST checklists & logs" },
       { label: "Global City Hubs (84+ Cities)", labelKey: "nav.city-hubs", href: "/salon-software", description: "London, New York, Dubai, Singapore, Delhi & more" },
+      { label: "Why Aura (Platform Comparison)", labelKey: "nav.compare-hub", href: "/compare", description: "How Aura compares to conventional salon software" },
     ],
   },
   { label: "Pricing", labelKey: "nav.pricing", href: "/pricing" },
