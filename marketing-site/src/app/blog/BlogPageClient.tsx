@@ -1,6 +1,6 @@
 "use client";
 
-import { useState, useMemo } from "react";
+import { useState, useMemo, useRef } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import { ArrowLeft, ArrowRight, Clock, SearchX, Sparkles } from "lucide-react";
@@ -19,6 +19,8 @@ export default function BlogPage() {
   const reveal = useScrollReveal();
   const [currentPage, setCurrentPage] = useState(1);
 
+  const postsSectionRef = useRef<HTMLDivElement | null>(null);
+
   const totalPages = Math.ceil(BLOG_POSTS.length / POSTS_PER_PAGE);
 
   const currentPosts = useMemo(() => {
@@ -28,7 +30,11 @@ export default function BlogPage() {
 
   const handlePageChange = (page: number) => {
     setCurrentPage(page);
-    window.scrollTo({ top: 380, behavior: "smooth" });
+    if (postsSectionRef.current) {
+      postsSectionRef.current.scrollIntoView({ behavior: "smooth", block: "start" });
+    } else {
+      window.scrollTo({ top: 380, behavior: "smooth" });
+    }
   };
 
   const getPageNumbers = () => {
@@ -73,7 +79,7 @@ export default function BlogPage() {
         </Container>
       </section>
 
-      <section className="relative bg-white pb-20 md:pb-28 pt-8 md:pt-12">
+      <section ref={postsSectionRef} className="relative bg-white pb-20 md:pb-28 pt-8 md:pt-12 scroll-mt-24">
         <Container>
           <div>
             <div key={currentPage} className="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
