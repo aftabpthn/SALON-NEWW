@@ -110,7 +110,7 @@ export function FloatingWhatsApp() {
 
   if (!open) {
     return (
-      <div className="fixed bottom-[max(1rem,calc(env(safe-area-inset-bottom)+1rem))] right-4 z-[9990] sm:bottom-24 sm:right-6">
+      <div className="fixed bottom-[max(4.5rem,calc(env(safe-area-inset-bottom)+4.25rem))] right-3 z-[9990] sm:bottom-24 sm:right-6">
         <FloatingSocials socials={[...SOCIAL_LINKS, { id: "whatsapp" as const, label: "WhatsApp", href: WHATSAPP_URL }]} />
       </div>
     );
