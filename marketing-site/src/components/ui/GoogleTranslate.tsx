@@ -135,12 +135,41 @@ function getGoogleCombo() {
 }
 
 function setGoogleTranslateCookie(value: string) {
+  if (typeof document === "undefined") return;
   const cookieValue = value && value !== "en" ? `/en/${value}` : "/en/en";
-  document.cookie = `googtrans=${cookieValue}; path=/`;
+  
+  // Set in localStorage as durable source of truth
+  try {
+    localStorage.setItem("googtrans", cookieValue);
+    localStorage.setItem("aura_lang", value);
+  } catch {}
+
+  // Set on standard path and hostname variants for Google Translate script to read
+  const hostname = window.location.hostname;
+  const domainParts = hostname.split(".");
+  const domains = ["", hostname];
+  if (domainParts.length > 1) {
+    domains.push("." + hostname);
+    domains.push("." + domainParts.slice(-2).join("."));
+  }
+
+  for (const d of domains) {
+    const domainClause = d ? `; domain=${d}` : "";
+    document.cookie = `googtrans=${cookieValue}; path=/${domainClause}`;
+    document.cookie = `googtrans=${cookieValue}; path=/; expires=Thu, 01 Jan 2099 00:00:00 GMT${domainClause}`;
+  }
 }
 
 function getCurrentGoogleLanguage() {
   if (typeof document === "undefined") return "en";
+
+  // Check localStorage first
+  try {
+    const saved = localStorage.getItem("aura_lang");
+    if (saved && LANGUAGES.some((item) => item.code === saved)) {
+      return saved;
+    }
+  } catch {}
 
   const match = document.cookie.match(/(?:^|; )googtrans=([^;]+)/);
   const value = match?.[1] ? decodeURIComponent(match[1]) : "";
@@ -245,17 +274,16 @@ export function GoogleTranslate({ id = "google_translate_element", tone = "dark"
 
   function applyLanguage(value: string) {
     setLanguage(value);
+    setGoogleTranslateCookie(value);
 
     const combo = getGoogleCombo();
-    if (!combo) {
-      setGoogleTranslateCookie(value);
+    if (combo) {
+      combo.value = value;
+      combo.dispatchEvent(new Event("change", { bubbles: true }));
+      combo.dispatchEvent(new Event("input", { bubbles: true }));
+    } else {
       window.location.reload();
-      return;
     }
-
-    setGoogleTranslateCookie(value);
-    combo.value = value;
-    combo.dispatchEvent(new Event("change", { bubbles: true }));
   }
 
   return (
