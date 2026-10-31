@@ -142,7 +142,7 @@ function ScrollIndicator() {
 
 export function Hero() {
   return (
-    <section className="relative overflow-hidden border-b border-white/70 bg-[radial-gradient(circle_at_50%_0%,rgba(255,255,255,0.96)_0%,rgba(255,255,255,0.58)_18%,transparent_35%),linear-gradient(135deg,#FFFCF8_0%,#F4EDFF_42%,#DED0FF_100%)] pt-2 pb-12 text-[var(--aura-heading)] sm:pt-9 sm:pb-14 md:pt-10 md:pb-16 lg:pt-10 lg:pb-20">
+    <section className="relative overflow-hidden border-b border-white/70 bg-[radial-gradient(circle_at_50%_0%,rgba(255,255,255,0.96)_0%,rgba(255,255,255,0.58)_18%,transparent_35%),linear-gradient(135deg,#FFFCF8_0%,#F4EDFF_42%,#DED0FF_100%)] pt-3 pb-10 text-[var(--aura-heading)] sm:pt-9 sm:pb-14 md:pt-10 md:pb-16 lg:pt-10 lg:pb-20">
       <HeroThreeScene />
       {/* Ambient gradient glow (moved from Html in Canvas to avoid React root unmount issue) */}
       <div
@@ -201,7 +201,7 @@ export function Hero() {
           </h1>
 
           {/* Subtitle */}
-          <p className="mt-6 max-w-2xl text-base leading-7 text-[var(--aura-body)] md:text-lg md:leading-8">
+          <p className="mt-3 sm:mt-6 max-w-2xl text-sm sm:text-base leading-relaxed sm:leading-7 text-[var(--aura-body)] md:text-lg md:leading-8">
             Stop juggling, start scaling. Aura&rsquo;s all-in-one salon software automates bookings, GST billing, staff payroll, client CRM and marketing — so you spend less time on admin and more time with your clients.
           </p>
 

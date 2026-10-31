@@ -215,7 +215,7 @@ export function Navbar() {
     <>
       <header
         className={cn(
-          "fixed inset-x-0 top-0 z-[9997] transition-all duration-300",
+          "relative lg:fixed inset-x-0 top-0 z-[9997] transition-all duration-300",
         )}
       >
         <div className="nav-zigzag-edge" aria-hidden="true" />
