@@ -17,84 +17,83 @@ import {
   ChevronRight,
   Flame,
   CheckCircle2,
-  Clock,
   HelpCircle,
-  Smartphone
+  Calculator,
+  Plus,
+  Trash2
 } from "lucide-react";
 import { CTA_LINKS } from "@/lib/constants";
-import { POSSandbox } from "@/components/landing/POSSandbox";
-import { ROICalculator } from "@/components/landing/ROICalculator";
 
-// 1. Photo-rich Visual Industries Cards
+// 1. Photo-rich Visual Industries Cards (Compact tiny ratio)
 const VISUAL_INDUSTRIES = [
   {
     title: "Hair Salon",
-    desc: "Chair scheduling, color recipes & stylist commissions",
+    desc: "Chairs, recipes & commissions",
     bgImg: "/images/industries/1.webp",
-    tag: "Most Popular",
+    tag: "Popular",
     href: "/platform",
   },
   {
     title: "Spa & Wellness",
-    desc: "Therapy rooms, packages & Ayurvedic billing",
+    desc: "Rooms & packages",
     bgImg: "/images/industries/2.webp",
     tag: "Packages",
     href: "/workflows",
   },
   {
     title: "Nail Studio",
-    desc: "Nail art catalog, technician queue & inventory",
+    desc: "Art catalog & turns",
     bgImg: "/images/industries/7.webp",
-    tag: "Turns & Queue",
+    tag: "Turns",
     href: "/features/billing",
   },
   {
     title: "Barbershop",
-    desc: "Speed walk-in queue, haircut tokens & UPI checkout",
+    desc: "Speed queue & UPI POS",
     bgImg: "/images/industries/5.webp",
-    tag: "Speed POS",
+    tag: "Fast POS",
     href: "/pos",
   },
   {
-    title: "Aesthetic Clinic",
-    desc: "Doctor appointments, client history & treatment sessions",
+    title: "Skin Clinic",
+    desc: "Doctor CRM & sessions",
     bgImg: "/images/industries/8.webp",
-    tag: "Clinical CRM",
+    tag: "Clinical",
     href: "/customer-app",
   },
   {
     title: "Tattoo Studio",
-    desc: "Artist deposit tracking & hourly project billing",
+    desc: "Deposits & rosters",
     bgImg: "/images/industries/3.webp",
-    tag: "Artist Roster",
+    tag: "Rosters",
     href: "/features",
   },
 ];
 
-// 2. Visual Value Pillar Showcase (Real Photos + Feature Overlay)
+// 2. Visual Value Pillar Showcase (Photo Cards)
 const VISUAL_PILLARS = [
   {
     title: "Drive Repeat Clients",
-    subtitle: "Loyalty, Memberships & Packages",
-    metric: "+42% Repeat Visits",
+    subtitle: "Loyalty & WhatsApp",
+    metric: "+42% Repeat",
     img: "/images/value-pillars/customer-engagement.jpg",
-    desc: "Keep clients hooked with digital wallet credits and automatic birthday vouchers.",
+    desc: "Digital wallet points & birthday vouchers.",
     href: "/features/client-crm",
   },
   {
     title: "Real-time Profit & Data",
-    subtitle: "Stop Product Pilferage",
-    metric: "Save ₹15,000/mo",
+    subtitle: "Zero Pilferage",
+    metric: "Save ₹15k/mo",
     img: "/images/value-pillars/business-data.jpg",
-    desc: "Track recipe-level consumption of hair color & serums with instant low stock alerts.",
+    desc: "Recipe-level consumption tracking on colors.",
     href: "/inventory",
   },
   {
-    title: "Fast 3-Click Checkout",
-    subtitle: "100% GST Compliant Billing",
-    metric: "3 Sec Invoicing",
+    title: "3-Click Billing",
+    subtitle: "100% GST Ready",
+    metric: "3s Checkout",
     img: "/images/value-pillars/revenue-growth.jpg",
-    desc: "Lightning fast billing with instant UPI QR, split pay and WhatsApp PDF bills.",
+    desc: "Instant UPI QR & WhatsApp PDF bills.",
     href: "/pos",
   },
 ];
@@ -104,15 +103,15 @@ const CORE_MODULES = [
   {
     icon: Calendar,
     title: "24/7 Booking",
-    desc: "WhatsApp, Instagram & Web self-booking.",
-    badge: "Auto-fill",
+    desc: "WhatsApp & Web self-booking",
+    badge: "Auto-sync",
     badgeColor: "bg-purple-100 text-purple-700",
     href: "/booking",
   },
   {
     icon: Receipt,
     title: "3-Click POS",
-    desc: "Lightning UPI billing & split payments.",
+    desc: "Fast UPI & GST billing",
     badge: "GST Ready",
     badgeColor: "bg-emerald-100 text-emerald-700",
     href: "/pos",
@@ -120,27 +119,34 @@ const CORE_MODULES = [
   {
     icon: MessageSquare,
     title: "WhatsApp AI",
-    desc: "No-show alerts & birthday reminders.",
-    badge: "Zero Spam",
+    desc: "Reminders & birthday vouchers",
+    badge: "Automated",
     badgeColor: "bg-green-100 text-green-700",
     href: "/whatsapp-marketing",
   },
   {
     icon: Users,
     title: "Staff Payroll",
-    desc: "Commission calculator & attendance.",
+    desc: "Live tips & commissions",
     badge: "Transparent",
     badgeColor: "bg-blue-100 text-blue-700",
     href: "/staff-management",
   },
   {
     icon: TrendingUp,
-    title: "Stock Control",
-    desc: "Recipe consumption & barcode scan.",
+    title: "Inventory",
+    desc: "Barcode & recipe consumption",
     badge: "Anti-waste",
     badgeColor: "bg-amber-100 text-amber-700",
     href: "/inventory",
   },
+];
+
+const MINI_SERVICES = [
+  { id: "1", name: "Haircut & Blowdry", price: 1200 },
+  { id: "2", name: "Keratin Spa Treatment", price: 2800 },
+  { id: "3", name: "Radiance Facial", price: 2200 },
+  { id: "4", name: "Beard Trim & Towel", price: 600 },
 ];
 
 const MINI_REVIEWS = [
@@ -177,19 +183,19 @@ const MINI_REVIEWS = [
 const QUICK_FAQS = [
   {
     q: "How fast is onboarding and data setup?",
-    a: "Takes under 15 minutes. Our onboarding specialists import all your client contacts, service menu, and inventory list completely free of charge.",
+    a: "Takes under 15 minutes. Our onboarding specialists import all your client contacts, service menu, and inventory completely free.",
   },
   {
-    q: "Does Aura work on mobile phones and tablets?",
-    a: "Yes! Aura works smoothly on any iPhone, Android phone, iPad, tablet, or PC browser with real-time cloud sync.",
+    q: "Does Aura work on mobile phones?",
+    a: "Yes! Aura works smoothly on any iPhone, Android phone, iPad, or PC browser with real-time cloud sync.",
   },
   {
     q: "Can I manage multiple salon branches?",
-    a: "Yes, you can track live counter sales, staff occupancy, and transfer inventory between outlets with a single owner login.",
+    a: "Yes, you can track live counter sales, occupancy, and transfer stock between outlets from one login.",
   },
   {
     q: "Is GST billing supported?",
-    a: "100% GST compliant invoicing with SAC codes, split CGST/SGST/IGST, and one-click monthly export for your CA.",
+    a: "100% GST compliant invoicing with SAC codes, split taxes, and one-click monthly CA exports.",
   },
 ];
 
@@ -205,76 +211,100 @@ const TRUST_BRANDS = [
 export function MobileCompactExperience() {
   const [activeFaq, setActiveFaq] = useState<number | null>(null);
 
+  // Tiny Interactive POS State
+  const [selectedServices, setSelectedServices] = useState<string[]>(["1"]);
+  const [paymentDone, setPaymentDone] = useState(false);
+
+  // Tiny ROI Slider State
+  const [monthlyVisits, setMonthlyVisits] = useState(300);
+  const [avgTicket, setAvgTicket] = useState(1500);
+
+  const toggleService = (id: string) => {
+    setPaymentDone(false);
+    setSelectedServices((prev) => 
+      prev.includes(id) ? (prev.length > 1 ? prev.filter((s) => s !== id) : prev) : [...prev, id]
+    );
+  };
+
+  const posTotal = selectedServices.reduce((sum, id) => {
+    const item = MINI_SERVICES.find((s) => s.id === id);
+    return sum + (item ? item.price : 0);
+  }, 0);
+  const posGst = Math.round(posTotal * 0.18);
+  const posFinal = posTotal + posGst;
+
+  // Monthly upside estimation
+  const recoveredUpside = Math.round(monthlyVisits * avgTicket * 0.10 * 0.20 + 16 * 300);
+
   return (
     <div className="block md:hidden bg-[#FBF9F5] pb-16 text-[#1D1B20]">
       {/* 1. COMPACT TRUST BAR & METRICS */}
-      <div className="bg-[linear-gradient(135deg,#1E1133,#381E61)] px-4 py-3.5 text-white">
-        <div className="flex items-center justify-between text-center divide-x divide-white/10 mb-2.5">
+      <div className="bg-[linear-gradient(135deg,#1E1133,#381E61)] px-4 py-3 text-white">
+        <div className="flex items-center justify-between text-center divide-x divide-white/10 mb-2">
           <div className="flex-1 px-1">
-            <p className="text-base font-extrabold text-amber-300">3,500+</p>
-            <p className="text-[10px] text-purple-200/80">Active Salons</p>
+            <p className="text-sm font-extrabold text-amber-300">3,500+</p>
+            <p className="text-[9px] text-purple-200/80">Active Salons</p>
           </div>
           <div className="flex-1 px-1">
-            <p className="text-base font-extrabold text-emerald-300">4.9 ★</p>
-            <p className="text-[10px] text-purple-200/80">Google Rating</p>
+            <p className="text-sm font-extrabold text-emerald-300">4.9 ★</p>
+            <p className="text-[9px] text-purple-200/80">Google Rating</p>
           </div>
           <div className="flex-1 px-1">
-            <p className="text-base font-extrabold text-white">15 Min</p>
-            <p className="text-[10px] text-purple-200/80">Free Setup</p>
+            <p className="text-sm font-extrabold text-white">15 Min</p>
+            <p className="text-[9px] text-purple-200/80">Free Setup</p>
           </div>
         </div>
 
         {/* Ticker of trusted brands */}
-        <div className="flex items-center gap-2 overflow-x-auto pb-1 scrollbar-none opacity-85 text-[11px] font-semibold tracking-wider text-purple-200">
-          <span className="text-amber-300 shrink-0 font-bold text-[10px] uppercase">Trusted:</span>
+        <div className="flex items-center gap-1.5 overflow-x-auto pb-0.5 scrollbar-none opacity-85 text-[10px] font-semibold text-purple-200">
+          <span className="text-amber-300 shrink-0 font-bold text-[9px] uppercase">Trusted:</span>
           {TRUST_BRANDS.map((b, i) => (
-            <span key={i} className="shrink-0 bg-white/10 px-2.5 py-0.5 rounded-full border border-white/10">
+            <span key={i} className="shrink-0 bg-white/10 px-2 py-0.5 rounded-full border border-white/10 text-[9px]">
               {b}
             </span>
           ))}
         </div>
       </div>
 
-      {/* 2. VISUAL SALON TYPES — SWIPEABLE PHOTO CARDS */}
-      <div className="mt-5 px-3">
-        <div className="flex items-center justify-between px-1 mb-2.5">
+      {/* 2. VISUAL SALON TYPES — TINY SWIPEABLE PHOTO CARDS */}
+      <div className="mt-4 px-3">
+        <div className="flex items-center justify-between px-1 mb-2">
           <div>
-            <h2 className="text-sm font-bold text-gray-900">Built For Every Salon Type</h2>
-            <p className="text-[11px] text-gray-600">Select your salon setup</p>
+            <h2 className="text-xs font-bold text-gray-900">Built For Every Salon</h2>
+            <p className="text-[10px] text-gray-500">Select your salon setup</p>
           </div>
-          <span className="text-[10px] text-purple-700 font-bold bg-purple-50 px-2 py-0.5 rounded-full">
+          <span className="text-[9px] text-purple-700 font-bold bg-purple-50 px-2 py-0.5 rounded-full">
             Swipe 👉
           </span>
         </div>
 
-        {/* Photo Card Carousel */}
-        <div className="flex gap-3 overflow-x-auto pb-2 scrollbar-none snap-x snap-mandatory">
+        <div className="flex gap-2.5 overflow-x-auto pb-1 scrollbar-none snap-x snap-mandatory">
           {VISUAL_INDUSTRIES.map((ind, idx) => (
             <Link
               key={idx}
               href={ind.href}
-              className="shrink-0 snap-center relative w-[68vw] max-w-[260px] aspect-[4/3] rounded-2xl overflow-hidden shadow-md group border border-purple-900/10 active:scale-95 transition-transform"
+              className="shrink-0 snap-center relative w-44 aspect-[16/10] rounded-xl overflow-hidden shadow-xs group border border-purple-900/10 active:scale-95 transition-transform"
             >
               <Image
                 src={ind.bgImg}
                 alt={ind.title}
                 fill
-                sizes="(max-width: 640px) 70vw, 260px"
-                className="object-cover transition-transform duration-500 group-hover:scale-105"
+                sizes="176px"
+                className="object-cover"
               />
-              <div className="absolute inset-0 bg-gradient-to-t from-black/90 via-black/40 to-black/15" />
+              <div className="absolute inset-0 bg-gradient-to-t from-black/85 via-black/35 to-black/10" />
               
-              <div className="absolute inset-0 p-3.5 flex flex-col justify-between text-white z-10">
-                <span className="self-start rounded-full bg-white/25 backdrop-blur-md px-2.5 py-0.5 text-[9px] font-extrabold uppercase tracking-wider text-purple-100 border border-white/20">
+              <div className="absolute inset-0 p-2.5 flex flex-col justify-between text-white z-10">
+                <span className="self-start rounded-full bg-white/25 backdrop-blur-md px-1.5 py-0.5 text-[8px] font-extrabold uppercase text-purple-100">
                   {ind.tag}
                 </span>
 
                 <div>
-                  <h3 className="text-sm font-extrabold text-white flex items-center justify-between">
+                  <h3 className="text-xs font-bold text-white flex items-center justify-between">
                     {ind.title}
-                    <ArrowRight className="h-3.5 w-3.5 text-amber-300" />
+                    <ArrowRight className="h-3 w-3 text-amber-300" />
                   </h3>
-                  <p className="text-[10px] text-white/80 line-clamp-2 mt-0.5 leading-snug">
+                  <p className="text-[9px] text-white/80 line-clamp-1 mt-0.5">
                     {ind.desc}
                   </p>
                 </div>
@@ -284,53 +314,48 @@ export function MobileCompactExperience() {
         </div>
       </div>
 
-      {/* 3. VISUAL VALUE PILLARS (Photo Stories with overlay) */}
-      <div className="mt-6 px-3">
-        <div className="flex items-center justify-between px-1 mb-2.5">
+      {/* 3. VISUAL VALUE STORIES (Compact Photo Cards) */}
+      <div className="mt-4 px-3">
+        <div className="flex items-center justify-between px-1 mb-2">
           <div>
-            <h2 className="text-sm font-bold text-gray-900">Why Top Salons Choose Aura</h2>
-            <p className="text-[11px] text-gray-600">Grow sales & automate operations</p>
+            <h2 className="text-xs font-bold text-gray-900">Proven Results</h2>
+            <p className="text-[10px] text-gray-500">More repeat clients, zero stock loss</p>
           </div>
-          <span className="text-[10px] text-emerald-700 font-bold bg-emerald-50 px-2 py-0.5 rounded-full">
-            Proven Results
+          <span className="text-[9px] text-emerald-700 font-bold bg-emerald-50 px-2 py-0.5 rounded-full">
+            Verified
           </span>
         </div>
 
-        <div className="flex gap-3 overflow-x-auto pb-3 scrollbar-none snap-x snap-mandatory">
+        <div className="flex gap-2.5 overflow-x-auto pb-1 scrollbar-none snap-x snap-mandatory">
           {VISUAL_PILLARS.map((pillar, i) => (
             <div
               key={i}
-              className="shrink-0 snap-center w-[78vw] max-w-[290px] rounded-2xl overflow-hidden border border-purple-100 bg-white shadow-sm flex flex-col"
+              className="shrink-0 snap-center w-56 rounded-xl overflow-hidden border border-purple-100 bg-white shadow-xs flex flex-col"
             >
-              <div className="relative h-32 w-full">
+              <div className="relative h-20 w-full">
                 <Image
                   src={pillar.img}
                   alt={pillar.title}
                   fill
-                  sizes="(max-width: 640px) 80vw, 290px"
+                  sizes="224px"
                   className="object-cover"
                 />
-                <div className="absolute inset-0 bg-gradient-to-t from-black/70 to-transparent" />
-                <span className="absolute bottom-2 left-2.5 rounded-full bg-emerald-500/90 backdrop-blur-md px-2 py-0.5 text-[10px] font-extrabold text-white shadow-sm">
+                <div className="absolute inset-0 bg-gradient-to-t from-black/65 to-transparent" />
+                <span className="absolute bottom-1.5 left-2 rounded-full bg-emerald-500/95 px-1.5 py-0.5 text-[9px] font-extrabold text-white">
                   {pillar.metric}
                 </span>
               </div>
 
-              <div className="p-3.5 flex flex-col justify-between flex-1">
+              <div className="p-2.5 flex flex-col justify-between flex-1">
                 <div>
-                  <p className="text-[10px] font-bold uppercase tracking-wider text-[var(--aura-purple)]">
-                    {pillar.subtitle}
-                  </p>
-                  <h3 className="text-xs font-bold text-gray-900 mt-0.5">{pillar.title}</h3>
-                  <p className="text-xs text-gray-600 mt-1 line-clamp-2 leading-relaxed">
-                    {pillar.desc}
-                  </p>
+                  <h3 className="text-[11px] font-bold text-gray-900 leading-snug">{pillar.title}</h3>
+                  <p className="text-[9px] text-gray-500 mt-0.5 line-clamp-1">{pillar.desc}</p>
                 </div>
                 <Link
                   href={pillar.href}
-                  className="mt-3 inline-flex items-center gap-1 text-xs font-bold text-[var(--aura-purple)]"
+                  className="mt-1.5 inline-flex items-center gap-0.5 text-[10px] font-bold text-[var(--aura-purple)]"
                 >
-                  Learn more <ChevronRight className="h-3 w-3" />
+                  Explore <ChevronRight className="h-2.5 w-2.5" />
                 </Link>
               </div>
             </div>
@@ -339,93 +364,183 @@ export function MobileCompactExperience() {
       </div>
 
       {/* 4. CORE TOOLS QUICK SWIPE CHIPS */}
-      <div className="mt-5 px-3">
-        <div className="flex items-center justify-between px-1 mb-2">
-          <span className="text-xs font-bold text-gray-900">All Modules in 1 Click</span>
-          <span className="text-[10px] text-gray-500">Swipe cards 👉</span>
+      <div className="mt-4 px-3">
+        <div className="flex items-center justify-between px-1 mb-1.5">
+          <span className="text-xs font-bold text-gray-900">All Modules</span>
+          <span className="text-[9px] text-gray-500">Swipe 👉</span>
         </div>
-        <div className="flex gap-2.5 overflow-x-auto pb-2 scrollbar-none snap-x snap-mandatory">
+        <div className="flex gap-2 overflow-x-auto pb-1 scrollbar-none snap-x snap-mandatory">
           {CORE_MODULES.map((mod, i) => {
             const Icon = mod.icon;
             return (
               <Link
                 key={i}
                 href={mod.href}
-                className="shrink-0 snap-start w-36 rounded-xl border border-gray-200 bg-white p-3 shadow-xs active:scale-95 transition-transform"
+                className="shrink-0 snap-start w-32 rounded-xl border border-gray-200 bg-white p-2.5 shadow-xs active:scale-95 transition-transform"
               >
-                <div className="flex items-center justify-between mb-1.5">
-                  <div className="h-7 w-7 rounded-lg bg-purple-50 flex items-center justify-center text-[var(--aura-purple)]">
-                    <Icon className="h-3.5 w-3.5" />
+                <div className="flex items-center justify-between mb-1">
+                  <div className="h-6 w-6 rounded-md bg-purple-50 flex items-center justify-center text-[var(--aura-purple)]">
+                    <Icon className="h-3 w-3" />
                   </div>
-                  <span className={`text-[8px] font-bold px-1.5 py-0.5 rounded-md ${mod.badgeColor}`}>
+                  <span className={`text-[8px] font-bold px-1 py-0.2 rounded ${mod.badgeColor}`}>
                     {mod.badge}
                   </span>
                 </div>
-                <p className="text-xs font-bold text-gray-900 truncate">{mod.title}</p>
-                <p className="text-[10px] text-gray-500 line-clamp-2 mt-0.5 leading-snug">{mod.desc}</p>
+                <p className="text-[11px] font-bold text-gray-900 truncate">{mod.title}</p>
+                <p className="text-[9px] text-gray-500 truncate mt-0.5">{mod.desc}</p>
               </Link>
             );
           })}
         </div>
       </div>
 
-      {/* 5. INTERACTIVE LIVE POS SANDBOX (Visual Touch-friendly) */}
-      <div className="mt-6 px-1">
-        <div className="px-3 mb-2 flex items-center justify-between">
-          <div>
-            <h2 className="text-sm font-bold text-gray-900">Live POS Checkout Demo</h2>
-            <p className="text-[11px] text-gray-600">Add services and generate instant GST bill</p>
+      {/* 5. TINY INTERACTIVE POS DEMO (Replaces heavy desktop POS sandbox) */}
+      <div className="mt-4 px-3">
+        <div className="rounded-2xl border border-purple-200 bg-white p-3.5 shadow-xs">
+          <div className="flex items-center justify-between border-b border-gray-100 pb-2 mb-2.5">
+            <div>
+              <span className="text-[10px] font-extrabold uppercase tracking-wider text-[var(--aura-purple)]">
+                ⚡ Express POS Demo
+              </span>
+              <p className="text-xs font-bold text-gray-900">Tap services to bill</p>
+            </div>
+            <span className="rounded-full bg-emerald-50 text-emerald-700 text-[9px] font-bold px-2 py-0.5 border border-emerald-200">
+              GST 18% Ready
+            </span>
           </div>
-          <span className="rounded-full bg-emerald-100 text-emerald-800 text-[10px] font-bold px-2 py-0.5">
-            Try Now
-          </span>
+
+          {/* Tiny Service Selector Chips */}
+          <div className="grid grid-cols-2 gap-1.5 mb-2.5">
+            {MINI_SERVICES.map((srv) => {
+              const isSelected = selectedServices.includes(srv.id);
+              return (
+                <button
+                  key={srv.id}
+                  type="button"
+                  onClick={() => toggleService(srv.id)}
+                  className={`flex items-center justify-between p-2 rounded-lg text-left text-[10px] font-semibold border transition-all ${
+                    isSelected 
+                      ? "border-[var(--aura-purple)] bg-purple-50/70 text-[var(--aura-purple)] font-bold" 
+                      : "border-gray-200 bg-gray-50/50 text-gray-700"
+                  }`}
+                >
+                  <span className="truncate pr-1">{srv.name}</span>
+                  <span className="shrink-0 text-[10px]">₹{srv.price}</span>
+                </button>
+              );
+            })}
+          </div>
+
+          {/* Bill Summary Bar */}
+          <div className="bg-gray-50 rounded-xl p-2.5 border border-gray-100 flex items-center justify-between text-xs">
+            <div>
+              <p className="text-[10px] text-gray-500">{selectedServices.length} service(s) + 18% GST</p>
+              <p className="text-sm font-extrabold text-gray-900">₹{posFinal.toLocaleString("en-IN")}</p>
+            </div>
+            <button
+              type="button"
+              onClick={() => setPaymentDone(true)}
+              className="rounded-lg bg-[var(--aura-purple)] px-3 py-1.5 text-xs font-bold text-white shadow-xs active:scale-95 transition-transform"
+            >
+              {paymentDone ? "✅ Bill Sent!" : "Tap UPI Pay"}
+            </button>
+          </div>
+          {paymentDone && (
+            <p className="text-[10px] text-emerald-600 font-semibold mt-1.5 text-center animate-fade-in">
+              💬 Digital GST receipt sent to client WhatsApp!
+            </p>
+          )}
         </div>
-        <POSSandbox />
       </div>
 
-      {/* 6. ROI & REVENUE CALCULATOR */}
-      <div className="mt-6 px-1">
-        <ROICalculator />
+      {/* 6. TINY ROI CALCULATOR (Compact 2-slider upside) */}
+      <div className="mt-4 px-3">
+        <div className="rounded-2xl border border-purple-200 bg-gradient-to-br from-purple-50/50 to-white p-3.5 shadow-xs">
+          <div className="flex items-center justify-between mb-2">
+            <span className="inline-flex items-center gap-1 text-[10px] font-bold text-[var(--aura-purple)] uppercase tracking-wider">
+              <Calculator className="h-3 w-3" /> Monthly Upside
+            </span>
+            <span className="text-[11px] font-extrabold text-emerald-600">
+              +₹{recoveredUpside.toLocaleString("en-IN")}/mo
+            </span>
+          </div>
+
+          <div className="grid grid-cols-2 gap-2 text-[10px] font-semibold text-gray-700">
+            <div>
+              <div className="flex justify-between mb-0.5">
+                <span>Visits:</span>
+                <span className="font-bold text-gray-900">{monthlyVisits}</span>
+              </div>
+              <input
+                type="range"
+                min="50"
+                max="1000"
+                step="25"
+                value={monthlyVisits}
+                onChange={(e) => setMonthlyVisits(Number(e.target.value))}
+                className="w-full h-1.5 accent-[var(--aura-purple)]"
+              />
+            </div>
+            <div>
+              <div className="flex justify-between mb-0.5">
+                <span>Avg Ticket:</span>
+                <span className="font-bold text-gray-900">₹{avgTicket}</span>
+              </div>
+              <input
+                type="range"
+                min="300"
+                max="5000"
+                step="100"
+                value={avgTicket}
+                onChange={(e) => setAvgTicket(Number(e.target.value))}
+                className="w-full h-1.5 accent-[var(--aura-purple)]"
+              />
+            </div>
+          </div>
+          <p className="text-[9px] text-gray-500 mt-2">
+            Recover lost revenue from no-shows & save 16+ receptionist hours every month.
+          </p>
+        </div>
       </div>
 
-      {/* 7. REVIEWS & TESTIMONIALS */}
-      <div className="mt-6 px-3">
+      {/* 7. REVIEWS & TESTIMONIALS (Tiny Swipeable) */}
+      <div className="mt-4 px-3">
         <div className="flex items-center justify-between px-1 mb-2">
           <div>
-            <h2 className="text-sm font-bold text-gray-900">Owner Reviews</h2>
-            <p className="text-[11px] text-gray-600">Rated 4.9/5 by 3,500+ salons</p>
+            <h2 className="text-xs font-bold text-gray-900">Salon Owner Reviews</h2>
+            <p className="text-[10px] text-gray-500">Rated 4.9/5 by 3,500+ salons</p>
           </div>
           <div className="flex text-amber-400">
             {Array.from({ length: 5 }).map((_, i) => (
-              <Star key={i} className="h-3 w-3 fill-amber-400 text-amber-400" />
+              <Star key={i} className="h-2.5 w-2.5 fill-amber-400 text-amber-400" />
             ))}
           </div>
         </div>
 
-        <div className="flex gap-3 overflow-x-auto pb-3 pt-1 scrollbar-none snap-x snap-mandatory">
+        <div className="flex gap-2.5 overflow-x-auto pb-1 scrollbar-none snap-x snap-mandatory">
           {MINI_REVIEWS.map((rev, i) => (
             <div
               key={i}
-              className="shrink-0 snap-center w-[78vw] max-w-[290px] rounded-2xl border border-gray-200 bg-white p-4 shadow-sm flex flex-col justify-between"
+              className="shrink-0 snap-center w-56 rounded-xl border border-gray-200 bg-white p-3 shadow-xs flex flex-col justify-between"
             >
               <div>
-                <div className="flex items-center justify-between mb-2">
+                <div className="flex items-center justify-between mb-1.5">
                   <div>
-                    <h3 className="text-xs font-bold text-gray-900">{rev.name}</h3>
-                    <p className="text-[10px] text-gray-500">{rev.city} · {rev.tag}</p>
+                    <h3 className="text-[11px] font-bold text-gray-900">{rev.name}</h3>
+                    <p className="text-[9px] text-gray-400">{rev.city} · {rev.tag}</p>
                   </div>
                   <div className="flex text-amber-400">
                     {Array.from({ length: rev.rating }).map((_, idx) => (
-                      <Star key={idx} className="h-2.5 w-2.5 fill-amber-400 text-amber-400" />
+                      <Star key={idx} className="h-2 w-2 fill-amber-400 text-amber-400" />
                     ))}
                   </div>
                 </div>
-                <p className="text-xs text-gray-700 italic leading-relaxed line-clamp-3">
+                <p className="text-[10px] text-gray-600 italic leading-snug line-clamp-2">
                   &ldquo;{rev.comment}&rdquo;
                 </p>
               </div>
-              <div className="mt-3 pt-2 border-t border-gray-100 flex items-center gap-1 text-[10px] text-emerald-600 font-medium">
-                <ShieldCheck className="h-3 w-3 text-emerald-500" /> Verified Salon Partner
+              <div className="mt-2 pt-1.5 border-t border-gray-100 flex items-center gap-1 text-[9px] text-emerald-600 font-medium">
+                <ShieldCheck className="h-2.5 w-2.5 text-emerald-500" /> Verified Partner
               </div>
             </div>
           ))}
@@ -433,26 +548,26 @@ export function MobileCompactExperience() {
       </div>
 
       {/* 8. QUICK ACCORDION FAQ */}
-      <div className="mt-5 px-3">
-        <div className="flex items-center gap-1.5 px-1 mb-2 text-gray-900">
-          <HelpCircle className="h-4 w-4 text-[var(--aura-purple)]" />
-          <h2 className="text-sm font-bold">Frequently Asked Questions</h2>
+      <div className="mt-4 px-3">
+        <div className="flex items-center gap-1.5 px-1 mb-1.5 text-gray-900">
+          <HelpCircle className="h-3.5 w-3.5 text-[var(--aura-purple)]" />
+          <h2 className="text-xs font-bold">Frequently Asked Questions</h2>
         </div>
-        <div className="rounded-2xl border border-gray-200 bg-white overflow-hidden divide-y divide-gray-100 shadow-sm">
+        <div className="rounded-xl border border-gray-200 bg-white overflow-hidden divide-y divide-gray-100 shadow-xs">
           {QUICK_FAQS.map((item, idx) => (
-            <div key={idx} className="p-3">
+            <div key={idx} className="p-2.5">
               <button
                 type="button"
                 onClick={() => setActiveFaq(activeFaq === idx ? null : idx)}
-                className="w-full text-left flex items-center justify-between gap-2 text-xs font-bold text-gray-800"
+                className="w-full text-left flex items-center justify-between gap-2 text-[11px] font-bold text-gray-800"
               >
                 <span>{item.q}</span>
                 <ChevronRight
-                  className={`h-3.5 w-3.5 text-gray-400 transition-transform ${activeFaq === idx ? "rotate-90 text-[var(--aura-purple)]" : ""}`}
+                  className={`h-3 w-3 text-gray-400 transition-transform ${activeFaq === idx ? "rotate-90 text-[var(--aura-purple)]" : ""}`}
                 />
               </button>
               {activeFaq === idx && (
-                <p className="mt-2 text-xs text-gray-600 leading-relaxed pl-1 pr-2">
+                <p className="mt-1.5 text-[10px] text-gray-600 leading-relaxed pl-1 pr-1">
                   {item.a}
                 </p>
               )}
@@ -462,14 +577,14 @@ export function MobileCompactExperience() {
       </div>
 
       {/* 9. BOTTOM CONVERSION BANNER */}
-      <div className="mt-6 mx-3 rounded-2xl bg-gradient-to-r from-purple-700 to-indigo-700 p-4 text-center text-white shadow-lg">
-        <h3 className="text-base font-extrabold">Ready to Upgrade Your Salon?</h3>
-        <p className="text-xs text-purple-100 mt-1">Get 14 days full free trial. 100% free migration.</p>
+      <div className="mt-5 mx-3 rounded-xl bg-gradient-to-r from-purple-700 to-indigo-700 p-3.5 text-center text-white shadow-md">
+        <h3 className="text-sm font-extrabold">Ready to Upgrade Your Salon?</h3>
+        <p className="text-[10px] text-purple-100 mt-0.5">14 days full free trial · 100% free migration</p>
         <Link
           href={CTA_LINKS.demo}
-          className="mt-3.5 inline-flex w-full items-center justify-center gap-1.5 rounded-xl bg-white py-2.5 text-xs font-bold text-purple-950 shadow-md active:scale-95 transition-transform"
+          className="mt-2.5 inline-flex w-full items-center justify-center gap-1.5 rounded-lg bg-white py-2 text-xs font-bold text-purple-950 shadow-xs active:scale-95 transition-transform"
         >
-          Book 15-Min Free Demo <ArrowRight className="h-3.5 w-3.5" />
+          Book 15-Min Free Demo <ArrowRight className="h-3 w-3" />
         </Link>
       </div>
 
