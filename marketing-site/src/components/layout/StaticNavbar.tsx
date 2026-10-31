@@ -5,12 +5,12 @@ export function StaticNavbar() {
   return (
     <header className="static-nav-fallback relative lg:fixed inset-x-0 top-0 z-[9996]">
       <div className="nav-zigzag-edge" aria-hidden="true" />
-      <nav className="relative z-10 mx-auto flex h-14 sm:h-20 max-w-[86rem] lg:h-24 xl:h-28 items-center justify-between px-4 sm:px-6 lg:px-10" aria-label="Primary navigation">
+      <nav className="relative z-10 mx-auto flex h-20 max-w-[86rem] lg:h-24 xl:h-28 items-center justify-between px-4 sm:px-6 lg:px-10" aria-label="Primary navigation">
         <Link href="/" className="group flex shrink-0 h-full items-center self-center rounded-xl">
           <img
             src="/logo.png"
             alt="Aura Salon POS"
-            className="my-auto h-9 sm:h-14 lg:h-16 w-auto max-h-[80%] object-contain transition-transform duration-200 group-hover:scale-105 motion-reduce:transition-none filter contrast-110 drop-shadow-[0_4px_12px_rgba(0,0,0,0.4)]"
+            className="my-auto h-12 sm:h-14 lg:h-16 w-auto max-h-[80%] object-contain transition-transform duration-200 group-hover:scale-105 motion-reduce:transition-none filter contrast-110 drop-shadow-[0_4px_12px_rgba(0,0,0,0.4)]"
             aria-hidden="true"
           />
         </Link>
