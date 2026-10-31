@@ -18,28 +18,36 @@ import { CityDirectorySection } from "@/components/landing/CityDirectorySection"
 import { CTASection } from "@/components/landing/CTASection";
 import { VideoDemo } from "@/components/landing/VideoDemo";
 import { ScrollRevealInitializer } from "@/components/ui/ScrollRevealInitializer";
+import { MobileCompactExperience } from "@/components/landing/MobileCompactExperience";
 
 export function HomePageDeferredSections() {
   return (
     <>
       <ScrollRevealInitializer />
-      <TrustStrip />
-      <ValuePillarsSection />
-      <IndustriesGridSection />
-      <VideoDemo />
-      <ProblemSection />
-      <ProductFeatures />
-      <AdvancedFeatures />
-      <AnalyticsAndPlatform />
-      <FeatureDirectoryPills />
-      <POSSandbox />
-      <ROICalculator />
-      <Testimonials />
-      <AppDownloadSection />
-      <InteractiveFAQ />
-      <LeadCallbackSection />
-      <CityDirectorySection />
-      <CTASection />
+      
+      {/* 📱 Mobile Exclusive Compact View: Short, simple, tiny swipeable cards */}
+      <MobileCompactExperience />
+
+      {/* 💻 Desktop View: 100% Unchanged (hidden on mobile) */}
+      <div className="hidden md:block">
+        <TrustStrip />
+        <ValuePillarsSection />
+        <IndustriesGridSection />
+        <VideoDemo />
+        <ProblemSection />
+        <ProductFeatures />
+        <AdvancedFeatures />
+        <AnalyticsAndPlatform />
+        <FeatureDirectoryPills />
+        <POSSandbox />
+        <ROICalculator />
+        <Testimonials />
+        <AppDownloadSection />
+        <InteractiveFAQ />
+        <LeadCallbackSection />
+        <CityDirectorySection />
+        <CTASection />
+      </div>
     </>
   );
 }

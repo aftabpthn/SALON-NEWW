@@ -279,9 +279,9 @@ export function Hero() {
               </div>
 
               {/* Grid of live mockup modules */}
-              <div className="mt-6 grid gap-4 md:grid-cols-3">
+              <div className="mt-6 flex overflow-x-auto pb-2 scrollbar-none snap-x snap-mandatory gap-3 md:grid md:grid-cols-3 md:gap-4 md:overflow-visible">
                 {/* 1. Quick Booking & Timeslots */}
-                <div className="rounded-2xl border border-white/10 bg-white/5 p-4 backdrop-blur-md">
+                <div className="shrink-0 snap-center w-[76vw] sm:w-[280px] md:w-auto rounded-2xl border border-white/10 bg-white/5 p-3 sm:p-4 backdrop-blur-md">
                   <div className="flex items-center justify-between text-xs text-purple-200 mb-3">
                     <span className="font-semibold text-white flex items-center gap-1.5">
                       <Calendar className="h-3.5 w-3.5 text-purple-400" />
@@ -310,7 +310,7 @@ export function Hero() {
                 </div>
 
                 {/* 2. Real-time Revenue & Growth */}
-                <div className="rounded-2xl border border-white/10 bg-white/5 p-4 backdrop-blur-md">
+                <div className="shrink-0 snap-center w-[76vw] sm:w-[280px] md:w-auto rounded-2xl border border-white/10 bg-white/5 p-3 sm:p-4 backdrop-blur-md">
                   <div className="flex items-center justify-between text-xs text-purple-200 mb-2">
                     <span className="font-semibold text-white flex items-center gap-1.5">
                       <TrendingUp className="h-3.5 w-3.5 text-emerald-400" />
@@ -337,7 +337,7 @@ export function Hero() {
                 </div>
 
                 {/* 3. VIP Client Profile & AI Reminder */}
-                <div className="rounded-2xl border border-white/10 bg-white/5 p-4 backdrop-blur-md">
+                <div className="shrink-0 snap-center w-[76vw] sm:w-[280px] md:w-auto rounded-2xl border border-white/10 bg-white/5 p-3 sm:p-4 backdrop-blur-md">
                   <div className="flex items-center justify-between text-xs text-purple-200 mb-2">
                     <span className="font-semibold text-white flex items-center gap-1.5">
                       <UserCheck className="h-3.5 w-3.5 text-amber-300" />
