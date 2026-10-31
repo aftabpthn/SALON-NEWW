@@ -142,7 +142,7 @@ function ScrollIndicator() {
 
 export function Hero() {
   return (
-    <section className="relative overflow-hidden border-b border-white/70 bg-[radial-gradient(circle_at_50%_0%,rgba(255,255,255,0.96)_0%,rgba(255,255,255,0.58)_18%,transparent_35%),linear-gradient(135deg,#FFFCF8_0%,#F4EDFF_42%,#DED0FF_100%)] pt-7 pb-12 text-[var(--aura-heading)] sm:pt-9 sm:pb-14 md:pt-10 md:pb-16 lg:pt-10 lg:pb-20">
+    <section className="relative overflow-hidden border-b border-white/70 bg-[radial-gradient(circle_at_50%_0%,rgba(255,255,255,0.96)_0%,rgba(255,255,255,0.58)_18%,transparent_35%),linear-gradient(135deg,#FFFCF8_0%,#F4EDFF_42%,#DED0FF_100%)] pt-2 pb-12 text-[var(--aura-heading)] sm:pt-9 sm:pb-14 md:pt-10 md:pb-16 lg:pt-10 lg:pb-20">
       <HeroThreeScene />
       {/* Ambient gradient glow (moved from Html in Canvas to avoid React root unmount issue) */}
       <div
@@ -154,7 +154,7 @@ export function Hero() {
       <Container size="wide" className="relative z-10">
         <div className="flex flex-col items-center text-center">
           {/* Rating Badges Strip */}
-          <div className="mb-4 flex flex-wrap items-center justify-center gap-2 sm:gap-2.5">
+          <div className="mb-2.5 flex flex-wrap items-center justify-center gap-2 sm:gap-2.5 sm:mb-4">
             {/* Capterra */}
             <div className="inline-flex items-center gap-2 rounded-full border border-white/70 bg-white/72 px-3.5 py-1.5 shadow-[0_10px_26px_rgba(82,58,138,0.08)] backdrop-blur-md ring-1 ring-[var(--aura-purple)]/8">
               <span className="font-semibold text-xs text-[var(--aura-heading)]">Capterra</span>
