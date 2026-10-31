@@ -206,7 +206,7 @@ export function Hero() {
           </p>
 
           {/* Action CTAs - MagneticElement */}
-          <div className="mt-8 flex w-full max-w-md flex-col gap-3.5 sm:w-auto sm:max-w-none sm:flex-row sm:items-center">
+          <div className="mt-8 hidden w-full max-w-md flex-col gap-3.5 sm:flex sm:w-auto sm:max-w-none sm:flex-row sm:items-center">
             <MagneticElement strength={0.4} className="block">
               <LiquidButton
                 asChild
@@ -230,7 +230,7 @@ export function Hero() {
           </div>
 
           {/* Trust Guarantees */}
-          <div className="mt-6 flex flex-wrap items-center justify-center gap-x-4 gap-y-2 text-xs font-medium text-[var(--aura-body)]">
+          <div className="mt-6 hidden flex-wrap items-center justify-center gap-x-4 gap-y-2 text-xs font-medium text-[var(--aura-body)] sm:flex">
             <span className="flex items-center gap-1.5">
               <CheckCircle2 className="h-3.5 w-3.5 text-emerald-400" />
               No credit card required
@@ -248,27 +248,27 @@ export function Hero() {
           </div>
 
           {/* Interactive Hero Dashboard Frame */}
-          <div className="relative mt-12 w-full max-w-5xl md:mt-16">
+          <div className="relative mt-6 w-full max-w-5xl sm:mt-12 md:mt-16">
             {/* Soft backdrop glow */}
-            <div className="absolute left-1/2 top-1/2 h-[350px] w-[85%] -translate-x-1/2 -translate-y-1/2 rounded-full bg-purple-500/20 blur-[90px] pointer-events-none" />
+            <div className="absolute left-1/2 top-1/2 h-[220px] sm:h-[350px] w-[85%] -translate-x-1/2 -translate-y-1/2 rounded-full bg-purple-500/20 blur-[60px] sm:blur-[90px] pointer-events-none" />
 
             {/* Hero Main Card */}
-            <div className="relative z-10 overflow-hidden rounded-3xl border border-white/20 bg-[linear-gradient(145deg,rgba(29,18,54,0.96),rgba(38,21,83,0.92)_52%,rgba(18,12,35,0.96))] p-4 text-left shadow-[0_32px_90px_rgba(20,5,40,0.45),inset_0_1px_0_rgba(255,255,255,0.12)] backdrop-blur-xl sm:p-6 md:p-8">
+            <div className="relative z-10 overflow-hidden rounded-2xl border border-white/20 bg-[linear-gradient(145deg,rgba(29,18,54,0.96),rgba(38,21,83,0.92)_52%,rgba(18,12,35,0.96))] p-3 text-left shadow-[0_20px_50px_rgba(20,5,40,0.45),inset_0_1px_0_rgba(255,255,255,0.12)] backdrop-blur-xl sm:rounded-3xl sm:p-6 md:p-8">
               {/* Card Header */}
-              <div className="flex flex-wrap items-center justify-between gap-4 border-b border-white/10 pb-5">
+              <div className="flex flex-wrap items-center justify-between gap-2 border-b border-white/10 pb-3 sm:gap-4 sm:pb-5">
                 <div className="flex items-center gap-3">
-                  <div className="flex h-10 w-10 items-center justify-center rounded-2xl bg-gradient-to-tr from-purple-600 to-indigo-500 font-bold text-white shadow-md">
+                  <div className="flex h-7 w-7 sm:h-10 sm:w-10 items-center justify-center rounded-xl sm:rounded-2xl bg-gradient-to-tr from-purple-600 to-indigo-500 font-bold text-white shadow-md text-xs sm:text-base">
                     A
                   </div>
                   <div>
-                    <p className="text-base font-bold text-white">Aura Salon OS — Live Operations</p>
-                    <p className="text-xs text-purple-200/70">Flagship Branch: Indiranagar, Bengaluru</p>
+                    <p className="text-xs sm:text-base font-bold text-white">Aura Salon OS — Live Operations</p>
+                    <p className="text-[10px] sm:text-xs text-purple-200/70">Flagship Branch: Indiranagar, Bengaluru</p>
                   </div>
                 </div>
 
                 <div className="flex items-center gap-2">
-                  <span className="inline-flex items-center gap-1.5 rounded-full bg-emerald-500/15 border border-emerald-500/30 px-3 py-1 text-xs font-semibold text-emerald-300">
-                    <span className="h-2 w-2 rounded-full bg-emerald-400 animate-pulse" />
+                  <span className="inline-flex items-center gap-1.5 rounded-full bg-emerald-500/15 border border-emerald-500/30 px-2 py-0.5 sm:px-3 sm:py-1 text-[10px] sm:text-xs font-semibold text-emerald-300">
+                    <span className="h-1.5 w-1.5 sm:h-2 sm:w-2 rounded-full bg-emerald-400 animate-pulse" />
                     All 6 Chairs Booked
                   </span>
                   <span className="hidden sm:inline-flex items-center gap-1 rounded-full bg-purple-500/20 border border-purple-500/30 px-3 py-1 text-xs font-semibold text-purple-200">
@@ -279,52 +279,52 @@ export function Hero() {
               </div>
 
               {/* Grid of live mockup modules */}
-              <div className="mt-6 flex overflow-x-auto pb-2 scrollbar-none snap-x snap-mandatory gap-3 md:grid md:grid-cols-3 md:gap-4 md:overflow-visible">
+              <div className="mt-3 sm:mt-6 flex overflow-x-auto pb-1 sm:pb-2 scrollbar-none snap-x snap-mandatory gap-2 sm:gap-3 md:grid md:grid-cols-3 md:gap-4 md:overflow-visible">
                 {/* 1. Quick Booking & Timeslots */}
-                <div className="shrink-0 snap-center w-[76vw] sm:w-[280px] md:w-auto rounded-2xl border border-white/10 bg-white/5 p-3 sm:p-4 backdrop-blur-md">
-                  <div className="flex items-center justify-between text-xs text-purple-200 mb-3">
+                <div className="shrink-0 snap-center w-[70vw] sm:w-[280px] md:w-auto rounded-xl sm:rounded-2xl border border-white/10 bg-white/5 p-2.5 sm:p-4 backdrop-blur-md">
+                  <div className="flex items-center justify-between text-[11px] sm:text-xs text-purple-200 mb-2 sm:mb-3">
                     <span className="font-semibold text-white flex items-center gap-1.5">
-                      <Calendar className="h-3.5 w-3.5 text-purple-400" />
+                      <Calendar className="h-3 w-3 sm:h-3.5 sm:w-3.5 text-purple-400" />
                       Select Time Slot
                     </span>
-                    <span className="text-[11px] text-emerald-400 font-medium">Auto-assigned</span>
+                    <span className="text-[9px] sm:text-[11px] text-emerald-400 font-medium">Auto-assigned</span>
                   </div>
-                  <div className="grid grid-cols-2 gap-2">
-                    <div className="rounded-xl border border-purple-400/30 bg-purple-500/20 p-2 text-center">
-                      <p className="text-xs font-bold text-white">09:30 AM</p>
-                      <p className="text-[10px] text-purple-200">Ananya (Hair)</p>
+                  <div className="grid grid-cols-2 gap-1.5 sm:gap-2">
+                    <div className="rounded-lg sm:rounded-xl border border-purple-400/30 bg-purple-500/20 p-1.5 sm:p-2 text-center">
+                      <p className="text-[11px] sm:text-xs font-bold text-white">09:30 AM</p>
+                      <p className="text-[9px] sm:text-[10px] text-purple-200">Ananya (Hair)</p>
                     </div>
-                    <div className="rounded-xl border border-white/10 bg-white/5 p-2 text-center hover:bg-white/10 transition-colors">
-                      <p className="text-xs font-bold text-white">10:30 AM</p>
-                      <p className="text-[10px] text-white/60">Vikram (Color)</p>
+                    <div className="rounded-lg sm:rounded-xl border border-white/10 bg-white/5 p-1.5 sm:p-2 text-center hover:bg-white/10 transition-colors">
+                      <p className="text-[11px] sm:text-xs font-bold text-white">10:30 AM</p>
+                      <p className="text-[9px] sm:text-[10px] text-white/60">Vikram (Color)</p>
                     </div>
-                    <div className="rounded-xl border border-white/10 bg-white/5 p-2 text-center hover:bg-white/10 transition-colors">
-                      <p className="text-xs font-bold text-white">11:45 AM</p>
-                      <p className="text-[10px] text-white/60">Riya (Facial)</p>
+                    <div className="rounded-lg sm:rounded-xl border border-white/10 bg-white/5 p-1.5 sm:p-2 text-center hover:bg-white/10 transition-colors">
+                      <p className="text-[11px] sm:text-xs font-bold text-white">11:45 AM</p>
+                      <p className="text-[9px] sm:text-[10px] text-white/60">Riya (Facial)</p>
                     </div>
-                    <div className="rounded-xl border border-emerald-500/30 bg-emerald-500/15 p-2 text-center">
-                      <p className="text-xs font-bold text-emerald-300">01:00 PM</p>
-                      <p className="text-[10px] text-emerald-200">Available</p>
+                    <div className="rounded-lg sm:rounded-xl border border-emerald-500/30 bg-emerald-500/15 p-1.5 sm:p-2 text-center">
+                      <p className="text-[11px] sm:text-xs font-bold text-emerald-300">01:00 PM</p>
+                      <p className="text-[9px] sm:text-[10px] text-emerald-200">Available</p>
                     </div>
                   </div>
                 </div>
 
                 {/* 2. Real-time Revenue & Growth */}
-                <div className="shrink-0 snap-center w-[76vw] sm:w-[280px] md:w-auto rounded-2xl border border-white/10 bg-white/5 p-3 sm:p-4 backdrop-blur-md">
+                <div className="shrink-0 snap-center w-[70vw] sm:w-[280px] md:w-auto rounded-xl sm:rounded-2xl border border-white/10 bg-white/5 p-2.5 sm:p-4 backdrop-blur-md">
                   <div className="flex items-center justify-between text-xs text-purple-200 mb-2">
                     <span className="font-semibold text-white flex items-center gap-1.5">
-                      <TrendingUp className="h-3.5 w-3.5 text-emerald-400" />
+                      <TrendingUp className="h-3 w-3 sm:h-3.5 sm:w-3.5 text-emerald-400" />
                       Today&apos;s Revenue
                     </span>
                     <span className="rounded-full bg-emerald-400/20 px-2 py-0.5 text-[10px] font-bold text-emerald-300">
                       +42% YoY
                     </span>
                   </div>
-                  <p className="text-2xl font-extrabold text-white">₹48,920</p>
-                  <p className="text-[11px] text-purple-200/70 mt-0.5">18 bills completed · 100% GST compliant</p>
+                  <p className="text-lg sm:text-2xl font-extrabold text-white">₹48,920</p>
+                  <p className="text-[9px] sm:text-[11px] text-purple-200/70 mt-0.5">18 bills completed · 100% GST compliant</p>
 
                   {/* Mini revenue visual bar */}
-                  <div className="mt-3 flex items-end gap-1.5 h-10 pt-2">
+                  <div className="mt-2 sm:mt-3 flex items-end gap-1 sm:gap-1.5 h-7 sm:h-10 pt-1 sm:pt-2">
                     {[35, 55, 45, 75, 60, 85, 95].map((h, i) => (
                       <div key={i} className="flex-1 bg-white/10 rounded-t-sm relative group overflow-hidden">
                         <div
@@ -337,10 +337,10 @@ export function Hero() {
                 </div>
 
                 {/* 3. VIP Client Profile & AI Reminder */}
-                <div className="shrink-0 snap-center w-[76vw] sm:w-[280px] md:w-auto rounded-2xl border border-white/10 bg-white/5 p-3 sm:p-4 backdrop-blur-md">
+                <div className="shrink-0 snap-center w-[70vw] sm:w-[280px] md:w-auto rounded-xl sm:rounded-2xl border border-white/10 bg-white/5 p-2.5 sm:p-4 backdrop-blur-md">
                   <div className="flex items-center justify-between text-xs text-purple-200 mb-2">
                     <span className="font-semibold text-white flex items-center gap-1.5">
-                      <UserCheck className="h-3.5 w-3.5 text-amber-300" />
+                      <UserCheck className="h-3 w-3 sm:h-3.5 sm:w-3.5 text-amber-300" />
                       Client Profile
                     </span>
                     <span className="rounded-full bg-amber-400/20 px-2 py-0.5 text-[10px] font-bold text-amber-300">
@@ -348,22 +348,22 @@ export function Hero() {
                     </span>
                   </div>
                   <div className="flex items-center gap-3 mt-1">
-                    <div className="h-9 w-9 rounded-full bg-gradient-to-tr from-rose-400 to-purple-500 flex items-center justify-center font-bold text-xs text-white">
+                    <div className="h-7 w-7 sm:h-9 sm:w-9 text-[10px] sm:text-xs rounded-full bg-gradient-to-tr from-rose-400 to-purple-500 flex items-center justify-center font-bold text-xs text-white">
                       CW
                     </div>
                     <div>
-                      <p className="text-xs font-bold text-white">Carla Watson</p>
-                      <p className="text-[11px] text-purple-200/70">Last visit: 14 days ago · Keratin Spa</p>
+                      <p className="text-[11px] sm:text-xs font-bold text-white">Carla Watson</p>
+                      <p className="text-[9px] sm:text-[11px] text-purple-200/70">Last visit: 14 days ago · Keratin Spa</p>
                     </div>
                   </div>
-                  <div className="mt-3 rounded-xl bg-purple-900/40 border border-purple-500/20 p-2 text-[11px] text-purple-200">
+                  <div className="mt-2 sm:mt-3 rounded-lg sm:rounded-xl bg-purple-900/40 border border-purple-500/20 p-1.5 sm:p-2 text-[10px] sm:text-[11px] text-purple-200">
                     💬 <span className="font-semibold text-white">WhatsApp AI:</span> &ldquo;Birthday special voucher sent! 🎁&rdquo;
                   </div>
                 </div>
               </div>
 
               {/* Bottom Quick Feature Tags */}
-              <div className="mt-5 flex flex-wrap items-center justify-between gap-2 border-t border-white/10 pt-4 text-xs text-purple-200/80">
+              <div className="mt-3 sm:mt-5 flex flex-wrap items-center justify-between gap-1.5 sm:gap-2 border-t border-white/10 pt-2.5 sm:pt-4 text-[10px] sm:text-xs text-purple-200/80">
                 <div className="flex flex-wrap items-center gap-3">
                   <span className="flex items-center gap-1">⚡ 3-Click POS Checkout</span>
                   <span className="hidden sm:inline text-white/20">|</span>
