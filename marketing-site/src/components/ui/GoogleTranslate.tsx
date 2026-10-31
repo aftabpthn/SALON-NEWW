@@ -283,7 +283,7 @@ export function GoogleTranslate({ id = "google_translate_element", tone = "dark"
       </button>
 
       {open && (
-        <div className="absolute right-0 top-full z-[9999] mt-2 w-[min(20rem,calc(100vw-2rem))] rounded-2xl border border-[var(--aura-border)] bg-white p-2 shadow-[var(--aura-shadow-lg)]">
+        <div data-lenis-prevent data-lenis-prevent-wheel data-lenis-prevent-touch className="absolute right-0 top-full z-[9999] mt-2 w-[min(20rem,calc(100vw-2rem))] rounded-2xl border border-[var(--aura-border)] bg-white p-2 shadow-[var(--aura-shadow-lg)] overscroll-contain">
           <div className="relative mb-2">
             <Search className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-[var(--aura-muted)]" aria-hidden="true" />
             <input
@@ -295,7 +295,7 @@ export function GoogleTranslate({ id = "google_translate_element", tone = "dark"
             />
           </div>
 
-          <div className="max-h-72 overflow-y-auto pr-1" role="listbox" aria-label="Select language">
+          <div data-lenis-prevent data-lenis-prevent-wheel data-lenis-prevent-touch className="max-h-72 overflow-y-auto pr-1 overscroll-contain touch-pan-y" role="listbox" aria-label="Select language" onWheel={(e) => e.stopPropagation()}>
             {filteredLanguages.length === 0 ? (
               <div className="px-3 py-4 text-center text-sm text-[var(--aura-muted)]">No language found</div>
             ) : filteredLanguages.map((item) => {
