@@ -517,33 +517,35 @@ export function MobileCompactExperience() {
           </div>
         </div>
 
-        <div className="flex gap-2.5 overflow-x-auto pb-1 scrollbar-none snap-x snap-mandatory">
-          {MINI_REVIEWS.map((rev, i) => (
-            <div
-              key={i}
-              className="shrink-0 snap-center w-56 rounded-xl border border-gray-200 bg-white p-3 shadow-xs flex flex-col justify-between"
-            >
-              <div>
-                <div className="flex items-center justify-between mb-1.5">
-                  <div>
-                    <h3 className="text-[11px] font-bold text-gray-900">{rev.name}</h3>
-                    <p className="text-[9px] text-gray-400">{rev.city} · {rev.tag}</p>
+        <div className="relative overflow-hidden">
+          <div className="flex w-max animate-marquee gap-2.5 py-1">
+            {[...MINI_REVIEWS, ...MINI_REVIEWS, ...MINI_REVIEWS, ...MINI_REVIEWS].map((rev, i) => (
+              <div
+                key={i}
+                className="w-56 shrink-0 rounded-xl border border-gray-200 bg-white p-3 shadow-xs flex flex-col justify-between"
+              >
+                <div>
+                  <div className="flex items-center justify-between mb-1.5">
+                    <div>
+                      <h3 className="text-[11px] font-bold text-gray-900">{rev.name}</h3>
+                      <p className="text-[9px] text-gray-400">{rev.city} · {rev.tag}</p>
+                    </div>
+                    <div className="flex text-amber-400">
+                      {Array.from({ length: rev.rating }).map((_, idx) => (
+                        <Star key={idx} className="h-2 w-2 fill-amber-400 text-amber-400" />
+                      ))}
+                    </div>
                   </div>
-                  <div className="flex text-amber-400">
-                    {Array.from({ length: rev.rating }).map((_, idx) => (
-                      <Star key={idx} className="h-2 w-2 fill-amber-400 text-amber-400" />
-                    ))}
-                  </div>
+                  <p className="text-[10px] text-gray-600 italic leading-snug line-clamp-2">
+                    &ldquo;{rev.comment}&rdquo;
+                  </p>
                 </div>
-                <p className="text-[10px] text-gray-600 italic leading-snug line-clamp-2">
-                  &ldquo;{rev.comment}&rdquo;
-                </p>
+                <div className="mt-2 pt-1.5 border-t border-gray-100 flex items-center gap-1 text-[9px] text-emerald-600 font-medium">
+                  <ShieldCheck className="h-2.5 w-2.5 text-emerald-500" /> Verified Partner
+                </div>
               </div>
-              <div className="mt-2 pt-1.5 border-t border-gray-100 flex items-center gap-1 text-[9px] text-emerald-600 font-medium">
-                <ShieldCheck className="h-2.5 w-2.5 text-emerald-500" /> Verified Partner
-              </div>
-            </div>
-          ))}
+            ))}
+          </div>
         </div>
       </div>
 
