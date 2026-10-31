@@ -1,17 +1,28 @@
 "use client";
 
-import { useEffect, useRef, useCallback } from "react";
+import { useEffect, useRef, useCallback, useState } from "react";
 import Link from "next/link";
-import { ArrowRight, ChevronRight } from "lucide-react";
-import type { NavLink } from "@/lib/types";
+import { ArrowRight, ChevronDown, ChevronRight, Sparkles, X } from "lucide-react";
 import { GoogleTranslate } from "@/components/ui/GoogleTranslate";
 import { useLanguage } from "@/components/providers/LanguageProvider";
 import { cn } from "@/lib/utils";
 
+export type NavItemWithChildren = {
+  label: string;
+  labelKey: string;
+  href?: string;
+  children?: Array<{
+    label: string;
+    labelKey: string;
+    href: string;
+    description?: string;
+  }>;
+};
+
 interface MobileMenuProps {
   open: boolean;
   onClose: () => void;
-  links: NavLink[];
+  items: NavItemWithChildren[];
   ctaLinks: { login: string; trial: string; demo: string };
   pathname: string;
 }
@@ -20,11 +31,18 @@ function isRouteActive(pathname: string, href: string) {
   return pathname === href || (href !== "/" && pathname.startsWith(`${href}/`));
 }
 
-export function MobileMenu({ open, onClose, links, ctaLinks, pathname }: MobileMenuProps) {
+export function MobileMenu({ open, onClose, items, ctaLinks, pathname }: MobileMenuProps) {
   const { t } = useLanguage();
   const panelRef = useRef<HTMLDivElement>(null);
   const firstFocusable = useRef<HTMLAnchorElement>(null);
   const previousFocus = useRef<HTMLElement | null>(null);
+
+  // Accordion state: open only one group at a time or none
+  const [openGroup, setOpenGroup] = useState<string | null>(null);
+
+  const toggleGroup = (label: string) => {
+    setOpenGroup((prev) => (prev === label ? null : label));
+  };
 
   /* Focus trap */
   const handleKeyDown = useCallback((e: KeyboardEvent) => {
@@ -83,74 +101,128 @@ export function MobileMenu({ open, onClose, links, ctaLinks, pathname }: MobileM
     >
       {/* Backdrop */}
       <div
-        className="absolute inset-0 bg-black/20 backdrop-blur-sm"
+        className="absolute inset-0 bg-black/40 backdrop-blur-xs"
         onClick={onClose}
         aria-hidden="true"
       />
 
-      {/* Panel */}
+      {/* Drawer Panel */}
       <div
         ref={panelRef}
-        className="absolute bottom-0 right-0 top-0 w-full max-w-[24rem] bg-white shadow-[var(--aura-shadow-xl)] border-l border-[var(--aura-border)]"
+        className="absolute bottom-0 right-0 top-0 w-full max-w-[21rem] bg-white shadow-2xl border-l border-purple-100 flex flex-col justify-between"
       >
-        <div
-          className="flex h-full flex-col overflow-y-auto px-5 pb-[max(1.5rem,env(safe-area-inset-bottom))]"
-          style={{ paddingTop: "calc(5rem + env(safe-area-inset-top))" }}
-        >
-{/* Brand + Language */}
-          <div className="mb-6 flex items-center justify-between border-b border-[var(--aura-border)] pb-5">
-            <div className="flex items-center gap-2">
-              <img
-                src="/logo.png"
-                alt="Aura Salon POS"
-                className="h-12 w-auto"
-                aria-hidden="true"
-              />
-            </div>
-            <div className="flex items-center gap-2">
-              <GoogleTranslate id="google_translate_mobile" tone="light" />
-            </div>
+        {/* Top Header */}
+        <div className="flex items-center justify-between px-4 py-3.5 border-b border-gray-100 bg-[#FAF8FC]">
+          <div className="flex items-center gap-2">
+            <img
+              src="/logo.png"
+              alt="Aura Salon POS"
+              className="h-8 w-auto"
+              aria-hidden="true"
+            />
           </div>
+          <div className="flex items-center gap-2">
+            <GoogleTranslate id="google_translate_mobile" tone="light" />
+            <button
+              type="button"
+              onClick={onClose}
+              className="grid h-8 w-8 place-items-center rounded-lg bg-gray-100 text-gray-700 hover:bg-gray-200"
+              aria-label="Close menu"
+            >
+              <X className="h-4 w-4" />
+            </button>
+          </div>
+        </div>
 
-          {/* Nav Links */}
-          <nav className="flex flex-col gap-0.5" aria-label={t("a11y.navigation")}>
-            {links.map((link, i) => {
-              const active = isRouteActive(pathname, link.href);
+        {/* Scrollable Navigation Groups */}
+        <div className="flex-1 overflow-y-auto px-3 py-2.5">
+          <nav className="flex flex-col gap-1" aria-label={t("a11y.navigation")}>
+            {items.map((item, idx) => {
+              const hasChildren = Boolean(item.children && item.children.length > 0);
+              const isGroupOpen = openGroup === item.label;
+
+              if (!hasChildren && item.href) {
+                const active = isRouteActive(pathname, item.href);
+                return (
+                  <Link
+                    key={item.href}
+                    ref={idx === 0 ? firstFocusable : undefined}
+                    href={item.href}
+                    onClick={onClose}
+                    className={cn(
+                      "flex items-center justify-between rounded-xl px-3 py-2.5 text-xs font-bold transition-colors",
+                      active
+                        ? "bg-purple-50 text-[var(--aura-purple)]"
+                        : "text-gray-800 hover:bg-gray-50"
+                    )}
+                  >
+                    <span>{t(item.labelKey, item.label)}</span>
+                    <ChevronRight className="h-3.5 w-3.5 text-gray-400" />
+                  </Link>
+                );
+              }
+
               return (
-                <Link
-                  key={link.href}
-                  ref={i === 0 ? firstFocusable : undefined}
-                  href={link.href}
-                  onClick={onClose}
-                  aria-current={active ? "page" : undefined}
-                  className={cn(
-                    "flex items-center justify-between rounded-xl px-3 py-3 text-[15px] font-medium transition-colors",
-                    active
-                      ? "bg-[var(--aura-lavender)] text-[var(--aura-purple)]"
-                      : "text-[var(--aura-heading)] hover:bg-[var(--aura-off-white)]"
+                <div key={item.label} className="rounded-xl overflow-hidden border border-gray-100/80 bg-white">
+                  {/* Main Category Header */}
+                  <button
+                    type="button"
+                    onClick={() => toggleGroup(item.label)}
+                    aria-expanded={isGroupOpen}
+                    className={cn(
+                      "w-full flex items-center justify-between px-3 py-2.5 text-left text-xs font-bold transition-colors",
+                      isGroupOpen ? "bg-purple-50/70 text-[var(--aura-purple)]" : "text-gray-800 hover:bg-gray-50"
+                    )}
+                  >
+                    <span>{t(item.labelKey, item.label)}</span>
+                    <ChevronDown
+                      className={cn(
+                        "h-3.5 w-3.5 text-gray-400 transition-transform duration-200",
+                        isGroupOpen ? "rotate-180 text-[var(--aura-purple)]" : ""
+                      )}
+                    />
+                  </button>
+
+                  {/* Submenu Children Dropdown */}
+                  {isGroupOpen && item.children && (
+                    <div className="bg-[#FCFBFD] border-t border-purple-50 px-2 py-1.5 space-y-0.5">
+                      {item.children.map((child) => {
+                        const childActive = isRouteActive(pathname, child.href);
+                        return (
+                          <Link
+                            key={child.href}
+                            href={child.href}
+                            onClick={onClose}
+                            className={cn(
+                              "flex items-center justify-between rounded-lg px-2.5 py-2 text-[11px] font-medium transition-colors",
+                              childActive
+                                ? "bg-purple-100/70 text-[var(--aura-purple)] font-bold"
+                                : "text-gray-600 hover:bg-white hover:text-gray-900"
+                            )}
+                          >
+                            <span className="truncate pr-1">{t(child.labelKey, child.label)}</span>
+                            <ChevronRight className="h-3 w-3 text-gray-400 shrink-0" />
+                          </Link>
+                        );
+                      })}
+                    </div>
                   )}
-                >
-                  <span>{t(link.labelKey ?? link.label, link.label)}</span>
-                  <ChevronRight
-                    className={cn("h-4 w-4 shrink-0", active ? "text-[var(--aura-purple)]" : "text-[var(--aura-muted)]")}
-                    aria-hidden="true"
-                  />
-                </Link>
+                </div>
               );
             })}
           </nav>
+        </div>
 
-          {/* CTA Buttons */}
-          <div className="mt-auto flex flex-col gap-2.5 pt-6 border-t border-[var(--aura-border)] mt-6">
-            <Link
-              href={ctaLinks.demo}
-              onClick={onClose}
-              className="flex h-11 w-full items-center justify-center gap-2 rounded-[var(--aura-radius-btn)] bg-[var(--aura-purple)] text-sm font-semibold text-white transition-colors hover:bg-[var(--aura-purple-hover)]"
-            >
-              {t("navigation.demo")}
-              <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
-            </Link>
-          </div>
+        {/* Bottom CTA Area */}
+        <div className="p-3 border-t border-gray-100 bg-white space-y-2">
+          <Link
+            href={ctaLinks.demo}
+            onClick={onClose}
+            className="flex h-10 w-full items-center justify-center gap-1.5 rounded-xl bg-[var(--aura-purple)] text-xs font-bold text-white shadow-sm active:scale-95 transition-transform"
+          >
+            {t("navigation.demo")}
+            <ArrowRight className="h-3.5 w-3.5" />
+          </Link>
         </div>
       </div>
     </div>

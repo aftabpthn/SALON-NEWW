@@ -315,7 +315,7 @@ export function Navbar() {
       <MobileMenu
         open={mobileOpen}
         onClose={() => setMobileOpen(false)}
-        links={ALL_NAV_LINKS}
+        items={NAV_ITEMS}
         ctaLinks={CTA_LINKS}
         pathname={pathname}
       />
