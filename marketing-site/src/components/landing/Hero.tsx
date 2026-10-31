@@ -154,7 +154,7 @@ export function Hero() {
       <Container size="wide" className="relative z-10">
         <div className="flex flex-col items-center text-center">
           {/* Rating Badges Strip */}
-          <div className="-mt-16 mb-2 flex flex-wrap items-center justify-center gap-2 sm:mt-0 sm:gap-2.5 sm:mb-4">
+          <div className="-mt-20 mb-2 flex flex-wrap items-center justify-center gap-2 sm:mt-0 sm:gap-2.5 sm:mb-4">
             {/* Capterra */}
             <div className="inline-flex items-center gap-2 rounded-full border border-white/70 bg-white/72 px-3.5 py-1.5 shadow-[0_10px_26px_rgba(82,58,138,0.08)] backdrop-blur-md ring-1 ring-[var(--aura-purple)]/8">
               <span className="font-semibold text-xs text-[var(--aura-heading)]">Capterra</span>
