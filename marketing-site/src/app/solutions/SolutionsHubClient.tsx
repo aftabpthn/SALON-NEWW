@@ -115,8 +115,8 @@ export function SolutionsHubClient() {
             </div>
           </div>
 
-          {/* Category Filter Pills */}
-          <div className="mt-8 flex flex-wrap items-center justify-center gap-2">
+          {/* Category Filter Pills (Swipeable on mobile, flex-wrap on desktop) */}
+          <div className="mt-8 flex gap-2 overflow-x-auto pb-2 scrollbar-none snap-x snap-mandatory sm:flex-wrap sm:justify-center sm:overflow-visible sm:pb-0">
             {CATEGORIES.map((category) => {
               const Icon = category.icon;
               const isSelected = selectedCategory === category.id;
@@ -124,14 +124,14 @@ export function SolutionsHubClient() {
                 <button
                   key={category.id}
                   onClick={() => setSelectedCategory(category.id)}
-                  className={`inline-flex items-center gap-2 rounded-full px-4 py-2 text-xs font-bold transition-all ${
+                  className={`shrink-0 snap-start inline-flex items-center gap-1.5 rounded-full px-3.5 py-1.5 text-xs font-bold transition-all sm:px-4 sm:py-2 ${
                     isSelected
                       ? "bg-[var(--aura-purple)] text-white shadow-[0_8px_20px_rgba(111,79,216,0.3)]"
                       : "border border-[var(--aura-border)] bg-white/80 text-[var(--aura-body)] hover:border-[var(--aura-purple)]/30 hover:text-[var(--aura-purple)]"
                   }`}
                 >
                   <Icon className="h-3.5 w-3.5" />
-                  {category.label} ({categoryCount(category.slugs)})
+                  <span className="whitespace-nowrap">{category.label} ({categoryCount(category.slugs)})</span>
                 </button>
               );
             })}
@@ -160,54 +160,94 @@ export function SolutionsHubClient() {
               </button>
             </div>
           ) : (
-            <div className="mt-8 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
-              {filteredSolutions.map((segment) => {
-                const data = SEGMENT_CONTENT.find((item) => item.slug === segment.slug);
-                if (!data) return null;
-                const Icon = data.icon;
-                return (
-                  <Link
-                    key={segment.slug}
-                    href={`/solutions/${segment.slug}`}
-                    className="group relative flex flex-col justify-between overflow-hidden rounded-[var(--aura-radius-xl)] border border-[var(--aura-border)] bg-white p-7 shadow-[var(--aura-shadow-sm)] transition-all duration-300 hover:-translate-y-1.5 hover:border-[var(--aura-purple)]/30 hover:shadow-[0_20px_40px_rgba(111,79,216,0.12)] motion-reduce:transition-none motion-reduce:hover:translate-y-0"
-                  >
-                    <div>
-                      <div className="flex items-center justify-between">
-                        <span className="flex h-12 w-12 items-center justify-center rounded-2xl bg-[var(--aura-lavender)] ring-8 ring-[var(--aura-lavender)]/50 transition-colors group-hover:bg-[var(--aura-lavender-strong)]">
-                          <Icon className="h-6 w-6 text-[var(--aura-purple)]" />
-                        </span>
-                        <span className="rounded-full bg-[var(--aura-off-white)] px-3 py-1 text-[11px] font-bold text-[var(--aura-muted)] group-hover:bg-[var(--aura-lavender)] group-hover:text-[var(--aura-purple)]">
-                          Vertical OS
-                        </span>
+            <>
+              {/* 📱 Mobile: Swipeable Tiny Solution Cards (Side by side) */}
+              <div className="mt-6 flex gap-3 overflow-x-auto pb-4 scrollbar-none snap-x snap-mandatory sm:hidden">
+                {filteredSolutions.map((segment) => {
+                  const data = SEGMENT_CONTENT.find((item) => item.slug === segment.slug);
+                  if (!data) return null;
+                  const Icon = data.icon;
+                  return (
+                    <Link
+                      key={segment.slug}
+                      href={`/solutions/${segment.slug}`}
+                      className="shrink-0 snap-center w-[74vw] max-w-[270px] flex flex-col justify-between rounded-2xl border border-[var(--aura-border)] bg-white p-4 shadow-xs active:scale-95 transition-transform"
+                    >
+                      <div>
+                        <div className="flex items-center justify-between">
+                          <span className="flex h-9 w-9 items-center justify-center rounded-xl bg-[var(--aura-lavender)] text-[var(--aura-purple)]">
+                            <Icon className="h-4 w-4" />
+                          </span>
+                          <span className="rounded-full bg-purple-50 px-2 py-0.5 text-[9px] font-bold text-[var(--aura-purple)]">
+                            {data.stats[0]?.value}
+                          </span>
+                        </div>
+                        <h2 className="mt-3 text-sm font-bold text-[var(--aura-heading)] line-clamp-1">
+                          {segment.name}
+                        </h2>
+                        <p className="mt-0.5 text-[10px] font-bold text-[var(--aura-purple)] line-clamp-1">{data.tagline}</p>
+                        <p className="mt-2 line-clamp-2 text-xs leading-relaxed text-[var(--aura-body)]">{data.intro}</p>
                       </div>
 
-                      <h2 className="mt-5 text-xl font-bold tracking-tight text-[var(--aura-heading)] transition-colors group-hover:text-[var(--aura-purple)]">
-                        {segment.name}
-                      </h2>
-                      <p className="mt-1 text-xs font-bold text-[var(--aura-purple)]">{data.tagline}</p>
-                      <p className="mt-3 line-clamp-2 text-sm leading-relaxed text-[var(--aura-body)]">{data.intro}</p>
-
-                      {/* Highlight stats */}
-                      <div className="mt-5 grid grid-cols-2 gap-2 rounded-xl bg-[var(--aura-off-white)] p-3 text-xs">
-                        {data.stats.slice(0, 2).map((stat) => (
-                          <div key={stat.label}>
-                            <p className="font-bold text-[var(--aura-heading)]">{stat.value}</p>
-                            <p className="text-[10px] text-[var(--aura-muted)]">{stat.label}</p>
-                          </div>
-                        ))}
+                      <div className="mt-4 flex items-center justify-between border-t border-gray-100 pt-2.5 text-[11px] font-bold text-[var(--aura-purple)]">
+                        <span>View Workflows</span>
+                        <ArrowRight className="h-3 w-3" />
                       </div>
-                    </div>
+                    </Link>
+                  );
+                })}
+              </div>
 
-                    <div className="mt-6 flex items-center justify-between border-t border-[var(--aura-border)] pt-4 text-xs font-bold text-[var(--aura-purple)]">
-                      <span>Explore specialized workflows</span>
-                      <span className="flex h-7 w-7 items-center justify-center rounded-full bg-[var(--aura-lavender)] transition-transform group-hover:translate-x-1">
-                        <ArrowRight className="h-3.5 w-3.5" />
-                      </span>
-                    </div>
-                  </Link>
-                );
-              })}
-            </div>
+              {/* 💻 Desktop: Standard 3-column Grid */}
+              <div className="mt-8 hidden sm:grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
+                {filteredSolutions.map((segment) => {
+                  const data = SEGMENT_CONTENT.find((item) => item.slug === segment.slug);
+                  if (!data) return null;
+                  const Icon = data.icon;
+                  return (
+                    <Link
+                      key={segment.slug}
+                      href={`/solutions/${segment.slug}`}
+                      className="group relative flex flex-col justify-between overflow-hidden rounded-[var(--aura-radius-xl)] border border-[var(--aura-border)] bg-white p-7 shadow-[var(--aura-shadow-sm)] transition-all duration-300 hover:-translate-y-1.5 hover:border-[var(--aura-purple)]/30 hover:shadow-[0_20px_40px_rgba(111,79,216,0.12)] motion-reduce:transition-none motion-reduce:hover:translate-y-0"
+                    >
+                      <div>
+                        <div className="flex items-center justify-between">
+                          <span className="flex h-12 w-12 items-center justify-center rounded-2xl bg-[var(--aura-lavender)] ring-8 ring-[var(--aura-lavender)]/50 transition-colors group-hover:bg-[var(--aura-lavender-strong)]">
+                            <Icon className="h-6 w-6 text-[var(--aura-purple)]" />
+                          </span>
+                          <span className="rounded-full bg-[var(--aura-off-white)] px-3 py-1 text-[11px] font-bold text-[var(--aura-muted)] group-hover:bg-[var(--aura-lavender)] group-hover:text-[var(--aura-purple)]">
+                            Vertical OS
+                          </span>
+                        </div>
+
+                        <h2 className="mt-5 text-xl font-bold tracking-tight text-[var(--aura-heading)] transition-colors group-hover:text-[var(--aura-purple)]">
+                          {segment.name}
+                        </h2>
+                        <p className="mt-1 text-xs font-bold text-[var(--aura-purple)]">{data.tagline}</p>
+                        <p className="mt-3 line-clamp-2 text-sm leading-relaxed text-[var(--aura-body)]">{data.intro}</p>
+
+                        {/* Highlight stats */}
+                        <div className="mt-5 grid grid-cols-2 gap-2 rounded-xl bg-[var(--aura-off-white)] p-3 text-xs">
+                          {data.stats.slice(0, 2).map((stat) => (
+                            <div key={stat.label}>
+                              <p className="font-bold text-[var(--aura-heading)]">{stat.value}</p>
+                              <p className="text-[10px] text-[var(--aura-muted)]">{stat.label}</p>
+                            </div>
+                          ))}
+                        </div>
+                      </div>
+
+                      <div className="mt-6 flex items-center justify-between border-t border-[var(--aura-border)] pt-4 text-xs font-bold text-[var(--aura-purple)]">
+                        <span>Explore specialized workflows</span>
+                        <span className="flex h-7 w-7 items-center justify-center rounded-full bg-[var(--aura-lavender)] transition-transform group-hover:translate-x-1">
+                          <ArrowRight className="h-3.5 w-3.5" />
+                        </span>
+                      </div>
+                    </Link>
+                  );
+                })}
+              </div>
+            </>
           )}
         </Container>
       </section>

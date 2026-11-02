@@ -22,6 +22,7 @@ import { Breadcrumbs, breadcrumbJsonLdFromCrumbs } from "@/components/seo/Breadc
 import { SEGMENT_PAGES } from "@/lib/seo-enhancements";
 import { SEGMENT_CONTENT } from "@/lib/segment-content";
 import { SITE_URL } from "@/lib/site";
+import { SegmentMobileInteractive } from "@/components/solutions/SegmentMobileInteractive";
 
 export function generateStaticParams() {
   return SEGMENT_PAGES.map((item) => ({ segment: item.slug }));
@@ -73,7 +74,26 @@ export default async function SegmentPage({ params }: { params: Promise<{ segmen
       acceptedAnswer: { "@type": "Answer", text: faq.answer },
     })),
   };
-  const others = SEGMENT_PAGES.filter((item) => item.slug !== meta.slug);
+  const others = SEGMENT_PAGES.filter((item) => item.slug !== meta.slug).map((item) => ({
+    slug: item.slug,
+    name: item.name,
+  }));
+
+  const mobileCapabilities = [
+    { iconName: "Calendar", title: "Online booking & smart calendar", text: "Fill chairs round-the-clock with a shareable booking link, buffers and stylist-wise slots." },
+    { iconName: "Users", title: "Client CRM & preferences", text: "Service history, formulas, notes and spend patterns on one profile that every branch can see." },
+    { iconName: "Wallet", title: "GST-ready POS billing", text: "Fast checkout with packages, splits, discounts under control and clean GST invoices." },
+    { iconName: "UserCheck", title: "Staff rosters & commissions", text: "Roster-linked capacity plus transparent commission rules computed per visit." },
+    { iconName: "Package", title: "Inventory & purchase control", text: "Recipe-based consumption, reorder alerts and expiry tracking stop silent stock loss." },
+    { iconName: "BarChart3", title: "Owner reports & insights", text: "Daily revenue, retention, staff and stock numbers without waiting for month-end." },
+  ];
+
+  const mobileSteps = [
+    { iconName: "Calendar", title: "Booked", text: "Client books online or the desk adds them in seconds — slot, stylist and duration locked." },
+    { iconName: "Sparkles", title: "Served", text: "Preferences and history open at check-in so the team delivers a personal experience." },
+    { iconName: "Wallet", title: "Billed", text: "One-screen POS handles services, retail, packages and payments with GST built in." },
+    { iconName: "TrendingUp", title: "Grown", text: "Rebooking nudges, win-back lists and owner dashboards turn visits into repeat revenue." },
+  ];
 
   return (
     <>
@@ -126,124 +146,139 @@ export default async function SegmentPage({ params }: { params: Promise<{ segmen
         </Container>
       </section>
 
-      {/* Challenges -> Fix */}
-      <section className="bg-white py-20 md:py-28">
-        <Container>
-          <div className="mx-auto max-w-2xl text-center">
-            <p className="text-xs font-bold uppercase tracking-[.16em] text-[var(--aura-purple)]">The daily reality</p>
-            <h2 className="mt-3 text-balance text-3xl font-bold tracking-[-0.03em] text-[var(--aura-heading)] md:text-4xl">Problems we fix for {meta.audience}</h2>
-          </div>
-          <div className="mt-12 grid gap-5 md:grid-cols-3">
-            {data.challenges.map((challenge, index) => (
-              <article key={challenge.title} className="group relative overflow-hidden rounded-[var(--aura-radius-xl)] border border-[var(--aura-border)] bg-white p-7 shadow-[var(--aura-shadow-sm)] transition-all duration-300 hover:-translate-y-1 hover:border-[var(--aura-purple)]/25 hover:shadow-[var(--aura-shadow-lg)] motion-reduce:transition-none motion-reduce:hover:translate-y-0">
-                <span className="absolute -right-3 -top-5 select-none text-[88px] font-black leading-none text-[var(--aura-lavender-strong)] transition-colors group-hover:text-[var(--aura-purple)]/15 motion-reduce:transition-none" aria-hidden="true">{index + 1}</span>
-                <h3 className="relative text-lg font-bold text-[var(--aura-heading)]">{challenge.title}</h3>
-                <p className="relative mt-3 flex gap-2 text-sm leading-6 text-[var(--aura-body)]">
-                  <ChevronRight className="mt-0.5 h-4 w-4 shrink-0 text-[var(--aura-danger)]" aria-hidden="true" />
-                  {challenge.problem}
-                </p>
-                <div className="relative mt-4 rounded-2xl bg-[var(--aura-off-white)] p-4">
-                  <p className="flex gap-2 text-sm leading-6 text-[var(--aura-body)]">
-                    <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-[var(--aura-success)]" aria-hidden="true" />
-                    <span><strong className="font-semibold text-[var(--aura-heading)]">With Aura:</strong> {challenge.fix}</span>
+      {/* 📱 Mobile Experience: Horizontal swipeable cards + Dropdown accordions (hidden on desktop) */}
+      <SegmentMobileInteractive
+        challenges={data.challenges}
+        capabilities={mobileCapabilities}
+        steps={mobileSteps}
+        outcomes={data.outcomes}
+        others={others}
+        audienceName={meta.audience}
+        businessName={meta.name}
+        tagline={data.tagline}
+      />
+
+      {/* 💻 Desktop View: 100% Unchanged (hidden on mobile) */}
+      <div className="hidden md:block">
+        {/* Challenges -> Fix */}
+        <section className="bg-white py-20 md:py-28">
+          <Container>
+            <div className="mx-auto max-w-2xl text-center">
+              <p className="text-xs font-bold uppercase tracking-[.16em] text-[var(--aura-purple)]">The daily reality</p>
+              <h2 className="mt-3 text-balance text-3xl font-bold tracking-[-0.03em] text-[var(--aura-heading)] md:text-4xl">Problems we fix for {meta.audience}</h2>
+            </div>
+            <div className="mt-12 grid gap-5 md:grid-cols-3">
+              {data.challenges.map((challenge, index) => (
+                <article key={challenge.title} className="group relative overflow-hidden rounded-[var(--aura-radius-xl)] border border-[var(--aura-border)] bg-white p-7 shadow-[var(--aura-shadow-sm)] transition-all duration-300 hover:-translate-y-1 hover:border-[var(--aura-purple)]/25 hover:shadow-[var(--aura-shadow-lg)] motion-reduce:transition-none motion-reduce:hover:translate-y-0">
+                  <span className="absolute -right-3 -top-5 select-none text-[88px] font-black leading-none text-[var(--aura-lavender-strong)] transition-colors group-hover:text-[var(--aura-purple)]/15 motion-reduce:transition-none" aria-hidden="true">{index + 1}</span>
+                  <h3 className="relative text-lg font-bold text-[var(--aura-heading)]">{challenge.title}</h3>
+                  <p className="relative mt-3 flex gap-2 text-sm leading-6 text-[var(--aura-body)]">
+                    <ChevronRight className="mt-0.5 h-4 w-4 shrink-0 text-[var(--aura-danger)]" aria-hidden="true" />
+                    {challenge.problem}
                   </p>
-                </div>
-              </article>
-            ))}
-          </div>
-        </Container>
-      </section>
-
-      {/* Capabilities */}
-      <section className="bg-[var(--aura-off-white)] py-20 md:py-28">
-        <Container>
-          <div className="mx-auto max-w-2xl text-center">
-            <p className="text-xs font-bold uppercase tracking-[.16em] text-[var(--aura-purple)]">One connected platform</p>
-            <h2 className="mt-3 text-balance text-3xl font-bold tracking-[-0.03em] text-[var(--aura-heading)] md:text-4xl">Everything your {meta.name.toLowerCase().replace(" software", "")} needs</h2>
-            <p className="mt-4 text-[var(--aura-body)]">Booking, billing, clients, staff, stock and reporting finally live in one system — no more stitching six tools together.</p>
-          </div>
-          <div className="mt-12 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
-            {CAPABILITIES.map((capability) => (
-              <article key={capability.title} className="rounded-[var(--aura-radius-xl)] border border-[var(--aura-border)] bg-white p-7 shadow-[var(--aura-shadow-sm)] transition-all duration-300 hover:-translate-y-1 hover:border-[var(--aura-purple)]/25 hover:shadow-[var(--aura-shadow-md)] motion-reduce:transition-none motion-reduce:hover:translate-y-0">
-                <div className="flex h-12 w-12 items-center justify-center rounded-2xl bg-[var(--aura-lavender)] ring-8 ring-[var(--aura-lavender)]/50">
-                  <capability.icon className="h-6 w-6 text-[var(--aura-purple)]" aria-hidden="true" />
-                </div>
-                <h3 className="mt-5 font-bold text-[var(--aura-heading)]">{capability.title}</h3>
-                <p className="mt-2 text-sm leading-6 text-[var(--aura-body)]">{capability.text}</p>
-              </article>
-            ))}
-          </div>
-        </Container>
-      </section>
-
-      {/* How it works + outcomes */}
-      <section className="bg-white py-20 md:py-28">
-        <Container>
-          <div className="grid gap-12 lg:grid-cols-2 lg:gap-16">
-            <div>
-              <p className="text-xs font-bold uppercase tracking-[.16em] text-[var(--aura-purple)]">How it flows</p>
-              <h2 className="mt-3 text-balance text-3xl font-bold tracking-[-0.03em] text-[var(--aura-heading)] md:text-4xl">From booked to repeat client</h2>
-              <ol className="mt-10 space-y-0">
-                {STEPS.map((step, index) => (
-                  <li key={step.title} className="relative flex gap-5 pb-10 last:pb-0">
-                    {index < STEPS.length - 1 && <span className="absolute left-[26px] top-14 h-[calc(100%-56px)] w-px bg-[var(--aura-border-strong)]" aria-hidden="true" />}
-                    <div className="flex h-[52px] w-[52px] shrink-0 items-center justify-center rounded-2xl bg-[var(--aura-lavender)] ring-8 ring-[var(--aura-lavender)]/40">
-                      <step.icon className="h-6 w-6 text-[var(--aura-purple)]" aria-hidden="true" />
-                    </div>
-                    <div className="pt-1.5">
-                      <p className="text-sm font-bold uppercase tracking-wider text-[var(--aura-muted)]">Step {index + 1}</p>
-                      <h3 className="mt-0.5 font-bold text-[var(--aura-heading)]">{step.title}</h3>
-                      <p className="mt-1.5 text-sm leading-6 text-[var(--aura-body)]">{step.text}</p>
-                    </div>
-                  </li>
-                ))}
-              </ol>
+                  <div className="relative mt-4 rounded-2xl bg-[var(--aura-off-white)] p-4">
+                    <p className="flex gap-2 text-sm leading-6 text-[var(--aura-body)]">
+                      <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-[var(--aura-success)]" aria-hidden="true" />
+                      <span><strong className="font-semibold text-[var(--aura-heading)]">With Aura:</strong> {challenge.fix}</span>
+                    </p>
+                  </div>
+                </article>
+              ))}
             </div>
-            <div className="rounded-[var(--aura-radius-xl)] bg-gradient-to-br from-[var(--aura-purple)] to-[var(--aura-purple-hover)] p-8 text-white shadow-[0_24px_60px_rgba(93,63,194,0.35)] md:p-10">
-              <p className="inline-flex items-center gap-2 rounded-full bg-white/15 px-4 py-1.5 text-xs font-bold uppercase tracking-[.16em]">
-                <Sparkles className="h-4 w-4" aria-hidden="true" />
-                What you get
-              </p>
-              <h3 className="mt-5 text-balance text-2xl font-bold tracking-tight md:text-3xl">{data.tagline}</h3>
-              <ul className="mt-8 space-y-4">
-                {data.outcomes.map((outcome) => (
-                  <li key={outcome} className="flex items-start gap-3 rounded-2xl bg-white/10 p-4 text-sm font-medium leading-6 backdrop-blur-sm">
-                    <CheckCircle2 className="mt-0.5 h-5 w-5 shrink-0 text-emerald-200" aria-hidden="true" />
-                    {outcome}
-                  </li>
-                ))}
-              </ul>
-              <Link href="/demo" className="group mt-8 inline-flex items-center gap-2 rounded-[var(--aura-radius-btn)] bg-white px-6 py-3 text-sm font-bold text-[var(--aura-purple)] shadow-[0_10px_26px_rgba(0,0,0,0.18)] transition-all hover:-translate-y-0.5 motion-reduce:transition-none motion-reduce:hover:translate-y-0">
-                See it on your workflow
-                <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-0.5 motion-reduce:transition-none" aria-hidden="true" />
-              </Link>
-            </div>
-          </div>
-        </Container>
-      </section>
+          </Container>
+        </section>
 
-      {/* Other solutions */}
-      <section className="bg-[var(--aura-off-white)] py-20 md:py-28">
-        <Container>
-          <div className="mx-auto max-w-2xl text-center">
-            <p className="text-xs font-bold uppercase tracking-[.16em] text-[var(--aura-purple)]">Built for every salon business</p>
-            <h2 className="mt-3 text-balance text-3xl font-bold tracking-[-0.03em] text-[var(--aura-heading)] md:text-4xl">Explore other Aura solutions</h2>
-          </div>
-          <div className="mt-12 grid gap-4 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-5">
-            {others.map((other) => {
-              const OtherIcon = SEGMENT_CONTENT.find((item) => item.slug === other.slug)?.icon ?? Sparkles;
-              return (
-                <Link key={other.slug} href={`/solutions/${other.slug}`} className="group flex flex-col items-center gap-3 rounded-[var(--aura-radius-xl)] border border-[var(--aura-border)] bg-white p-6 text-center shadow-[var(--aura-shadow-sm)] transition-all duration-300 hover:-translate-y-1 hover:border-[var(--aura-purple)]/25 hover:shadow-[var(--aura-shadow-md)] motion-reduce:transition-none motion-reduce:hover:translate-y-0">
-                  <span className="flex h-11 w-11 items-center justify-center rounded-xl bg-[var(--aura-lavender)] transition-colors group-hover:bg-[var(--aura-lavender-strong)] motion-reduce:transition-none">
-                    <OtherIcon className="h-5 w-5 text-[var(--aura-purple)]" aria-hidden="true" />
-                  </span>
-                  <span className="text-sm font-bold leading-snug text-[var(--aura-heading)] group-hover:text-[var(--aura-purple)] motion-reduce:transition-none">{other.name}</span>
+        {/* Capabilities */}
+        <section className="bg-[var(--aura-off-white)] py-20 md:py-28">
+          <Container>
+            <div className="mx-auto max-w-2xl text-center">
+              <p className="text-xs font-bold uppercase tracking-[.16em] text-[var(--aura-purple)]">One connected platform</p>
+              <h2 className="mt-3 text-balance text-3xl font-bold tracking-[-0.03em] text-[var(--aura-heading)] md:text-4xl">Everything your {meta.name.toLowerCase().replace(" software", "")} needs</h2>
+              <p className="mt-4 text-[var(--aura-body)]">Booking, billing, clients, staff, stock and reporting finally live in one system — no more stitching six tools together.</p>
+            </div>
+            <div className="mt-12 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+              {CAPABILITIES.map((capability) => (
+                <article key={capability.title} className="rounded-[var(--aura-radius-xl)] border border-[var(--aura-border)] bg-white p-7 shadow-[var(--aura-shadow-sm)] transition-all duration-300 hover:-translate-y-1 hover:border-[var(--aura-purple)]/25 hover:shadow-[var(--aura-shadow-md)] motion-reduce:transition-none motion-reduce:hover:translate-y-0">
+                  <div className="flex h-12 w-12 items-center justify-center rounded-2xl bg-[var(--aura-lavender)] ring-8 ring-[var(--aura-lavender)]/50">
+                    <capability.icon className="h-6 w-6 text-[var(--aura-purple)]" aria-hidden="true" />
+                  </div>
+                  <h3 className="mt-5 font-bold text-[var(--aura-heading)]">{capability.title}</h3>
+                  <p className="mt-2 text-sm leading-6 text-[var(--aura-body)]">{capability.text}</p>
+                </article>
+              ))}
+            </div>
+          </Container>
+        </section>
+
+        {/* How it works + outcomes */}
+        <section className="bg-white py-20 md:py-28">
+          <Container>
+            <div className="grid gap-12 lg:grid-cols-2 lg:gap-16">
+              <div>
+                <p className="text-xs font-bold uppercase tracking-[.16em] text-[var(--aura-purple)]">How it flows</p>
+                <h2 className="mt-3 text-balance text-3xl font-bold tracking-[-0.03em] text-[var(--aura-heading)] md:text-4xl">From booked to repeat client</h2>
+                <ol className="mt-10 space-y-0">
+                  {STEPS.map((step, index) => (
+                    <li key={step.title} className="relative flex gap-5 pb-10 last:pb-0">
+                      {index < STEPS.length - 1 && <span className="absolute left-[26px] top-14 h-[calc(100%-56px)] w-px bg-[var(--aura-border-strong)]" aria-hidden="true" />}
+                      <div className="flex h-[52px] w-[52px] shrink-0 items-center justify-center rounded-2xl bg-[var(--aura-lavender)] ring-8 ring-[var(--aura-lavender)]/40">
+                        <step.icon className="h-6 w-6 text-[var(--aura-purple)]" aria-hidden="true" />
+                      </div>
+                      <div className="pt-1.5">
+                        <p className="text-sm font-bold uppercase tracking-wider text-[var(--aura-muted)]">Step {index + 1}</p>
+                        <h3 className="mt-0.5 font-bold text-[var(--aura-heading)]">{step.title}</h3>
+                        <p className="mt-1.5 text-sm leading-6 text-[var(--aura-body)]">{step.text}</p>
+                      </div>
+                    </li>
+                  ))}
+                </ol>
+              </div>
+              <div className="rounded-[var(--aura-radius-xl)] bg-gradient-to-br from-[var(--aura-purple)] to-[var(--aura-purple-hover)] p-8 text-white shadow-[0_24px_60px_rgba(93,63,194,0.35)] md:p-10">
+                <p className="inline-flex items-center gap-2 rounded-full bg-white/15 px-4 py-1.5 text-xs font-bold uppercase tracking-[.16em]">
+                  <Sparkles className="h-4 w-4" aria-hidden="true" />
+                  What you get
+                </p>
+                <h3 className="mt-5 text-balance text-2xl font-bold tracking-tight md:text-3xl">{data.tagline}</h3>
+                <ul className="mt-8 space-y-4">
+                  {data.outcomes.map((outcome) => (
+                    <li key={outcome} className="flex items-start gap-3 rounded-2xl bg-white/10 p-4 text-sm font-medium leading-6 backdrop-blur-sm">
+                      <CheckCircle2 className="mt-0.5 h-5 w-5 shrink-0 text-emerald-200" aria-hidden="true" />
+                      {outcome}
+                    </li>
+                  ))}
+                </ul>
+                <Link href="/demo" className="group mt-8 inline-flex items-center gap-2 rounded-[var(--aura-radius-btn)] bg-white px-6 py-3 text-sm font-bold text-[var(--aura-purple)] shadow-[0_10px_26px_rgba(0,0,0,0.18)] transition-all hover:-translate-y-0.5 motion-reduce:transition-none motion-reduce:hover:translate-y-0">
+                  See it on your workflow
+                  <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-0.5 motion-reduce:transition-none" aria-hidden="true" />
                 </Link>
-              );
-            })}
-          </div>
-        </Container>
-      </section>
+              </div>
+            </div>
+          </Container>
+        </section>
+
+        {/* Other solutions */}
+        <section className="bg-[var(--aura-off-white)] py-20 md:py-28">
+          <Container>
+            <div className="mx-auto max-w-2xl text-center">
+              <p className="text-xs font-bold uppercase tracking-[.16em] text-[var(--aura-purple)]">Built for every salon business</p>
+              <h2 className="mt-3 text-balance text-3xl font-bold tracking-[-0.03em] text-[var(--aura-heading)] md:text-4xl">Explore other Aura solutions</h2>
+            </div>
+            <div className="mt-12 grid gap-4 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-5">
+              {others.map((other) => {
+                const OtherIcon = SEGMENT_CONTENT.find((item) => item.slug === other.slug)?.icon ?? Sparkles;
+                return (
+                  <Link key={other.slug} href={`/solutions/${other.slug}`} className="group flex flex-col items-center gap-3 rounded-[var(--aura-radius-xl)] border border-[var(--aura-border)] bg-white p-6 text-center shadow-[var(--aura-shadow-sm)] transition-all duration-300 hover:-translate-y-1 hover:border-[var(--aura-purple)]/25 hover:shadow-[var(--aura-shadow-md)] motion-reduce:transition-none motion-reduce:hover:translate-y-0">
+                    <span className="flex h-11 w-11 items-center justify-center rounded-xl bg-[var(--aura-lavender)] transition-colors group-hover:bg-[var(--aura-lavender-strong)] motion-reduce:transition-none">
+                      <OtherIcon className="h-5 w-5 text-[var(--aura-purple)]" aria-hidden="true" />
+                    </span>
+                    <span className="text-sm font-bold leading-snug text-[var(--aura-heading)] group-hover:text-[var(--aura-purple)] motion-reduce:transition-none">{other.name}</span>
+                  </Link>
+                );
+              })}
+            </div>
+          </Container>
+        </section>
+      </div>
 
       {/* FAQ */}
       <section className="bg-white py-20 md:py-28">
