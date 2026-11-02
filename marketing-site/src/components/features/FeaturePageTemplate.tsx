@@ -12,6 +12,7 @@ import { CTA_LINKS } from "@/lib/constants";
 import type { FeaturePageData } from "@/lib/types";
 import { breadcrumbJsonLd } from "@/lib/seo";
 import { LandingDecor } from "@/components/landing/LandingDecor";
+import { FeatureMobileInteractive } from "./FeatureMobileInteractive";
 
 /* ── Icon Sets ── */
 const CAPABILITY_ICONS = [
@@ -191,7 +192,20 @@ export function FeaturePageTemplate({ data }: FeaturePageTemplateProps) {
         </section>
       )}
 
-      {/* ═══════════════════════════════════════════════════════════════
+      {/* 📱 Mobile Experience: Horizontal swipeable cards + Dropdown accordions (hidden on desktop) */}
+      <FeatureMobileInteractive
+        title={data.title}
+        capabilities={data.capabilities}
+        painPoints={data.painPoints}
+        solutions={data.solutions}
+        impactMetrics={data.impactMetrics}
+        relatedFeatures={data.relatedFeatures}
+        faqs={featureFaq}
+      />
+
+      {/* 💻 Desktop View: 100% Unchanged (hidden on mobile) */}
+      <div className="hidden md:block">
+        {/* ═══════════════════════════════════════════════════════════════
           SECTION 3 — PAIN vs SOLUTION
       ═══════════════════════════════════════════════════════════════ */}
       {data.painPoints && data.solutions && (
@@ -378,6 +392,8 @@ export function FeaturePageTemplate({ data }: FeaturePageTemplateProps) {
           </div>
         </Container>
       </section>
+
+      </div>
 
       {/* ═══════════════════════════════════════════════════════════════
           SECTION 7 — BOTTOM CTA
