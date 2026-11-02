@@ -27,10 +27,90 @@ export function PlanAdvisor() {
   const price = result.tier.monthlyPrice > 0 ? `₹${result.tier.monthlyPrice.toLocaleString("en-IN")}${t("common.month")}` : t("common.custom");
 
   return (
-    <section className="bg-aura-bg py-20 md:py-28">
+    <section className="bg-aura-bg py-12 md:py-28">
       <Container>
         <SectionHeading badge={t("advisor.badge")} title={t("advisor.title")} subtitle={t("advisor.body")} />
-        <div className="mx-auto mt-12 grid max-w-5xl overflow-hidden rounded-[1.5rem] border border-aura-border bg-white lg:grid-cols-[1.15fr_.85fr]">
+
+        {/* Mobile View: Compact Accordion */}
+        <div className="mt-8 md:hidden">
+          <details className="group rounded-2xl border border-aura-border bg-white overflow-hidden shadow-sm">
+            <summary className="flex cursor-pointer list-none items-center justify-between p-4 font-bold text-sm text-[var(--aura-heading)] bg-[var(--aura-lavender)]/30">
+              <span className="flex items-center gap-2">
+                <CheckCircle2 className="h-4 w-4 text-[var(--aura-purple)]" />
+                Find your recommended plan ({planName} - {price})
+              </span>
+              <span className="text-xs font-bold text-[var(--aura-purple)] group-open:rotate-180 transition-transform">▼</span>
+            </summary>
+            <div className="p-4 space-y-4">
+              <div className="grid grid-cols-2 gap-3">
+                <label className="text-xs font-semibold text-aura-text">
+                  <span>{t("advisor.branches")}</span>
+                  <input
+                    type="number"
+                    min="1"
+                    max="100"
+                    value={branches}
+                    onChange={(e) => setBranches(Math.min(100, Math.max(1, Number(e.target.value) || 1)))}
+                    className="mt-1 w-full rounded-xl border border-aura-border bg-aura-surface-muted px-3 py-2 text-sm"
+                  />
+                </label>
+                <label className="text-xs font-semibold text-aura-text">
+                  <span>{t("advisor.team")}</span>
+                  <input
+                    type="number"
+                    min="1"
+                    max="1000"
+                    value={team}
+                    onChange={(e) => setTeam(Math.min(1000, Math.max(1, Number(e.target.value) || 1)))}
+                    className="mt-1 w-full rounded-xl border border-aura-border bg-aura-surface-muted px-3 py-2 text-sm"
+                  />
+                </label>
+              </div>
+
+              <div>
+                <span className="text-xs font-semibold text-aura-text">{t("advisor.needs")}</span>
+                <div className="mt-2 grid grid-cols-2 gap-2">
+                  {capabilityKeys.map((capability) => (
+                    <label
+                      key={capability}
+                      className={`flex items-center gap-2 rounded-xl border p-2 text-xs cursor-pointer ${
+                        capabilities.includes(capability)
+                          ? "border-aura-primary bg-aura-primary-soft text-aura-text"
+                          : "border-aura-border text-aura-text-secondary"
+                      }`}
+                    >
+                      <input
+                        type="checkbox"
+                        checked={capabilities.includes(capability)}
+                        onChange={() => toggle(capability)}
+                        className="h-3.5 w-3.5 accent-aura-primary"
+                      />
+                      <span className="truncate">{t(`advisor.${capability}`)}</span>
+                    </label>
+                  ))}
+                </div>
+              </div>
+
+              <div className="rounded-xl bg-[var(--aura-lavender)]/40 p-4 text-center">
+                <span className="text-[10px] uppercase tracking-wider text-aura-text-muted font-bold">Recommended:</span>
+                <h4 className="text-2xl font-extrabold text-[var(--aura-heading)] mt-0.5">{planName}</h4>
+                <p className="text-xs font-semibold text-[var(--aura-purple)]">{price}</p>
+                <p className="mt-2 text-xs text-[var(--aura-body)] leading-relaxed">{t(result.reason)}</p>
+                <div className="mt-4 flex gap-2">
+                  <a href={CTA_LINKS.demo} className="flex-1 inline-flex items-center justify-center py-2.5 rounded-full bg-[var(--aura-purple)] text-white text-xs font-bold shadow-sm">
+                    {t("advisor.demo")}
+                  </a>
+                  <Link href="/contact" className="flex-1 inline-flex items-center justify-center py-2.5 rounded-full border border-[var(--aura-border)] bg-white text-xs font-semibold text-aura-text">
+                    {t("advisor.contact")}
+                  </Link>
+                </div>
+              </div>
+            </div>
+          </details>
+        </div>
+
+        {/* Desktop View */}
+        <div className="mx-auto mt-12 hidden md:grid max-w-5xl overflow-hidden rounded-[1.5rem] border border-aura-border bg-white lg:grid-cols-[1.15fr_.85fr]">
           <form className="grid gap-6 p-5 sm:p-8" onSubmit={(event) => event.preventDefault()}>
             <div className="grid gap-4 sm:grid-cols-2">
               <label className="grid gap-2 text-sm font-semibold text-aura-text"><span>{t("advisor.branches")}</span><input type="number" min="1" max="100" inputMode="numeric" value={branches} onChange={(event) => setBranches(Math.min(100, Math.max(1, Number(event.target.value) || 1)))} className="rounded-xl border border-aura-border bg-aura-surface-muted px-4 py-3 text-base outline-none focus:border-aura-primary focus:ring-2 focus:ring-aura-primary-soft" /></label>

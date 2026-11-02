@@ -376,21 +376,66 @@ export default function PricingPage() {
       </section>
 
       {/* ═══ REPLACE YOUR TOOL STACK (Zenoti-style consolidation) ═══ */}
-      <section className="py-16 md:py-20 bg-white border-y border-[var(--aura-border)]">
+      <section className="py-12 md:py-20 bg-white border-y border-[var(--aura-border)]">
         <Container>
-          <div className="text-center max-w-2xl mx-auto mb-10">
-            <h2 className="text-[clamp(1.7rem,3.2vw,2.4rem)] font-extrabold text-[var(--aura-heading)] tracking-tight text-balance">
+          <div className="text-center max-w-2xl mx-auto mb-8 md:mb-10">
+            <h2 className="text-[clamp(1.5rem,3.2vw,2.4rem)] font-extrabold text-[var(--aura-heading)] tracking-tight text-balance">
               {language === "hi"
                 ? "एक Aura प्लान, पूरा टूल-स्टैक खत्म"
                 : "One Aura plan replaces your entire tool stack"}
             </h2>
-            <p className="mt-3 text-base text-[var(--aura-body)] leading-relaxed">
+            <p className="mt-2 text-sm md:text-base text-[var(--aura-body)] leading-relaxed">
               {language === "hi"
-                ? "ज़्यादातर सैलून 4–6 अलग सब्सक्रिप्शन्स हटाकर हर महीने हज़ारों बचाते हैं — और पूरे बिज़नेस की एक जुड़ी हुई तस्वीर पाते हैं।"
-                : "Most salons eliminate 4–6 separate subscriptions, saving thousands every month while gaining one connected view of their entire business."}
+                ? "ज़्यादातर सैलून 4–6 अलग सब्सक्रिप्शन्स हटाकर हर महीने हज़ारों बचाते हैं।"
+                : "Most salons eliminate 4–6 separate subscriptions, saving thousands every month."}
             </p>
           </div>
-          <div className="grid gap-4 sm:grid-cols-3 max-w-4xl mx-auto text-left">
+
+          {/* Mobile Swipeable View */}
+          <div className="md:hidden">
+            <div className="flex gap-3 overflow-x-auto pb-4 pt-1 scrollbar-none snap-x snap-mandatory -mx-4 px-4">
+              {[
+                {
+                  icon: X,
+                  title: language === "hi" ? "5+ टूल्स रिप्लेस" : "Replaces 5+ tools",
+                  body:
+                    language === "hi"
+                      ? "बिलिंग ऐप्स, रजिस्टर, स्प्रेडशीट और रिमाइंडर टूल्स — एक Aura प्लान में सब शामिल।"
+                      : "Billing apps, registers, spreadsheets and reminder tools — one Aura plan covers them all.",
+                },
+                {
+                  icon: Zap,
+                  title: language === "hi" ? "पूरी टीम, एक लॉगिन" : "Whole team, one login",
+                  body:
+                    language === "hi"
+                      ? "फ्रंट डेस्क, मैनेजर और ओनर एक ही लाइव डेटा पर काम करते हैं — कोई syncing नहीं।"
+                      : "Front desk, managers and owners work from the same live data — no syncing, no silos.",
+                },
+                {
+                  icon: ShieldCheck,
+                  title: language === "hi" ? "हर महीने बचत" : "Savings every month",
+                  body:
+                    language === "hi"
+                      ? "अलग-अलग टूल सब्सक्रिप्शन्स बंद कीजिए — एक transparent प्लान, कोई hidden fees नहीं।"
+                      : "Cancel your scattered tool subscriptions — one transparent plan, zero hidden fees.",
+                },
+              ].map((item) => (
+                <div
+                  key={item.title}
+                  className="w-[75vw] max-w-[270px] shrink-0 snap-start rounded-2xl border border-[var(--aura-border)] bg-[var(--aura-off-white)] p-4 shadow-sm"
+                >
+                  <div className="flex w-8 h-8 items-center justify-center rounded-lg bg-[var(--aura-lavender)] text-[var(--aura-purple)] mb-2.5">
+                    <item.icon className="w-4 h-4" />
+                  </div>
+                  <div className="font-bold text-sm text-[var(--aura-heading)] mb-1">{item.title}</div>
+                  <p className="text-xs text-[var(--aura-body)] leading-relaxed">{item.body}</p>
+                </div>
+              ))}
+            </div>
+          </div>
+
+          {/* Desktop Grid View */}
+          <div className="hidden md:grid gap-4 sm:grid-cols-3 max-w-4xl mx-auto text-left">
             {[
               {
                 icon: X,
@@ -435,20 +480,62 @@ export default function PricingPage() {
       <PlanAdvisor />
 
       {/* ═══ COMPARISON TABLE ═══ */}
-      <section className="py-20 md:py-28 bg-[var(--aura-off-white)] border-t border-[var(--aura-border)]">
+      <section className="py-14 md:py-28 bg-[var(--aura-off-white)] border-t border-[var(--aura-border)]">
         <Container>
-          <div className="text-center max-w-3xl mx-auto mb-16">
+          <div className="text-center max-w-3xl mx-auto mb-10 md:mb-16">
             <span className="inline-flex items-center rounded-full border border-[var(--aura-purple)]/15 bg-white/65 px-3.5 py-1 text-xs font-semibold uppercase tracking-[.14em] text-[var(--aura-purple)] mb-4 backdrop-blur-sm shadow-xs">
               {t("pricing.compare")}
             </span>
-            <h2 className="text-[clamp(2rem,4.5vw,3.25rem)] font-bold tracking-[-0.025em] text-[var(--aura-heading)] leading-[1.12] text-balance">
+            <h2 className="text-[clamp(1.75rem,4.5vw,3.25rem)] font-bold tracking-[-0.025em] text-[var(--aura-heading)] leading-[1.12] text-balance">
               {t("pricing.compareTitle")}
             </h2>
-            <p className="mt-4 text-base md:text-lg text-[var(--aura-body)] leading-relaxed max-w-2xl mx-auto text-pretty">
+            <p className="mt-3 md:mt-4 text-sm md:text-lg text-[var(--aura-body)] leading-relaxed max-w-2xl mx-auto text-pretty">
               {t("pricing.compareBody")}
             </p>
           </div>
-          <div className="overflow-x-auto max-w-5xl mx-auto rounded-2xl border border-[var(--aura-border)] bg-white shadow-[0_20px_60px_-20px_rgba(45,18,77,0.18)]">
+
+          {/* Mobile Accordion View for Feature Comparison */}
+          <div className="md:hidden">
+            <details className="group rounded-2xl border border-[var(--aura-border)] bg-white overflow-hidden shadow-sm">
+              <summary className="flex cursor-pointer list-none items-center justify-between p-4 font-bold text-sm text-[var(--aura-heading)] bg-[var(--aura-lavender)]/30">
+                <span className="flex items-center gap-2">
+                  <Sparkles className="h-4 w-4 text-[var(--aura-purple)]" />
+                  Tap to view 20+ feature comparison
+                </span>
+                <span className="text-xs font-bold text-[var(--aura-purple)] group-open:rotate-180 transition-transform">▼</span>
+              </summary>
+              <div className="overflow-x-auto p-2">
+                <table className="w-full text-xs">
+                  <thead>
+                    <tr className="border-b border-[var(--aura-border)] bg-[var(--aura-lavender)]/40">
+                      <th className="py-2.5 px-3 text-left font-bold text-[var(--aura-heading)]">Feature</th>
+                      <th className="py-2.5 px-2 text-center font-bold text-[var(--aura-heading)]">Starter</th>
+                      <th className="py-2.5 px-2 text-center font-bold text-[var(--aura-purple)]">Growth</th>
+                      <th className="py-2.5 px-2 text-center font-bold text-[var(--aura-heading)]">Enterprise</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    {COMPARISON_FEATURES.map((feat, i) => (
+                      <tr
+                        key={feat.name}
+                        className={`border-b border-[var(--aura-border)] last:border-b-0 ${i % 2 === 0 ? "bg-white" : "bg-[var(--aura-off-white)]/40"}`}
+                      >
+                        <td className="py-2.5 px-3 font-medium text-[var(--aura-heading)]">
+                          {language === "hi" ? PRICING_COMPARISON_HI[i] : feat.name}
+                        </td>
+                        <td className="py-2.5 px-2 text-center"><FeatureValue value={localizeValue(feat.starter)} /></td>
+                        <td className="py-2.5 px-2 text-center bg-[var(--aura-lavender)]/30"><FeatureValue value={localizeValue(feat.growth)} /></td>
+                        <td className="py-2.5 px-2 text-center"><FeatureValue value={localizeValue(feat.enterprise)} /></td>
+                      </tr>
+                    ))}
+                  </tbody>
+                </table>
+              </div>
+            </details>
+          </div>
+
+          {/* Desktop Table View */}
+          <div className="hidden md:block overflow-x-auto max-w-5xl mx-auto rounded-2xl border border-[var(--aura-border)] bg-white shadow-[0_20px_60px_-20px_rgba(45,18,77,0.18)]">
             <table className="w-full">
               <thead>
                 <tr className="bg-gradient-to-r from-[#2D124D] via-[#431A72] to-[#5B2D91]">
