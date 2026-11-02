@@ -81,7 +81,68 @@ export default function BlogPage() {
 
       <section ref={postsSectionRef} className="relative bg-white pb-20 md:pb-28 pt-8 md:pt-12 scroll-mt-24">
         <Container>
-          <div>
+          {/* Mobile View: Compact Horizontal Swipeable Posts */}
+          <div className="md:hidden">
+            <div className="mb-3 flex items-center justify-between px-1">
+              <span className="text-xs font-bold uppercase tracking-wider text-[var(--aura-purple)]">
+                Latest Articles ({BLOG_POSTS.length})
+              </span>
+              <span className="text-[11px] text-[var(--aura-muted)]">Swipe horizontal →</span>
+            </div>
+            <div className="flex gap-4 overflow-x-auto pb-4 pt-1 scrollbar-none snap-x snap-mandatory -mx-4 px-4">
+              {BLOG_POSTS.slice(0, 12).map((post, i) => {
+                const translated = language === "hi" ? BLOG_META_HI[post.slug] : undefined;
+                const image = getBlogImage(post);
+                return (
+                  <article
+                    key={post.slug}
+                    className="w-[78vw] max-w-[290px] shrink-0 snap-start rounded-2xl border border-[var(--aura-border)] bg-white p-4 shadow-sm flex flex-col justify-between"
+                  >
+                    <Link href={`/blog/${post.slug}`} className="block group">
+                      <div className="relative h-32 w-full overflow-hidden rounded-xl bg-[var(--aura-lavender)] mb-3">
+                        <Image
+                          src={image}
+                          alt=""
+                          fill
+                          sizes="290px"
+                          priority={i === 0}
+                          onError={(event) => {
+                            event.currentTarget.onerror = null;
+                            event.currentTarget.src = getBlogFallbackImage(post);
+                          }}
+                          className="h-full w-full object-cover"
+                        />
+                      </div>
+                      <div className="flex items-center gap-2 mb-2">
+                        <span className="rounded-full bg-[var(--aura-lavender)] px-2 py-0.5 text-[10px] font-semibold text-[var(--aura-purple)]">
+                          {translated?.category ?? post.category}
+                        </span>
+                        <span className="flex items-center gap-1 text-[10px] text-[var(--aura-muted)]">
+                          <Clock className="h-2.5 w-2.5" />
+                          {translated?.readTime ?? post.readTime}
+                        </span>
+                      </div>
+                      <h2 className="text-sm font-bold leading-snug text-[var(--aura-heading)] line-clamp-2">
+                        {translated?.title ?? post.title}
+                      </h2>
+                      <p className="mt-1 line-clamp-2 text-xs text-[var(--aura-body)]">
+                        {translated?.excerpt ?? post.excerpt}
+                      </p>
+                    </Link>
+                    <Link
+                      href={`/blog/${post.slug}`}
+                      className="mt-3 inline-flex items-center gap-1 text-xs font-semibold text-[var(--aura-purple)]"
+                    >
+                      {t("blog.read")} <ArrowRight className="h-3 w-3" />
+                    </Link>
+                  </article>
+                );
+              })}
+            </div>
+          </div>
+
+          {/* Desktop View: Standard Grid */}
+          <div className="hidden md:block">
             <div key={currentPage} className="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
               {currentPosts.map((post, i) => {
                 const translated = language === "hi" ? BLOG_META_HI[post.slug] : undefined;
@@ -145,9 +206,9 @@ export default function BlogPage() {
             </div>
           </div>
 
-          {/* Pagination Navigation */}
+          {/* Pagination Navigation (Desktop only) */}
           {totalPages > 1 && (
-            <div className="mt-12 flex flex-col items-center justify-center gap-4 sm:flex-row sm:justify-between md:mt-16 border-t border-[var(--aura-border)] pt-8">
+            <div className="hidden md:flex mt-12 flex-col items-center justify-center gap-4 sm:flex-row sm:justify-between md:mt-16 border-t border-[var(--aura-border)] pt-8">
               <p className="text-xs text-[var(--aura-muted)] font-medium">
                 Showing <span className="text-[var(--aura-heading)] font-semibold">{(currentPage - 1) * POSTS_PER_PAGE + 1}</span> to <span className="text-[var(--aura-heading)] font-semibold">{Math.min(currentPage * POSTS_PER_PAGE, BLOG_POSTS.length)}</span> of <span className="text-[var(--aura-heading)] font-semibold">{BLOG_POSTS.length}</span> articles
               </p>

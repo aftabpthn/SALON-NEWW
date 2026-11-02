@@ -52,7 +52,41 @@ export default function CustomersPage() {
 
       <section className="bg-[var(--aura-off-white)] py-14 md:py-24">
         <Container>
-          <div className="reveal-stagger mx-auto grid max-w-5xl gap-5 sm:grid-cols-2">
+          {/* Mobile Swipeable View */}
+          <div className="md:hidden">
+            <div className="mb-2 flex items-center justify-between">
+              <span className="text-xs font-bold uppercase tracking-wider text-[var(--aura-purple)]">
+                Our Commitments
+              </span>
+              <span className="text-[11px] text-[var(--aura-muted)]">Swipe →</span>
+            </div>
+            <div className="flex gap-3 overflow-x-auto pb-4 pt-1 scrollbar-none snap-x snap-mandatory -mx-4 px-4">
+              {EVIDENCE_ITEMS.map(({ key, icon: Icon }, index) => (
+                <article
+                  key={key}
+                  className="w-[78vw] max-w-[280px] shrink-0 snap-start rounded-2xl border border-[var(--aura-border)] bg-white p-5 shadow-sm"
+                >
+                  <div className="flex items-start justify-between gap-4">
+                    <div className="flex h-9 w-9 items-center justify-center rounded-xl bg-[var(--aura-lavender)] text-[var(--aura-purple)]">
+                      <Icon className="h-4 w-4" aria-hidden="true" />
+                    </div>
+                    <span className="text-xs font-bold tabular-nums text-[var(--aura-muted)]">
+                      {String(index + 1).padStart(2, "0")}
+                    </span>
+                  </div>
+                  <h2 className="mt-4 text-base font-bold text-[var(--aura-heading)] leading-snug">
+                    {t(`customerProof.${key}`)}
+                  </h2>
+                  <p className="mt-1.5 text-xs text-[var(--aura-body)] leading-relaxed">
+                    {t(`customerProof.${key}.body`)}
+                  </p>
+                </article>
+              ))}
+            </div>
+          </div>
+
+          {/* Desktop Grid View */}
+          <div className="reveal-stagger mx-auto hidden md:grid max-w-5xl gap-5 sm:grid-cols-2">
             {EVIDENCE_ITEMS.map(({ key, icon: Icon }, index) => (
               <article
                 key={key}
@@ -78,10 +112,44 @@ export default function CustomersPage() {
         </Container>
       </section>
 
-      <section className="relative overflow-hidden bg-[linear-gradient(180deg,#FCFBF8_0%,#F3F0FF_55%,#EDE7FF_100%)] py-20 md:py-28">
+      <section className="relative overflow-hidden bg-[linear-gradient(180deg,#FCFBF8_0%,#F3F0FF_55%,#EDE7FF_100%)] py-14 md:py-28">
         <Container>
           <SectionHeading badge={t("customers.cases")} title={t("customerProof.workflowTitle")} subtitle={t("customerProof.workflowBody")} />
-          <div className="reveal-stagger mx-auto mt-12 grid max-w-5xl gap-5 md:grid-cols-2">
+          
+          {/* Mobile Swipeable View */}
+          <div className="mt-6 md:hidden">
+            <div className="mb-2 flex items-center justify-between">
+              <span className="text-xs font-bold uppercase tracking-wider text-[var(--aura-purple)]">
+                Workflow Studies
+              </span>
+              <span className="text-[11px] text-[var(--aura-muted)]">Swipe →</span>
+            </div>
+            <div className="flex gap-3 overflow-x-auto pb-4 pt-1 scrollbar-none snap-x snap-mandatory -mx-4 px-4">
+              {WORKFLOW_KEYS.map((item) => (
+                <article
+                  key={item}
+                  data-case-study-slot={item}
+                  className="w-[78vw] max-w-[280px] shrink-0 snap-start rounded-2xl border border-[var(--aura-border)] bg-white p-5 shadow-sm flex flex-col justify-between"
+                >
+                  <div>
+                    <div className="flex items-center gap-2 mb-2">
+                      <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-emerald-500/12">
+                        <CheckCircle2 className="h-3.5 w-3.5 text-emerald-500" aria-hidden="true" />
+                      </span>
+                      <h3 className="font-bold text-sm text-[var(--aura-heading)]">{t(`tour.${item}`)}</h3>
+                    </div>
+                    <p className="mt-1 text-xs leading-relaxed text-[var(--aura-body)]">{t(`customerProof.${item}`)}</p>
+                  </div>
+                  <span className="mt-3 inline-flex self-start items-center rounded-full bg-amber-400/15 px-2.5 py-0.5 text-[10px] font-bold uppercase tracking-wider text-amber-600 ring-1 ring-inset ring-amber-400/25">
+                    {t("proof.pending")}
+                  </span>
+                </article>
+              ))}
+            </div>
+          </div>
+
+          {/* Desktop Grid View */}
+          <div className="reveal-stagger mx-auto mt-12 hidden md:grid max-w-5xl gap-5 md:grid-cols-2">
             {WORKFLOW_KEYS.map((item) => (
               <article
                 key={item}
