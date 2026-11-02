@@ -79,165 +79,211 @@ export function Footer() {
   };
 
   return (
-    <footer className="aura-footer border-t border-[var(--aura-border)] bg-[#181224] text-white/80 pt-28 sm:pt-32 pb-12 relative z-10">
+    <footer className="aura-footer border-t border-[var(--aura-border)] bg-[#181224] text-white/80 pt-6 sm:pt-28 md:pt-32 pb-12 relative z-10">
       <Container size="wide">
         
-        {/* Top Newsletter & Brand Header */}
-        <div className="grid gap-10 lg:grid-cols-12 border-b border-white/10 pb-12">
-          
-          {/* Brand + Newsletter */}
-          <div className="lg:col-span-4 space-y-4">
-            <Link href="/" className="flex items-center">
-              <img
-                src="/logo.png"
-                alt="Aura Salon OS"
-                className="h-14 w-auto"
-                aria-hidden="true"
-              />
-            </Link>
-            <p className="text-xs text-white/70 leading-relaxed max-w-sm">
-              The connected salon & spa operating system. Automate online bookings, 3-click GST billing, staff payroll, inventory recipes, and 2-way WhatsApp marketing.
-            </p>
+        {/* =========================================================
+            📱 MOBILE-ONLY FOOTER: Super clean, short, essential only
+            ========================================================= */}
+        <div className="block md:hidden text-center py-4 space-y-4">
+          <Link href="/" className="inline-flex items-center justify-center">
+            <img
+              src="/logo.png"
+              alt="Aura Salon OS"
+              className="h-9 w-auto"
+              aria-hidden="true"
+            />
+          </Link>
+          <p className="text-[11px] text-white/60 leading-relaxed max-w-xs mx-auto">
+            Connected Salon Operating System. Fast GST billing, online booking & WhatsApp marketing.
+          </p>
 
-            {/* Newsletter Box */}
-            <div className="pt-2">
-              <p className="text-xs font-bold uppercase tracking-wider text-amber-300 mb-2">
-                Stay Updated
-              </p>
-              <p className="text-xs text-white/60 mb-3">
-                Subscribe to our newsletter for the latest salon industry updates and marketing insights.
-              </p>
-              {subscribed ? (
-                <div className="rounded-xl bg-emerald-500/20 border border-emerald-500/30 p-3 text-xs text-emerald-300 flex items-center gap-2">
-                  <CheckCircle2 className="h-4 w-4" /> You&apos;re subscribed! Welcome aboard.
-                </div>
-              ) : (
-                <form onSubmit={handleSubscribe} className="flex items-center gap-2">
-                  <input
-                    type="email"
-                    required
-                    value={newsletterEmail}
-                    onChange={(e) => setNewsletterEmail(e.target.value)}
-                    placeholder="Enter your email..."
-                    className="w-full rounded-xl border border-white/15 bg-white/10 px-3.5 py-2.5 text-xs text-white placeholder:text-white/40 outline-none focus:border-purple-400 focus:bg-white/15"
-                  />
-                  <button
-                    type="submit"
-                    className="shrink-0 rounded-xl bg-[var(--aura-purple)] px-4 py-2.5 text-xs font-bold text-white hover:bg-[var(--aura-purple-hover)] transition-colors cursor-pointer"
-                  >
-                    Subscribe
-                  </button>
-                </form>
-              )}
-            </div>
+          {/* Quick Essential Mobile Links */}
+          <div className="flex flex-wrap items-center justify-center gap-x-4 gap-y-2 text-xs font-semibold text-purple-200/90 pt-1">
+            <Link href="/demo" className="hover:text-white">Book Demo</Link>
+            <span className="text-white/20">·</span>
+            <Link href="/pricing" className="hover:text-white">Pricing</Link>
+            <span className="text-white/20">·</span>
+            <Link href="/features" className="hover:text-white">Features</Link>
+            <span className="text-white/20">·</span>
+            <Link href="/help" className="hover:text-white">Help Center</Link>
+            <span className="text-white/20">·</span>
+            <Link href="/contact" className="hover:text-white">Contact</Link>
           </div>
 
-          {/* Quick Links Group (Cities, About, Partners) */}
-          <div className="lg:col-span-8 grid grid-cols-2 sm:grid-cols-3 gap-8">
-            <div>
-              <h3 className="text-xs font-bold uppercase tracking-wider text-[#FFFFFF] mb-3">
-                Top Hubs
-              </h3>
-              <ul className="space-y-1.5 text-xs text-white/70">
-                {CITIES_LIST.slice(0, 7).map((city) => (
-                  <li key={city.href}>
-                    <Link href={city.href} className="hover:text-purple-300 transition-colors">
-                      {city.label} Salons
-                    </Link>
-                  </li>
-                ))}
-              </ul>
+          <div className="pt-3 border-t border-white/10 flex flex-col items-center gap-2 text-[10px] text-white/50">
+            <div className="flex items-center gap-3">
+              <Link href="/privacy" className="hover:text-white">Privacy</Link>
+              <span>·</span>
+              <Link href="/terms" className="hover:text-white">Terms</Link>
+              <span>·</span>
+              <Link href="/cookies" className="hover:text-white">Cookies</Link>
             </div>
-
-            <div>
-              <h3 className="text-xs font-bold uppercase tracking-wider text-[#FFFFFF] mb-3">
-                About & Resources
-              </h3>
-              <ul className="space-y-1.5 text-xs text-white/70">
-                <li><Link href="/about" className="hover:text-purple-300 transition-colors">About Us</Link></li>
-                <li><Link href="/blog" className="hover:text-purple-300 transition-colors">Salon Growth Blog</Link></li>
-                <li><Link href="/resources" className="hover:text-purple-300 transition-colors">Resource Hubs</Link></li>
-                <li><Link href="/use-cases" className="hover:text-purple-300 transition-colors">Use Cases</Link></li>
-                <li><Link href="/integrations" className="hover:text-purple-300 transition-colors">Integrations</Link></li>
-                <li><Link href="/help" className="hover:text-purple-300 transition-colors">Help Center</Link></li>
-                <li><Link href="/faq" className="hover:text-purple-300 transition-colors">FAQ</Link></li>
-                <li><Link href="/customers" className="hover:text-purple-300 transition-colors">Customer Stories</Link></li>
-                <li><Link href="/case-studies" className="hover:text-purple-300 transition-colors">Case Studies</Link></li>
-                <li><Link href="/calculators" className="hover:text-purple-300 transition-colors">Salon Calculators</Link></li>
-                <li><Link href="/templates" className="hover:text-purple-300 transition-colors">Templates</Link></li>
-                <li><Link href="/compare" className="hover:text-purple-300 transition-colors">Why Aura (Compare)</Link></li>
-                <li><Link href="/glossary" className="hover:text-purple-300 transition-colors">Glossary</Link></li>
-                <li><Link href="/pricing" className="hover:text-purple-300 transition-colors">Pricing Plans</Link></li>
-                <li><Link href="/contact" className="hover:text-purple-300 transition-colors">Contact Support</Link></li>
-              </ul>
-            </div>
-
-            <div>
-              <h3 className="text-xs font-bold uppercase tracking-wider text-[#FFFFFF] mb-3">
-                For Business
-              </h3>
-              <ul className="space-y-1.5 text-xs text-white/70">
-                <li><Link href="/demo" className="hover:text-purple-300 transition-colors">Book a Demo</Link></li>
-                <li><Link href="/for" className="hover:text-purple-300 transition-colors">For Salon Teams</Link></li>
-                <li><Link href="/salon-software" className="hover:text-purple-300 transition-colors">City Pages</Link></li>
-                <li><Link href="/contact" className="hover:text-purple-300 transition-colors">Franchise Partner</Link></li>
-                <li><Link href="/contact" className="hover:text-purple-300 transition-colors">Affiliate Program</Link></li>
-                <li><Link href="/privacy" className="hover:text-purple-300 transition-colors">Data Privacy & Security</Link></li>
-                <li><Link href="/terms" className="hover:text-purple-300 transition-colors">Terms of Service</Link></li>
-              </ul>
-            </div>
+            <p>© {new Date().getFullYear()} Aura. All rights reserved.</p>
           </div>
-
         </div>
 
-        {/* Detailed Solutions by Segment */}
-        <div className="grid gap-8 sm:grid-cols-2 lg:grid-cols-4 py-12 border-b border-white/10">
-          {SOLUTIONS_GROUPS.map((group) => (
-            <div key={group.title}>
-              <h4 className="text-sm font-bold text-[#FFFFFF] mb-4 border-l-2 border-[var(--aura-purple)] pl-2.5">
-                {group.title}
-              </h4>
-              <ul className="space-y-3">
-                {group.links.map((item) => (
-                  <li key={item.label}>
-                    <Link href={item.href} className="group block">
-                      <p className="text-xs font-semibold text-white/90 group-hover:text-purple-300 transition-colors">
-                        {item.label}
-                      </p>
-                      <p className="text-[11px] text-white/50 group-hover:text-white/70 transition-colors line-clamp-1">
-                        {item.desc}
-                      </p>
-                    </Link>
-                  </li>
-                ))}
-              </ul>
-            </div>
-          ))}
-        </div>
+        {/* =========================================================
+            💻 DESKTOP-ONLY FOOTER: 100% Full Unchanged Content
+            ========================================================= */}
+        <div className="hidden md:block">
+          {/* Top Newsletter & Brand Header */}
+          <div className="grid gap-10 lg:grid-cols-12 border-b border-white/10 pb-12">
+            
+            {/* Brand + Newsletter */}
+            <div className="lg:col-span-4 space-y-4">
+              <Link href="/" className="flex items-center">
+                <img
+                  src="/logo.png"
+                  alt="Aura Salon OS"
+                  className="h-14 w-auto"
+                  aria-hidden="true"
+                />
+              </Link>
+              <p className="text-xs text-white/70 leading-relaxed max-w-sm">
+                The connected salon & spa operating system. Automate online bookings, 3-click GST billing, staff payroll, inventory recipes, and 2-way WhatsApp marketing.
+              </p>
 
-        {/* Global Countries Served Bar */}
-        <div className="py-6 border-b border-white/10 flex flex-wrap items-center justify-between gap-4 text-xs text-white/60">
-          <div className="flex items-center gap-2">
-            <Globe className="h-4 w-4 text-purple-400" />
-            <span className="font-semibold text-[#FFFFFF]">Serving Salons & Spas Across:</span>
+              {/* Newsletter Box */}
+              <div className="pt-2">
+                <p className="text-xs font-bold uppercase tracking-wider text-amber-300 mb-2">
+                  Stay Updated
+                </p>
+                <p className="text-xs text-white/60 mb-3">
+                  Subscribe to our newsletter for the latest salon industry updates and marketing insights.
+                </p>
+                {subscribed ? (
+                  <div className="rounded-xl bg-emerald-500/20 border border-emerald-500/30 p-3 text-xs text-emerald-300 flex items-center gap-2">
+                    <CheckCircle2 className="h-4 w-4" /> You&apos;re subscribed! Welcome aboard.
+                  </div>
+                ) : (
+                  <form onSubmit={handleSubscribe} className="flex items-center gap-2">
+                    <input
+                      type="email"
+                      required
+                      value={newsletterEmail}
+                      onChange={(e) => setNewsletterEmail(e.target.value)}
+                      placeholder="Enter your email..."
+                      className="w-full rounded-xl border border-white/15 bg-white/10 px-3.5 py-2.5 text-xs text-white placeholder:text-white/40 outline-none focus:border-purple-400 focus:bg-white/15"
+                    />
+                    <button
+                      type="submit"
+                      className="shrink-0 rounded-xl bg-[var(--aura-purple)] px-4 py-2.5 text-xs font-bold text-white hover:bg-[var(--aura-purple-hover)] transition-colors cursor-pointer"
+                    >
+                      Subscribe
+                    </button>
+                  </form>
+                )}
+              </div>
+            </div>
+
+            {/* Quick Links Group (Cities, About, Partners) */}
+            <div className="lg:col-span-8 grid grid-cols-2 sm:grid-cols-3 gap-8">
+              <div>
+                <h3 className="text-xs font-bold uppercase tracking-wider text-[#FFFFFF] mb-3">
+                  Top Hubs
+                </h3>
+                <ul className="space-y-1.5 text-xs text-white/70">
+                  {CITIES_LIST.slice(0, 7).map((city) => (
+                    <li key={city.href}>
+                      <Link href={city.href} className="hover:text-purple-300 transition-colors">
+                        {city.label} Salons
+                      </Link>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+
+              <div>
+                <h3 className="text-xs font-bold uppercase tracking-wider text-[#FFFFFF] mb-3">
+                  About & Resources
+                </h3>
+                <ul className="space-y-1.5 text-xs text-white/70">
+                  <li><Link href="/about" className="hover:text-purple-300 transition-colors">About Us</Link></li>
+                  <li><Link href="/blog" className="hover:text-purple-300 transition-colors">Salon Growth Blog</Link></li>
+                  <li><Link href="/resources" className="hover:text-purple-300 transition-colors">Resource Hubs</Link></li>
+                  <li><Link href="/use-cases" className="hover:text-purple-300 transition-colors">Use Cases</Link></li>
+                  <li><Link href="/integrations" className="hover:text-purple-300 transition-colors">Integrations</Link></li>
+                  <li><Link href="/help" className="hover:text-purple-300 transition-colors">Help Center</Link></li>
+                  <li><Link href="/faq" className="hover:text-purple-300 transition-colors">FAQ</Link></li>
+                  <li><Link href="/customers" className="hover:text-purple-300 transition-colors">Customer Stories</Link></li>
+                  <li><Link href="/case-studies" className="hover:text-purple-300 transition-colors">Case Studies</Link></li>
+                  <li><Link href="/calculators" className="hover:text-purple-300 transition-colors">Salon Calculators</Link></li>
+                  <li><Link href="/templates" className="hover:text-purple-300 transition-colors">Templates</Link></li>
+                  <li><Link href="/compare" className="hover:text-purple-300 transition-colors">Why Aura (Compare)</Link></li>
+                  <li><Link href="/glossary" className="hover:text-purple-300 transition-colors">Glossary</Link></li>
+                  <li><Link href="/pricing" className="hover:text-purple-300 transition-colors">Pricing Plans</Link></li>
+                  <li><Link href="/contact" className="hover:text-purple-300 transition-colors">Contact Support</Link></li>
+                </ul>
+              </div>
+
+              <div>
+                <h3 className="text-xs font-bold uppercase tracking-wider text-[#FFFFFF] mb-3">
+                  For Business
+                </h3>
+                <ul className="space-y-1.5 text-xs text-white/70">
+                  <li><Link href="/demo" className="hover:text-purple-300 transition-colors">Book a Demo</Link></li>
+                  <li><Link href="/for" className="hover:text-purple-300 transition-colors">For Salon Teams</Link></li>
+                  <li><Link href="/salon-software" className="hover:text-purple-300 transition-colors">City Pages</Link></li>
+                  <li><Link href="/contact" className="hover:text-purple-300 transition-colors">Franchise Partner</Link></li>
+                  <li><Link href="/contact" className="hover:text-purple-300 transition-colors">Affiliate Program</Link></li>
+                  <li><Link href="/privacy" className="hover:text-purple-300 transition-colors">Data Privacy & Security</Link></li>
+                  <li><Link href="/terms" className="hover:text-purple-300 transition-colors">Terms of Service</Link></li>
+                </ul>
+              </div>
+            </div>
+
           </div>
-          <div className="flex flex-wrap items-center gap-x-4 gap-y-1">
-            {COUNTRIES.map((country, idx) => (
-              <span key={country}>
-                <span className="hover:text-white transition-colors">{country}</span>
-                {idx < COUNTRIES.length - 1 && <span className="text-white/20 ml-4">|</span>}
-              </span>
+
+          {/* Detailed Solutions by Segment */}
+          <div className="grid gap-8 sm:grid-cols-2 lg:grid-cols-4 py-12 border-b border-white/10">
+            {SOLUTIONS_GROUPS.map((group) => (
+              <div key={group.title}>
+                <h4 className="text-sm font-bold text-[#FFFFFF] mb-4 border-l-2 border-[var(--aura-purple)] pl-2.5">
+                  {group.title}
+                </h4>
+                <ul className="space-y-3">
+                  {group.links.map((item) => (
+                    <li key={item.label}>
+                      <Link href={item.href} className="group block">
+                        <p className="text-xs font-semibold text-white/90 group-hover:text-purple-300 transition-colors">
+                          {item.label}
+                        </p>
+                        <p className="text-[11px] text-white/50 group-hover:text-white/70 transition-colors line-clamp-1">
+                          {item.desc}
+                        </p>
+                      </Link>
+                    </li>
+                  ))}
+                </ul>
+              </div>
             ))}
           </div>
-        </div>
 
-        {/* Bottom Copyright Bar */}
-        <div className="pt-6 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-white/50">
-          <p>© {new Date().getFullYear()} Aura. All rights reserved. Made for Indian & Global Salons.</p>
-          <div className="flex items-center gap-5">
-            <Link href="/privacy" className="hover:text-white transition-colors">Privacy Policy</Link>
-            <Link href="/terms" className="hover:text-white transition-colors">Terms of Use</Link>
-            <Link href="/cookies" className="hover:text-white transition-colors">Cookie Policy</Link>
+          {/* Global Countries Served Bar */}
+          <div className="py-6 border-b border-white/10 flex flex-wrap items-center justify-between gap-4 text-xs text-white/60">
+            <div className="flex items-center gap-2">
+              <Globe className="h-4 w-4 text-purple-400" />
+              <span className="font-semibold text-[#FFFFFF]">Serving Salons & Spas Across:</span>
+            </div>
+            <div className="flex flex-wrap items-center gap-x-4 gap-y-1">
+              {COUNTRIES.map((country, idx) => (
+                <span key={country}>
+                  <span className="hover:text-white transition-colors">{country}</span>
+                  {idx < COUNTRIES.length - 1 && <span className="text-white/20 ml-4">|</span>}
+                </span>
+              ))}
+            </div>
+          </div>
+
+          {/* Bottom Copyright Bar */}
+          <div className="pt-6 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-white/50">
+            <p>© {new Date().getFullYear()} Aura. All rights reserved. Made for Indian & Global Salons.</p>
+            <div className="flex items-center gap-5">
+              <Link href="/privacy" className="hover:text-white transition-colors">Privacy Policy</Link>
+              <Link href="/terms" className="hover:text-white transition-colors">Terms of Use</Link>
+              <Link href="/cookies" className="hover:text-white transition-colors">Cookie Policy</Link>
+            </div>
           </div>
         </div>
 
