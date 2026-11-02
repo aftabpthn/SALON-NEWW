@@ -149,7 +149,101 @@ export default function PricingPage() {
           </div>
 
           {/* Cards */}
-          <div className="grid md:grid-cols-3 gap-6 lg:gap-7 max-w-6xl mx-auto items-stretch mt-12">
+          {/* Mobile View: Horizontal Swipe Rail for Pricing Cards */}
+          <div className="md:hidden mt-8">
+            <div className="mb-2 flex items-center justify-between px-1">
+              <span className="text-xs font-bold uppercase tracking-wider text-[var(--aura-purple)]">
+                Plans & Pricing
+              </span>
+              <span className="text-[11px] text-[var(--aura-muted)]">Swipe plans →</span>
+            </div>
+            <div className="flex gap-4 overflow-x-auto pb-4 pt-2 scrollbar-none snap-x snap-mandatory -mx-4 px-4">
+              {PRICING_PLANS.map((tier, tierIndex) => {
+                const PlanIcon = PLAN_ICONS[tierIndex % PLAN_ICONS.length];
+                const isFeatured = tier.highlighted;
+                return (
+                  <div
+                    key={tier.name}
+                    className={`w-[84vw] max-w-[310px] shrink-0 snap-start rounded-2xl p-5 flex flex-col justify-between ${
+                      isFeatured
+                        ? "border-2 border-[var(--aura-purple)] bg-white shadow-[0_16px_40px_rgba(111,79,216,0.18)]"
+                        : "border border-[var(--aura-border)] bg-white shadow-sm"
+                    }`}
+                  >
+                    <div>
+                      {isFeatured && (
+                        <div className="mb-2">
+                          <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-gradient-to-r from-[var(--aura-purple)] to-[#9B7FE6] text-white text-[10px] font-bold uppercase tracking-wider">
+                            <Sparkles className="w-2.5 h-2.5" />
+                            {language === "hi" ? "सबसे लोकप्रिय" : "Most Popular"}
+                          </span>
+                        </div>
+                      )}
+                      <div className="flex items-center gap-2 mb-3">
+                        <div
+                          className={`flex w-8 h-8 items-center justify-center rounded-lg ${
+                            isFeatured
+                              ? "bg-[var(--aura-purple)] text-white"
+                              : "bg-[var(--aura-lavender)] text-[var(--aura-purple)]"
+                          }`}
+                        >
+                          <PlanIcon className="w-4 h-4" />
+                        </div>
+                        <h3 className="text-base font-bold text-[var(--aura-heading)]">{t(`pricing.tier.${tierIndex}.name`, tier.name)}</h3>
+                      </div>
+
+                      <div className="mb-4 pb-3 border-b border-[var(--aura-border)]">
+                        {tier.monthlyPrice > 0 ? (
+                          <div>
+                            <div className="flex items-baseline gap-1">
+                              <span className="text-2xl font-extrabold text-[var(--aura-heading)] tabular-nums">
+                                ₹{(annual ? tier.yearlyPrice : tier.monthlyPrice).toLocaleString("en-IN")}
+                              </span>
+                              <span className="text-xs text-[var(--aura-muted)]">{t("common.month")}</span>
+                            </div>
+                            {annual && (
+                              <div className="text-[10px] text-emerald-700 font-bold mt-0.5">
+                                {Math.round(((tier.monthlyPrice - tier.yearlyPrice) / tier.monthlyPrice) * 100)}% OFF • Billed ₹{(tier.yearlyPrice * 12).toLocaleString("en-IN")}/yr
+                              </div>
+                            )}
+                          </div>
+                        ) : (
+                          <div className="text-2xl font-extrabold text-[var(--aura-heading)]">{t("common.custom")}</div>
+                        )}
+                        <p className="mt-1.5 text-xs text-[var(--aura-body)] line-clamp-2">
+                          {t(`pricing.tier.${tierIndex}.desc`, tier.description)}
+                        </p>
+                      </div>
+
+                      <ul className="space-y-2 mb-4">
+                        {(language === "hi" ? PRICING_FEATURES_HI[tierIndex] : tier.features).slice(0, 5).map((feature) => (
+                          <li key={feature} className="flex items-start gap-2 text-xs">
+                            <Check className="w-3.5 h-3.5 text-emerald-600 shrink-0 mt-0.5" strokeWidth={2.5} />
+                            <span className="text-[var(--aura-body)] line-clamp-1">{feature}</span>
+                          </li>
+                        ))}
+                      </ul>
+                    </div>
+
+                    <a
+                      href={CTA_LINKS.trial}
+                      className={`inline-flex items-center justify-center w-full py-2.5 rounded-full text-xs font-bold transition-all ${
+                        isFeatured
+                          ? "bg-[var(--aura-purple)] text-white shadow-md"
+                          : "border border-[var(--aura-purple)] text-[var(--aura-purple)] bg-white"
+                      }`}
+                    >
+                      {tierIndex === 2 ? t("pricing.sales") : t("pricing.start")}
+                      <ArrowRight className="ml-1 h-3.5 w-3.5" />
+                    </a>
+                  </div>
+                );
+              })}
+            </div>
+          </div>
+
+          {/* Desktop Cards Grid */}
+          <div className="hidden md:grid md:grid-cols-3 gap-6 lg:gap-7 max-w-6xl mx-auto items-stretch mt-12">
             {PRICING_PLANS.map((tier, tierIndex) => {
               const PlanIcon = PLAN_ICONS[tierIndex % PLAN_ICONS.length];
               const isFeatured = tier.highlighted;
