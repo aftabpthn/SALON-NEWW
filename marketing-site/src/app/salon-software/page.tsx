@@ -28,9 +28,23 @@ export default function SalonSoftwareIndexPage() {
           <Breadcrumbs crumbs={crumbs} />
           <h1 className="text-4xl font-bold tracking-[-0.04em]">Salon software by city</h1>
           <p className="mt-4 max-w-2xl text-[var(--aura-body)]">Local landing pages for Indian salons looking for booking, POS, CRM, staff, inventory and marketing workflows.</p>
-          <div className="mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+          {/* 📱 Mobile: Swipeable Tiny City Pills */}
+          <div className="mt-6 flex gap-2 overflow-x-auto pb-3 scrollbar-none snap-x snap-mandatory sm:hidden">
             {CITY_PAGES.map((city) => (
-              <Link key={city.slug} href={`/salon-software/${city.slug}`} className="rounded-2xl bg-white p-4 font-semibold text-[var(--aura-heading)] shadow-[var(--aura-shadow-sm)]">
+              <Link
+                key={city.slug}
+                href={`/salon-software/${city.slug}`}
+                className="shrink-0 snap-start rounded-full bg-white px-4 py-2 text-xs font-bold text-[var(--aura-heading)] shadow-xs border border-purple-100 active:scale-95 transition-transform whitespace-nowrap"
+              >
+                📍 {city.name}
+              </Link>
+            ))}
+          </div>
+
+          {/* 💻 Desktop: 4-column Grid */}
+          <div className="mt-10 hidden sm:grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+            {CITY_PAGES.map((city) => (
+              <Link key={city.slug} href={`/salon-software/${city.slug}`} className="rounded-2xl bg-white p-4 font-semibold text-[var(--aura-heading)] shadow-[var(--aura-shadow-sm)] hover:border-[var(--aura-purple)]/30 hover:-translate-y-0.5 transition-all">
                 {city.name}
               </Link>
             ))}
