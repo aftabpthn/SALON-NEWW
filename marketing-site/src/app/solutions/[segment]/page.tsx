@@ -116,12 +116,12 @@ export default async function SegmentPage({ params }: { params: Promise<{ segmen
             </h1>
             <p className="mt-4 text-lg font-semibold text-[var(--aura-purple)] md:text-xl">{data.tagline}</p>
             <p className="mx-auto mt-4 max-w-2xl text-pretty leading-8 text-[var(--aura-body)]">{data.intro}</p>
-            <div className="mt-8 flex flex-wrap items-center justify-center gap-3">
-              <Link href="/demo" className="group inline-flex items-center gap-2 rounded-[var(--aura-radius-btn)] bg-[var(--aura-purple)] px-7 py-3.5 text-sm font-bold text-white shadow-[0_12px_30px_rgba(111,79,216,0.35)] transition-all hover:-translate-y-0.5 hover:bg-[var(--aura-purple-hover)] hover:shadow-[0_18px_40px_rgba(111,79,216,0.42)] motion-reduce:transition-none motion-reduce:hover:translate-y-0">
+            <div className="mt-8 flex flex-row items-center justify-center gap-2 sm:gap-3">
+              <Link href="/demo" className="group inline-flex items-center justify-center gap-1.5 sm:gap-2 rounded-[var(--aura-radius-btn)] bg-[var(--aura-purple)] px-4 py-2.5 sm:px-7 sm:py-3.5 text-xs sm:text-sm font-bold text-white shadow-[0_12px_30px_rgba(111,79,216,0.35)] transition-all hover:-translate-y-0.5 hover:bg-[var(--aura-purple-hover)] hover:shadow-[0_18px_40px_rgba(111,79,216,0.42)] motion-reduce:transition-none motion-reduce:hover:translate-y-0 text-center whitespace-nowrap">
                 Book a free demo
-                <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-0.5 motion-reduce:transition-none" aria-hidden="true" />
+                <ArrowRight className="h-3.5 w-3.5 sm:h-4 sm:w-4 transition-transform group-hover:translate-x-0.5 motion-reduce:transition-none" aria-hidden="true" />
               </Link>
-              <Link href="/pricing" className="inline-flex items-center gap-2 rounded-[var(--aura-radius-btn)] border border-[var(--aura-border-strong)] bg-white/80 px-7 py-3.5 text-sm font-bold text-[var(--aura-heading)] backdrop-blur transition-all hover:-translate-y-0.5 hover:border-[var(--aura-purple)]/30 hover:text-[var(--aura-purple)] motion-reduce:transition-none motion-reduce:hover:translate-y-0">
+              <Link href="/pricing" className="inline-flex items-center justify-center gap-1.5 sm:gap-2 rounded-[var(--aura-radius-btn)] border border-[var(--aura-border-strong)] bg-white/80 px-4 py-2.5 sm:px-7 sm:py-3.5 text-xs sm:text-sm font-bold text-[var(--aura-heading)] backdrop-blur transition-all hover:-translate-y-0.5 hover:border-[var(--aura-purple)]/30 hover:text-[var(--aura-purple)] motion-reduce:transition-none motion-reduce:hover:translate-y-0 text-center whitespace-nowrap">
                 View pricing
               </Link>
             </div>
