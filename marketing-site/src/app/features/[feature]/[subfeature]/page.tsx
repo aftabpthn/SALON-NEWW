@@ -35,7 +35,7 @@ export default async function FeatureDetailPage({ params }: { params: Promise<{ 
   return (
     <>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(howToJsonLd) }} />
-      <section className="bg-[var(--aura-off-white)] py-28 md:py-36">
+      <section className="bg-[var(--aura-off-white)] py-8 sm:py-16 md:py-36">
         <Container size="narrow">
           <p className="text-xs font-bold uppercase tracking-[.16em] text-[var(--aura-purple)]">Feature detail</p>
           <h1 className="mt-4 text-4xl font-bold tracking-[-0.05em] text-[var(--aura-heading)] md:text-5xl">{page.title} for salons</h1>

@@ -156,7 +156,7 @@ export default function ContactPage() {
 
   return (
     <div ref={reveal as React.RefObject<HTMLDivElement | null>} className="overflow-x-clip">
-      <section className="pt-28 pb-16 md:pt-36 md:pb-20 bg-gradient-to-br from-[#FBF8FF] via-[#F6F1FF] to-[#EFE7FF] relative overflow-hidden">
+      <section className="pt-8 pb-10 sm:pt-20 sm:pb-16 md:pt-36 md:pb-20 bg-gradient-to-br from-[#FBF8FF] via-[#F6F1FF] to-[#EFE7FF] relative overflow-hidden">
         <GridBackground className="opacity-25" />
         <Container className="fade-in-up relative z-10 text-center max-w-2xl mx-auto">
           <span className="inline-flex items-center rounded-full border border-[var(--aura-purple)]/15 bg-white/65 px-3.5 py-1 text-xs font-semibold uppercase tracking-[.14em] text-[var(--aura-purple)] mb-4 backdrop-blur-sm shadow-xs">

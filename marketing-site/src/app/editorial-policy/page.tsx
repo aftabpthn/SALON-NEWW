@@ -10,7 +10,7 @@ export const metadata: Metadata = {
 
 export default function EditorialPolicyPage() {
   return (
-    <section className="bg-[var(--aura-off-white)] py-28 md:py-36">
+    <section className="bg-[var(--aura-off-white)] py-8 sm:py-16 md:py-36">
       <Container size="narrow">
         <p className="text-xs font-bold uppercase tracking-[.16em] text-[var(--aura-purple)]">Editorial policy</p>
         <h1 className="mt-4 text-4xl font-bold tracking-[-0.04em] text-[var(--aura-heading)]">How Aura publishes salon operations content</h1>

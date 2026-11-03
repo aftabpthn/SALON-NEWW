@@ -10,7 +10,7 @@ export const metadata: Metadata = {
 export default function CookiePolicyPage() {
   return (
     <>
-      <section className="pt-28 pb-12 md:pt-36 md:pb-16 bg-[#f5f0e8]">
+      <section className="pt-8 pb-10 sm:pt-20 sm:pb-12 md:pt-36 md:pb-16 bg-[#f5f0e8]">
         <Container>
           <Link href="/" className="inline-flex items-center gap-1 text-xs font-semibold text-aura-primary mb-6 hover:underline">&larr; Back to Aura</Link>
           <h1 className="font-display text-4xl md:text-5xl tracking-tight text-aura-text">Cookie Policy</h1>

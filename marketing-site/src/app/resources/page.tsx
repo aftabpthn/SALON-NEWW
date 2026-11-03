@@ -23,7 +23,7 @@ export default function ResourcesPage() {
     <>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbJsonLdFromCrumbs(crumbs)) }} />
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(collection) }} />
-      <section className="bg-white py-28">
+      <section className="bg-white py-8 sm:py-16 md:py-28">
         <Container>
           <Breadcrumbs crumbs={crumbs} />
           <h1 className="text-4xl font-bold tracking-[-0.04em]">Salon resources</h1>

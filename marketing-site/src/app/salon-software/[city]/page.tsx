@@ -46,7 +46,7 @@ export default async function CityPage({ params }: { params: Promise<{ city: str
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbJsonLdFromCrumbs(crumbs)) }} />
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(faqJsonLd) }} />
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
-      <section className="bg-[linear-gradient(135deg,#FFFDFB_0%,#F8F4FF_48%,#ECE4FF_100%)] py-28 md:py-36">
+      <section className="bg-[linear-gradient(135deg,#FFFDFB_0%,#F8F4FF_48%,#ECE4FF_100%)] py-8 sm:py-16 md:py-36">
         <Container size="narrow">
           <Breadcrumbs crumbs={crumbs} />
           <p className="text-xs font-bold uppercase tracking-[.16em] text-[var(--aura-purple)]">Local salon software</p>

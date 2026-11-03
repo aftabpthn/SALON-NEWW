@@ -29,7 +29,7 @@ export default function AboutPage() {
   const { language, t } = useLanguage();
   return (
     <>
-      <section className="relative pt-28 pb-20 md:pt-36 md:pb-28 bg-gradient-to-b from-[#faf9fc] to-white overflow-hidden">
+      <section className="relative pt-8 pb-12 sm:pt-20 sm:pb-20 md:pt-36 md:pb-28 bg-gradient-to-b from-[#faf9fc] to-white overflow-hidden">
         <GridBackground className="opacity-30" />
         <div className="absolute top-20 right-1/4 w-72 h-72 rounded-full bg-[#7c5cbf]/8 blur-[100px]" />
         <Container className="relative z-10">

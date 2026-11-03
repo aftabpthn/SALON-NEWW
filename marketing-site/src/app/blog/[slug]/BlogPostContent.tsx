@@ -272,7 +272,7 @@ export function BlogPostContent({ slug }: BlogPostContentProps) {
     <>
       <ReadingProgress />
 
-      <section className="pt-28 pb-8 md:pt-36 bg-gradient-to-b from-aura-bg to-white">
+      <section className="pt-8 pb-6 sm:pt-20 sm:pb-8 md:pt-36 bg-gradient-to-b from-aura-bg to-white">
         <Container>
           <Link href="/blog" className="inline-flex items-center gap-1.5 text-sm text-aura-text-muted hover:text-aura-text transition-colors mb-8">
             <ArrowLeft className="w-4 h-4" />

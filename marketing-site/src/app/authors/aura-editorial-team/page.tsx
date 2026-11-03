@@ -22,7 +22,7 @@ export default function AuthorPage() {
   return (
     <>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
-      <section className="bg-[linear-gradient(135deg,#FFFDFB_0%,#F8F4FF_48%,#ECE4FF_100%)] py-28 md:py-36">
+      <section className="bg-[linear-gradient(135deg,#FFFDFB_0%,#F8F4FF_48%,#ECE4FF_100%)] py-8 sm:py-16 md:py-36">
         <Container size="narrow">
           <p className="text-xs font-bold uppercase tracking-[.16em] text-[var(--aura-purple)]">Author entity</p>
           <h1 className="mt-4 text-balance text-[clamp(2.5rem,6vw,4.25rem)] font-bold leading-[1.02] tracking-[-0.05em] text-[var(--aura-heading)]">{AURA_AUTHOR.name}</h1>

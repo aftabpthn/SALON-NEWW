@@ -48,7 +48,7 @@ export default async function CoreProductPage({ params }: { params: Promise<{ pr
     <>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(productJsonLd) }} />
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(faqJsonLd) }} />
-      <section className="bg-[radial-gradient(circle_at_top_left,#f3e8ff,transparent_32%),var(--aura-off-white)] py-28 md:py-36">
+      <section className="bg-[radial-gradient(circle_at_top_left,#f3e8ff,transparent_32%),var(--aura-off-white)] py-8 sm:py-16 md:py-36">
         <Container>
           <div className="max-w-4xl">
             <p className="text-xs font-bold uppercase tracking-[.16em] text-[var(--aura-purple)]">Commercial product page</p>

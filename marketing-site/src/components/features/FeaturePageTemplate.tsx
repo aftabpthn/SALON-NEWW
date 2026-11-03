@@ -75,7 +75,7 @@ export function FeaturePageTemplate({ data }: FeaturePageTemplateProps) {
       {/* ═══════════════════════════════════════════════════════════════
           SECTION 1 — RICH HERO
       ═══════════════════════════════════════════════════════════════ */}
-      <section className="relative overflow-hidden bg-gradient-to-b from-[#2D124D] via-[#431A72] to-[#FCFBF8] text-white pt-28 pb-20 md:pt-36 md:pb-28">
+      <section className="relative overflow-hidden bg-gradient-to-b from-[#2D124D] via-[#431A72] to-[#FCFBF8] text-white pt-8 pb-12 sm:pt-20 sm:pb-20 md:pt-36 md:pb-28">
         <LandingDecor variant="hero" />
 
         {/* Ambient floating orbs */}

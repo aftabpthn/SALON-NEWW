@@ -10,7 +10,7 @@ export const metadata: Metadata = {
 
 export default function SecurityPage() {
   return (
-    <section className="bg-[linear-gradient(135deg,#FFFDFB_0%,#F8F4FF_52%,#ECE4FF_100%)] py-28 md:py-36">
+    <section className="bg-[linear-gradient(135deg,#FFFDFB_0%,#F8F4FF_52%,#ECE4FF_100%)] py-8 sm:py-16 md:py-36">
       <Container size="narrow">
         <p className="text-xs font-bold uppercase tracking-[.16em] text-[var(--aura-purple)]">Trust center</p>
         <h1 className="mt-4 text-4xl font-bold tracking-[-0.04em] text-[var(--aura-heading)]">Security and data handling for salon operations</h1>
