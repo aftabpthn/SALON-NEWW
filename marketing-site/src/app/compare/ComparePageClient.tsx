@@ -88,7 +88,7 @@ export function ComparePageClient() {
   return (
     <div className="overflow-x-clip">
       {/* Hero Section */}
-      <section className="relative overflow-hidden bg-[linear-gradient(135deg,#FFFDFB_0%,#F8F4FF_42%,#ECE4FF_100%)] pb-16 pt-24 md:pb-24 md:pt-32">
+      <section className="relative overflow-hidden bg-[linear-gradient(135deg,#FFFDFB_0%,#F8F4FF_42%,#ECE4FF_100%)] pb-8 pt-8 sm:pb-16 sm:pt-20 md:pb-24 md:pt-32">
         <GridBackground className="opacity-25" />
         <div className="absolute -left-24 top-24 h-80 w-80 rounded-full bg-[var(--aura-purple)]/12 blur-3xl" aria-hidden="true" />
         <div className="absolute -right-20 bottom-0 h-96 w-96 rounded-full bg-[#B89CFF]/20 blur-3xl" aria-hidden="true" />
@@ -128,10 +128,10 @@ export function ComparePageClient() {
       </section>
 
       {/* Comparison Grid Section */}
-      <section className="relative bg-white py-16 md:py-24">
+      <section className="relative bg-white py-8 sm:py-16 md:py-24">
         <Container size="wide">
           {/* Quick Pillar Highlights */}
-          <div className="mb-14 grid gap-6 md:grid-cols-3">
+          <div className="mb-6 sm:mb-14 grid gap-6 md:grid-cols-3">
             <div className="rounded-3xl border border-emerald-100 bg-emerald-50/40 p-6 shadow-sm">
               <div className="flex h-11 w-11 items-center justify-center rounded-2xl bg-emerald-500 text-white mb-4">
                 <Zap className="h-5 w-5" />

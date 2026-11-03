@@ -23,13 +23,13 @@ export default function SalonSoftwareIndexPage() {
     <>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbJsonLdFromCrumbs(crumbs)) }} />
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(collection) }} />
-      <section className="bg-[var(--aura-off-white)] py-28">
+      <section className="bg-[var(--aura-off-white)] py-8 sm:py-16 md:py-28">
         <Container>
           <Breadcrumbs crumbs={crumbs} />
-          <h1 className="text-4xl font-bold tracking-[-0.04em]">Salon software by city</h1>
-          <p className="mt-4 max-w-2xl text-[var(--aura-body)]">Local landing pages for Indian salons looking for booking, POS, CRM, staff, inventory and marketing workflows.</p>
+          <h1 className="text-3xl font-bold tracking-[-0.04em] sm:text-4xl">Salon software by city</h1>
+          <p className="mt-3 max-w-2xl text-[var(--aura-body)] sm:mt-4">Local landing pages for Indian salons looking for booking, POS, CRM, staff, inventory and marketing workflows.</p>
           {/* 📱 Mobile: Swipeable Tiny City Pills */}
-          <div className="mt-6 flex gap-2 overflow-x-auto pb-3 scrollbar-none snap-x snap-mandatory sm:hidden">
+          <div className="mt-5 flex gap-2 overflow-x-auto pb-2 scrollbar-none snap-x snap-mandatory sm:hidden">
             {CITY_PAGES.map((city) => (
               <Link
                 key={city.slug}
