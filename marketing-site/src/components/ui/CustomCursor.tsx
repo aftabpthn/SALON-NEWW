@@ -22,9 +22,15 @@ export function CustomCursor() {
   const magneticTarget = useRef<{ x: number; y: number } | null>(null);
 
   useEffect(() => {
-    queueMicrotask(() =>
-      setIsMobile(window.matchMedia("(pointer: coarse)").matches)
-    );
+    const checkMobile = () => {
+      setIsMobile(
+        window.matchMedia("(pointer: coarse)").matches ||
+        window.innerWidth < 768
+      );
+    };
+    checkMobile();
+    window.addEventListener("resize", checkMobile);
+    return () => window.removeEventListener("resize", checkMobile);
   }, []);
 
   const onMove = (e: MouseEvent) => {

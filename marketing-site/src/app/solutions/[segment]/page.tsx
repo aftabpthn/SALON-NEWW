@@ -104,7 +104,7 @@ export default async function SegmentPage({ params }: { params: Promise<{ segmen
       <section className="relative overflow-hidden bg-gradient-to-b from-[var(--aura-lavender)] via-[var(--aura-lavender)] to-[var(--aura-off-white)]">
         <div className="pointer-events-none absolute -left-32 top-10 h-96 w-96 rounded-full bg-[var(--aura-purple)]/12 blur-3xl" aria-hidden="true" />
         <div className="pointer-events-none absolute -right-24 top-40 h-80 w-80 rounded-full bg-[var(--aura-purple-soft)] blur-3xl" aria-hidden="true" />
-        <Container className="relative py-20 md:py-28">
+        <Container className="relative py-8 md:py-28">
           <Breadcrumbs crumbs={crumbs} />
           <div className="mx-auto max-w-3xl text-center">
             <span className="inline-flex items-center gap-2 rounded-full border border-[var(--aura-purple)]/15 bg-white/75 px-4 py-1.5 text-xs font-bold uppercase tracking-[.16em] text-[var(--aura-purple)] shadow-[0_10px_30px_rgba(111,79,216,0.08)] backdrop-blur-md">

@@ -18,7 +18,7 @@ export function breadcrumbJsonLdFromCrumbs(crumbs: Crumb[]) {
 
 export function Breadcrumbs({ crumbs }: { crumbs: Crumb[] }) {
   return (
-    <nav aria-label="Breadcrumb" className="mb-6 text-xs font-semibold text-[var(--aura-muted)]">
+    <nav aria-label="Breadcrumb" className="hidden sm:block mb-6 text-xs font-semibold text-[var(--aura-muted)]">
       <ol className="flex flex-wrap items-center gap-2">
         {crumbs.map((crumb, index) => (
           <li key={crumb.href} className="flex items-center gap-2">
