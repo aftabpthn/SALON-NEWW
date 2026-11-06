@@ -17,6 +17,7 @@ import {
   LucideIcon 
 } from "lucide-react";
 import { cn } from "@/lib/utils";
+import { OrbitCapabilitiesChart, OrbitItem } from "@/components/shared/OrbitCapabilitiesChart";
 
 const ICON_MAP: Record<string, LucideIcon> = {
   Calendar,
@@ -77,42 +78,16 @@ export function SegmentMobileInteractive({
 
   return (
     <div className="block md:hidden space-y-8 px-4 py-6 bg-[#FAF8FC]">
-      {/* 1. HORIZONTALLY SWIPEABLE CAPABILITIES CARDS */}
-      <div>
-        <div className="flex items-center justify-between mb-2.5">
-          <div>
-            <p className="text-[10px] font-extrabold uppercase tracking-wider text-[var(--aura-purple)]">
-              Core Capabilities
-            </p>
-            <h2 className="text-sm font-bold text-[var(--aura-heading)]">What You Get</h2>
-          </div>
-          <span className="text-[9px] font-bold text-purple-700 bg-purple-100/80 px-2 py-0.5 rounded-full">
-            Swipe 👉
-          </span>
-        </div>
-
-        <div className="flex gap-2.5 overflow-x-auto pb-2 scrollbar-none snap-x snap-mandatory">
-          {capabilities.map((cap, i) => {
-            const Icon = ICON_MAP[cap.iconName] ?? Sparkles;
-            return (
-              <div
-                key={i}
-                className="shrink-0 snap-center w-[74vw] max-w-[260px] rounded-2xl border border-purple-100 bg-white p-3.5 shadow-xs flex flex-col justify-between"
-              >
-                <div>
-                  <div className="flex h-9 w-9 items-center justify-center rounded-xl bg-[var(--aura-lavender)] text-[var(--aura-purple)] mb-2.5">
-                    <Icon className="h-4 w-4" />
-                  </div>
-                  <h3 className="text-xs font-bold text-[var(--aura-heading)] leading-snug">{cap.title}</h3>
-                  <p className="text-[11px] text-[var(--aura-body)] mt-1 leading-relaxed line-clamp-3">
-                    {cap.text}
-                  </p>
-                </div>
-              </div>
-            );
-          })}
-        </div>
-      </div>
+      {/* 1. ORBIT ROTATING CHART (WHAT YOU GET IN CENTER) */}
+      <OrbitCapabilitiesChart
+        centerCategory="Core Capabilities"
+        centerTitle="What You Get"
+        items={capabilities.map((cap) => ({
+          title: cap.title,
+          description: cap.text,
+          icon: ICON_MAP[cap.iconName] ?? Sparkles,
+        }))}
+      />
 
       {/* 2. PROBLEMS & FIXES — DROPDOWN / ACCORDION */}
       <div>
