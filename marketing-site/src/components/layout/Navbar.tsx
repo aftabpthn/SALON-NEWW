@@ -139,7 +139,7 @@ function NavDropdown({ item, pathname }: { item: NavItem; pathname: string }) {
         onClick={() => setOpen(!open)}
         aria-expanded={open}
         className={cn(
-          "flex h-10 items-center gap-1.5 whitespace-nowrap rounded-lg px-3 py-2 text-[15px] font-extrabold leading-none transition-colors xl:h-11 xl:px-3.5 xl:text-[16px] min-[1600px]:text-[17px]",
+          "flex h-10 items-center gap-1.5 whitespace-nowrap rounded-lg px-2 py-1.5 text-[13px] font-extrabold leading-none transition-colors xl:h-11 xl:px-2.5 xl:text-[13.5px] min-[1440px]:text-[14px] min-[1600px]:text-[14.5px]",
           active ? "bg-white/15 text-white" : "text-white hover:bg-white/12"
         )}
       >
@@ -169,7 +169,7 @@ function NavDropdown({ item, pathname }: { item: NavItem; pathname: string }) {
                       : "hover:bg-[var(--aura-off-white)]"
                   )}
                 >
-                  <span className={cn("text-[15px] font-bold leading-snug", childActive ? "text-[var(--aura-purple)]" : "text-[var(--aura-heading)]")}>
+                  <span className={cn("text-[14px] font-bold leading-snug", childActive ? "text-[var(--aura-purple)]" : "text-[var(--aura-heading)]")}>
                     {t(child.labelKey, child.label)}
                   </span>
                   {child.description && (
@@ -231,7 +231,7 @@ export function Navbar() {
           </Link>
 
           {/* Desktop Navigation */}
-          <div className="hidden items-center justify-center gap-0.5 lg:flex lg:flex-1 xl:absolute xl:left-1/2 xl:top-1/2 xl:flex-none xl:-translate-x-1/2 xl:-translate-y-1/2">
+          <div className="hidden items-center justify-center gap-0.5 lg:flex lg:flex-1 min-w-0 px-2">
             {NAV_ITEMS.map((item) =>
               item.children ? (
                 <NavDropdown key={item.label} item={item} pathname={pathname} />
@@ -241,7 +241,7 @@ export function Navbar() {
                   href={item.href!}
                   aria-current={isRouteActive(pathname, item.href!) ? "page" : undefined}
                   className={cn(
-                    "flex h-10 items-center whitespace-nowrap rounded-lg px-3 py-2 text-[15px] font-extrabold leading-none transition-colors xl:h-11 xl:px-3.5 xl:text-[16px] min-[1600px]:text-[17px]",
+                    "flex h-10 items-center whitespace-nowrap rounded-lg px-2 py-1.5 text-[13px] font-extrabold leading-none transition-colors xl:h-11 xl:px-2.5 xl:text-[13.5px] min-[1440px]:text-[14px] min-[1600px]:text-[14.5px]",
                     isRouteActive(pathname, item.href!)
                       ? "bg-white/15 text-white"
                       : "text-white hover:bg-white/12"
@@ -259,7 +259,7 @@ export function Navbar() {
               <GoogleTranslate id="google_translate_desktop" compact />
             </div>
 
-            <LiquidButton asChild size="lg" className="h-9 rounded-full bg-white px-4 text-[14px] font-bold text-[#2D176F] hover:bg-[var(--aura-lavender)] xl:h-10 xl:text-[15px]">
+            <LiquidButton asChild size="lg" className="h-9 rounded-full bg-white px-4 text-[14px] font-bold text-[#2D176F] hover:bg-[var(--aura-lavender)] xl:h-10 xl:text-[14px]">
               <Link href={CTA_LINKS.demo}>
                 {t("navigation.demo")}
                 <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
@@ -301,7 +301,7 @@ export function Navbar() {
           onClick={() => window.dispatchEvent(new Event("aura:open-chat"))}
           onMouseEnter={() => window.dispatchEvent(new Event("aura:open-chat"))}
           onFocus={() => window.dispatchEvent(new Event("aura:open-chat"))}
-          className="absolute inset-y-0 right-0 hidden items-center gap-2 pl-6 pr-5 text-[15px] font-extrabold text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-white/70 xl:pr-7 lg:flex"
+          className="absolute inset-y-0 right-0 hidden items-center gap-2 pl-6 pr-5 text-[13px] font-extrabold text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-white/70 xl:pr-7 lg:flex"
           aria-label="Open Aura AI assistant"
         >
           <span className="relative grid h-7 w-7 place-items-center rounded-full bg-gradient-to-tr from-[#6366F1] via-[#4F46E5] to-[#7C3AED]">
