@@ -14,29 +14,10 @@ const nextConfig: NextConfig = {
         destination: "https://aurashinecrm.com/:path*",
         statusCode: 301,
       },
-    ];
-  },
-  async rewrites() {
-    return [
       {
         source: "/login",
         destination: "https://salon-aura.aurashinecrm.com/login",
-      },
-      {
-        source: "/dashboard/:path*",
-        destination: "https://salon-aura.aurashinecrm.com/dashboard/:path*",
-      },
-      {
-        source: "/api/v1/:path*",
-        destination: "https://salon-aura.aurashinecrm.com/api/v1/:path*",
-      },
-      {
-        source: "/api/auth/:path*",
-        destination: "https://salon-aura.aurashinecrm.com/api/auth/:path*",
-      },
-      {
-        source: "/:file(chunk-[^/]+\\.js|main-[^/]+\\.js|styles-[^/]+\\.css|manifest\\.webmanifest)",
-        destination: "https://salon-aura.aurashinecrm.com/:file",
+        permanent: false,
       },
     ];
   },
