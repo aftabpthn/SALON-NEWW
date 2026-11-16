@@ -20,21 +20,21 @@ export function StaticNavbar() {
           <Link href="/solutions" className="rounded-lg px-3 py-2 text-[13.5px] font-bold text-white transition-colors hover:bg-white/12">Solutions</Link>
           <Link href="/features" className="rounded-lg px-3 py-2 text-[13.5px] font-bold text-white transition-colors hover:bg-white/12">Features</Link>
           <Link href="/pricing" className="rounded-lg px-3 py-2 text-[13.5px] font-bold text-white transition-colors hover:bg-white/12">Pricing</Link>
-          <Link href={CTA_LINKS.login} className="flex h-9 items-center rounded-full border border-white/20 bg-white/10 px-3.5 text-[13px] font-bold text-white transition-colors hover:bg-white/20">
+          <a href={CTA_LINKS.login} className="flex h-9 items-center rounded-full border border-white/20 bg-white/10 px-3.5 text-[13px] font-bold text-white transition-colors hover:bg-white/20">
             Log in
-          </Link>
+          </a>
           <Link href={CTA_LINKS.demo} className="inline-flex min-h-11 items-center rounded-full bg-white px-4 py-2 text-sm font-semibold text-[#2D176F] shadow-[0_14px_34px_rgba(0,0,0,0.18)] transition-all duration-200 hover:-translate-y-0.5 hover:shadow-[0_18px_42px_rgba(0,0,0,0.24)] motion-reduce:transition-none motion-reduce:hover:translate-y-0">
             Book demo
           </Link>
         </div>
 
         <div className="flex items-center gap-2 lg:hidden">
-          <Link
+          <a
             href={CTA_LINKS.login}
             className="flex min-h-10 items-center rounded-full border border-white/25 bg-white/10 px-3 py-1.5 text-xs font-bold text-white transition-colors hover:bg-white/20"
           >
             Log in
-          </Link>
+          </a>
           <Link
             href={CTA_LINKS.demo}
             className="inline-flex min-h-10 items-center rounded-full bg-white px-3.5 py-1.5 text-xs font-semibold text-[#2D176F] shadow-sm transition-colors hover:bg-[#F5F0FF]"

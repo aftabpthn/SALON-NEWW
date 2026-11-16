@@ -259,12 +259,12 @@ export function Navbar() {
               <GoogleTranslate id="google_translate_desktop" compact />
             </div>
 
-            <Link
+            <a
               href={CTA_LINKS.login}
               className="flex h-9 items-center whitespace-nowrap rounded-full border border-white/20 bg-white/10 px-3.5 text-[13px] font-bold text-white transition-all hover:bg-white/20 hover:border-white/30 xl:h-10 xl:px-4 xl:text-[13.5px]"
             >
               {t("navigation.login")}
-            </Link>
+            </a>
 
             <LiquidButton asChild size="lg" className="h-9 rounded-full bg-white px-4 text-[14px] font-bold text-[#2D176F] hover:bg-[var(--aura-lavender)] xl:h-10 xl:text-[14px]">
               <Link href={CTA_LINKS.demo}>
@@ -277,12 +277,12 @@ export function Navbar() {
 
           {/* Mobile hamburger */}
           <div className="flex items-center gap-2 lg:hidden">
-            <Link
+            <a
               href={CTA_LINKS.login}
               className="flex min-h-10 items-center rounded-full border border-white/25 bg-white/10 px-3 py-1.5 text-xs font-bold text-white transition-colors hover:bg-white/20"
             >
               {t("navigation.login")}
-            </Link>
+            </a>
             <Link
               href={CTA_LINKS.demo}
               className="hidden min-h-10 items-center rounded-full bg-white px-3.5 py-1.5 text-xs font-bold text-[#2D176F] shadow-sm sm:inline-flex"

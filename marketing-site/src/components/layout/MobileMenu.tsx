@@ -216,13 +216,13 @@ export function MobileMenu({ open, onClose, items, ctaLinks, pathname }: MobileM
         {/* Bottom CTA Area */}
         <div className="p-3 border-t border-gray-100 bg-white space-y-2">
           <div className="grid grid-cols-2 gap-2">
-            <Link
+            <a
               href={ctaLinks.login}
               onClick={onClose}
               className="flex h-10 items-center justify-center rounded-xl border border-purple-200 bg-purple-50 text-xs font-bold text-[var(--aura-purple)] shadow-2xs active:scale-95 transition-all"
             >
               {t("navigation.login")}
-            </Link>
+            </a>
             <Link
               href={ctaLinks.demo}
               onClick={onClose}
