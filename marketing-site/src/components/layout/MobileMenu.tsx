@@ -215,14 +215,23 @@ export function MobileMenu({ open, onClose, items, ctaLinks, pathname }: MobileM
 
         {/* Bottom CTA Area */}
         <div className="p-3 border-t border-gray-100 bg-white space-y-2">
-          <Link
-            href={ctaLinks.demo}
-            onClick={onClose}
-            className="flex h-10 w-full items-center justify-center gap-1.5 rounded-xl bg-[var(--aura-purple)] text-xs font-bold text-white shadow-sm active:scale-95 transition-transform"
-          >
-            {t("navigation.demo")}
-            <ArrowRight className="h-3.5 w-3.5" />
-          </Link>
+          <div className="grid grid-cols-2 gap-2">
+            <Link
+              href={ctaLinks.login}
+              onClick={onClose}
+              className="flex h-10 items-center justify-center rounded-xl border border-purple-200 bg-purple-50 text-xs font-bold text-[var(--aura-purple)] shadow-2xs active:scale-95 transition-all"
+            >
+              {t("navigation.login")}
+            </Link>
+            <Link
+              href={ctaLinks.demo}
+              onClick={onClose}
+              className="flex h-10 items-center justify-center gap-1.5 rounded-xl bg-[var(--aura-purple)] text-xs font-bold text-white shadow-2xs active:scale-95 transition-all"
+            >
+              {t("navigation.demo")}
+              <ArrowRight className="h-3 w-3" />
+            </Link>
+          </div>
         </div>
       </div>
     </div>

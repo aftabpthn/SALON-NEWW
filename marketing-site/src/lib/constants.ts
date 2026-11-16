@@ -11,7 +11,7 @@ export const NAV_LINKS: NavLink[] = [
 ];
 
 export const CTA_LINKS = {
-  login: "/demo",
+  login: "https://aurashinecrm.com/login?returnUrl=%2Fdashboard",
   trial: "/demo",
   demo: "/demo",
 };
