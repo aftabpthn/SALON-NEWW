@@ -4,7 +4,11 @@ import { CALCULATORS } from "@/lib/authority-assets";
 import { TrustSignals } from "@/components/seo/TrustSignals";
 import { SITE_URL } from "@/lib/site";
 
-export const metadata = { title: "Salon Calculators — Revenue, No-Show, Commission & Inventory", description: "Free salon business calculators for revenue, no-show loss, staff commission and inventory reorder planning." };
+export const metadata = {
+  title: "Salon Calculators — Revenue, No-Show, Commission & Inventory",
+  description: "Free salon business calculators for revenue, no-show loss, staff commission and inventory reorder planning.",
+  alternates: { canonical: `${SITE_URL}/calculators` },
+};
 
 export default function CalculatorsPage() {
   const jsonLd = {

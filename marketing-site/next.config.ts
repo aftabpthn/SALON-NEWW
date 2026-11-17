@@ -19,6 +19,11 @@ const nextConfig: NextConfig = {
         destination: "https://salon-aura.aurashinecrm.com/login",
         permanent: false,
       },
+      {
+        source: "/tools",
+        destination: "/calculators",
+        permanent: true,
+      },
     ];
   },
   images: {

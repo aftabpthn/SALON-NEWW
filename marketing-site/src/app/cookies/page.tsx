@@ -1,10 +1,12 @@
 import Link from "next/link";
 import { Container } from "@/components/ui/Container";
 import type { Metadata } from "next";
+import { SITE_URL } from "@/lib/site";
 
 export const metadata: Metadata = {
-  title: "Cookie Policy",
+  title: "Cookie Policy | Aura Salon CRM/POS",
   description: "Aura Salon CRM/POS cookie policy — how we use cookies and similar technologies.",
+  alternates: { canonical: `${SITE_URL}/cookies` },
 };
 
 export default function CookiePolicyPage() {

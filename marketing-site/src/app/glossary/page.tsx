@@ -4,7 +4,11 @@ import { GLOSSARY_TERMS } from "@/lib/authority-assets";
 import { TrustSignals } from "@/components/seo/TrustSignals";
 import { SITE_URL } from "@/lib/site";
 
-export const metadata = { title: "Salon Software Glossary — Aura", description: "Definitions for salon CRM, Client 360, average ticket, reorder point, service recipes and no-show rate." };
+export const metadata = {
+  title: "Salon Software Glossary — Aura",
+  description: "Definitions for salon CRM, Client 360, average ticket, reorder point, service recipes and no-show rate.",
+  alternates: { canonical: `${SITE_URL}/glossary` },
+};
 export default function GlossaryPage() {
   const jsonLd = {
     "@context": "https://schema.org",

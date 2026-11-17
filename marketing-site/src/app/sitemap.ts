@@ -32,7 +32,6 @@ export default function sitemap(): MetadataRoute.Sitemap {
     { url: `${BASE_URL}/calculators`, lastModified: new Date(), changeFrequency: "monthly" as const, priority: 0.62 },
     { url: `${BASE_URL}/resources`, lastModified: new Date(), changeFrequency: "monthly" as const, priority: 0.61 },
     { url: `${BASE_URL}/salon-software`, lastModified: new Date(), changeFrequency: "monthly" as const, priority: 0.61 },
-    { url: `${BASE_URL}/tools`, lastModified: new Date(), changeFrequency: "monthly" as const, priority: 0.6 },
     { url: `${BASE_URL}/templates`, lastModified: new Date(), changeFrequency: "monthly" as const, priority: 0.58 },
     { url: `${BASE_URL}/glossary`, lastModified: new Date(), changeFrequency: "monthly" as const, priority: 0.58 },
     { url: `${BASE_URL}/solutions`, lastModified: new Date(), changeFrequency: "monthly" as const, priority: 0.62 },

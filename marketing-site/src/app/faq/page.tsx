@@ -1,9 +1,11 @@
 import type { Metadata } from "next";
 import FAQPageContent from "./FAQPageContent";
+import { SITE_URL } from "@/lib/site";
 
 export const metadata: Metadata = {
-  title: "Frequently Asked Questions",
+  title: "Frequently Asked Questions | Aura Salon CRM/POS",
   description: "Answers to common questions about Aura Salon CRM/POS — pricing, features, setup, data security, multi-branch support and more.",
+  alternates: { canonical: `${SITE_URL}/faq` },
   openGraph: {
     title: "FAQ — Aura Salon CRM/POS",
     description: "Answers to common questions about Aura Salon CRM/POS — pricing, features, setup and more.",

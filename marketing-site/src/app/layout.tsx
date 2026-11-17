@@ -76,7 +76,6 @@ export const metadata: Metadata = {
     },
   },
   alternates: {
-    canonical: SITE_URL,
     languages: {
       "en-IN": SITE_URL,
       "hi-IN": `${SITE_URL}?lang=hi`,

@@ -15,11 +15,13 @@ export function StaticNavbar() {
           />
         </Link>
 
-        <div className="hidden items-center gap-4 lg:flex">
-          <Link href="/" className="rounded-lg px-3 py-2 text-[13.5px] font-bold text-white transition-colors hover:bg-white/12">Home</Link>
-          <Link href="/solutions" className="rounded-lg px-3 py-2 text-[13.5px] font-bold text-white transition-colors hover:bg-white/12">Solutions</Link>
-          <Link href="/features" className="rounded-lg px-3 py-2 text-[13.5px] font-bold text-white transition-colors hover:bg-white/12">Features</Link>
-          <Link href="/pricing" className="rounded-lg px-3 py-2 text-[13.5px] font-bold text-white transition-colors hover:bg-white/12">Pricing</Link>
+        <div className="hidden items-center gap-3 xl:gap-4 lg:flex">
+          <Link href="/" className="rounded-lg px-2.5 py-1.5 text-[13.5px] font-bold text-white transition-colors hover:bg-white/12">Home</Link>
+          <Link href="/solutions" className="rounded-lg px-2.5 py-1.5 text-[13.5px] font-bold text-white transition-colors hover:bg-white/12">Solutions</Link>
+          <Link href="/features" className="rounded-lg px-2.5 py-1.5 text-[13.5px] font-bold text-white transition-colors hover:bg-white/12">Features</Link>
+          <Link href="/compare" className="rounded-lg px-2.5 py-1.5 text-[13.5px] font-bold text-white transition-colors hover:bg-white/12">Why Aura</Link>
+          <Link href="/pricing" className="rounded-lg px-2.5 py-1.5 text-[13.5px] font-bold text-white transition-colors hover:bg-white/12">Pricing</Link>
+          <Link href="/resources" className="rounded-lg px-2.5 py-1.5 text-[13.5px] font-bold text-white transition-colors hover:bg-white/12">Resources</Link>
           <a href={CTA_LINKS.login} className="flex h-9 items-center rounded-full border border-white/20 bg-white/10 px-3.5 text-[13px] font-bold text-white transition-colors hover:bg-white/20">
             Log in
           </a>

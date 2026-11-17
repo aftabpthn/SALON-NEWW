@@ -1,8 +1,13 @@
 import Link from "next/link";
 import { Container } from "@/components/ui/Container";
 import { HELP_TOPICS } from "@/lib/authority-assets";
+import { SITE_URL } from "@/lib/site";
 
-export const metadata = { title: "Aura Help Center — Salon CRM/POS Setup Guides", description: "Help topics for setting up Aura salon CRM, POS, booking, staff, inventory, reports and security workflows." };
+export const metadata = {
+  title: "Aura Help Center — Salon CRM/POS Setup Guides",
+  description: "Help topics for setting up Aura salon CRM, POS, booking, staff, inventory, reports and security workflows.",
+  alternates: { canonical: `${SITE_URL}/help` },
+};
 export default function HelpPage() {
   return (
     <section className="bg-white py-16 md:py-28">

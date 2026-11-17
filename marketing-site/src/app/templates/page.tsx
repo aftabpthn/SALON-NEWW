@@ -4,7 +4,11 @@ import { TEMPLATES } from "@/lib/authority-assets";
 import { TrustSignals } from "@/components/seo/TrustSignals";
 import { SITE_URL } from "@/lib/site";
 
-export const metadata = { title: "Salon Templates & Checklists — Aura", description: "Practical salon templates for staff attendance, GST checks, bridal packages, inventory audits and consultation forms." };
+export const metadata = {
+  title: "Salon Templates & Checklists — Aura",
+  description: "Practical salon templates for staff attendance, GST checks, bridal packages, inventory audits and consultation forms.",
+  alternates: { canonical: `${SITE_URL}/templates` },
+};
 export default function TemplatesPage() {
   const jsonLd = {
     "@context": "https://schema.org",
