@@ -9,6 +9,7 @@ const BASE_URL = SITE_URL;
 export default function sitemap(): MetadataRoute.Sitemap {
   const staticRoutes = [
     { url: BASE_URL, lastModified: new Date(), changeFrequency: "weekly" as const, priority: 1.0 },
+    { url: `${BASE_URL}/best-salon-software-in-india`, lastModified: new Date(), changeFrequency: "weekly" as const, priority: 0.95 },
     { url: `${BASE_URL}/platform`, lastModified: new Date(), changeFrequency: "weekly" as const, priority: 0.9 },
     { url: `${BASE_URL}/owner-crm`, lastModified: new Date(), changeFrequency: "weekly" as const, priority: 0.85 },
     { url: `${BASE_URL}/customer-app`, lastModified: new Date(), changeFrequency: "weekly" as const, priority: 0.85 },
