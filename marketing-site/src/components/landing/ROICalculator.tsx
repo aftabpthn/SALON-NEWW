@@ -98,6 +98,7 @@ export function ROICalculator() {
                   />
                   <input
                     type="range"
+                    aria-label={`${field.label} slider`}
                     min={field.key === "hourValue" ? 0 : limits[field.key][0]}
                     max={field.key === "appointments" ? 2000 : field.key === "ticket" ? 10000 : field.key === "hours" ? 120 : field.key === "hourValue" ? 2000 : limits[field.key][1]}
                     step={field.step ?? 1}

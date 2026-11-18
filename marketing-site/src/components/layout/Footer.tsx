@@ -86,12 +86,13 @@ export function Footer() {
             📱 MOBILE-ONLY FOOTER: Super clean, short, essential only
             ========================================================= */}
         <div className="block md:hidden text-center py-4 space-y-4">
-          <Link href="/" className="inline-flex items-center justify-center">
+          <Link href="/" className="inline-flex items-center justify-center" aria-label="Aura Salon OS Home">
             <img
               src="/logo.png"
               alt="Aura Salon OS"
+              width={112}
+              height={36}
               className="h-9 w-auto"
-              aria-hidden="true"
             />
           </Link>
           <p className="text-[11px] text-white/60 leading-relaxed max-w-xs mx-auto">
@@ -132,12 +133,13 @@ export function Footer() {
             
             {/* Brand + Newsletter */}
             <div className="lg:col-span-4 space-y-4">
-              <Link href="/" className="flex items-center">
+              <Link href="/" className="flex items-center" aria-label="Aura Salon OS Home">
                 <img
                   src="/logo.png"
                   alt="Aura Salon OS"
+                  width={160}
+                  height={56}
                   className="h-14 w-auto"
-                  aria-hidden="true"
                 />
               </Link>
               <p className="text-xs text-white/70 leading-relaxed max-w-sm">
@@ -164,10 +166,12 @@ export function Footer() {
                       value={newsletterEmail}
                       onChange={(e) => setNewsletterEmail(e.target.value)}
                       placeholder="Enter your email..."
+                      aria-label="Enter your email to subscribe to newsletter"
                       className="w-full rounded-xl border border-white/15 bg-white/10 px-3.5 py-2.5 text-xs text-white placeholder:text-white/40 outline-none focus:border-purple-400 focus:bg-white/15"
                     />
                     <button
                       type="submit"
+                      aria-label="Subscribe to newsletter"
                       className="shrink-0 rounded-xl bg-[var(--aura-purple)] px-4 py-2.5 text-xs font-bold text-white hover:bg-[var(--aura-purple-hover)] transition-colors cursor-pointer"
                     >
                       Subscribe

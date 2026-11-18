@@ -319,6 +319,7 @@ export function GoogleTranslate({ id = "google_translate_element", tone = "dark"
               value={query}
               onChange={(event) => setQuery(event.target.value)}
               placeholder="Search language"
+              aria-label="Search language"
               className="h-10 w-full rounded-xl border border-[var(--aura-border)] bg-[var(--aura-off-white)] pl-9 pr-3 text-sm text-[var(--aura-heading)] outline-none transition-colors focus:border-[var(--aura-purple)] focus:bg-white"
             />
           </div>

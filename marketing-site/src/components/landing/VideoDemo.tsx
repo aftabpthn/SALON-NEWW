@@ -56,6 +56,7 @@ export function VideoDemo() {
   const videoRef = useRef<HTMLVideoElement>(null);
   const containerRef = useRef<HTMLDivElement>(null);
   const [isPlaying, setIsPlaying] = useState(false);
+  const [hasStarted, setHasStarted] = useState(false);
   const [isMuted, setIsMuted] = useState(true);
   const [isFullscreen, setIsFullscreen] = useState(false);
   const [showControls, setShowControls] = useState(true);
@@ -77,11 +78,12 @@ export function VideoDemo() {
   }, []);
 
   const togglePlay = () => {
+    setHasStarted(true);
     if (videoRef.current) {
       if (isPlaying) {
         videoRef.current.pause();
       } else {
-        videoRef.current.play();
+        videoRef.current.play().catch(() => {});
       }
       setIsPlaying(!isPlaying);
     }
@@ -192,14 +194,10 @@ export function VideoDemo() {
                 onEnded={handleVideoEnd}
                 onPlay={() => setIsPlaying(true)}
                 onPause={() => setIsPlaying(false)}
-                onError={(e) => {
-                  console.warn("Video load error:", e);
-                }}
               >
-                <source src="/demo-video.mp4" type="video/mp4" />
+                {hasStarted && <source src="/demo-video.mp4" type="video/mp4" />}
                 <div className="absolute inset-0 flex items-center justify-center bg-zinc-900 text-zinc-400 p-8 text-center">
-                  <p>Demo video not available</p>
-                  <p className="text-sm mt-2">Add /public/demo-video.mp4 to enable</p>
+                  <p>Interactive Walkthrough</p>
                 </div>
               </video>
 

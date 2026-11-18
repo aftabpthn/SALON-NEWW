@@ -1,6 +1,6 @@
 "use client";
 
-import { useRef, useEffect } from "react";
+import { useRef, useEffect, useState } from "react";
 import { Canvas, useFrame, useThree } from "@react-three/fiber";
 import {
   Float,
@@ -97,11 +97,22 @@ function HeroBackground() {
 }
 
 function HeroThreeScene() {
+  const [mounted, setMounted] = useState(false);
+
+  useEffect(() => {
+    // Only mount Three.js WebGL on desktop devices with fine pointer to eliminate mobile CPU main-thread blocking
+    if (typeof window !== "undefined" && window.innerWidth >= 1024 && !window.matchMedia("(pointer: coarse)").matches) {
+      setMounted(true);
+    }
+  }, []);
+
+  if (!mounted) return null;
+
   return (
     <Canvas
-      className="absolute inset-0 -z-10"
+      className="absolute inset-0 -z-10 pointer-events-none"
       camera={{ position: [0, 0, 5], fov: 45 }}
-      gl={{ antialias: true, alpha: true, preserveDrawingBuffer: false }}
+      gl={{ antialias: true, alpha: true, preserveDrawingBuffer: false, powerPreference: "low-power" }}
       style={{ touchAction: "none" }}
     >
       <ambientLight intensity={0.6} />

@@ -257,6 +257,7 @@ export function WhatsAppSimulator() {
                 <input
                   type="text"
                   disabled
+                  aria-label="Simulated WhatsApp Chat Input"
                   placeholder="Simulated WhatsApp Interface"
                   className="flex-1 rounded-full border border-gray-300 bg-white px-3 py-1.5 text-xs text-gray-500 outline-none"
                 />

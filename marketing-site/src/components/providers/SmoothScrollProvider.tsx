@@ -9,6 +9,12 @@ gsap.registerPlugin(ScrollTrigger);
 
 export function SmoothScrollProvider({ children }: { children: React.ReactNode }) {
   useLayoutEffect(() => {
+    // On touch/mobile devices, native 120Hz GPU momentum scrolling eliminates TBT and main-thread blocking
+    if (typeof window !== "undefined" && (window.matchMedia("(pointer: coarse)").matches || window.innerWidth < 768)) {
+      ScrollTrigger.refresh();
+      return;
+    }
+
     const lenis = new Lenis({
       lerp: 0.08,
       smoothWheel: true,

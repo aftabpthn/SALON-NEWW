@@ -49,6 +49,7 @@ export function PlanAdvisor() {
                     type="number"
                     min="1"
                     max="100"
+                    aria-label={t("advisor.branches")}
                     value={branches}
                     onChange={(e) => setBranches(Math.min(100, Math.max(1, Number(e.target.value) || 1)))}
                     className="mt-1 w-full rounded-xl border border-aura-border bg-aura-surface-muted px-3 py-2 text-sm"
@@ -60,6 +61,7 @@ export function PlanAdvisor() {
                     type="number"
                     min="1"
                     max="1000"
+                    aria-label={t("advisor.team")}
                     value={team}
                     onChange={(e) => setTeam(Math.min(1000, Math.max(1, Number(e.target.value) || 1)))}
                     className="mt-1 w-full rounded-xl border border-aura-border bg-aura-surface-muted px-3 py-2 text-sm"

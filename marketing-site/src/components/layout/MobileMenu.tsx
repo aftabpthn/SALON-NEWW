@@ -117,8 +117,9 @@ export function MobileMenu({ open, onClose, items, ctaLinks, pathname }: MobileM
             <img
               src="/logo.png"
               alt="Aura Salon POS"
+              width={96}
+              height={32}
               className="h-8 w-auto"
-              aria-hidden="true"
             />
           </div>
           <div className="flex items-center gap-2">

@@ -34,6 +34,7 @@ export function PersonalizedDemoModal() {
               <input
                 type="text"
                 required
+                aria-label="Enter your Salon Name"
                 placeholder="Enter your Salon Name (e.g. Jawed Habib Bandra)"
                 value={salonName}
                 onChange={(e) => setSalonName(e.target.value)}
@@ -42,6 +43,7 @@ export function PersonalizedDemoModal() {
             </div>
             <select
               value={city}
+              aria-label="Select your city"
               onChange={(e) => setCity(e.target.value)}
               className="rounded-2xl border border-aura-border bg-aura-surface-muted px-4 py-3 text-sm text-aura-text outline-none focus:border-aura-primary"
             >

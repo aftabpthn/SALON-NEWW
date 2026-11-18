@@ -15,6 +15,7 @@ export function BusinessTypeSelector() {
       <select
         value={businessType}
         onChange={(event) => setBusinessType(event.target.value as BusinessType)}
+        aria-label={t("business.label") || "Select business type"}
         className="min-h-0 max-w-[12rem] bg-transparent py-0 font-semibold text-aura-text outline-none sm:max-w-none"
       >
         {businessTypes.map((type) => <option key={type} value={type}>{t(`business.${type}`)}</option>)}
