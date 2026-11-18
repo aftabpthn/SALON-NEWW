@@ -46,6 +46,7 @@ export function InstantQuotationModal() {
                   max="10"
                   value={branches}
                   onChange={(e) => { setBranches(Number(e.target.value)); soundEngine.playClick(); }}
+                  aria-label="Number of salon outlets"
                   className="w-full h-2 rounded-lg bg-aura-border appearance-none cursor-pointer accent-aura-primary"
                 />
               </div>
@@ -61,6 +62,7 @@ export function InstantQuotationModal() {
                   max="40"
                   value={chairs}
                   onChange={(e) => { setChairs(Number(e.target.value)); soundEngine.playClick(); }}
+                  aria-label="Styling Chairs or Stations"
                   className="w-full h-2 rounded-lg bg-aura-border appearance-none cursor-pointer accent-aura-primary"
                 />
               </div>
@@ -72,6 +74,7 @@ export function InstantQuotationModal() {
                       type="checkbox"
                       checked={whatsappAddon}
                       onChange={(e) => { setWhatsappAddon(e.target.checked); soundEngine.playClick(); }}
+                      aria-label="WhatsApp Unlimited AI Booking Bot"
                       className="rounded border-aura-border text-aura-primary focus:ring-aura-primary"
                     />
                     <div>

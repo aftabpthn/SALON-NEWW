@@ -9,25 +9,22 @@ export function NavbarDeferredLoader() {
   const [ready, setReady] = useState(false);
 
   useEffect(() => {
-    const load = () => setReady(true);
-
-    const win = window as unknown as {
-      requestIdleCallback?: (cb: () => void, opts?: { timeout: number }) => number;
-      cancelIdleCallback?: (id: number) => void;
+    let triggered = false;
+    const load = () => {
+      if (triggered) return;
+      triggered = true;
+      setReady(true);
     };
 
-    if (typeof win.requestIdleCallback === "function") {
-      const handle = win.requestIdleCallback(load, { timeout: 1500 });
-      return () => win.cancelIdleCallback?.(handle);
-    }
-
-    const timer = setTimeout(load, 1200);
+    const timer = setTimeout(load, 5000);
     window.addEventListener("pointerdown", load, { once: true, passive: true });
+    window.addEventListener("touchstart", load, { once: true, passive: true });
     window.addEventListener("scroll", load, { once: true, passive: true });
 
     return () => {
       clearTimeout(timer);
       window.removeEventListener("pointerdown", load);
+      window.removeEventListener("touchstart", load);
       window.removeEventListener("scroll", load);
     };
   }, []);

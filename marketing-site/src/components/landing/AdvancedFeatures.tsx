@@ -428,11 +428,11 @@ function InventoryMockup({ activeFeature = "Live stock tracking" }: { activeFeat
             {isStockLedger ? (
               <div className="grid gap-1.5 sm:grid-cols-2">
                 <div>
-                  <input value={draft.name} onChange={(e) => setDraft({ ...draft, name: e.target.value })} placeholder="Product name" aria-invalid={Boolean(errors.name)} className="w-full rounded-lg border border-[var(--aura-border)]/70 bg-[#FBFAFF] px-2.5 py-1.5 text-[11px] outline-none focus:border-[var(--aura-purple)] aria-[invalid=true]:border-red-300" />
+                  <input value={draft.name} onChange={(e) => setDraft({ ...draft, name: e.target.value })} placeholder="Product name" aria-label="Product name" aria-invalid={Boolean(errors.name)} className="w-full rounded-lg border border-[var(--aura-border)]/70 bg-[#FBFAFF] px-2.5 py-1.5 text-[11px] outline-none focus:border-[var(--aura-purple)] aria-[invalid=true]:border-red-300" />
                   <FormError>{errors.name}</FormError>
                 </div>
                 <div>
-                  <input value={draft.sku} onChange={(e) => setDraft({ ...draft, sku: e.target.value })} placeholder="SKU" aria-invalid={Boolean(errors.sku)} className="w-full rounded-lg border border-[var(--aura-border)]/70 bg-[#FBFAFF] px-2.5 py-1.5 text-[11px] outline-none focus:border-[var(--aura-purple)] aria-[invalid=true]:border-red-300" />
+                  <input value={draft.sku} onChange={(e) => setDraft({ ...draft, sku: e.target.value })} placeholder="SKU" aria-label="SKU" aria-invalid={Boolean(errors.sku)} className="w-full rounded-lg border border-[var(--aura-border)]/70 bg-[#FBFAFF] px-2.5 py-1.5 text-[11px] outline-none focus:border-[var(--aura-purple)] aria-[invalid=true]:border-red-300" />
                   <FormError>{errors.sku}</FormError>
                 </div>
                 <select value={draft.category} onChange={(e) => setDraft({ ...draft, category: e.target.value })} aria-label="Category" className="rounded-lg border border-[var(--aura-border)]/70 bg-[#FBFAFF] px-2.5 py-1.5 text-[11px] outline-none focus:border-[var(--aura-purple)]">
@@ -440,19 +440,19 @@ function InventoryMockup({ activeFeature = "Live stock tracking" }: { activeFeat
                   <option>In-Salon</option>
                 </select>
                 <div>
-                  <input value={draft.cost} onChange={(e) => setDraft({ ...draft, cost: e.target.value })} inputMode="decimal" placeholder="Price / cost" aria-invalid={Boolean(errors.cost)} className="w-full rounded-lg border border-[var(--aura-border)]/70 bg-[#FBFAFF] px-2.5 py-1.5 text-[11px] outline-none focus:border-[var(--aura-purple)] aria-[invalid=true]:border-red-300" />
+                  <input value={draft.cost} onChange={(e) => setDraft({ ...draft, cost: e.target.value })} inputMode="decimal" placeholder="Price / cost" aria-label="Price or cost" aria-invalid={Boolean(errors.cost)} className="w-full rounded-lg border border-[var(--aura-border)]/70 bg-[#FBFAFF] px-2.5 py-1.5 text-[11px] outline-none focus:border-[var(--aura-purple)] aria-[invalid=true]:border-red-300" />
                   <FormError>{errors.cost}</FormError>
                 </div>
                 <div>
-                  <input type="number" min="0" step="1" value={draft.inStock} onChange={(e) => setDraft({ ...draft, inStock: e.target.value })} placeholder="Current stock" aria-invalid={Boolean(errors.inStock)} className="w-full rounded-lg border border-[var(--aura-border)]/70 bg-[#FBFAFF] px-2.5 py-1.5 text-[11px] outline-none focus:border-[var(--aura-purple)] aria-[invalid=true]:border-red-300" />
+                  <input type="number" min="0" step="1" value={draft.inStock} onChange={(e) => setDraft({ ...draft, inStock: e.target.value })} placeholder="Current stock" aria-label="Current stock" aria-invalid={Boolean(errors.inStock)} className="w-full rounded-lg border border-[var(--aura-border)]/70 bg-[#FBFAFF] px-2.5 py-1.5 text-[11px] outline-none focus:border-[var(--aura-purple)] aria-[invalid=true]:border-red-300" />
                   <FormError>{errors.inStock}</FormError>
                 </div>
                 <div>
-                  <input type="number" min="0" step="1" value={draft.minStock} onChange={(e) => setDraft({ ...draft, minStock: e.target.value })} placeholder="Minimum stock" aria-invalid={Boolean(errors.minStock)} className="w-full rounded-lg border border-[var(--aura-border)]/70 bg-[#FBFAFF] px-2.5 py-1.5 text-[11px] outline-none focus:border-[var(--aura-purple)] aria-[invalid=true]:border-red-300" />
+                  <input type="number" min="0" step="1" value={draft.minStock} onChange={(e) => setDraft({ ...draft, minStock: e.target.value })} placeholder="Minimum stock" aria-label="Minimum stock" aria-invalid={Boolean(errors.minStock)} className="w-full rounded-lg border border-[var(--aura-border)]/70 bg-[#FBFAFF] px-2.5 py-1.5 text-[11px] outline-none focus:border-[var(--aura-purple)] aria-[invalid=true]:border-red-300" />
                   <FormError>{errors.minStock}</FormError>
                 </div>
                 <div>
-                  <input value={draft.unit} onChange={(e) => setDraft({ ...draft, unit: e.target.value })} placeholder="Unit: bottle / tube / ml" aria-invalid={Boolean(errors.unit)} className="w-full rounded-lg border border-[var(--aura-border)]/70 bg-[#FBFAFF] px-2.5 py-1.5 text-[11px] outline-none focus:border-[var(--aura-purple)] aria-[invalid=true]:border-red-300" />
+                  <input value={draft.unit} onChange={(e) => setDraft({ ...draft, unit: e.target.value })} placeholder="Unit: bottle / tube / ml" aria-label="Unit" aria-invalid={Boolean(errors.unit)} className="w-full rounded-lg border border-[var(--aura-border)]/70 bg-[#FBFAFF] px-2.5 py-1.5 text-[11px] outline-none focus:border-[var(--aura-purple)] aria-[invalid=true]:border-red-300" />
                   <FormError>{errors.unit}</FormError>
                 </div>
                 <button type="button" onClick={saveDraft} className="rounded-lg bg-[var(--aura-purple)] px-3 py-1.5 text-[11px] font-bold text-white shadow-sm">{formMode === "create" ? "Create item" : "Save changes"}</button>
@@ -460,14 +460,14 @@ function InventoryMockup({ activeFeature = "Live stock tracking" }: { activeFeat
             ) : (
               <div className="grid gap-1.5 sm:grid-cols-2">
                 <div>
-                  <input value={recordDraft.label} onChange={(e) => setRecordDraft({ ...recordDraft, label: e.target.value })} placeholder="Record name" aria-invalid={Boolean(errors.label)} className="w-full rounded-lg border border-[var(--aura-border)]/70 bg-[#FBFAFF] px-2.5 py-1.5 text-[11px] outline-none focus:border-[var(--aura-purple)] aria-[invalid=true]:border-red-300" />
+                  <input value={recordDraft.label} onChange={(e) => setRecordDraft({ ...recordDraft, label: e.target.value })} placeholder="Record name" aria-label="Record name" aria-invalid={Boolean(errors.label)} className="w-full rounded-lg border border-[var(--aura-border)]/70 bg-[#FBFAFF] px-2.5 py-1.5 text-[11px] outline-none focus:border-[var(--aura-purple)] aria-[invalid=true]:border-red-300" />
                   <FormError>{errors.label}</FormError>
                 </div>
                 <div>
-                  <input value={recordDraft.value} onChange={(e) => setRecordDraft({ ...recordDraft, value: e.target.value })} placeholder="Value" aria-invalid={Boolean(errors.value)} className="w-full rounded-lg border border-[var(--aura-border)]/70 bg-[#FBFAFF] px-2.5 py-1.5 text-[11px] outline-none focus:border-[var(--aura-purple)] aria-[invalid=true]:border-red-300" />
+                  <input value={recordDraft.value} onChange={(e) => setRecordDraft({ ...recordDraft, value: e.target.value })} placeholder="Value" aria-label="Value" aria-invalid={Boolean(errors.value)} className="w-full rounded-lg border border-[var(--aura-border)]/70 bg-[#FBFAFF] px-2.5 py-1.5 text-[11px] outline-none focus:border-[var(--aura-purple)] aria-[invalid=true]:border-red-300" />
                   <FormError>{errors.value}</FormError>
                 </div>
-                <input value={recordDraft.detail} onChange={(e) => setRecordDraft({ ...recordDraft, detail: e.target.value })} placeholder="Detail (optional)" className="rounded-lg border border-[var(--aura-border)]/70 bg-[#FBFAFF] px-2.5 py-1.5 text-[11px] outline-none focus:border-[var(--aura-purple)] sm:col-span-2" />
+                <input value={recordDraft.detail} onChange={(e) => setRecordDraft({ ...recordDraft, detail: e.target.value })} placeholder="Detail (optional)" aria-label="Detail" className="rounded-lg border border-[var(--aura-border)]/70 bg-[#FBFAFF] px-2.5 py-1.5 text-[11px] outline-none focus:border-[var(--aura-purple)] sm:col-span-2" />
                 <button type="button" onClick={saveDraft} className="rounded-lg bg-[var(--aura-purple)] px-3 py-1.5 text-[11px] font-bold text-white shadow-sm sm:col-span-2">{formMode === "create" ? `Create ${activeFeature}` : "Save changes"}</button>
               </div>
             )}

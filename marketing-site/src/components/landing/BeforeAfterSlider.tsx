@@ -33,6 +33,7 @@ export function BeforeAfterSlider() {
                 max="100"
                 value={sliderPos}
                 onChange={(e) => setSliderPos(Number(e.target.value))}
+                aria-label="Compare manual salon operations with Aura OS"
                 className="w-full h-2 rounded-lg bg-aura-border appearance-none cursor-pointer accent-aura-primary"
               />
               <span className="text-[10px] font-bold text-emerald-400">Aura OS (100%)</span>

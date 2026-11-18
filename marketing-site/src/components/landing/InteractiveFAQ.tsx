@@ -77,6 +77,7 @@ export function InteractiveFAQ() {
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}
               placeholder="Search FAQs (e.g. GST, pricing, migration, WhatsApp, multi-branch)..."
+              aria-label="Search FAQs"
               className="w-full rounded-2xl border border-[var(--aura-border)] bg-[#FCFBF8] py-4 pl-14 pr-5 text-sm font-medium text-[var(--aura-heading)] shadow-sm outline-none transition-all placeholder:text-zinc-400 focus:border-[var(--aura-purple)] focus:bg-white focus:ring-4 focus:ring-[var(--aura-purple)]/10"
             />
           </div>
