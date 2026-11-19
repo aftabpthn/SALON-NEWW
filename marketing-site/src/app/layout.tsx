@@ -9,6 +9,7 @@ import { SkipLink } from "@/components/ui/SkipLink";
 import { DeferredMarketingWidgets } from "@/components/ui/DeferredMarketingWidgets";
 import { SmoothScrollProvider } from "@/components/providers/SmoothScrollProvider";
 import { CustomCursor } from "@/components/ui/CustomCursor";
+import { WipeTransition } from "@/components/ui/WipeTransition";
 import { softwareAppJsonLd, organizationJsonLd, websiteJsonLd } from "@/lib/seo";
 import { SITE_URL } from "@/lib/site";
 
@@ -110,6 +111,7 @@ export default function RootLayout({
         <link rel="dns-prefetch" href="https://www.gstatic.com" />
       </head>
 <body className="min-h-full flex flex-col font-sans antialiased">
+         <WipeTransition />
          {/* Structured data lives at the top of <body>, not <head>: browser
              extensions that inject a <script> into <head> shift head children
              and break SSR/client attribute reconciliation. JSON-LD is valid
