@@ -1,8 +1,7 @@
 import type { Metadata } from "next";
 import { Fraunces } from "next/font/google";
 import "./globals.css";
-import { StaticNavbar } from "@/components/layout/StaticNavbar";
-import { NavbarDeferredLoader } from "@/components/layout/NavbarDeferredLoader";
+import { Navbar } from "@/components/layout/Navbar";
 import { StaticFooter } from "@/components/layout/StaticFooter";
 import { FooterDeferredLoader } from "@/components/layout/FooterDeferredLoader";
 import { SkipLink } from "@/components/ui/SkipLink";
@@ -123,8 +122,7 @@ export default function RootLayout({
            <SkipLink />
            <CustomCursor />
            <DeferredMarketingWidgets />
-           <StaticNavbar />
-           <NavbarDeferredLoader />
+           <Navbar />
            <main id="main-content" className="flex-1">{children}</main>
            <StaticFooter />
            <FooterDeferredLoader />
