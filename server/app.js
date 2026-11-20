@@ -218,6 +218,7 @@ import { staffSelfRouter } from "./routes/staff-self.routes.js";
 import { mobileAttendanceVerificationRouter } from "./routes/mobile-attendance-verification.routes.js";
 import { teamChatRouter } from "./routes/team-chat.routes.js";
 import { superAdminRouter } from "./routes/super-admin.routes.js";
+import { trialRouter } from "./routes/trial.routes.js";
 import { terminalRouter } from "./routes/terminal.routes.js";
 import { whatsappRouter } from "./routes/whatsapp.routes.js";
 import { birthdayCampaignRouter } from "./routes/birthday-campaign.routes.js";
@@ -855,6 +856,7 @@ export function createApp() {
   app.use("/api", profitIntelligenceRouter);
   app.use("/api", messageHistoryReportRouter);
   app.use("/api", messageTemplateStudioRouter);
+  app.use(trialRouter);
 
   app.get(/^(?!\/api).*/, (_req, res, next) => {
     const clientDist = resolveClientDist();

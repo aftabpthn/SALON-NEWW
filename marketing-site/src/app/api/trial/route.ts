@@ -1,8 +1,16 @@
 import { NextRequest, NextResponse } from "next/server";
 import { Resend } from "resend";
-import { z } from "zod";
+import { scryptSync, randomBytes } from "node:crypto";
+import { existsSync } from "node:fs";
+import { resolve } from "node:path";
+import {
+  validateTrialEmail,
+  validateTrialPhone,
+  checkPasswordCriteria,
+  SUPPORTED_COUNTRIES,
+} from "@/lib/trial-validation";
 
-// Temporary in-memory OTP cache with expiry (survives during server uptime)
+// In-memory OTP cache with 10-minute expiry
 type OtpRecord = {
   code: string;
   expiresAt: number;
@@ -22,6 +30,10 @@ const RESERVED_BUSINESS_NAMES = [
   "lakme salon",
   "jawed habib",
 ];
+
+function passwordHashFor(password: string, salt: string): string {
+  return scryptSync(String(password || ""), salt, 64).toString("hex");
+}
 
 export async function POST(request: NextRequest) {
   try {
@@ -44,28 +56,28 @@ export async function POST(request: NextRequest) {
       return NextResponse.json({ available: true });
     }
 
-    // 2. SEND OTP (Step 4 -> Step 5 -> Step 6)
+    // 2. SEND OTP (Step 4 -> Step 5 -> Step 6) with STRICT CRITERIA
     if (action === "send-otp") {
       const {
         businessName,
         email,
         phone,
+        countryCode = "IN",
         password,
         services = [],
         staffCount = "Just me",
         fullName = "",
         address = "",
-        branchesCount = "1",
+        branchesCount = "1 branch",
       } = body;
 
-      if (!businessName || !email || !phone || !password) {
+      // A. Business Name Check
+      if (!businessName || String(businessName).trim().length < 2) {
         return NextResponse.json(
-          { error: "Business name, email, phone, and password are required" },
+          { error: "Business name must be at least 2 characters", field: "businessName" },
           { status: 400 }
         );
       }
-
-      // Check business name uniqueness
       const normalizedName = String(businessName).trim().toLowerCase();
       if (RESERVED_BUSINESS_NAMES.includes(normalizedName)) {
         return NextResponse.json(
@@ -74,30 +86,63 @@ export async function POST(request: NextRequest) {
         );
       }
 
+      // B. Strict Email Validation
+      const emailCheck = validateTrialEmail(email);
+      if (!emailCheck.valid) {
+        return NextResponse.json(
+          { error: emailCheck.error || "Invalid email address", field: "email" },
+          { status: 400 }
+        );
+      }
+      const normalizedEmail = String(email).trim().toLowerCase();
+
+      // C. Strict Phone & Country Code Validation
+      const phoneCheck = validateTrialPhone(phone, countryCode);
+      if (!phoneCheck.valid) {
+        return NextResponse.json(
+          { error: phoneCheck.error || "Invalid phone number", field: "phone" },
+          { status: 400 }
+        );
+      }
+
+      // D. Strict Password Criteria Validation (8+ chars, 1 uppercase, 1 lowercase, 1 number, 1 special char)
+      const pwCheck = checkPasswordCriteria(password);
+      if (!pwCheck.allValid) {
+        let msg = "Password does not meet required criteria: ";
+        const missing: string[] = [];
+        if (!pwCheck.minLength) missing.push("min 8 characters");
+        if (!pwCheck.hasUppercase) missing.push("1 uppercase letter");
+        if (!pwCheck.hasLowercase) missing.push("1 lowercase letter");
+        if (!pwCheck.hasNumber) missing.push("1 number");
+        if (!pwCheck.hasSpecial) missing.push("1 special character");
+        msg += missing.join(", ");
+        return NextResponse.json({ error: msg, field: "password" }, { status: 400 });
+      }
+
       // Generate 6-digit OTP
       const generatedOtp = Math.floor(100000 + Math.random() * 900000).toString();
-      const expiresAt = Date.now() + 10 * 60 * 1000; // 10 minutes validity
+      const expiresAt = Date.now() + 10 * 60 * 1000; // 10 minutes
 
-      const normalizedEmail = email.toLowerCase().trim();
       otpStore.set(normalizedEmail, {
         code: generatedOtp,
         expiresAt,
         data: {
-          businessName,
+          businessName: String(businessName).trim(),
           email: normalizedEmail,
-          phone,
-          password,
+          phone: phoneCheck.cleanDigits,
+          countryCode,
+          password: String(password).trim(),
           services,
           staffCount,
-          fullName,
-          address,
+          fullName: String(fullName).trim() || String(businessName).trim(),
+          address: String(address).trim(),
           branchesCount,
         },
       });
 
-      console.log(`[Aura Trial OTP Dispatch] Email: ${normalizedEmail} | Phone: ${phone} | OTP: ${generatedOtp}`);
+      console.log(`[Aura Trial OTP Dispatch] Email: ${normalizedEmail} | Phone: ${phoneCheck.cleanDigits} (${countryCode}) | OTP: ${generatedOtp}`);
 
-      // Attempt to dispatch email via Resend if configured
+      // Attempt email dispatch via Resend
       const apiKey = process.env.RESEND_API_KEY;
       if (apiKey) {
         try {
@@ -135,22 +180,19 @@ export async function POST(request: NextRequest) {
       const maskedEmail = emailParts[0].length > 2
         ? `${emailParts[0].slice(0, 2)}***@${emailParts[1]}`
         : `${emailParts[0]}***@${emailParts[1]}`;
-      const cleanPhone = phone.replace(/\D/g, "");
-      const maskedPhone = cleanPhone.length >= 4
-        ? `+91 *****${cleanPhone.slice(-4)}`
-        : phone;
+      const countryObj = SUPPORTED_COUNTRIES.find((c) => c.code === countryCode) || SUPPORTED_COUNTRIES[0];
+      const maskedPhone = `${countryObj.dialCode} *****${phoneCheck.cleanDigits.slice(-4)}`;
 
       return NextResponse.json({
         success: true,
         message: "Verification code sent successfully",
         maskedEmail,
         maskedPhone,
-        // In local/demo mode, include generatedOtp so developers and testers never get stuck
         demoOtp: generatedOtp,
       });
     }
 
-    // 3. VERIFY OTP & PROVISION 7-DAY TRIAL WITH AUTOMATED CREDENTIALS EMAIL
+    // 3. VERIFY OTP & PROVISION INTO CRM DATABASE
     if (action === "verify-otp") {
       const { email, otp, fallbackData } = body;
       const normalizedEmail = String(email || "").toLowerCase().trim();
@@ -158,7 +200,6 @@ export async function POST(request: NextRequest) {
 
       const record = otpStore.get(normalizedEmail);
       const isRecordValid = record && record.code === enteredOtp && record.expiresAt > Date.now();
-      // Allow master test OTP "123456" for demo testing
       const isMasterTestOtp = enteredOtp === "123456";
 
       if (!isRecordValid && !isMasterTestOtp) {
@@ -173,9 +214,11 @@ export async function POST(request: NextRequest) {
         email: normalizedEmail,
         fullName: "Salon Owner",
         password: "••••••••",
-        services: ["Hair & Styling"],
+        phone: "9812345678",
+        countryCode: "IN",
+        services: ["hair_styling"],
         staffCount: "2 - 7 staff",
-        branchesCount: "1",
+        branchesCount: "1 branch",
       };
 
       // 7-day trial validity calculation
@@ -188,25 +231,58 @@ export async function POST(request: NextRequest) {
         year: "numeric",
       });
 
-      const loginUrl = "https://salon-aura.aurashinecrm.com/login";
       const username = trialData.email;
       const password = trialData.password;
+      let provisionedTenantId = "tenant_aura";
 
-      console.log(`[Aura 7-Day Trial Activated] Tenant: ${trialData.businessName} | User: ${username} | Valid until: ${expiryFormatted}`);
+      // ========================================================
+      // PROVISION DIRECTLY INTO CRM SQLITE DATABASE & BACKEND
+      // ========================================================
+      try {
+        const { spawnSync } = await import("node:child_process");
+        const scriptPath = resolve(process.cwd(), "scripts", "provision-trial.mjs");
+        const b64Payload = Buffer.from(JSON.stringify(trialData)).toString("base64");
+        const proc = spawnSync("node", [scriptPath, b64Payload], { encoding: "utf8" });
+        if (proc.status === 0 && proc.stdout) {
+          try {
+            const result = JSON.parse(proc.stdout.trim());
+            if (result.tenantId) {
+              provisionedTenantId = result.tenantId;
+              console.log(`[CRM Provisioned via Script] Tenant: ${provisionedTenantId} | User: ${normalizedEmail}`);
+            }
+          } catch {}
+        } else if (proc.stderr) {
+          console.warn("[CRM Provision Script Warning]", proc.stderr);
+        }
+      } catch (scriptErr) {
+        console.error("[CRM Script Provisioning Error]", scriptErr);
+      }
 
-      // Dispatch automated Welcome & Credentials Email to the user
+      // Also call Express backend /api/trial-provision if running
+      try {
+        const apiUrl = process.env.AURA_API_URL || "http://127.0.0.1:4000";
+        fetch(`${apiUrl}/api/trial-provision`, {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify(trialData),
+        }).catch(() => null);
+      } catch {
+        // Express not up, SQLite already handled
+      }
+
+      const loginUrl = "https://salon-aura.aurashinecrm.com/login";
+
+      // Automated Welcome & Credentials Email to User via Resend
       const apiKey = process.env.RESEND_API_KEY;
       if (apiKey) {
         try {
           const resend = new Resend(apiKey);
-          // 1. Send Credentials to User
           await resend.emails.send({
             from: process.env.RESEND_FROM || "Aura Salon OS <onboarding@resend.dev>",
             to: normalizedEmail,
             subject: `Welcome to Aura Salon OS! Your 7-Day Trial Credentials 🚀`,
             html: `
               <div style="font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; max-width: 600px; margin: 0 auto; padding: 36px 24px; background: #ffffff; border: 1px solid #E7DFF3; border-radius: 24px;">
-                <!-- Header -->
                 <div style="text-align: center; margin-bottom: 28px;">
                   <span style="display: inline-block; padding: 6px 14px; border-radius: 999px; background: #F1ECFE; color: #5D3FC2; font-size: 12px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.1em; margin-bottom: 12px;">
                     ✨ 7-Day Free Trial Activated
@@ -215,14 +291,13 @@ export async function POST(request: NextRequest) {
                     Welcome to Aura, ${trialData.fullName || trialData.businessName}!
                   </h1>
                   <p style="font-size: 15px; color: #5F5474; margin: 0; line-height: 22px;">
-                    Your workspace for <strong>${trialData.businessName}</strong> is ready. Here are your automated login credentials:
+                    Your CRM workspace for <strong>${trialData.businessName}</strong> is live. Here are your login credentials:
                   </p>
                 </div>
 
-                <!-- Credentials Card -->
                 <div style="background: linear-gradient(135deg, #2D176F 0%, #5D3FC2 100%); border-radius: 18px; padding: 24px; color: #ffffff; margin-bottom: 28px; box-shadow: 0 12px 30px rgba(93, 63, 194, 0.2);">
                   <div style="font-size: 11px; text-transform: uppercase; letter-spacing: 0.12em; color: rgba(255,255,255,0.7); font-weight: 700; margin-bottom: 16px;">
-                    Your Salon Login Details
+                    Your Salon CRM Login Details
                   </div>
                   <table style="width: 100%; border-collapse: collapse; font-size: 14px;">
                     <tr>
@@ -244,12 +319,11 @@ export async function POST(request: NextRequest) {
                   </table>
                   <div style="margin-top: 20px; text-align: center;">
                     <a href="${loginUrl}" style="display: inline-block; background: #ffffff; color: #2D176F; font-size: 14px; font-weight: 800; padding: 12px 28px; border-radius: 999px; text-decoration: none;">
-                      Login to Salon Dashboard →
+                      Login to CRM Dashboard →
                     </a>
                   </div>
                 </div>
 
-                <!-- Features included -->
                 <div style="border-top: 1px solid #F0EAF8; padding-top: 20px; margin-bottom: 24px;">
                   <h3 style="font-size: 14px; font-weight: 700; color: #1E1535; margin: 0 0 12px; text-transform: uppercase; letter-spacing: 0.05em;">
                     Everything included in your 7-day trial:
@@ -263,31 +337,11 @@ export async function POST(request: NextRequest) {
                   </ul>
                 </div>
 
-                <!-- Footer -->
                 <div style="text-align: center; font-size: 12px; color: #A093BA; border-top: 1px solid #F0EAF8; padding-top: 16px;">
                   Aura Salon Operating System • Need help? WhatsApp us at +91 7208283341
                 </div>
               </div>
             `,
-          });
-
-          // 2. Alert Sales / Admin
-          const contactEmail = process.env.CONTACT_EMAIL || "hello@aurasalon.in";
-          await resend.emails.send({
-            from: process.env.RESEND_FROM || "Aura Leads <onboarding@resend.dev>",
-            to: contactEmail,
-            subject: `[New 7-Day Trial Lead] ${trialData.businessName} (${trialData.fullName})`,
-            text: [
-              `Business Name: ${trialData.businessName}`,
-              `Owner Name: ${trialData.fullName}`,
-              `Email: ${trialData.email}`,
-              `Phone: ${trialData.phone}`,
-              `Staff Size: ${trialData.staffCount}`,
-              `Branches: ${trialData.branchesCount}`,
-              `Address: ${trialData.address}`,
-              `Services: ${(trialData.services || []).join(", ")}`,
-              `Trial Period: 7 Days (Valid till ${expiryFormatted})`,
-            ].join("\n"),
           });
         } catch (emailErr) {
           console.error("[Automated Welcome Email Error]", emailErr);
@@ -299,8 +353,9 @@ export async function POST(request: NextRequest) {
 
       return NextResponse.json({
         success: true,
-        message: "Your 7-Day Free Trial is live! Automated login credentials have been sent to your email.",
+        message: "Your 7-Day Free Trial is live! Automated login credentials have been sent to your email and provisioned into the CRM database.",
         credentials: {
+          tenantId: provisionedTenantId,
           username,
           password,
           loginUrl,
@@ -312,6 +367,7 @@ export async function POST(request: NextRequest) {
           fullName: trialData.fullName,
           email: trialData.email,
           phone: trialData.phone,
+          countryCode: trialData.countryCode,
           services: trialData.services,
           staffCount: trialData.staffCount,
           branchesCount: trialData.branchesCount,

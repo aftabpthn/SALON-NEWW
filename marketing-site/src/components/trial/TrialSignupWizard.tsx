@@ -34,7 +34,14 @@ import {
   ExternalLink,
   RefreshCw,
   AlertCircle,
+  ChevronDown,
 } from "lucide-react";
+import {
+  SUPPORTED_COUNTRIES,
+  validateTrialEmail,
+  validateTrialPhone,
+  checkPasswordCriteria,
+} from "@/lib/trial-validation";
 
 // Service categories matching Screenshot 2
 const SERVICE_CATEGORIES = [
@@ -65,7 +72,7 @@ const STAFF_OPTIONS = [
 ];
 
 export default function TrialSignupWizard() {
-  // Step state: 1 to 6
+  // Step state: 1 to 7
   // 1: Services, 2: Staff, 3: Business Info, 4: Account Details, 5: Loading Modal, 6: OTP, 7: Active Trial
   const [step, setStep] = useState<number>(1);
 
@@ -80,10 +87,19 @@ export default function TrialSignupWizard() {
   const [businessNameError, setBusinessNameError] = useState<string>("");
   const [isCheckingBusiness, setIsCheckingBusiness] = useState<boolean>(false);
 
+  // Email with Strict Validation
   const [email, setEmail] = useState<string>("");
+  const [emailTouched, setEmailTouched] = useState<boolean>(false);
+
+  // Phone with Country Code
+  const [selectedCountryCode, setSelectedCountryCode] = useState<string>("IN");
   const [phone, setPhone] = useState<string>("");
+  const [phoneTouched, setPhoneTouched] = useState<boolean>(false);
+
+  // Password with Strength Criteria
   const [password, setPassword] = useState<string>("");
   const [showPassword, setShowPassword] = useState<boolean>(false);
+  const [passwordTouched, setPasswordTouched] = useState<boolean>(false);
   const [captchaChecked, setCaptchaChecked] = useState<boolean>(false);
 
   // OTP Verification State
@@ -97,6 +113,7 @@ export default function TrialSignupWizard() {
 
   // Post Verification Credentials State
   const [credentials, setCredentials] = useState<{
+    tenantId?: string;
     username: string;
     password: string;
     loginUrl: string;
@@ -111,6 +128,13 @@ export default function TrialSignupWizard() {
   const [resendStatus, setResendStatus] = useState<string>("");
 
   const otpInputRefs = useRef<(HTMLInputElement | null)[]>([]);
+
+  // Real-time Validations
+  const selectedCountry =
+    SUPPORTED_COUNTRIES.find((c) => c.code === selectedCountryCode) || SUPPORTED_COUNTRIES[0];
+  const emailValidation = validateTrialEmail(email);
+  const phoneValidation = validateTrialPhone(phone, selectedCountryCode);
+  const passwordCriteria = checkPasswordCriteria(password);
 
   // Timer Effect for Step 6 OTP
   useEffect(() => {
@@ -166,12 +190,14 @@ export default function TrialSignupWizard() {
   // Submit Account -> Provisioning Loader (Step 4 -> 5 -> 6)
   const handleAccountSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
-    if (!businessName.trim() || !email.trim() || !phone.trim() || !password.trim()) {
-      return;
-    }
-    if (businessNameError) {
-      return;
-    }
+    setEmailTouched(true);
+    setPhoneTouched(true);
+    setPasswordTouched(true);
+
+    if (!businessName.trim() || businessNameError) return;
+    if (!emailValidation.valid) return;
+    if (!phoneValidation.valid) return;
+    if (!passwordCriteria.allValid) return;
     if (!captchaChecked) {
       alert("Please confirm you are not a robot.");
       return;
@@ -182,9 +208,9 @@ export default function TrialSignupWizard() {
     setProvisioningStatus("Setting up your salon database...");
 
     const statusUpdates = [
-      "Setting up your services & category catalog...",
+      "Configuring salon services & category catalog...",
       "Generating 7-day trial license...",
-      "Preparing your instant login credentials...",
+      "Provisioning CRM owner credentials...",
       "Dispatching verification code...",
     ];
 
@@ -204,7 +230,8 @@ export default function TrialSignupWizard() {
           action: "send-otp",
           businessName: businessName.trim(),
           email: email.trim(),
-          phone: phone.trim(),
+          phone: phoneValidation.cleanDigits,
+          countryCode: selectedCountryCode,
           password: password.trim(),
           services,
           staffCount,
@@ -222,7 +249,7 @@ export default function TrialSignupWizard() {
         if (data.field === "businessName" || data.error?.includes("Business name")) {
           setBusinessNameError(data.error);
         } else {
-          alert(data.error || "Failed to initiate signup. Please try again.");
+          alert(data.error || "Failed to initiate signup. Please check your details.");
         }
         return;
       }
@@ -299,7 +326,8 @@ export default function TrialSignupWizard() {
           fallbackData: {
             businessName,
             email,
-            phone,
+            phone: phoneValidation.cleanDigits,
+            countryCode: selectedCountryCode,
             password,
             fullName,
             address,
@@ -338,7 +366,8 @@ export default function TrialSignupWizard() {
           action: "send-otp",
           businessName,
           email,
-          phone,
+          phone: phoneValidation.cleanDigits,
+          countryCode: selectedCountryCode,
           password,
           services,
           staffCount,
@@ -376,7 +405,7 @@ export default function TrialSignupWizard() {
   };
 
   return (
-    <div className="relative min-h-screen bg-[#FDFBF9] text-[#1E1535] selection:bg-[#5D3FC2] selection:text-white pb-20 pt-24 sm:pt-28 lg:pt-36">
+    <div className="relative min-h-screen bg-[#FDFBF9] text-[#1E1535] selection:bg-[#5D3FC2] selection:text-white pb-20 pt-8 sm:pt-14">
       {/* Background Glow Accents */}
       <div className="pointer-events-none fixed inset-0 overflow-hidden">
         <div className="absolute -top-32 left-1/2 -translate-x-1/2 h-[28rem] w-[50rem] rounded-full bg-[radial-gradient(ellipse_at_center,rgba(111,79,216,0.08)_0%,transparent_70%)] blur-3xl" />
@@ -386,6 +415,13 @@ export default function TrialSignupWizard() {
       <div className="relative z-10 mx-auto max-w-4xl px-4 sm:px-6">
         {/* TOP BRAND HEADER & TRIAL VALUE PROPOSITION */}
         <div className="mb-8 text-center sm:mb-12">
+          <Link href="/" className="inline-flex items-center gap-2 mb-4 group">
+            <span className="flex h-10 w-10 items-center justify-center rounded-2xl bg-[linear-gradient(135deg,#5D3FC2_0%,#8D6DF2_100%)] text-white font-black text-xl shadow-md group-hover:scale-105 transition-transform">
+              A
+            </span>
+            <span className="text-2xl font-black tracking-tight text-[#1E1535]">Aura</span>
+          </Link>
+
           <h1 className="text-3xl sm:text-4xl font-extrabold tracking-tight text-[#1E1535]">
             Enjoy your free <span className="bg-gradient-to-r from-[#5D3FC2] to-[#B02A6A] bg-clip-text text-transparent">7-day trial</span>
           </h1>
@@ -664,7 +700,7 @@ export default function TrialSignupWizard() {
           </div>
         )}
 
-        {/* ================= STEP 4: CREATE YOUR ACCOUNT ================= */}
+        {/* ================= STEP 4: CREATE YOUR ACCOUNT (WITH STRICT CRITERIA) ================= */}
         {step === 4 && (
           <div className="mx-auto max-w-md animate-in fade-in slide-in-from-bottom-4 duration-300">
             <div className="mb-6 text-center">
@@ -703,7 +739,7 @@ export default function TrialSignupWizard() {
                   required
                   value={businessName}
                   onChange={(e) => setBusinessName(e.target.value)}
-                  placeholder="e.g. h20 spa1"
+                  placeholder="e.g. Aura Luxury Salon"
                   className={`w-full rounded-2xl border py-3.5 px-4 text-sm font-medium transition-all focus:outline-none ${
                     businessNameError
                       ? "border-[#FF3B30] bg-[#FFF5F5] text-[#FF3B30] ring-2 ring-[#FF3B30]/20"
@@ -712,66 +748,105 @@ export default function TrialSignupWizard() {
                 />
               </div>
 
-              {/* Email */}
+              {/* Email with Strict Validation (Rejects disposable, dummy, invalid syntax) */}
               <div>
-                <label className="mb-1.5 block text-xs font-bold uppercase tracking-wider text-[#4A4062]">
-                  Email Address *
-                </label>
+                <div className="flex items-center justify-between mb-1.5">
+                  <label className="block text-xs font-bold uppercase tracking-wider text-[#4A4062]">
+                    Email Address *
+                  </label>
+                  {emailTouched && !emailValidation.valid && email && (
+                    <span className="text-[11px] font-bold text-[#FF3B30]">
+                      {emailValidation.error}
+                    </span>
+                  )}
+                  {email && emailValidation.valid && (
+                    <span className="flex items-center gap-1 text-[11px] font-bold text-emerald-600">
+                      <Check className="h-3 w-3 stroke-[3]" /> Valid email
+                    </span>
+                  )}
+                </div>
                 <div className="relative">
                   <Mail className="pointer-events-none absolute left-4 top-1/2 h-4 w-4 -translate-y-1/2 text-[#8F84A8]" />
                   <input
                     type="email"
                     required
                     value={email}
+                    onBlur={() => setEmailTouched(true)}
                     onChange={(e) => setEmail(e.target.value)}
                     placeholder="e.g. garvkataria123@gmail.com"
-                    className="w-full rounded-2xl border border-[#E5DBF4] bg-white py-3.5 pl-11 pr-4 text-sm font-medium text-[#1E1535] placeholder:text-[#AAA0C3] focus:border-[#5D3FC2] focus:outline-none focus:ring-4 focus:ring-[#5D3FC2]/12"
+                    className={`w-full rounded-2xl border py-3.5 pl-11 pr-4 text-sm font-medium transition-all focus:outline-none ${
+                      emailTouched && !emailValidation.valid && email
+                        ? "border-[#FF3B30] bg-[#FFF5F5] text-[#FF3B30] ring-2 ring-[#FF3B30]/20"
+                        : "border-[#E5DBF4] bg-white text-[#1E1535] placeholder:text-[#AAA0C3] focus:border-[#5D3FC2] focus:ring-4 focus:ring-[#5D3FC2]/12"
+                    }`}
                   />
                 </div>
               </div>
 
-              {/* Phone with India Code */}
+              {/* Phone with Country Code Dropdown & Strict Format Rules */}
               <div>
-                <label className="mb-1.5 block text-xs font-bold uppercase tracking-wider text-[#4A4062]">
-                  Mobile Phone *
-                </label>
+                <div className="flex items-center justify-between mb-1.5">
+                  <label className="block text-xs font-bold uppercase tracking-wider text-[#4A4062]">
+                    Mobile Phone *
+                  </label>
+                  {phoneTouched && !phoneValidation.valid && phone && (
+                    <span className="text-[11px] font-bold text-[#FF3B30]">
+                      {phoneValidation.error}
+                    </span>
+                  )}
+                  {phone && phoneValidation.valid && (
+                    <span className="flex items-center gap-1 text-[11px] font-bold text-emerald-600">
+                      <Check className="h-3 w-3 stroke-[3]" /> Valid {selectedCountry.name}
+                    </span>
+                  )}
+                </div>
+
                 <div className="relative flex rounded-2xl border border-[#E5DBF4] bg-white overflow-hidden focus-within:border-[#5D3FC2] focus-within:ring-4 focus-within:ring-[#5D3FC2]/12">
-                  <div className="flex items-center gap-1.5 bg-[#FAF7FF] px-3 border-r border-[#E5DBF4] text-xs font-bold text-[#4A4062]">
-                    <span className="text-base">🇮🇳</span>
-                    <span>+91</span>
+                  {/* Country Selector */}
+                  <div className="relative flex items-center bg-[#FAF7FF] border-r border-[#E5DBF4]">
+                    <select
+                      value={selectedCountryCode}
+                      onChange={(e) => setSelectedCountryCode(e.target.value)}
+                      className="appearance-none bg-transparent py-3.5 pl-3 pr-7 text-xs font-bold text-[#4A4062] focus:outline-none cursor-pointer"
+                    >
+                      {SUPPORTED_COUNTRIES.map((c) => (
+                        <option key={c.code} value={c.code}>
+                          {c.flag} {c.dialCode} ({c.name})
+                        </option>
+                      ))}
+                    </select>
+                    <ChevronDown className="pointer-events-none absolute right-2 top-1/2 h-3.5 w-3.5 -translate-y-1/2 text-[#8F84A8]" />
                   </div>
+
                   <input
                     type="tel"
                     required
                     value={phone}
+                    onBlur={() => setPhoneTouched(true)}
                     onChange={(e) => setPhone(e.target.value)}
-                    placeholder="90828 76543"
+                    placeholder={selectedCountry.placeholder}
                     className="w-full py-3.5 px-4 text-sm font-medium text-[#1E1535] placeholder:text-[#AAA0C3] focus:outline-none"
                   />
-                  {phone.replace(/\D/g, "").length >= 10 && (
-                    <div className="pr-3 flex items-center">
-                      <span className="flex items-center gap-1 rounded bg-emerald-500/10 px-2 py-0.5 text-[10px] font-bold text-emerald-600">
-                        <Check className="h-3 w-3 stroke-[3]" /> Valid
-                      </span>
-                    </div>
-                  )}
                 </div>
+                <p className="mt-1 text-[11px] text-[#8F84A8]">
+                  Format: {selectedCountry.hint}
+                </p>
               </div>
 
-              {/* Password */}
+              {/* Password with Strict Criteria (8+ chars, 1 Upper, 1 Lower, 1 Number, 1 Special) */}
               <div>
                 <label className="mb-1.5 block text-xs font-bold uppercase tracking-wider text-[#4A4062]">
-                  Set Password *
+                  Set Account Password *
                 </label>
                 <div className="relative">
                   <Lock className="pointer-events-none absolute left-4 top-1/2 h-4 w-4 -translate-y-1/2 text-[#8F84A8]" />
                   <input
                     type={showPassword ? "text" : "password"}
                     required
-                    minLength={6}
                     value={password}
+                    onFocus={() => setPasswordTouched(true)}
                     onChange={(e) => setPassword(e.target.value)}
-                    placeholder="••••••••••••"
+                    placeholder="e.g. AuraSalon#2026"
                     className="w-full rounded-2xl border border-[#E5DBF4] bg-white py-3.5 pl-11 pr-11 text-sm font-medium text-[#1E1535] placeholder:text-[#AAA0C3] focus:border-[#5D3FC2] focus:outline-none focus:ring-4 focus:ring-[#5D3FC2]/12"
                   />
                   <button
@@ -781,6 +856,104 @@ export default function TrialSignupWizard() {
                   >
                     {showPassword ? <EyeOff className="h-4 w-4" /> : <Eye className="h-4 w-4" />}
                   </button>
+                </div>
+
+                {/* Password Criteria Checklist (Turns Green in Real Time) */}
+                <div className="mt-2.5 rounded-2xl border border-[#E7DFF3] bg-[#FAF8FE] p-3 text-xs space-y-1.5">
+                  <div className="flex items-center justify-between font-bold text-[11px] text-[#4A4062] mb-1">
+                    <span>Password Requirements:</span>
+                    <span
+                      className={`text-[10px] uppercase tracking-wider ${
+                        passwordCriteria.allValid
+                          ? "text-emerald-600 font-extrabold"
+                          : passwordCriteria.score >= 3
+                          ? "text-amber-600"
+                          : "text-[#8F84A8]"
+                      }`}
+                    >
+                      {passwordCriteria.allValid
+                        ? "Strong & Valid ✓"
+                        : `${passwordCriteria.score} of 5 met`}
+                    </span>
+                  </div>
+
+                  {/* Checklist Items */}
+                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-1 text-[11px]">
+                    <div
+                      className={`flex items-center gap-1.5 transition-colors ${
+                        passwordCriteria.minLength ? "text-emerald-700 font-semibold" : "text-[#7B7291]"
+                      }`}
+                    >
+                      <div
+                        className={`h-3.5 w-3.5 rounded-full flex items-center justify-center text-[9px] ${
+                          passwordCriteria.minLength ? "bg-emerald-500 text-white" : "border border-[#C2B7D6]"
+                        }`}
+                      >
+                        {passwordCriteria.minLength && <Check className="h-2.5 w-2.5 stroke-[3]" />}
+                      </div>
+                      <span>At least 8 characters</span>
+                    </div>
+
+                    <div
+                      className={`flex items-center gap-1.5 transition-colors ${
+                        passwordCriteria.hasUppercase ? "text-emerald-700 font-semibold" : "text-[#7B7291]"
+                      }`}
+                    >
+                      <div
+                        className={`h-3.5 w-3.5 rounded-full flex items-center justify-center text-[9px] ${
+                          passwordCriteria.hasUppercase ? "bg-emerald-500 text-white" : "border border-[#C2B7D6]"
+                        }`}
+                      >
+                        {passwordCriteria.hasUppercase && <Check className="h-2.5 w-2.5 stroke-[3]" />}
+                      </div>
+                      <span>1 Uppercase letter (A-Z)</span>
+                    </div>
+
+                    <div
+                      className={`flex items-center gap-1.5 transition-colors ${
+                        passwordCriteria.hasLowercase ? "text-emerald-700 font-semibold" : "text-[#7B7291]"
+                      }`}
+                    >
+                      <div
+                        className={`h-3.5 w-3.5 rounded-full flex items-center justify-center text-[9px] ${
+                          passwordCriteria.hasLowercase ? "bg-emerald-500 text-white" : "border border-[#C2B7D6]"
+                        }`}
+                      >
+                        {passwordCriteria.hasLowercase && <Check className="h-2.5 w-2.5 stroke-[3]" />}
+                      </div>
+                      <span>1 Lowercase letter (a-z)</span>
+                    </div>
+
+                    <div
+                      className={`flex items-center gap-1.5 transition-colors ${
+                        passwordCriteria.hasNumber ? "text-emerald-700 font-semibold" : "text-[#7B7291]"
+                      }`}
+                    >
+                      <div
+                        className={`h-3.5 w-3.5 rounded-full flex items-center justify-center text-[9px] ${
+                          passwordCriteria.hasNumber ? "bg-emerald-500 text-white" : "border border-[#C2B7D6]"
+                        }`}
+                      >
+                        {passwordCriteria.hasNumber && <Check className="h-2.5 w-2.5 stroke-[3]" />}
+                      </div>
+                      <span>1 Number (0-9)</span>
+                    </div>
+
+                    <div
+                      className={`flex items-center gap-1.5 transition-colors sm:col-span-2 ${
+                        passwordCriteria.hasSpecial ? "text-emerald-700 font-semibold" : "text-[#7B7291]"
+                      }`}
+                    >
+                      <div
+                        className={`h-3.5 w-3.5 rounded-full flex items-center justify-center text-[9px] ${
+                          passwordCriteria.hasSpecial ? "bg-emerald-500 text-white" : "border border-[#C2B7D6]"
+                        }`}
+                      >
+                        {passwordCriteria.hasSpecial && <Check className="h-2.5 w-2.5 stroke-[3]" />}
+                      </div>
+                      <span>1 Special symbol (!@#$%^&*...)</span>
+                    </div>
+                  </div>
                 </div>
               </div>
 
@@ -813,8 +986,15 @@ export default function TrialSignupWizard() {
                 </button>
                 <button
                   type="submit"
-                  disabled={!businessName.trim() || !!businessNameError || !email.trim() || !phone.trim() || !password.trim() || !captchaChecked}
-                  className="inline-flex min-h-[3.25rem] w-full max-w-xs items-center justify-center gap-2 rounded-2xl bg-[#1E1535] px-8 text-sm font-bold text-white shadow-[0_12px_28px_rgba(30,21,53,0.2)] transition-all duration-200 hover:bg-[#2F2252] hover:-translate-y-0.5 disabled:opacity-50"
+                  disabled={
+                    !businessName.trim() ||
+                    !!businessNameError ||
+                    !emailValidation.valid ||
+                    !phoneValidation.valid ||
+                    !passwordCriteria.allValid ||
+                    !captchaChecked
+                  }
+                  className="inline-flex min-h-[3.25rem] w-full max-w-xs items-center justify-center gap-2 rounded-2xl bg-[#1E1535] px-8 text-sm font-bold text-white shadow-[0_12px_28px_rgba(30,21,53,0.2)] transition-all duration-200 hover:bg-[#2F2252] hover:-translate-y-0.5 disabled:opacity-50 disabled:cursor-not-allowed"
                 >
                   Sign Up for Free
                   <ArrowRight className="h-4 w-4" />
@@ -852,7 +1032,6 @@ export default function TrialSignupWizard() {
             <div className="grid lg:grid-cols-2">
               {/* Left Column: Salon Interior Photo Visual */}
               <div className="relative hidden lg:block bg-[#1B112B] overflow-hidden min-h-[560px]">
-                {/* Background visual image representing modern salon station */}
                 <div
                   className="absolute inset-0 bg-cover bg-center opacity-80"
                   style={{
@@ -953,7 +1132,7 @@ export default function TrialSignupWizard() {
                     {isVerifying ? (
                       <>
                         <div className="h-4 w-4 animate-spin rounded-full border-2 border-white border-t-transparent" />
-                        Verifying & Activating 7-Day Trial...
+                        Verifying & Activating 7-Day Trial in CRM...
                       </>
                     ) : (
                       "Verify OTP"
@@ -985,7 +1164,7 @@ export default function TrialSignupWizard() {
           </div>
         )}
 
-        {/* ================= STEP 7: TRIAL ACTIVE & AUTOMATED CREDENTIALS (Post-Verification) ================= */}
+        {/* ================= STEP 7: TRIAL ACTIVE & CRM LOGIN CREDENTIALS ================= */}
         {step === 7 && credentials && (
           <div className="mx-auto max-w-xl animate-in zoom-in-95 duration-300">
             <div className="overflow-hidden rounded-[2.5rem] border border-[#ECE5F6] bg-white p-6 sm:p-10 text-center shadow-[0_24px_80px_rgba(93,63,194,0.14)]">
@@ -995,7 +1174,7 @@ export default function TrialSignupWizard() {
               </div>
 
               <span className="inline-block rounded-full bg-emerald-50 px-3.5 py-1 text-xs font-bold uppercase tracking-wider text-emerald-700 mb-3">
-                🎉 Trial Successfully Activated
+                🎉 Trial Successfully Activated in CRM
               </span>
 
               <h2 className="text-2xl sm:text-3xl font-extrabold tracking-tight text-[#1E1535]">
@@ -1010,7 +1189,7 @@ export default function TrialSignupWizard() {
               <div className="mt-6 text-left rounded-2xl bg-gradient-to-br from-[#2D176F] to-[#5D3FC2] p-5 sm:p-6 text-white shadow-xl">
                 <div className="flex items-center justify-between pb-3 border-b border-white/15">
                   <span className="text-xs font-bold uppercase tracking-widest text-[#FFD56B]">
-                    Aura Salon OS Credentials
+                    Aura CRM Login Details
                   </span>
                   <span className="rounded-full bg-emerald-400/20 px-2.5 py-0.5 text-[11px] font-bold text-emerald-300">
                     7 Days Active
@@ -1018,6 +1197,23 @@ export default function TrialSignupWizard() {
                 </div>
 
                 <div className="mt-4 space-y-3 text-xs sm:text-sm">
+                  {credentials.tenantId && (
+                    <div className="flex items-center justify-between">
+                      <span className="text-white/70">Tenant Workspace ID:</span>
+                      <div className="flex items-center gap-2">
+                        <span className="font-mono text-xs text-purple-200">{credentials.tenantId}</span>
+                        <button
+                          type="button"
+                          onClick={() => copyToClipboard(credentials.tenantId || "", "tenant")}
+                          className="text-white/70 hover:text-white"
+                          title="Copy tenant ID"
+                        >
+                          <Copy className="h-3.5 w-3.5" />
+                        </button>
+                      </div>
+                    </div>
+                  )}
+
                   <div className="flex items-center justify-between">
                     <span className="text-white/70">Login Portal:</span>
                     <a
@@ -1069,7 +1265,7 @@ export default function TrialSignupWizard() {
 
                 {copiedKey && (
                   <div className="mt-3 text-center text-xs text-[#52FFA8] font-bold">
-                    ✓ Copied to clipboard!
+                    ✓ Copied {copiedKey} to clipboard!
                   </div>
                 )}
               </div>
@@ -1082,7 +1278,7 @@ export default function TrialSignupWizard() {
                   rel="noopener noreferrer"
                   className="inline-flex min-h-[3.25rem] w-full items-center justify-center gap-2 rounded-2xl bg-[#5D3FC2] px-8 text-sm font-bold text-white shadow-[0_12px_28px_rgba(93,63,194,0.3)] transition-all hover:bg-[#4E34A7] hover:-translate-y-0.5"
                 >
-                  Launch Aura POS Dashboard
+                  Launch Aura CRM Dashboard
                   <ExternalLink className="h-4 w-4" />
                 </a>
 

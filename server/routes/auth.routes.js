@@ -1,4 +1,5 @@
 import { Router } from "express";
+import { DEFAULT_TENANT_ID, db } from "../db.js";
 import { asyncHandler } from "../middleware/async-handler.js";
 import { authenticateJwt } from "../middleware/auth.js";
 import { authService } from "../services/auth.service.js";
@@ -38,6 +39,18 @@ authRouter.get(
 
 authRouter.post(
   "/auth/login",
+  (req, _res, next) => {
+    if (!req.body?.tenantId && (req.body?.loginId || req.body?.email)) {
+      const identity = String(req.body.loginId || req.body.email).trim().toLowerCase();
+      try {
+        const found = db.prepare("SELECT tenantId FROM tenant_users WHERE lower(email) = ? OR lower(loginId) = ? LIMIT 1").get(identity, identity);
+        req.body.tenantId = found?.tenantId || DEFAULT_TENANT_ID;
+      } catch {
+        req.body.tenantId = DEFAULT_TENANT_ID;
+      }
+    }
+    next();
+  },
   validateBody({ required: ["tenantId"] }),
   asyncHandler((req, res) => {
     const result = authService.login(req.body, {
