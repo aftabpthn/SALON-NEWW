@@ -77,8 +77,8 @@ export default function TrialSignupWizard() {
   const [step, setStep] = useState<number>(1);
 
   // Form State
-  const [services, setServices] = useState<string[]>(["hair_styling", "facial"]);
-  const [staffCount, setStaffCount] = useState<string>("2 - 7 staff");
+  const [services, setServices] = useState<string[]>([]);
+  const [staffCount, setStaffCount] = useState<string>("");
   const [fullName, setFullName] = useState<string>("");
   const [address, setAddress] = useState<string>("");
   const [branchesCount, setBranchesCount] = useState<string>("1 branch");
@@ -548,7 +548,7 @@ export default function TrialSignupWizard() {
                 disabled={services.length === 0}
                 className="inline-flex min-h-[3rem] w-full max-w-xs items-center justify-center gap-2 rounded-2xl bg-[#5D3FC2] px-8 text-sm font-bold text-white shadow-[0_12px_28px_rgba(93,63,194,0.28)] transition-all duration-200 hover:bg-[#4E34A7] hover:-translate-y-0.5 disabled:opacity-50 disabled:cursor-not-allowed"
               >
-                Continue {services.length > 0 && `(${services.length})`}
+                Continue{services.length > 0 ? ` (${services.length})` : ""}
                 <ArrowRight className="h-4 w-4" />
               </button>
             </div>
@@ -628,7 +628,8 @@ export default function TrialSignupWizard() {
               <button
                 type="button"
                 onClick={() => setStep(3)}
-                className="inline-flex min-h-[3rem] w-full max-w-xs items-center justify-center gap-2 rounded-2xl bg-[#5D3FC2] px-8 text-sm font-bold text-white shadow-[0_12px_28px_rgba(93,63,194,0.28)] transition-all duration-200 hover:bg-[#4E34A7] hover:-translate-y-0.5"
+                disabled={!staffCount}
+                className="inline-flex min-h-[3rem] w-full max-w-xs items-center justify-center gap-2 rounded-2xl bg-[#5D3FC2] px-8 text-sm font-bold text-white shadow-[0_12px_28px_rgba(93,63,194,0.28)] transition-all duration-200 hover:bg-[#4E34A7] hover:-translate-y-0.5 disabled:opacity-50 disabled:cursor-not-allowed"
               >
                 Continue
                 <ArrowRight className="h-4 w-4" />
