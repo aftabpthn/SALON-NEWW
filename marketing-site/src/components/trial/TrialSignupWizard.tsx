@@ -81,8 +81,15 @@ export default function TrialSignupWizard() {
   const [services, setServices] = useState<string[]>([]);
   const [staffCount, setStaffCount] = useState<string>("");
   const [fullName, setFullName] = useState<string>("");
+  const [fullNameTouched, setFullNameTouched] = useState<boolean>(false);
   const [address, setAddress] = useState<string>("");
+  const [addressTouched, setAddressTouched] = useState<boolean>(false);
   const [branchesCount, setBranchesCount] = useState<string>("1 branch");
+
+  const isFullNameValid =
+    fullName.trim().length >= 2 && /^[a-zA-Z\s.'-]{2,50}$/.test(fullName.trim());
+  const isAddressValid = address.trim().length >= 5;
+  const isStep3Valid = isFullNameValid && isAddressValid;
 
   const [businessName, setBusinessName] = useState<string>("");
   const [businessNameError, setBusinessNameError] = useState<string>("");
@@ -657,14 +664,16 @@ export default function TrialSignupWizard() {
             <form
               onSubmit={(e) => {
                 e.preventDefault();
-                if (fullName.trim()) setStep(4);
+                setFullNameTouched(true);
+                setAddressTouched(true);
+                if (isStep3Valid) setStep(4);
               }}
               className="space-y-4"
             >
               {/* Full Name */}
               <div>
                 <label className="mb-1.5 block text-xs font-bold uppercase tracking-wider text-[#4A4062]">
-                  Full Name *
+                  Full Name (Owner / Manager) *
                 </label>
                 <div className="relative">
                   <User className="pointer-events-none absolute left-4 top-1/2 h-4 w-4 -translate-y-1/2 text-[#8F84A8]" />
@@ -673,17 +682,37 @@ export default function TrialSignupWizard() {
                     required
                     value={fullName}
                     onChange={(e) => setFullName(e.target.value)}
-                    placeholder="e.g. Garv Kataria"
-                    className="w-full rounded-2xl border border-[#E5DBF4] bg-white py-3.5 pl-11 pr-4 text-sm font-medium text-[#1E1535] placeholder:text-[#AAA0C3] focus:border-[#5D3FC2] focus:outline-none focus:ring-4 focus:ring-[#5D3FC2]/12"
+                    onBlur={() => setFullNameTouched(true)}
+                    placeholder="e.g. Rahul Sharma"
+                    className={`w-full rounded-2xl border bg-white py-3.5 pl-11 pr-11 text-sm font-medium text-[#1E1535] placeholder:text-[#AAA0C3] focus:outline-none focus:ring-4 ${
+                      fullNameTouched && !isFullNameValid
+                        ? "border-red-400 focus:border-red-500 focus:ring-red-100"
+                        : isFullNameValid
+                        ? "border-emerald-400 focus:border-emerald-500 focus:ring-emerald-100"
+                        : "border-[#E5DBF4] focus:border-[#5D3FC2] focus:ring-[#5D3FC2]/12"
+                    }`}
                   />
+                  {isFullNameValid && (
+                    <span className="pointer-events-none absolute right-4 top-1/2 -translate-y-1/2 flex h-5 w-5 items-center justify-center rounded-full bg-emerald-50 text-emerald-600">
+                      <Check className="h-3.5 w-3.5 stroke-[2.5]" />
+                    </span>
+                  )}
                 </div>
+                {fullNameTouched && !isFullNameValid && (
+                  <p className="mt-1 text-xs text-red-500 font-medium">
+                    Please enter your full name (minimum 2 letters, letters only).
+                  </p>
+                )}
               </div>
 
               {/* Address */}
               <div>
-                <label className="mb-1.5 block text-xs font-bold uppercase tracking-wider text-[#4A4062]">
-                  Salon Address *
-                </label>
+                <div className="flex items-center justify-between mb-1.5">
+                  <label className="block text-xs font-bold uppercase tracking-wider text-[#4A4062]">
+                    Salon Location / Address *
+                  </label>
+                  <span className="text-[11px] text-[#8F84A8]">City, area, or street</span>
+                </div>
                 <div className="relative">
                   <MapPin className="pointer-events-none absolute left-4 top-1/2 h-4 w-4 -translate-y-1/2 text-[#8F84A8]" />
                   <input
@@ -691,10 +720,31 @@ export default function TrialSignupWizard() {
                     required
                     value={address}
                     onChange={(e) => setAddress(e.target.value)}
-                    placeholder="e.g. 14 Linking Road, Bandra West, Mumbai"
-                    className="w-full rounded-2xl border border-[#E5DBF4] bg-white py-3.5 pl-11 pr-4 text-sm font-medium text-[#1E1535] placeholder:text-[#AAA0C3] focus:border-[#5D3FC2] focus:outline-none focus:ring-4 focus:ring-[#5D3FC2]/12"
+                    onBlur={() => setAddressTouched(true)}
+                    placeholder="e.g. Shop 4, Linking Road, Bandra West, Mumbai"
+                    className={`w-full rounded-2xl border bg-white py-3.5 pl-11 pr-11 text-sm font-medium text-[#1E1535] placeholder:text-[#AAA0C3] focus:outline-none focus:ring-4 ${
+                      addressTouched && !isAddressValid
+                        ? "border-red-400 focus:border-red-500 focus:ring-red-100"
+                        : isAddressValid
+                        ? "border-emerald-400 focus:border-emerald-500 focus:ring-emerald-100"
+                        : "border-[#E5DBF4] focus:border-[#5D3FC2] focus:ring-[#5D3FC2]/12"
+                    }`}
                   />
+                  {isAddressValid && (
+                    <span className="pointer-events-none absolute right-4 top-1/2 -translate-y-1/2 flex h-5 w-5 items-center justify-center rounded-full bg-emerald-50 text-emerald-600">
+                      <Check className="h-3.5 w-3.5 stroke-[2.5]" />
+                    </span>
+                  )}
                 </div>
+                {addressTouched && !isAddressValid ? (
+                  <p className="mt-1 text-xs text-red-500 font-medium">
+                    Please enter a valid salon address or locality (minimum 5 characters).
+                  </p>
+                ) : (
+                  <p className="mt-1 text-[11px] text-[#7B7291]">
+                    Used for your salon GST invoices, receipts, and Google Maps link for clients.
+                  </p>
+                )}
               </div>
 
               {/* No. of branches */}
@@ -730,8 +780,8 @@ export default function TrialSignupWizard() {
                 </button>
                 <button
                   type="submit"
-                  disabled={!fullName.trim()}
-                  className="inline-flex min-h-[3rem] w-full max-w-xs items-center justify-center gap-2 rounded-2xl bg-[#5D3FC2] px-8 text-sm font-bold text-white shadow-[0_12px_28px_rgba(93,63,194,0.28)] transition-all duration-200 hover:bg-[#4E34A7] hover:-translate-y-0.5 disabled:opacity-50"
+                  disabled={!isStep3Valid}
+                  className="inline-flex min-h-[3rem] w-full max-w-xs items-center justify-center gap-2 rounded-2xl bg-[#5D3FC2] px-8 text-sm font-bold text-white shadow-[0_12px_28px_rgba(93,63,194,0.28)] transition-all duration-200 hover:bg-[#4E34A7] hover:-translate-y-0.5 disabled:opacity-50 disabled:cursor-not-allowed"
                 >
                   Continue
                   <ArrowRight className="h-4 w-4" />
