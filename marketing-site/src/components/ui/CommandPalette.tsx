@@ -2,7 +2,7 @@
 
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { useRouter } from "next/navigation";
-import { Search, ArrowRight, FileText, Layout, Phone, CreditCard, Users, Briefcase, Workflow, BookOpen } from "lucide-react";
+import { Search, ArrowRight, FileText, Layout, Phone, CreditCard, Users, Briefcase, Workflow, BookOpen, Sparkles } from "lucide-react";
 
 type CommandItem = {
   id: string;
@@ -21,7 +21,7 @@ const commands: CommandItem[] = [
   { id: "workflows", label: "Connected Workflows", labelHi: "जुड़े वर्कफ़्लो", href: "/workflows", icon: Workflow, group: "product" },
   { id: "features", label: "All Features", labelHi: "सभी फ़ीचर", href: "/features", icon: Layout, group: "product" },
   { id: "pricing", label: "Pricing", labelHi: "कीमत", href: "/pricing", icon: CreditCard, group: "product" },
-  { id: "demo", label: "Book a Demo", labelHi: "डेमो बुक करें", href: "/demo", icon: Phone, group: "action" },
+  { id: "trial", label: "Start 7-Day Free Trial", labelHi: "7-दिन का फ़्री ट्रायल शुरू करें", href: "/trial", icon: Sparkles, group: "action" },
   { id: "contact", label: "Contact Us", labelHi: "संपर्क करें", href: "/contact", icon: Phone, group: "action" },
   { id: "about", label: "About Aura", labelHi: "Aura के बारे में", href: "/about", icon: FileText, group: "company" },
   { id: "blog", label: "Blog", labelHi: "ब्लॉग", href: "/blog", icon: BookOpen, group: "company" },

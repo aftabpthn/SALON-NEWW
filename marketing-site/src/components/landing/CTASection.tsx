@@ -166,17 +166,17 @@ export function CTASection() {
 
           {/* Subheadline */}
           <p className="mt-6 max-w-2xl mx-auto text-lg md:text-xl leading-relaxed text-zinc-300 relative z-10">
-            Join 2,000+ salons running on Aura. Book a personalized demo and see the difference in 15 minutes.
+            Join 15,000+ salons running on Aura. Start your free 7-day trial with instant setup and automated access.
           </p>
 
           {/* Buttons */}
           <div className="mt-10 flex flex-col items-center justify-center gap-4 sm:flex-row relative z-10">
             <MagneticElement strength={0.4} className="block">
               <Link
-                href={CTA_LINKS.demo}
+                href={CTA_LINKS.trial}
                 className="btn-glow inline-flex h-12 w-full sm:w-auto items-center justify-center gap-2 rounded-full bg-[var(--aura-purple)] px-8 text-base font-bold text-white shadow-[0_14px_42px_rgba(93,63,194,0.35)] transition-all duration-300 hover:bg-[var(--aura-purple-hover)] hover:shadow-[0_20px_50px_rgba(93,63,194,0.5)] hover:-translate-y-1 active:translate-y-0"
               >
-                Book a Demo
+                Start Free 7-Day Trial
                 <ArrowRight className="h-5 w-5" aria-hidden="true" />
               </Link>
             </MagneticElement>

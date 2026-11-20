@@ -101,8 +101,8 @@ export function Hero() {
                 size="xl"
                 className="h-12 rounded-full bg-[var(--aura-purple)] px-8 text-base font-bold text-white shadow-[0_14px_42px_rgba(93,63,194,0.28)] hover:bg-[var(--aura-purple-hover)] focus-visible:outline-white focus-visible:ring-4 focus-visible:ring-[var(--aura-purple-ring)]"
               >
-                <Link href={CTA_LINKS.demo}>
-                  Book a Free Demo
+                <Link href={CTA_LINKS.trial}>
+                  Start Free 7-Day Trial
                   <ArrowRight className="h-4 w-4" aria-hidden="true" />
                 </Link>
               </LiquidButton>
@@ -260,10 +260,10 @@ export function Hero() {
                   <span className="flex items-center gap-1">👥 Automated Stylist Commissions</span>
                 </div>
                 <Link
-                  href="/demo"
+                  href="/trial"
                   className="font-bold text-amber-300 hover:text-amber-200 transition-colors inline-flex items-center gap-1 text-xs"
                 >
-                  See full demo &rarr;
+                  Start free trial &rarr;
                 </Link>
               </div>
             </div>

@@ -101,7 +101,7 @@ export function Footer() {
 
           {/* Quick Essential Mobile Links */}
           <div className="flex flex-wrap items-center justify-center gap-x-4 gap-y-2 text-xs font-semibold text-purple-200/90 pt-1">
-            <Link href="/demo" className="hover:text-white">Book Demo</Link>
+            <Link href="/trial" className="hover:text-white">Start Free Trial</Link>
             <span className="text-white/20">·</span>
             <Link href="/pricing" className="hover:text-white">Pricing</Link>
             <span className="text-white/20">·</span>
