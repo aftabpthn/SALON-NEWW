@@ -42,6 +42,7 @@ import {
   validateTrialPhone,
   checkPasswordCriteria,
 } from "@/lib/trial-validation";
+import { ReCaptchaBox } from "@/components/ui/ReCaptchaBox";
 
 // Service categories matching Screenshot 2
 const SERVICE_CATEGORIES = [
@@ -1012,22 +1013,15 @@ export default function TrialSignupWizard() {
                 </div>
               </div>
 
-              {/* Captcha Box (Matching Screenshot 5) */}
-              <div className="rounded-2xl border border-[#D5CCE5] bg-[#F9F7FD] p-3.5 flex items-center justify-between">
-                <label className="flex items-center gap-3 cursor-pointer">
-                  <input
-                    type="checkbox"
-                    checked={captchaChecked}
-                    onChange={(e) => setCaptchaChecked(e.target.checked)}
-                    className="h-5 w-5 rounded border-2 border-[#5D3FC2] text-[#5D3FC2] focus:ring-[#5D3FC2]"
-                  />
-                  <span className="text-xs font-bold text-[#2A1F40]">I'm not a robot</span>
-                </label>
-                <div className="flex flex-col items-center text-[9px] text-[#8F84A8]">
-                  <RefreshCw className="h-4 w-4 text-[#5D3FC2]" />
-                  <span>reCAPTCHA</span>
-                </div>
-              </div>
+              {/* Authentic Google reCAPTCHA v2 ("I'm not a robot") */}
+              <ReCaptchaBox
+                onVerify={() => {
+                  setCaptchaChecked(true);
+                }}
+                onExpire={() => {
+                  setCaptchaChecked(false);
+                }}
+              />
 
               {/* Bottom Actions */}
               <div className="pt-3 flex items-center justify-center gap-4">
