@@ -3,6 +3,7 @@
 import { useState } from "react";
 import Link from "next/link";
 import { CheckCircle2, Globe } from "lucide-react";
+import { AuraLogo } from "@/components/ui/AuraLogo";
 import { Container } from "@/components/ui/Container";
 
 const CITIES_LIST = [
@@ -87,12 +88,11 @@ export function Footer() {
             ========================================================= */}
         <div className="block md:hidden text-center py-4 space-y-4">
           <Link href="/" className="inline-flex items-center justify-center" aria-label="Aura Salon OS Home">
-            <img
-              src="/logo.png"
+            <AuraLogo
               alt="Aura Salon OS"
               width={112}
               height={36}
-              className="h-9 w-auto"
+              className="h-9"
             />
           </Link>
           <p className="text-[11px] text-white/60 leading-relaxed max-w-xs mx-auto">
@@ -134,12 +134,11 @@ export function Footer() {
             {/* Brand + Newsletter */}
             <div className="lg:col-span-4 space-y-4">
               <Link href="/" className="flex items-center" aria-label="Aura Salon OS Home">
-                <img
-                  src="/logo.png"
+                <AuraLogo
                   alt="Aura Salon OS"
                   width={160}
                   height={56}
-                  className="h-14 w-auto"
+                  className="h-14"
                 />
               </Link>
               <p className="text-xs text-white/70 leading-relaxed max-w-sm">

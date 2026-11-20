@@ -3,6 +3,7 @@
 import { useEffect, useRef, useCallback, useState } from "react";
 import Link from "next/link";
 import { ArrowRight, ChevronDown, ChevronRight, Sparkles, X } from "lucide-react";
+import { AuraLogo } from "@/components/ui/AuraLogo";
 import { GoogleTranslate } from "@/components/ui/GoogleTranslate";
 import { useLanguage } from "@/components/providers/LanguageProvider";
 import { cn } from "@/lib/utils";
@@ -114,12 +115,11 @@ export function MobileMenu({ open, onClose, items, ctaLinks, pathname }: MobileM
         {/* Top Header */}
         <div className="flex items-center justify-between px-4 py-3.5 border-b border-gray-100 bg-[#FAF8FC]">
           <div className="flex items-center gap-2">
-            <img
-              src="/logo.png"
+            <AuraLogo
               alt="Aura Salon POS"
               width={96}
               height={32}
-              className="h-8 w-auto"
+              className="h-8"
             />
           </div>
           <div className="flex items-center gap-2">

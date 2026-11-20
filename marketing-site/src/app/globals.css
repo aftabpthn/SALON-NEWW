@@ -1130,3 +1130,27 @@ body {
     display: none !important;
   }
 }
+
+/* ===== ANIMATED LOGO OUTLINE ===== */
+@keyframes auraLogoOutlineRun {
+  0% {
+    stroke-dashoffset: 100;
+  }
+  100% {
+    stroke-dashoffset: 0;
+  }
+}
+.aura-logo-outline-runner {
+  stroke-dasharray: 26 74;
+  stroke-dashoffset: 100;
+  animation: auraLogoOutlineRun 3.2s linear infinite;
+  filter: drop-shadow(0 0 6px rgba(253, 224, 71, 0.75));
+}
+@media (prefers-reduced-motion: reduce) {
+  .aura-logo-outline-runner {
+    animation: none;
+    stroke-dasharray: none;
+    stroke-dashoffset: 0;
+    opacity: 0.45;
+  }
+}
