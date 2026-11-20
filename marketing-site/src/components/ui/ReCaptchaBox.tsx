@@ -30,7 +30,7 @@ interface ReCaptchaBoxProps {
 
 const RECAPTCHA_SITE_KEY =
   process.env.NEXT_PUBLIC_RECAPTCHA_SITE_KEY ||
-  "6LeIxAcTAAAAAJcZVRqyHh71UMIEGNQ_MXjiZKhI"; // Official Google test site key for v2 checkbox
+  "6LcwyCkuAAAAAIUPyCyqp_2K-7FKrzTOAMAl6toF";
 
 export function ReCaptchaBox({ onVerify, onExpire }: ReCaptchaBoxProps) {
   const containerRef = useRef<HTMLDivElement>(null);
