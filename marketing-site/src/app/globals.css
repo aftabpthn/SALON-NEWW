@@ -1141,10 +1141,10 @@ body {
   }
 }
 .aura-logo-outline-runner {
-  stroke-dasharray: 26 74;
+  stroke-dasharray: 34 66;
   stroke-dashoffset: 100;
   animation: auraLogoOutlineRun 3.2s linear infinite;
-  filter: drop-shadow(0 0 6px rgba(253, 224, 71, 0.75));
+  filter: drop-shadow(0 0 8px rgba(253, 224, 71, 0.9));
 }
 @media (prefers-reduced-motion: reduce) {
   .aura-logo-outline-runner {

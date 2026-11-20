@@ -60,8 +60,8 @@ export function AuraLogo({
             <path
               d={d}
               fill="none"
-              stroke="rgba(255, 255, 255, 0.2)"
-              strokeWidth={6}
+              stroke="rgba(255, 255, 255, 0.28)"
+              strokeWidth={12}
               strokeLinecap="round"
               strokeLinejoin="round"
             />
@@ -70,7 +70,7 @@ export function AuraLogo({
               pathLength={100}
               fill="none"
               stroke={`url(#${gradId})`}
-              strokeWidth={12}
+              strokeWidth={22}
               strokeLinecap="round"
               strokeLinejoin="round"
               className="aura-logo-outline-runner"
