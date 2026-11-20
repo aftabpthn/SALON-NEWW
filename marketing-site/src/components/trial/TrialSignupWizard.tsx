@@ -90,6 +90,9 @@ export default function TrialSignupWizard() {
   // Email with Strict Validation
   const [email, setEmail] = useState<string>("");
   const [emailTouched, setEmailTouched] = useState<boolean>(false);
+  const [isCheckingMx, setIsCheckingMx] = useState<boolean>(false);
+  const [emailMxError, setEmailMxError] = useState<string>("");
+  const [isMxVerified, setIsMxVerified] = useState<boolean>(false);
 
   // Phone with Country Code
   const [selectedCountryCode, setSelectedCountryCode] = useState<string>("IN");
@@ -179,6 +182,42 @@ export default function TrialSignupWizard() {
     return () => clearTimeout(timer);
   }, [businessName]);
 
+  // Real-time DNS MX check for email domain existence & mail servers
+  useEffect(() => {
+    if (!email.trim() || !emailValidation.valid) {
+      setEmailMxError("");
+      setIsMxVerified(false);
+      setIsCheckingMx(false);
+      return;
+    }
+
+    const timer = setTimeout(async () => {
+      setIsCheckingMx(true);
+      setEmailMxError("");
+      try {
+        const res = await fetch("/api/trial", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ action: "verify-email", email: email.trim() }),
+        });
+        const data = await res.json();
+        if (!data.valid) {
+          setEmailMxError(data.error || "Email domain does not exist or has no active mail server");
+          setIsMxVerified(false);
+        } else {
+          setEmailMxError("");
+          setIsMxVerified(true);
+        }
+      } catch {
+        setIsMxVerified(true);
+      } finally {
+        setIsCheckingMx(false);
+      }
+    }, 450);
+
+    return () => clearTimeout(timer);
+  }, [email, emailValidation.valid]);
+
   const toggleService = (id: string) => {
     if (services.includes(id)) {
       setServices(services.filter((s) => s !== id));
@@ -195,7 +234,7 @@ export default function TrialSignupWizard() {
     setPasswordTouched(true);
 
     if (!businessName.trim() || businessNameError) return;
-    if (!emailValidation.valid) return;
+    if (!emailValidation.valid || emailMxError) return;
     if (!phoneValidation.valid) return;
     if (!passwordCriteria.allValid) return;
     if (!captchaChecked) {
@@ -748,9 +787,9 @@ export default function TrialSignupWizard() {
                 />
               </div>
 
-              {/* Email with Strict Validation (Rejects disposable, dummy, invalid syntax) */}
+              {/* Email with Strict Validation & DNS MX Verification */}
               <div>
-                <div className="flex items-center justify-between mb-1.5">
+                <div className="flex items-center justify-between mb-1.5 flex-wrap gap-1">
                   <label className="block text-xs font-bold uppercase tracking-wider text-[#4A4062]">
                     Email Address *
                   </label>
@@ -759,9 +798,20 @@ export default function TrialSignupWizard() {
                       {emailValidation.error}
                     </span>
                   )}
-                  {email && emailValidation.valid && (
+                  {emailMxError && (
+                    <span className="animate-in fade-in flex items-center gap-1 rounded bg-[#FF3B30] px-2 py-0.5 text-[11px] font-bold text-white shadow-sm">
+                      <AlertCircle className="h-3 w-3" />
+                      {emailMxError}
+                    </span>
+                  )}
+                  {isCheckingMx && (
+                    <span className="flex items-center gap-1.5 text-[11px] font-semibold text-[#5D3FC2]">
+                      <RefreshCw className="h-3 w-3 animate-spin" /> Verifying mail server...
+                    </span>
+                  )}
+                  {email && emailValidation.valid && isMxVerified && !emailMxError && !isCheckingMx && (
                     <span className="flex items-center gap-1 text-[11px] font-bold text-emerald-600">
-                      <Check className="h-3 w-3 stroke-[3]" /> Valid email
+                      <Check className="h-3 w-3 stroke-[3]" /> Mail server verified (active MX)
                     </span>
                   )}
                 </div>
@@ -772,10 +822,14 @@ export default function TrialSignupWizard() {
                     required
                     value={email}
                     onBlur={() => setEmailTouched(true)}
-                    onChange={(e) => setEmail(e.target.value)}
+                    onChange={(e) => {
+                      setEmail(e.target.value);
+                      setIsMxVerified(false);
+                      setEmailMxError("");
+                    }}
                     placeholder="e.g. garvkataria123@gmail.com"
                     className={`w-full rounded-2xl border py-3.5 pl-11 pr-4 text-sm font-medium transition-all focus:outline-none ${
-                      emailTouched && !emailValidation.valid && email
+                      (emailTouched && !emailValidation.valid && email) || emailMxError
                         ? "border-[#FF3B30] bg-[#FFF5F5] text-[#FF3B30] ring-2 ring-[#FF3B30]/20"
                         : "border-[#E5DBF4] bg-white text-[#1E1535] placeholder:text-[#AAA0C3] focus:border-[#5D3FC2] focus:ring-4 focus:ring-[#5D3FC2]/12"
                     }`}
@@ -990,6 +1044,8 @@ export default function TrialSignupWizard() {
                     !businessName.trim() ||
                     !!businessNameError ||
                     !emailValidation.valid ||
+                    !!emailMxError ||
+                    isCheckingMx ||
                     !phoneValidation.valid ||
                     !passwordCriteria.allValid ||
                     !captchaChecked
