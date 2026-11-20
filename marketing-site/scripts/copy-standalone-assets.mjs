@@ -16,6 +16,7 @@ if (!standaloneRoot) {
 const copies = [
   [join(root, ".next", "static"), join(standaloneRoot, ".next", "static")],
   [join(root, "public"), join(standaloneRoot, "public")],
+  [join(root, "scripts"), join(standaloneRoot, "scripts")],
 ];
 
 for (const [from, to] of copies) {
