@@ -452,7 +452,7 @@ export default function TrialSignupWizard() {
   };
 
   return (
-    <div className="relative min-h-screen bg-[#FDFBF9] text-[#1E1535] selection:bg-[#5D3FC2] selection:text-white pb-20 pt-8 sm:pt-14">
+    <div className="relative min-h-screen bg-[#FDFBF9] text-[#1E1535] selection:bg-[#5D3FC2] selection:text-white pb-20 pt-24 sm:pt-28 lg:pt-36">
       {/* Background Glow Accents */}
       <div className="pointer-events-none fixed inset-0 overflow-hidden">
         <div className="absolute -top-32 left-1/2 -translate-x-1/2 h-[28rem] w-[50rem] rounded-full bg-[radial-gradient(ellipse_at_center,rgba(111,79,216,0.08)_0%,transparent_70%)] blur-3xl" />
@@ -462,13 +462,6 @@ export default function TrialSignupWizard() {
       <div className="relative z-10 mx-auto max-w-4xl px-4 sm:px-6">
         {/* TOP BRAND HEADER & TRIAL VALUE PROPOSITION */}
         <div className="mb-8 text-center sm:mb-12">
-          <Link href="/" className="inline-flex items-center gap-2 mb-4 group">
-            <span className="flex h-10 w-10 items-center justify-center rounded-2xl bg-[linear-gradient(135deg,#5D3FC2_0%,#8D6DF2_100%)] text-white font-black text-xl shadow-md group-hover:scale-105 transition-transform">
-              A
-            </span>
-            <span className="text-2xl font-black tracking-tight text-[#1E1535]">Aura</span>
-          </Link>
-
           <h1 className="text-3xl sm:text-4xl font-extrabold tracking-tight text-[#1E1535]">
             Enjoy your free <span className="bg-gradient-to-r from-[#5D3FC2] to-[#B02A6A] bg-clip-text text-transparent">7-day trial</span>
           </h1>
