@@ -37,24 +37,17 @@ export function ReCaptchaBox({ onVerify, onExpire }: ReCaptchaBoxProps) {
   const widgetIdRef = useRef<number | null>(null);
   const [isLoaded, setIsLoaded] = useState(false);
 
-  const handleVerify = useCallback(
-    (token: string) => {
-      onVerify(token);
-    },
-    [onVerify]
-  );
+  const onVerifyRef = useRef(onVerify);
+  onVerifyRef.current = onVerify;
 
-  const handleExpire = useCallback(() => {
-    if (onExpire) onExpire();
-  }, [onExpire]);
+  const onExpireRef = useRef(onExpire);
+  onExpireRef.current = onExpire;
 
   useEffect(() => {
-    let isMounted = true;
     const scriptId = "google-recaptcha-script";
 
     const tryRender = () => {
       if (
-        !isMounted ||
         !containerRef.current ||
         widgetIdRef.current !== null ||
         typeof window === "undefined" ||
@@ -69,13 +62,19 @@ export function ReCaptchaBox({ onVerify, onExpire }: ReCaptchaBoxProps) {
         const id = window.grecaptcha.render(containerRef.current, {
           sitekey: RECAPTCHA_SITE_KEY,
           callback: (token: string) => {
-            if (isMounted) handleVerify(token);
+            if (onVerifyRef.current) {
+              onVerifyRef.current(token);
+            }
           },
           "expired-callback": () => {
-            if (isMounted) handleExpire();
+            if (onExpireRef.current) {
+              onExpireRef.current();
+            }
           },
           "error-callback": () => {
-            if (isMounted) handleExpire();
+            if (onExpireRef.current) {
+              onExpireRef.current();
+            }
           },
           theme: "light",
         });
@@ -105,15 +104,10 @@ export function ReCaptchaBox({ onVerify, onExpire }: ReCaptchaBoxProps) {
         }
       }, 150);
       return () => {
-        isMounted = false;
         clearInterval(interval);
       };
     }
-
-    return () => {
-      isMounted = false;
-    };
-  }, [handleVerify, handleExpire]);
+  }, []);
 
   return (
     <div className="flex flex-col items-center justify-center rounded-2xl border border-[#D5CCE5] bg-[#F9F7FD] p-3 transition-all min-h-[96px]">
