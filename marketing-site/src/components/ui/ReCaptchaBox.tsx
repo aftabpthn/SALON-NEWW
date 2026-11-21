@@ -110,10 +110,10 @@ export function ReCaptchaBox({ onVerify, onExpire }: ReCaptchaBoxProps) {
   }, []);
 
   return (
-    <div className="flex flex-col items-center justify-center rounded-2xl border border-[#D5CCE5] bg-[#F9F7FD] p-3 transition-all min-h-[96px]">
+    <div className="flex flex-col items-center justify-center transition-all min-h-[78px] py-1">
       <div
         ref={containerRef}
-        className="overflow-hidden rounded-md min-h-[78px] min-w-[304px] flex items-center justify-center"
+        className="min-h-[78px] min-w-[304px] flex items-center justify-center"
       />
       {!isLoaded && (
         <div className="text-xs text-[#8F84A8] py-2 flex items-center gap-2">
