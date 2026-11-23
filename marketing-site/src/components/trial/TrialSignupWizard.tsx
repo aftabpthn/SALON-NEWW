@@ -452,7 +452,7 @@ export default function TrialSignupWizard() {
   };
 
   return (
-    <div className="relative min-h-screen bg-[#FDFBF9] text-[#1E1535] selection:bg-[#5D3FC2] selection:text-white pb-20 pt-24 sm:pt-28 lg:pt-36">
+    <div className="relative min-h-screen bg-[#FDFBF9] text-[#1E1535] selection:bg-[#5D3FC2] selection:text-white pb-20 pt-8 sm:pt-10 lg:pt-28">
       {/* Background Glow Accents */}
       <div className="pointer-events-none fixed inset-0 overflow-hidden">
         <div className="absolute -top-32 left-1/2 -translate-x-1/2 h-[28rem] w-[50rem] rounded-full bg-[radial-gradient(ellipse_at_center,rgba(111,79,216,0.08)_0%,transparent_70%)] blur-3xl" />

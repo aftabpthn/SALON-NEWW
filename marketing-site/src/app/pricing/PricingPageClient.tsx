@@ -73,7 +73,7 @@ export default function PricingPage() {
   return (
     <>
       {/* ═══ HERO — Dark Premium ═══ */}
-      <section className="relative overflow-hidden bg-gradient-to-b from-[#2D124D] via-[#431A72] to-[#FCFBF8] text-white pt-8 pb-12 sm:pt-20 sm:pb-20 md:pt-36 md:pb-28 lg:pt-[140px] xl:pt-[156px]">
+      <section className="relative overflow-hidden bg-gradient-to-b from-[#2D124D] via-[#431A72] to-[#FCFBF8] text-white pt-8 pb-12 sm:pt-10 sm:pb-20 lg:pt-28 md:pb-28">
         <LandingDecor variant="hero" />
 
         {/* Ambient orbs */}

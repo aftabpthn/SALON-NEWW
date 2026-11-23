@@ -22,7 +22,7 @@ export default function CustomersPage() {
   const reveal = useScrollReveal();
   return (
     <div ref={reveal as React.RefObject<HTMLDivElement | null>} className="overflow-x-clip">
-      <section className="relative overflow-hidden bg-[linear-gradient(135deg,#FFFDFB_0%,#F8F4FF_42%,#ECE4FF_100%)] pb-12 pt-8 sm:pb-16 sm:pt-20 md:pb-24 md:pt-36 lg:pt-[140px] xl:pt-[156px]">
+      <section className="relative overflow-hidden bg-[linear-gradient(135deg,#FFFDFB_0%,#F8F4FF_42%,#ECE4FF_100%)] pb-12 pt-8 sm:pb-16 sm:pt-10 md:pb-24 lg:pt-28">
         <GridBackground className="opacity-25" />
         <div className="absolute -left-24 top-24 h-80 w-80 rounded-full bg-[var(--aura-purple)]/12 blur-3xl" aria-hidden="true" />
         <div className="absolute -right-20 bottom-0 h-96 w-96 rounded-full bg-[#B89CFF]/20 blur-3xl" aria-hidden="true" />
