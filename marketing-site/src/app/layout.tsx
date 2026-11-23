@@ -110,7 +110,6 @@ export default function RootLayout({
         <link rel="dns-prefetch" href="https://www.gstatic.com" />
       </head>
 <body className="min-h-full flex flex-col font-sans antialiased">
-         <WipeTransition />
          {/* Structured data lives at the top of <body>, not <head>: browser
              extensions that inject a <script> into <head> shift head children
              and break SSR/client attribute reconciliation. JSON-LD is valid

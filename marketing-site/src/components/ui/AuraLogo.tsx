@@ -46,7 +46,7 @@ export function AuraLogo({
       <svg
         viewBox="0 0 1362 733"
         aria-hidden="true"
-        className="pointer-events-none absolute inset-0 h-full w-full overflow-visible"
+        className="pointer-events-none absolute inset-0 h-full w-full overflow-hidden"
       >
         <defs>
           <linearGradient id={gradId} x1="0%" y1="0%" x2="100%" y2="100%">

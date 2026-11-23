@@ -91,16 +91,18 @@ export function HeroThreeScene() {
   if (!mounted) return null;
 
   return (
-    <Canvas
-      className="absolute inset-0 -z-10 pointer-events-none"
-      camera={{ position: [0, 0, 5], fov: 45 }}
-      gl={{ antialias: true, alpha: true, preserveDrawingBuffer: false, powerPreference: "low-power" }}
-      style={{ touchAction: "none" }}
-    >
-      <ambientLight intensity={0.6} />
-      <directionalLight position={[5, 10, 7]} intensity={0.8} />
-      <directionalLight position={[-5, -5, -5]} intensity={0.4} />
-      <HeroBackground />
-    </Canvas>
+    <div className="pointer-events-none absolute inset-0 -z-10 overflow-hidden" aria-hidden="true">
+      <Canvas
+        className="h-full w-full"
+        camera={{ position: [0, 0, 5], fov: 45 }}
+        gl={{ antialias: true, alpha: true, preserveDrawingBuffer: false, powerPreference: "low-power" }}
+        style={{ pointerEvents: "none" }}
+      >
+        <ambientLight intensity={0.6} />
+        <directionalLight position={[5, 10, 7]} intensity={0.8} />
+        <directionalLight position={[-5, -5, -5]} intensity={0.4} />
+        <HeroBackground />
+      </Canvas>
+    </div>
   );
 }
