@@ -79,7 +79,7 @@ export function SolutionsHubClient() {
       <section className="relative overflow-hidden bg-gradient-to-b from-[var(--aura-lavender)] via-[var(--aura-lavender)] to-[var(--aura-off-white)]">
         <div className="pointer-events-none absolute -left-32 top-10 h-96 w-96 rounded-full bg-[var(--aura-purple)]/12 blur-3xl" aria-hidden="true" />
         <div className="pointer-events-none absolute -right-24 top-40 h-80 w-80 rounded-full bg-[var(--aura-purple-soft)] blur-3xl" aria-hidden="true" />
-        <Container className="relative pt-24 pb-8 text-center sm:pt-28 md:pt-36 lg:pt-40 md:pb-24">
+        <Container className="relative pt-8 pb-8 text-center sm:pt-16 md:pt-36 lg:pt-[140px] xl:pt-[156px] md:pb-24">
           <Breadcrumbs crumbs={crumbs} />
           <span className="inline-flex items-center gap-2 rounded-full border border-[var(--aura-purple)]/15 bg-white/80 px-4 py-1.5 text-xs font-bold uppercase tracking-[.16em] text-[var(--aura-purple)] shadow-[0_10px_30px_rgba(111,79,216,0.08)] backdrop-blur-md">
             <Sparkles className="h-3.5 w-3.5" />
