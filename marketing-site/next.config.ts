@@ -17,7 +17,7 @@ const nextConfig: NextConfig = {
       },
       {
         source: "/login",
-        destination: "https://salon-aura.aurashinecrm.com/login",
+        destination: "https://srv2150597.hstgr.cloud/login",
         permanent: false,
       },
       {
