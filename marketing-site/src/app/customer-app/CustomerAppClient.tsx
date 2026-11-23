@@ -68,7 +68,7 @@ export function CustomerAppClient() {
   return (
     <>
       {/* ═══ 1. HERO ═══ */}
-      <section className="relative overflow-hidden bg-gradient-to-b from-[#062419] via-[#0D3828] to-[#FCFBF8] text-white pt-8 pb-12 sm:pt-20 sm:pb-20 md:pt-36 md:pb-28">
+      <section className="relative overflow-hidden bg-gradient-to-b from-[#062419] via-[#0D3828] to-[#FCFBF8] text-white pt-24 pb-12 sm:pt-28 sm:pb-20 md:pt-36 md:pb-28 lg:pt-40">
         <LandingDecor variant="hero" />
 
         <div className="pointer-events-none absolute inset-0" aria-hidden="true">

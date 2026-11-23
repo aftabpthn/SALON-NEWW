@@ -30,7 +30,7 @@ function ScrollIndicator() {
 
 export function Hero() {
   return (
-    <section className="relative overflow-hidden border-b border-white/70 bg-[radial-gradient(circle_at_50%_0%,rgba(255,255,255,0.96)_0%,rgba(255,255,255,0.58)_18%,transparent_35%),linear-gradient(135deg,#FFFCF8_0%,#F4EDFF_42%,#DED0FF_100%)] pt-6 pb-10 text-[var(--aura-heading)] sm:pt-9 sm:pb-14 md:pt-10 md:pb-16 lg:pt-10 lg:pb-20">
+    <section className="relative overflow-hidden border-b border-white/70 bg-[radial-gradient(circle_at_50%_0%,rgba(255,255,255,0.96)_0%,rgba(255,255,255,0.58)_18%,transparent_35%),linear-gradient(135deg,#FFFCF8_0%,#F4EDFF_42%,#DED0FF_100%)] pt-24 pb-10 text-[var(--aura-heading)] sm:pt-28 sm:pb-14 md:pt-36 md:pb-16 lg:pt-40 xl:pt-44 lg:pb-20">
       <HeroThreeScene />
       {/* Ambient gradient glow (moved from Html in Canvas to avoid React root unmount issue) */}
       <div

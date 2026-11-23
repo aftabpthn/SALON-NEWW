@@ -151,7 +151,7 @@ export function BestSalonSoftwareClient() {
       <GridBackground className="opacity-40" />
 
       {/* Hero Section */}
-      <section className="relative pt-12 pb-16 sm:pt-20 sm:pb-24 border-b border-purple-100/80">
+      <section className="relative pt-24 pb-16 sm:pt-28 sm:pb-24 md:pt-36 lg:pt-40 border-b border-purple-100/80">
         <Container>
           {/* Top Trust Pill */}
           <div className="flex justify-center">
