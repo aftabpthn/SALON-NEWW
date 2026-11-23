@@ -581,12 +581,12 @@ export function MobileCompactExperience() {
       {/* 9. BOTTOM CONVERSION BANNER */}
       <div className="mt-5 mx-3 rounded-xl bg-gradient-to-r from-purple-700 to-indigo-700 p-3.5 text-center text-white shadow-md">
         <h3 className="text-sm font-extrabold">Ready to Upgrade Your Salon?</h3>
-        <p className="text-[10px] text-purple-100 mt-0.5">14 days full free trial · 100% free migration</p>
+        <p className="text-[10px] text-purple-100 mt-0.5">7 days full free trial · 100% free migration</p>
         <Link
-          href={CTA_LINKS.demo}
+          href={CTA_LINKS.trial}
           className="mt-2.5 inline-flex w-full items-center justify-center gap-1.5 rounded-lg bg-white py-2 text-xs font-bold text-purple-950 shadow-xs active:scale-95 transition-transform"
         >
-          Book 15-Min Free Demo <ArrowRight className="h-3 w-3" />
+          Start Free 7-Day Trial <ArrowRight className="h-3 w-3" />
         </Link>
       </div>
 
@@ -594,7 +594,7 @@ export function MobileCompactExperience() {
       <div className="fixed bottom-0 left-0 right-0 z-40 bg-white/95 backdrop-blur-md border-t border-purple-100 px-3 py-2 flex items-center justify-between gap-2 shadow-[0_-4px_16px_rgba(0,0,0,0.06)]">
         <div className="flex-1">
           <p className="text-[11px] font-bold text-gray-900 leading-tight">Aura Salon OS</p>
-          <p className="text-[9px] text-gray-500">14-day free trial · No card</p>
+          <p className="text-[9px] text-gray-500">7-day free trial · No card</p>
         </div>
         <div className="flex items-center gap-1.5">
           <Link
@@ -604,10 +604,10 @@ export function MobileCompactExperience() {
             Explore
           </Link>
           <Link
-            href={CTA_LINKS.demo}
+            href={CTA_LINKS.trial}
             className="rounded-lg bg-[var(--aura-purple)] px-3.5 py-1.5 text-xs font-bold text-white shadow-sm active:scale-95"
           >
-            Get Demo
+            Free Trial
           </Link>
         </div>
       </div>
