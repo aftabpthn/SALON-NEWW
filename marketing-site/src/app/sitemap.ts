@@ -2,7 +2,7 @@ import { MetadataRoute } from "next";
 import { SITE_URL } from "@/lib/site";
 import { BLOG_POSTS } from "@/lib/constants";
 import { CALCULATORS, CASE_STUDIES, CORE_PRODUCT_PAGES, FEATURE_DETAIL_PAGES, GLOSSARY_TERMS, HELP_TOPICS, INTEGRATIONS, PERSONAS, RESOURCE_HUBS, TEMPLATES, USE_CASES } from "@/lib/authority-assets";
-import { CITY_PAGES, SEGMENT_PAGES } from "@/lib/seo-enhancements";
+import { CITY_PAGES, COMPARISON_PAGES, PRIORITY_CITY_SLUGS, SEGMENT_PAGES } from "@/lib/seo-enhancements";
 
 const BASE_URL = SITE_URL;
 
@@ -15,6 +15,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     { url: `${BASE_URL}/customer-app`, lastModified: new Date(), changeFrequency: "weekly" as const, priority: 0.85 },
     { url: `${BASE_URL}/staff-app`, lastModified: new Date(), changeFrequency: "weekly" as const, priority: 0.85 },
     { url: `${BASE_URL}/workflows`, lastModified: new Date(), changeFrequency: "weekly" as const, priority: 0.85 },
+    { url: `${BASE_URL}/trial`, lastModified: new Date(), changeFrequency: "weekly" as const, priority: 0.85 },
     { url: `${BASE_URL}/pricing`, lastModified: new Date(), changeFrequency: "monthly" as const, priority: 0.8 },
     { url: `${BASE_URL}/demo`, lastModified: new Date(), changeFrequency: "monthly" as const, priority: 0.8 },
     { url: `${BASE_URL}/features`, lastModified: new Date(), changeFrequency: "monthly" as const, priority: 0.75 },
@@ -78,8 +79,20 @@ export default function sitemap(): MetadataRoute.Sitemap {
   const cityRoutes = CITY_PAGES.map((city) => ({
     url: `${BASE_URL}/salon-software/${city.slug}`,
     lastModified: new Date(),
+    changeFrequency: PRIORITY_CITY_SLUGS.has(city.slug) ? ("weekly" as const) : ("monthly" as const),
+    priority:
+      city.slug === "mumbai" || city.slug === "pune" || city.slug === "bangalore" || city.slug === "maharashtra"
+        ? 0.92
+        : PRIORITY_CITY_SLUGS.has(city.slug)
+          ? 0.85
+          : 0.58,
+  }));
+
+  const comparisonRoutes = COMPARISON_PAGES.map((item) => ({
+    url: `${BASE_URL}/compare/${item.slug}`,
+    lastModified: new Date(),
     changeFrequency: "monthly" as const,
-    priority: 0.58,
+    priority: 0.72,
   }));
 
   const segmentRoutes = SEGMENT_PAGES.map((segment) => ({
@@ -99,5 +112,5 @@ export default function sitemap(): MetadataRoute.Sitemap {
   const personaRoutes = PERSONAS.map((item) => ({ url: `${BASE_URL}/for/${item.slug}`, lastModified: new Date(), changeFrequency: "monthly" as const, priority: 0.51 }));
   const helpRoutes = HELP_TOPICS.map((item) => ({ url: `${BASE_URL}/help/${item.slug}`, lastModified: new Date(), changeFrequency: "monthly" as const, priority: 0.5 }));
 
-  return [...staticRoutes, ...featureRoutes, ...featureDetailRoutes, ...coreProductRoutes, ...cityRoutes, ...segmentRoutes, ...caseStudyRoutes, ...calculatorRoutes, ...templateRoutes, ...glossaryRoutes, ...resourceRoutes, ...useCaseRoutes, ...integrationRoutes, ...personaRoutes, ...helpRoutes, ...blogSlugs];
+  return [...staticRoutes, ...featureRoutes, ...featureDetailRoutes, ...coreProductRoutes, ...comparisonRoutes, ...cityRoutes, ...segmentRoutes, ...caseStudyRoutes, ...calculatorRoutes, ...templateRoutes, ...glossaryRoutes, ...resourceRoutes, ...useCaseRoutes, ...integrationRoutes, ...personaRoutes, ...helpRoutes, ...blogSlugs];
 }

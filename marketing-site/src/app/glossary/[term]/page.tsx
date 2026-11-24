@@ -21,8 +21,8 @@ export async function generateMetadata({
   const canonicalUrl = `${SITE_URL}/glossary/${item.slug}`;
 
   return {
-    title: `${item.term} — Salon Software Definition & Guide | Aura`,
-    description: `Learn what ${item.term} means in salon management: ${item.definition} Explore operational best practices and how Aura streamlines this workflow.`,
+    title: `What is ${item.term}? Salon Industry Definition, Formula & Benchmarks | Aura`,
+    description: `What does ${item.term} mean in salon, spa & beauty parlour management? ${item.definition} Learn calculation formulas, Indian salon benchmarks, and operational best practices.`,
     alternates: {
       canonical: canonicalUrl,
     },

@@ -21,8 +21,8 @@ export async function generateMetadata({
   const canonicalUrl = `${SITE_URL}/use-cases/${slug}`;
 
   return {
-    title: `${title} — Proven Salon Workflow & Playbook | Aura`,
-    description: `Learn how modern hair salons and spas solve ${title.toLowerCase()} with Aura Salon OS. Measurable workflows, SOPs, and automated tracking.`,
+    title: `How to ${title} — Step-by-Step Operational Playbook & ROI Guide | Aura`,
+    description: `Actionable operational playbook on how Indian hair salons, ladies beauty parlours, spas & skin clinics implement ${title.toLowerCase()} with Aura Salon OS. Includes SOP steps, ROI metrics & automated GST/WhatsApp tracking.`,
     alternates: { canonical: canonicalUrl },
     openGraph: {
       title: `${title} — Salon Operations Use Case`,

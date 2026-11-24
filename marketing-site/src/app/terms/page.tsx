@@ -4,8 +4,9 @@ import type { Metadata } from "next";
 import { SITE_URL } from "@/lib/site";
 
 export const metadata: Metadata = {
-  title: "Terms of Service | Aura Salon CRM/POS",
-  description: "Aura Salon CRM/POS terms of service — the agreement governing your use of the platform.",
+  title: "Terms of Service & Software Subscription Agreement — Aura Salon CRM/POS India",
+  description:
+    "Read the Aura Salon CRM/POS terms of service governing cloud POS billing, online appointment booking, client data ownership, and salon software subscriptions in India.",
   alternates: { canonical: `${SITE_URL}/terms` },
 };
 

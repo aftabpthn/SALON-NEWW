@@ -28,6 +28,10 @@ export const CORE_PRODUCT_PAGES = [
   { slug: "skin-clinic-software", title: "Skin Clinic Software", audience: "skin clinics and aesthetic studios", angle: "Record consultation notes, session plans, consent, follow-ups and package redemptions." },
   { slug: "bridal-salon-software", title: "Bridal Salon Software", audience: "bridal makeup and premium styling teams", angle: "Coordinate trial sessions, event dates, packages, deposits, artists and client preferences." },
   { slug: "salon-inventory-software", title: "Salon Inventory Software", audience: "salons that need stock, batch, expiry and service recipe control", angle: "Know what is used, wasted, transferred and reordered before inventory becomes leakage." },
+  { slug: "beauty-parlour-software", title: "Beauty Parlour Software & Billing App", audience: "ladies beauty parlours, makeup studios and neighbourhood grooming parlours across India", angle: "Replace paper registers with 5-second GST billing, split UPI QR checkout, WhatsApp booking reminders, bridal package tracking and staff commission calculation." },
+  { slug: "ladies-beauty-parlour-software", title: "Ladies Beauty Parlour Software", audience: "women's beauty parlours, bridal makeover studios and skincare parlours", angle: "Manage facials, waxing, threading, hair spa packages, bridal bookings, WhatsApp reminders and female staff rosters from one easy mobile and desktop app." },
+  { slug: "dermatology-clinic-software", title: "Dermatology & Aesthetic Clinic EMR Software", audience: "dermatology clinics, cosmetology centers, laser clinics and skin specialists", angle: "Maintain digital patient EMR records, treatment consent forms, before-and-after photo charts, laser session packages, prescription notes and GST pharmacy/clinic billing." },
+  { slug: "aesthetic-clinic-emr-software", title: "Aesthetic Clinic & Medspa EMR Software", audience: "aesthetic medicine clinics, laser hair reduction centers and trichology studios", angle: "Connect doctor schedules, machine room bookings, digital consent records, multi-session treatment packages and automated post-care WhatsApp follow-ups." },
 ] as const;
 
 export const FEATURE_DETAIL_PAGES = [
@@ -207,8 +211,8 @@ export const USE_CASES = [
 ].map((slug) => ({ slug, title: slug.split("-").map((word) => word[0].toUpperCase() + word.slice(1)).join(" "), focus: "Connect the workflow in Aura so the salon team can act consistently and owners can measure progress." })) as { slug: string; title: string; focus: string }[];
 
 export const INTEGRATIONS = [
-  "whatsapp", "upi", "razorpay", "stripe", "google-calendar", "google-business-profile", "tally", "zoho-books", "gmail", "meta-ads", "instagram", "facebook", "google-sheets", "payment-links", "webhooks"
-].map((slug) => ({ slug, name: slug.split("-").map((word) => word[0].toUpperCase() + word.slice(1)).join(" "), status: slug === "whatsapp" || slug === "upi" ? "workflow-supported" : "setup-dependent" })) as { slug: string; name: string; status: string }[];
+  "whatsapp", "upi", "razorpay", "stripe", "google-calendar", "google-business-profile", "tally", "zoho-books", "gmail", "meta-ads", "instagram", "facebook", "google-sheets", "payment-links", "webhooks", "biometric-attendance", "thermal-receipt-printer", "barcode-scanner", "tally-prime-gst", "paytm-phonepe-upi-qr"
+].map((slug) => ({ slug, name: slug.split("-").map((word) => word[0].toUpperCase() + word.slice(1)).join(" "), status: slug === "whatsapp" || slug === "upi" || slug === "biometric-attendance" || slug === "thermal-receipt-printer" || slug === "barcode-scanner" || slug === "tally-prime-gst" || slug === "paytm-phonepe-upi-qr" ? "workflow-supported" : "setup-dependent" })) as { slug: string; name: string; status: string }[];
 
 export const PERSONAS = [
   { slug: "salon-owner", title: "Salon Owner", focus: "owner dashboards, profit, staff control and branch visibility" },

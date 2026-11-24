@@ -52,7 +52,7 @@ const VISUAL_INDUSTRIES = [
     desc: "Speed queue & UPI POS",
     bgImg: "/images/industries/5.webp",
     tag: "Fast POS",
-    href: "/pos",
+    href: "/features/billing",
   },
   {
     title: "Skin Clinic",
@@ -86,7 +86,7 @@ const VISUAL_PILLARS = [
     metric: "Save ₹15k/mo",
     img: "/images/value-pillars/business-data.jpg",
     desc: "Recipe-level consumption tracking on colors.",
-    href: "/inventory",
+    href: "/features/inventory",
   },
   {
     title: "3-Click Billing",
@@ -94,7 +94,7 @@ const VISUAL_PILLARS = [
     metric: "3s Checkout",
     img: "/images/value-pillars/revenue-growth.jpg",
     desc: "Instant UPI QR & WhatsApp PDF bills.",
-    href: "/pos",
+    href: "/features/billing",
   },
 ];
 
@@ -106,7 +106,7 @@ const CORE_MODULES = [
     desc: "WhatsApp & Web self-booking",
     badge: "Auto-sync",
     badgeColor: "bg-purple-100 text-purple-700",
-    href: "/booking",
+    href: "/features/appointments",
   },
   {
     icon: Receipt,
@@ -114,7 +114,7 @@ const CORE_MODULES = [
     desc: "Fast UPI & GST billing",
     badge: "GST Ready",
     badgeColor: "bg-emerald-100 text-emerald-700",
-    href: "/pos",
+    href: "/features/billing",
   },
   {
     icon: MessageSquare,
@@ -122,7 +122,7 @@ const CORE_MODULES = [
     desc: "Reminders & birthday vouchers",
     badge: "Automated",
     badgeColor: "bg-green-100 text-green-700",
-    href: "/whatsapp-marketing",
+    href: "/features/marketing-ai",
   },
   {
     icon: Users,
@@ -130,7 +130,7 @@ const CORE_MODULES = [
     desc: "Live tips & commissions",
     badge: "Transparent",
     badgeColor: "bg-blue-100 text-blue-700",
-    href: "/staff-management",
+    href: "/features/staff-management",
   },
   {
     icon: TrendingUp,
@@ -138,7 +138,7 @@ const CORE_MODULES = [
     desc: "Barcode & recipe consumption",
     badge: "Anti-waste",
     badgeColor: "bg-amber-100 text-amber-700",
-    href: "/inventory",
+    href: "/features/inventory",
   },
 ];
 
@@ -598,7 +598,7 @@ export function MobileCompactExperience() {
         </div>
         <div className="flex items-center gap-1.5">
           <Link
-            href="/pos"
+            href="/features/billing"
             className="rounded-lg border border-purple-200 px-3 py-1.5 text-xs font-bold text-[var(--aura-purple)] active:scale-95"
           >
             Explore

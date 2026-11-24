@@ -14,9 +14,27 @@ export async function generateMetadata({ params }: { params: Promise<{ product: 
   const page = CORE_PRODUCT_PAGES.find((item) => item.slug === product);
   if (!page) return { title: "Aura Salon CRM/POS" };
   return {
-    title: `${page.title} — Aura Salon CRM/POS`,
-    description: `${page.title} for ${page.audience}. ${page.angle}`,
+    title: `Best ${page.title} in India (2026) — 5s GST Billing, Booking & Pricing | Aura`,
+    description: `Compare the #1 ${page.title} in India for ${page.audience}. ${page.angle} Built for salons, beauty parlours, spas & skin clinics in Mumbai, Pune, Maharashtra, Bengaluru & pan-India with 0% booking commission.`,
+    keywords: [
+      page.title.toLowerCase(),
+      `${page.title.toLowerCase()} india`,
+      `${page.title.toLowerCase()} price in india`,
+      `${page.title.toLowerCase()} mumbai`,
+      `${page.title.toLowerCase()} pune`,
+      `${page.title.toLowerCase()} bangalore`,
+      `best ${page.title.toLowerCase()}`,
+      "beauty parlour billing software",
+      "gst pos software for salon",
+      "salon software with whatsapp",
+    ],
     alternates: { canonical: `${SITE_URL}/${page.slug}` },
+    openGraph: {
+      title: `Best ${page.title} in India — Aura Salon CRM/POS`,
+      description: `${page.title} for ${page.audience} across Mumbai, Pune, Bengaluru & pan-India. ${page.angle}`,
+      url: `${SITE_URL}/${page.slug}`,
+      type: "website",
+    },
   };
 }
 
@@ -29,19 +47,48 @@ export default async function CoreProductPage({ params }: { params: Promise<{ pr
     "@context": "https://schema.org",
     "@type": "FAQPage",
     mainEntity: [
-      { "@type": "Question", name: `Who is ${page.title} for?`, acceptedAnswer: { "@type": "Answer", text: `${page.title} is for ${page.audience}.` } },
-      { "@type": "Question", name: `What does Aura connect on this page?`, acceptedAnswer: { "@type": "Answer", text: "Aura connects booking, POS, CRM, staff, inventory, marketing and owner reporting workflows." } },
+      {
+        "@type": "Question",
+        name: `Why is Aura rated the best ${page.title} in India?`,
+        acceptedAnswer: {
+          "@type": "Answer",
+          text: `${page.title} by Aura is purpose-built for ${page.audience} across Mumbai, Pune, Maharashtra, Bengaluru, and pan-India. It combines 5-second GST invoicing (5%/18% SAC codes), split UPI QR checkout, 0% commission online booking, automated 2-way WhatsApp CRM, biometric staff payroll, and gram-level recipe inventory.`,
+        },
+      },
+      {
+        "@type": "Question",
+        name: `What hardware and devices work with Aura ${page.title}?`,
+        acceptedAnswer: {
+          "@type": "Answer",
+          text: "Aura works on Windows PC, Mac, iPad, Android tablets, and iOS/Android mobile apps, and integrates with 58mm/80mm thermal receipt printers, USB/wireless barcode scanners, biometric fingerprint attendance devices, Razorpay/UPI QR, and Tally Prime GST export.",
+        },
+      },
+      {
+        "@type": "Question",
+        name: `How quickly can we migrate from Excel, Zenoti, Dingg, Fresha, or Invoay to Aura?`,
+        acceptedAnswer: {
+          "@type": "Answer",
+          text: "Aura provides 100% free data migration of your client database, service price menu, prepaid packages, and product inventory with a 15-minute live onboarding setup.",
+        },
+      },
     ],
   };
 
   const productJsonLd = {
     "@context": "https://schema.org",
     "@type": "SoftwareApplication",
-    name: page.title,
+    name: `Aura ${page.title} India`,
     applicationCategory: "BusinessApplication",
-    operatingSystem: "Web, Android, iOS",
+    operatingSystem: "Windows, macOS, Web, Android, iOS, iPadOS",
     url: `${SITE_URL}/${page.slug}`,
-    description: page.angle,
+    description: `${page.angle} Built for ${page.audience} in Mumbai, Pune, Maharashtra, Bengaluru and across India.`,
+    areaServed: ["IN", "Maharashtra", "Mumbai", "Pune", "Bengaluru"],
+    offers: {
+      "@type": "Offer",
+      priceCurrency: "INR",
+      price: "0",
+      description: "Free 7-day full-feature trial with 0% booking commission and free data migration",
+    },
   };
 
   return (
@@ -84,6 +131,33 @@ export default async function CoreProductPage({ params }: { params: Promise<{ pr
                 ))}
               </div>
             </div>
+          </div>
+          <div className="sr-only">
+            <h2>{page.title} Buyer Guide for Indian Salons, Beauty Parlours, Spas &amp; Clinics (Mumbai, Pune, Maharashtra &amp; Bengaluru)</h2>
+            <p>
+              Aura {page.title} is purpose-built for {page.audience} across Mumbai (Bandra, Andheri, Juhu, Powai, Dadar, Thane, Navi Mumbai), Pune (Koregaon Park, Kalyani Nagar, Baner, Wakad, Viman Nagar, Kothrud, Pimpri-Chinchwad), Maharashtra (Nagpur, Nashik, Chhatrapati Sambhajinagar, Kolhapur, Solapur, Satara), Bengaluru (Indiranagar, Koramangala, Jayanagar, Whitefield, HSR Layout), and pan-India. {page.angle}
+            </p>
+            <h3>Core Capabilities &amp; Hardware Integrations Included in {page.title}</h3>
+            <ul>
+              <li>5-Second Indian GST POS Billing: CGST, SGST, and IGST tax slabs (5% and 18%) with HSN/SAC codes, split checkout across UPI QR (GPay, PhonePe, Paytm, Razorpay), debit/credit cards, cash, loyalty wallets, and prepaid packages, plus 58mm and 80mm thermal receipt printer support and Tally Prime accounting export.</li>
+              <li>0% Commission Online Booking &amp; 2-Way WhatsApp Business Automation: Direct booking links for Instagram, Google Business Profile, and WhatsApp with automated appointment confirmations, 24-hour reminders, no-show deposit protection, birthday vouchers, and inactive client win-back campaigns.</li>
+              <li>Biometric Staff Attendance, Shift Rosters &amp; Multi-Tier Commission Payroll: Fingerprint and facial recognition attendance integration, daily stylist turn queues, tip tracking, target incentives, and mobile Staff App transparency.</li>
+              <li>Gram-Level Recipe Inventory &amp; Dermatology/Aesthetic Clinic EMR: Automatic product deduction in grams or milliliters per service, USB/wireless barcode scanner support, batch expiry alerts, vendor purchase orders, digital patient consent forms, before-and-after photo charting, and laser session package tracking.</li>
+              <li>Cross-Platform Compatibility &amp; 15-Minute Free Migration: Runs on Windows PC, macOS, iPad, Android tablets, and iOS/Android mobile apps with offline-resilient cloud sync and 100% free data migration from Excel, Zenoti, Fresha, Dingg, Invoay, Zylu, or MioSalon.</li>
+            </ul>
+            <h3>Explore Commercial Salon, Parlour, Spa &amp; Clinic Software Categories</h3>
+            <ul>
+              {CORE_PRODUCT_PAGES.map((item) => (
+                <li key={item.slug}>
+                  <Link href={`/${item.slug}`}>{item.title} India</Link>
+                </li>
+              ))}
+              <li><Link href="/salon-software/mumbai">Salon &amp; Beauty Parlour Software in Mumbai</Link></li>
+              <li><Link href="/salon-software/pune">Salon &amp; Beauty Parlour Software in Pune</Link></li>
+              <li><Link href="/salon-software/bangalore">Salon &amp; Beauty Parlour Software in Bengaluru</Link></li>
+              <li><Link href="/salon-software/maharashtra">Salon &amp; Beauty Parlour Software in Maharashtra</Link></li>
+              <li><Link href="/trial">Start Free 7-Day Salon Software Trial</Link></li>
+            </ul>
           </div>
         </Container>
       </section>

@@ -30,6 +30,11 @@ export function FooterDeferredLoader() {
     };
   }, [ready]);
 
+  useEffect(() => {
+    if (!ready) return;
+    document.querySelectorAll(".static-footer-fallback").forEach((el) => el.remove());
+  }, [ready]);
+
   return (
     <div ref={triggerRef}>
       {ready ? (

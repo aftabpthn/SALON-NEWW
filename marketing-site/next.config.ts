@@ -25,6 +25,57 @@ const nextConfig: NextConfig = {
         destination: "/calculators",
         permanent: true,
       },
+      {
+        source: "/booking",
+        destination: "/features/appointments",
+        permanent: true,
+      },
+      {
+        source: "/pos",
+        destination: "/features/billing",
+        permanent: true,
+      },
+      {
+        source: "/whatsapp-marketing",
+        destination: "/features/marketing-ai",
+        permanent: true,
+      },
+      {
+        source: "/staff-management",
+        destination: "/features/staff-management",
+        permanent: true,
+      },
+      {
+        source: "/inventory",
+        destination: "/features/inventory",
+        permanent: true,
+      },
+    ];
+  },
+  async headers() {
+    return [
+      {
+        source: "/(offline-sw\\.js|ngsw-worker\\.js|sw\\.js)",
+        headers: [
+          {
+            key: "Cache-Control",
+            value: "no-store, no-cache, must-revalidate, proxy-revalidate, max-age=0",
+          },
+          {
+            key: "Service-Worker-Allowed",
+            value: "/",
+          },
+        ],
+      },
+      {
+        source: "/((?!api|_next/static|_next/image|favicon.ico).*)",
+        headers: [
+          {
+            key: "X-Robots-Tag",
+            value: "index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1",
+          },
+        ],
+      },
     ];
   },
   images: {

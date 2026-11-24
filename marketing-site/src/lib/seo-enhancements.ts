@@ -87,6 +87,24 @@ export const CITY_PAGES = [
   { slug: "prayagraj", name: "Prayagraj" },
   { slug: "gaya", name: "Gaya" },
   { slug: "karnal", name: "Karnal" },
+  { slug: "maharashtra", name: "Maharashtra" },
+  { slug: "thane", name: "Thane" },
+  { slug: "navi-mumbai", name: "Navi Mumbai" },
+  { slug: "pimpri-chinchwad", name: "Pimpri-Chinchwad" },
+  { slug: "kolhapur", name: "Kolhapur" },
+  { slug: "kalyan-dombivli", name: "Kalyan-Dombivli" },
+  { slug: "vasai-virar", name: "Vasai-Virar" },
+  { slug: "amravati", name: "Amravati" },
+  { slug: "nanded", name: "Nanded" },
+  { slug: "sangli", name: "Sangli" },
+  { slug: "jalgaon", name: "Jalgaon" },
+  { slug: "akola", name: "Akola" },
+  { slug: "latur", name: "Latur" },
+  { slug: "ahmednagar", name: "Ahmednagar" },
+  { slug: "satara", name: "Satara" },
+  { slug: "dhule", name: "Dhule" },
+  { slug: "chandrapur", name: "Chandrapur" },
+  { slug: "hubli-dharwad", name: "Hubballi-Dharwad" },
   { slug: "london", name: "London" },
   { slug: "new-york", name: "New York" },
   { slug: "dubai", name: "Dubai" },
@@ -98,6 +116,187 @@ export const CITY_PAGES = [
   { slug: "paris", name: "Paris" },
   { slug: "tokyo", name: "Tokyo" },
 ] as const;
+
+export const PRIORITY_CITY_SLUGS = new Set([
+  "mumbai",
+  "pune",
+  "bangalore",
+  "maharashtra",
+  "thane",
+  "navi-mumbai",
+  "pimpri-chinchwad",
+  "nagpur",
+  "nashik",
+  "aurangabad",
+  "kolhapur",
+  "solapur",
+  "kalyan-dombivli",
+  "vasai-virar",
+  "delhi",
+  "hyderabad",
+]);
+
+export const CITY_SEO_DETAILS: Record<
+  string,
+  {
+    country: string;
+    stateOrRegion: string;
+    currency: string;
+    taxSystem: string;
+    paymentModes: string;
+    neighborhoods: string;
+  }
+> = {
+  mumbai: {
+    country: "India",
+    stateOrRegion: "Maharashtra",
+    currency: "INR (₹)",
+    taxSystem: "5% & 18% GST with HSN/SAC codes",
+    paymentModes: "UPI QR (GPay, PhonePe, Paytm), Razorpay, Cards, Cash & Prepaid Wallet",
+    neighborhoods: "Bandra West, Andheri West, Juhu, Powai, Lower Parel, Worli, Dadar, Colaba, Malad, Goregaon, Borivali, Chembur & Ghatkopar",
+  },
+  pune: {
+    country: "India",
+    stateOrRegion: "Maharashtra",
+    currency: "INR (₹)",
+    taxSystem: "5% & 18% GST with HSN/SAC codes",
+    paymentModes: "UPI QR (GPay, PhonePe, Paytm), Razorpay, Cards, Cash & Prepaid Packages",
+    neighborhoods: "Koregaon Park, Kalyani Nagar, Viman Nagar, Baner, Wakad, Kothrud, Aundh, Hinjewadi, Hadapsar, Kharadi, Camp & Magarpatta",
+  },
+  bangalore: {
+    country: "India",
+    stateOrRegion: "Karnataka",
+    currency: "INR (₹)",
+    taxSystem: "5% & 18% GST with HSN/SAC codes",
+    paymentModes: "UPI QR (GPay, PhonePe, Paytm), Razorpay, Cards, Cash & Loyalty Wallet",
+    neighborhoods: "Indiranagar, Koramangala, Jayanagar, Whitefield, HSR Layout, Sadashivanagar, MG Road, JP Nagar, Malleshwaram, Bellandur & Electronic City",
+  },
+  maharashtra: {
+    country: "India",
+    stateOrRegion: "Maharashtra",
+    currency: "INR (₹)",
+    taxSystem: "5% & 18% Maharashtra SGST/CGST with SAC codes",
+    paymentModes: "UPI QR (GPay, PhonePe, Paytm), Razorpay, Cards, Cash & Membership Wallets",
+    neighborhoods: "Mumbai, Pune, Thane, Navi Mumbai, Nagpur, Nashik, Chhatrapati Sambhajinagar (Aurangabad), Pimpri-Chinchwad, Kolhapur, Solapur, Amravati & Satara",
+  },
+  thane: {
+    country: "India",
+    stateOrRegion: "Maharashtra",
+    currency: "INR (₹)",
+    taxSystem: "5% & 18% GST with SAC codes",
+    paymentModes: "UPI QR, Cards, Cash & Salon Packages",
+    neighborhoods: "Ghodbunder Road, Hiranandani Estate, Majiwada, Naupada, Vartak Nagar, Kopri & Panchpakhadi",
+  },
+  "navi-mumbai": {
+    country: "India",
+    stateOrRegion: "Maharashtra",
+    currency: "INR (₹)",
+    taxSystem: "5% & 18% GST with SAC codes",
+    paymentModes: "UPI QR, Cards, Cash & Salon Packages",
+    neighborhoods: "Vashi, Nerul, Seawoods, Kharghar, Belapur, Airoli, Panvel & Kopar Khairane",
+  },
+  "pimpri-chinchwad": {
+    country: "India",
+    stateOrRegion: "Maharashtra",
+    currency: "INR (₹)",
+    taxSystem: "5% & 18% GST with SAC codes",
+    paymentModes: "UPI QR, Cards, Cash & Salon Packages",
+    neighborhoods: "Pimple Saudagar, Wakad, Nigdi, Akurdi, Chinchwad, Bhosari, Ravet & Moshi",
+  },
+  london: {
+    country: "United Kingdom",
+    stateOrRegion: "Greater London",
+    currency: "GBP (£)",
+    taxSystem: "20% UK VAT & HMRC digital invoice compliance",
+    paymentModes: "Apple Pay, Google Pay, Contactless Cards, Stripe & Gift Vouchers",
+    neighborhoods: "Mayfair, Soho, Chelsea, Kensington, Shoreditch, Canary Wharf & Covent Garden",
+  },
+  "new-york": {
+    country: "United States",
+    stateOrRegion: "New York",
+    currency: "USD ($)",
+    taxSystem: "NY State & NYC Sales Tax compliance",
+    paymentModes: "Tap-to-Pay, Apple Pay, Stripe, Credit Cards, Tips & Prepaid Packages",
+    neighborhoods: "Manhattan, SoHo, Tribeca, Upper East Side, Williamsburg, Midtown & Brooklyn",
+  },
+  dubai: {
+    country: "United Arab Emirates",
+    stateOrRegion: "Dubai",
+    currency: "AED",
+    taxSystem: "5% UAE FTA VAT invoice compliance",
+    paymentModes: "Apple Pay, Tap Cards, Stripe, Careem Pay & VIP Membership Wallets",
+    neighborhoods: "Downtown Dubai, Dubai Marina, Jumeirah, Business Bay, DIFC & Palm Jumeirah",
+  },
+  singapore: {
+    country: "Singapore",
+    stateOrRegion: "Singapore",
+    currency: "SGD (S$)",
+    taxSystem: "9% IRAS GST invoice compliance",
+    paymentModes: "PayNow QR, GrabPay, Stripe, Credit Cards & Prepaid Package Credits",
+    neighborhoods: "Orchard Road, Marina Bay, Tanjong Pagar, Bugis, Holland Village & Jurong East",
+  },
+  sydney: {
+    country: "Australia",
+    stateOrRegion: "New South Wales",
+    currency: "AUD (A$)",
+    taxSystem: "10% Australian ATO GST compliance",
+    paymentModes: "EFTPOS, Apple Pay, Stripe, Contactless Cards & Gift Cards",
+    neighborhoods: "Sydney CBD, Bondi, Surry Hills, Paddington, Parramatta & Chatswood",
+  },
+  toronto: {
+    country: "Canada",
+    stateOrRegion: "Ontario",
+    currency: "CAD (C$)",
+    taxSystem: "13% Ontario HST invoice compliance",
+    paymentModes: "Interac, Apple Pay, Stripe, Credit Cards & Tipping Splitting",
+    neighborhoods: "Yorkville, Downtown Toronto, King West, Queen West, Mississauga & North York",
+  },
+  "los-angeles": {
+    country: "United States",
+    stateOrRegion: "California",
+    currency: "USD ($)",
+    taxSystem: "California Sales Tax & booth-renter commission split compliance",
+    paymentModes: "Apple Pay, Stripe, Credit Cards, Automated Tipping & Memberships",
+    neighborhoods: "Beverly Hills, West Hollywood, Santa Monica, Venice, Culver City & Downtown LA",
+  },
+  melbourne: {
+    country: "Australia",
+    stateOrRegion: "Victoria",
+    currency: "AUD (A$)",
+    taxSystem: "10% Australian ATO GST compliance",
+    paymentModes: "EFTPOS, Apple Pay, Stripe, Contactless Cards & Salon Packages",
+    neighborhoods: "Melbourne CBD, South Yarra, Fitzroy, St Kilda, Richmond & Carlton",
+  },
+  paris: {
+    country: "France",
+    stateOrRegion: "Île-de-France",
+    currency: "EUR (€)",
+    taxSystem: "20% French TVA compliant POS invoicing",
+    paymentModes: "Carte Bancaire, Apple Pay, Stripe, Contactless & Gift Vouchers",
+    neighborhoods: "Le Marais, Saint-Germain-des-Prés, Champs-Élysées, Montmartre & Opéra",
+  },
+  tokyo: {
+    country: "Japan",
+    stateOrRegion: "Tokyo",
+    currency: "JPY (¥)",
+    taxSystem: "10% Japanese Qualified Invoice System (Consumption Tax)",
+    paymentModes: "PayPay, Line Pay, Suica/Pasmo IC, Credit Cards & Prepaid Tickets",
+    neighborhoods: "Shibuya, Harajuku, Omotesando, Ginza, Shinjuku & Roppongi",
+  },
+};
+
+export function getCitySeoDetails(slug: string, name: string) {
+  return (
+    CITY_SEO_DETAILS[slug] ?? {
+      country: "India",
+      stateOrRegion: "India",
+      currency: "INR (₹)",
+      taxSystem: "5% & 18% Indian GST with HSN/SAC codes",
+      paymentModes: "UPI QR (GPay, PhonePe, Paytm), Razorpay, Cards, Cash & Prepaid Packages",
+      neighborhoods: `prime commercial hubs, high-street markets, and residential beauty corridors across ${name}`,
+    }
+  );
+}
 
 export const SEGMENT_PAGES = [
   { slug: "spa-software", name: "Spa Software", audience: "spas and wellness studios" },

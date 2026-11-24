@@ -17,23 +17,24 @@ export async function generateMetadata({
 }): Promise<Metadata> {
   const { topic } = await params;
   const item = HELP_TOPICS.find((entry) => entry.slug === topic);
-  const title = item?.title ?? "Help Guide";
+  const rawTitle = item?.title ?? "Help Guide";
+  const cleanTitle = rawTitle.replace(/\s+Setup$/i, "");
   const canonicalUrl = `${SITE_URL}/help/${topic}`;
 
   return {
-    title: `${title} Setup Guide — Aura Salon CRM/POS`,
-    description: `Step-by-step setup procedure, configuration best practices, and troubleshooting for ${title.toLowerCase()} in Aura Salon OS.`,
+    title: `How to Configure ${cleanTitle} — Setup Guide & Admin SOP | Aura Help Center`,
+    description: `Step-by-step setup procedure, admin permissions, configuration best practices, and troubleshooting for ${rawTitle.toLowerCase()} in Aura Salon CRM/POS India.`,
     alternates: { canonical: canonicalUrl },
     openGraph: {
-      title: `${title} — Aura Help Center`,
-      description: `Learn how to configure ${title.toLowerCase()} in Aura Salon CRM/POS.`,
+      title: `${cleanTitle} Setup Guide — Aura Salon OS Help Center`,
+      description: `Learn how to configure ${rawTitle.toLowerCase()} in Aura Salon CRM/POS.`,
       url: canonicalUrl,
       type: "article",
     },
     twitter: {
       card: "summary",
-      title: `${title} — Aura Setup Guide`,
-      description: `Setup guide for ${title.toLowerCase()} in Aura.`,
+      title: `${cleanTitle} Setup Guide — Aura Help Center`,
+      description: `Step-by-step setup guide for ${rawTitle.toLowerCase()} in Aura.`,
     },
   };
 }

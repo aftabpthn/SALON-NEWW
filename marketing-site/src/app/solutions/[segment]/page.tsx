@@ -33,8 +33,15 @@ export async function generateMetadata({ params }: { params: Promise<{ segment: 
   const data = SEGMENT_PAGES.find((item) => item.slug === segment);
   if (!data) return { title: "Salon Solutions" };
   return {
-    title: `${data.name} — Booking, POS, CRM & Staff Workflows`,
-    description: `Aura helps ${data.audience} run booking, POS, CRM, staff, inventory and marketing from one connected platform.`,
+    title: `How ${data.audience[0].toUpperCase() + data.audience.slice(1)} Automate Operations — ${data.name} Playbook | Aura`,
+    description: `Complete operational workflow playbook for ${data.audience} in India: online appointment scheduling, 5-second GST POS billing, client consultation EMR records, biometric staff commissions & recipe inventory across Mumbai, Pune, Bengaluru & pan-India.`,
+    keywords: [
+      `${data.name.toLowerCase()} workflow`,
+      `how to manage ${data.audience}`,
+      `${data.audience} billing software india`,
+      `${data.audience} appointment booking app`,
+      `${data.audience} crm mumbai pune bangalore`,
+    ],
     alternates: { canonical: `${SITE_URL}/solutions/${data.slug}` },
   };
 }

@@ -4,8 +4,9 @@ import type { Metadata } from "next";
 import { SITE_URL } from "@/lib/site";
 
 export const metadata: Metadata = {
-  title: "Cookie Policy | Aura Salon CRM/POS",
-  description: "Aura Salon CRM/POS cookie policy — how we use cookies and similar technologies.",
+  title: "Cookie Policy & Browser Session Security — Aura Salon CRM/POS India",
+  description:
+    "Learn how Aura Salon CRM/POS uses essential authentication, session security, and preference cookies across our salon, spa, and clinic management platform.",
   alternates: { canonical: `${SITE_URL}/cookies` },
 };
 

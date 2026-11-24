@@ -4,8 +4,9 @@ import type { Metadata } from "next";
 import { SITE_URL } from "@/lib/site";
 
 export const metadata: Metadata = {
-  title: "Privacy Policy | Aura Salon CRM/POS",
-  description: "Aura Salon CRM/POS privacy policy — how we collect, use and protect your data.",
+  title: "Privacy Policy & Salon Client Data Protection — Aura Salon CRM/POS India",
+  description:
+    "Read the Aura Salon CRM/POS privacy policy: how we protect your salon client database, GST billing records, staff biometrics, and WhatsApp communication data in India.",
   alternates: { canonical: `${SITE_URL}/privacy` },
 };
 
