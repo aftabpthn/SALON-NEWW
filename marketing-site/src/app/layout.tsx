@@ -9,7 +9,7 @@ import { DeferredMarketingWidgets } from "@/components/ui/DeferredMarketingWidge
 import { SmoothScrollProvider } from "@/components/providers/SmoothScrollProvider";
 import { CustomCursor } from "@/components/ui/CustomCursor";
 import { WipeTransition } from "@/components/ui/WipeTransition";
-import { softwareAppJsonLd, organizationJsonLd, websiteJsonLd } from "@/lib/seo";
+import { organizationJsonLd, websiteJsonLd } from "@/lib/seo";
 import { SITE_URL } from "@/lib/site";
 
 /* Editorial display serif — used for hero/feature headings (opt-in via
@@ -25,11 +25,11 @@ const editorial = Fraunces({
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
   title: {
-    default: "Aura — All-in-One Salon CRM, POS, Booking & Business Operating System",
-    template: "%s | Aura Salon OS",
+    default: "Aura — Salon CRM, POS & Booking Software for India",
+    template: "%s | Aura",
   },
   description:
-    "Aura is the modern cloud operating system for salons, spas, and aesthetic clinics worldwide. Manage pay-at-salon booking, smart POS billing, staff rosters, client 360 CRM, and automated marketing from one connected screen.",
+    "Aura is the cloud salon software for salons, spas & beauty parlours. Manage online booking, GST POS billing, staff rosters & CRM from one screen.",
   keywords: [
     "salon software", "salon CRM", "salon POS system", "all in one salon software",
     "salon booking software", "spa management software", "salon appointment app",
@@ -76,10 +76,7 @@ export const metadata: Metadata = {
     },
   },
   alternates: {
-    languages: {
-      "en-IN": SITE_URL,
-      "hi-IN": `${SITE_URL}?lang=hi`,
-    },
+    canonical: SITE_URL,
   },
   icons: {
     icon: [
@@ -92,7 +89,7 @@ export const metadata: Metadata = {
   },
 };
 
-const jsonLdScripts = [softwareAppJsonLd, organizationJsonLd, websiteJsonLd];
+const jsonLdScripts = [organizationJsonLd, websiteJsonLd];
 
 export default function RootLayout({
   children,

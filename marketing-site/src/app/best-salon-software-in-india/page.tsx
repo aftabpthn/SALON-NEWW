@@ -6,9 +6,9 @@ import { BestSalonSoftwareClient } from "./BestSalonSoftwareClient";
 const CANONICAL_URL = `${SITE_URL}/best-salon-software-in-india`;
 
 export const metadata: Metadata = {
-  title: "Best Salon Software in India (2026) | Aura Salon POS & CRM",
+  title: "Best Salon Software in India (2026)",
   description:
-    "Looking for the best salon software in India? Aura delivers 0% commission AI booking, 5-second GST billing, automated WhatsApp marketing, stylist commission tracking & multi-branch POS for Indian salons.",
+    "Discover India's best salon software in 2026: 0% booking commission, 5-sec GST billing, WhatsApp CRM and staff payroll in Mumbai, Pune and India.",
   keywords: [
     "best salon software in india",
     "best salon software india",
@@ -28,7 +28,7 @@ export const metadata: Metadata = {
     },
   },
   openGraph: {
-    title: "Best Salon Software in India (2026) | Aura Salon POS & CRM",
+    title: "Best Salon Software in India (2026)",
     description:
       "India's #1 Salon OS: 0% booking commission, 5-second GST & UPI billing, automated WhatsApp reminders, and multi-branch management. Starting ₹999/mo.",
     url: CANONICAL_URL,
@@ -39,7 +39,7 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: "summary_large_image",
-    title: "Best Salon Software in India (2026) | Aura Salon POS & CRM",
+    title: "Best Salon Software in India (2026)",
     description:
       "India's complete salon operating system: 0% commission booking, 5-second GST billing, and automated WhatsApp CRM.",
     images: ["/og?path=best-salon-software-in-india"],

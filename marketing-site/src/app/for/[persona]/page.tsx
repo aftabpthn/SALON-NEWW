@@ -8,9 +8,11 @@ export async function generateMetadata({ params }: { params: Promise<{ persona: 
   const { persona } = await params;
   const item = PERSONAS.find((entry) => entry.slug === persona);
   const title = item?.title ?? "Salon Teams";
+  const seoTitle = `Aura for ${title} — Salon Workspace`;
+  const description = `Dedicated salon workspace for ${title.toLowerCase()}s: manage ${item?.focus ?? "salon operations"} in Mumbai, Pune, Bengaluru & India with Aura Salon OS.`;
   return {
-    title: `Aura for ${title} — Daily Salon Workflows, KPIs & Role Permissions India`,
-    description: `Purpose-built salon, spa & beauty parlour workspace for ${title.toLowerCase()}s: manage ${item?.focus ?? "salon operations"} across Mumbai, Pune, Maharashtra, Bengaluru & pan-India with mobile and desktop role permissions.`,
+    title: seoTitle,
+    description: description.slice(0, 155),
     alternates: { canonical: `${SITE_URL}/for/${persona}` },
   };
 }

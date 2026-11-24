@@ -20,23 +20,25 @@ export async function generateMetadata({
   const { slug } = await params;
   const item = TEMPLATES.find((entry) => entry.slug === slug) ?? TEMPLATES[0];
   const canonicalUrl = `${SITE_URL}/templates/${item.slug}`;
+  const title = `${item.title} — Free Salon SOP`;
+  const description = `Download the free ${item.title.toLowerCase()} for your salon or spa. Free standard operating procedure SOP, checklist & operational guide by Aura.`;
 
   return {
-    title: `${item.title} — Free Salon SOP & Checklist | Aura`,
-    description: `Download and implement the ${item.title.toLowerCase()} for your salon or spa. Free standard operating procedure (SOP), checklist, and operational guide by Aura.`,
+    title,
+    description: description.slice(0, 155),
     alternates: {
       canonical: canonicalUrl,
     },
     openGraph: {
-      title: `${item.title} — Free Salon SOP Template`,
-      description: `Free printable and digital ${item.title.toLowerCase()} for hair salons, nail studios, and beauty spas.`,
+      title,
+      description: description.slice(0, 155),
       url: canonicalUrl,
       type: "article",
     },
     twitter: {
       card: "summary",
-      title: item.title,
-      description: `Free salon SOP template: ${item.title}`,
+      title,
+      description: description.slice(0, 155),
     },
   };
 }

@@ -4,9 +4,9 @@ import { SITE_URL } from "@/lib/site";
 import { SolutionsHubClient } from "./SolutionsHubClient";
 
 export const metadata: Metadata = {
-  title: "Salon Solutions & Industry Operating Systems — 35+ Beauty Verticals | Aura",
+  title: "Salon Solutions & Operating Systems",
   description:
-    "Purpose-built salon management workflows for hair salons, barber shops, nail bars, spas, medspa clinics, tattoo studios, and pet groomers. Explore all 35+ solutions.",
+    "Purpose-built salon management workflows for hair salons, barber shops, nail bars, spas, medspa clinics & studios. Explore all 35+ salon solutions in India.",
   alternates: { canonical: `${SITE_URL}/solutions` },
 };
 

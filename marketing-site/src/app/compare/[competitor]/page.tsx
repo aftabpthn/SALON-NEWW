@@ -20,10 +20,12 @@ export async function generateMetadata({
   const item = COMPARISON_PAGES.find((entry) => entry.slug === competitor);
   const name = item?.name ?? "Conventional Salon Software";
   const canonicalUrl = `${SITE_URL}/compare/${competitor}`;
+  const title = `Best ${name} Alternative in India (2026)`;
+  const description = `Compare Aura vs ${name} in India. 0% booking commission, 5-sec GST billing, WhatsApp CRM & free migration across Mumbai, Pune & India.`;
 
   return {
-    title: `Best ${name} Alternative in India (2026) — Aura vs ${name} Salon & Spa POS Comparison`,
-    description: `Compare Aura Salon OS vs ${name} for Indian hair salons, ladies beauty parlours, spas & skin clinics in Mumbai, Pune, Maharashtra, Bengaluru & pan-India. 0% booking commission, 5-second GST POS billing, 2-way WhatsApp CRM & free 15-minute migration.`,
+    title,
+    description: description.slice(0, 155),
     keywords: [
       `${name.toLowerCase()} alternative`,
       `${name.toLowerCase()} alternative india`,
@@ -34,15 +36,15 @@ export async function generateMetadata({
     ],
     alternates: { canonical: canonicalUrl },
     openGraph: {
-      title: `Aura vs ${name} — Best ${name} Alternative for Indian Salons, Spas & Clinics`,
-      description: `See why salon and beauty parlour owners in Mumbai, Pune, Bengaluru & across India switch from ${name} to Aura Salon OS.`,
+      title,
+      description: description.slice(0, 155),
       url: canonicalUrl,
       type: "article",
     },
     twitter: {
       card: "summary",
-      title: `Aura vs ${name} — Salon Software Comparison India`,
-      description: `Compare 0% commission booking, GST POS billing, WhatsApp CRM & staff payroll: Aura vs ${name}.`,
+      title,
+      description: description.slice(0, 155),
     },
   };
 }

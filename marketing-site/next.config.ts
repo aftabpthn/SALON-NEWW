@@ -50,6 +50,11 @@ const nextConfig: NextConfig = {
         destination: "/features/inventory",
         permanent: true,
       },
+      {
+        source: "/features/multi-location",
+        destination: "/salon-chain-software",
+        permanent: true,
+      },
     ];
   },
   async headers() {

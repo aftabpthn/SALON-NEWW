@@ -32,9 +32,12 @@ export async function generateMetadata({ params }: { params: Promise<{ segment: 
   const { segment } = await params;
   const data = SEGMENT_PAGES.find((item) => item.slug === segment);
   if (!data) return { title: "Salon Solutions" };
+  const shortName = data.name.replace(/&/g, "and");
+  const title = `${shortName} Playbook`.slice(0, 48);
+  const description = `Operational playbook for ${data.audience} in India: online booking, 5-sec GST billing, staff rosters and CRM in Mumbai, Pune and India.`.replace(/&/g, "and");
   return {
-    title: `How ${data.audience[0].toUpperCase() + data.audience.slice(1)} Automate Operations — ${data.name} Playbook | Aura`,
-    description: `Complete operational workflow playbook for ${data.audience} in India: online appointment scheduling, 5-second GST POS billing, client consultation EMR records, biometric staff commissions & recipe inventory across Mumbai, Pune, Bengaluru & pan-India.`,
+    title,
+    description: description.slice(0, 145),
     keywords: [
       `${data.name.toLowerCase()} workflow`,
       `how to manage ${data.audience}`,

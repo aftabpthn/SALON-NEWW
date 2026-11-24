@@ -4,16 +4,16 @@ import { SITE_URL } from "@/lib/site";
 import DemoPageClient from "./DemoPageClient";
 
 export const metadata: Metadata = {
-  title: "Book a Free 1-on-1 Live Demo — Aura Salon, Spa & Beauty Parlour Software India",
+  title: "Book a Free 1-on-1 Live Salon Demo",
   description:
-    "Schedule a personalized 15-minute live walkthrough of Aura Salon OS with our Indian salon specialists. See 5-second GST POS billing, 2-way WhatsApp booking, biometric staff payroll & recipe inventory in action.",
+    "Schedule a 15-minute live demo of Aura Salon OS: 5-sec GST POS billing, WhatsApp booking, biometric staff payroll and recipe inventory in action.",
   alternates: {
     canonical: `${SITE_URL}/demo`,
   },
   openGraph: {
-    title: "Book a Free 1-on-1 Live Demo — Aura Salon, Spa & Clinic Software",
+    title: "Book a Free 1-on-1 Live Salon Demo",
     description:
-      "Personalized live demo of Aura Salon CRM/POS for salon, spa, beauty parlour and clinic owners across Mumbai, Pune, Bengaluru & pan-India.",
+      "Personalized live demo of Aura Salon CRM/POS for salon, spa and clinic owners across Mumbai, Pune, Bengaluru and India.",
     url: `${SITE_URL}/demo`,
     type: "website",
   },

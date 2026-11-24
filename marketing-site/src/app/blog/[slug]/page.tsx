@@ -18,10 +18,12 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
 
   const url = `${SITE_URL}/blog/${post.slug}`;
   const image = getBlogImage(post);
+  const displayTitle = post.title.length > 58 ? post.title.slice(0, 55).replace(/[,: -]+$/, "") : post.title;
+  const displayDesc = post.excerpt.length > 155 ? post.excerpt.slice(0, 152).replace(/[,: -]+$/, "") + "..." : post.excerpt;
 
   return {
-    title: post.title,
-    description: post.excerpt,
+    title: displayTitle,
+    description: displayDesc,
     keywords: [
       `salon ${post.category.toLowerCase()}`, "salon tips India", "salon business guide",
       post.title.split(" ").slice(0, 4).join(" ").toLowerCase(),

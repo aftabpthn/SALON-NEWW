@@ -1,12 +1,12 @@
 import { Metadata } from "next";
 import HomePageClient from "./HomePageClient";
-import { breadcrumbJsonLd } from "@/lib/seo";
+import { breadcrumbJsonLd, softwareAppJsonLd } from "@/lib/seo";
 import { SITE_URL } from "@/lib/site";
 
 export const metadata: Metadata = {
-  title: "Aura — #1 Salon, Spa, Beauty Parlour & Clinic Software in India (CRM, GST POS & Booking)",
+  title: "Aura — #1 Salon Software in India | POS, CRM & Booking",
   description:
-    "Aura is India's connected salon, spa, beauty parlour & skin clinic operating system. Run 5-second GST POS billing, 0% commission online booking, WhatsApp CRM, biometric staff payroll & recipe inventory across Mumbai, Pune, Maharashtra, Bengaluru & pan-India.",
+    "India's #1 salon software for salons, spas and beauty parlours: 5-sec GST billing, 0% commission booking and WhatsApp CRM in Mumbai, Pune and India.",
   keywords: [
     "salon software india",
     "salon pos software",
@@ -30,7 +30,7 @@ export const metadata: Metadata = {
     "zylu alternative",
   ],
   openGraph: {
-    title: "Aura — #1 Salon, Spa, Beauty Parlour & Clinic Software in India",
+    title: "Aura — #1 Salon Software in India | POS, CRM & Booking",
     description:
       "Connected CRM, 5-second GST POS, pay-at-salon booking, biometric staff payroll and recipe inventory for salons across Mumbai, Pune, Bengaluru & pan-India.",
     url: SITE_URL,
@@ -38,14 +38,13 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: "summary_large_image",
-    title: "Aura — #1 Salon, Spa, Beauty Parlour & Clinic Software in India",
+    title: "Aura — #1 Salon Software in India | POS, CRM & Booking",
     description:
       "Connected CRM, GST POS, booking, staff and inventory for Indian salons, beauty parlours, spas & clinics.",
     images: ["/og?path=/"],
   },
   alternates: {
     canonical: SITE_URL,
-    languages: { "en-IN": SITE_URL, "hi-IN": `${SITE_URL}?lang=hi` },
   },
 };
 
@@ -88,6 +87,7 @@ export default function HomePage() {
     <>
       <HomePageClient />
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbs) }} />
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(softwareAppJsonLd) }} />
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(homeFaqJsonLd) }} />
     </>
   );

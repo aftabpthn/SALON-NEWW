@@ -102,7 +102,7 @@ export default function BlogPage() {
                       <div className="relative h-32 w-full overflow-hidden rounded-xl bg-[var(--aura-lavender)] mb-3">
                         <Image
                           src={image}
-                          alt=""
+                          alt={translated?.title ?? post.title}
                           fill
                           sizes="290px"
                           priority={i === 0}
@@ -160,7 +160,7 @@ export default function BlogPage() {
                           <div className={`relative shrink-0 overflow-hidden bg-[var(--aura-lavender)] ${isFeatured ? "h-56 lg:h-auto lg:w-2/5" : "h-44"}`}>
                             <Image
                               src={image}
-                              alt=""
+                              alt={translated?.title ?? post.title}
                               fill
                               priority={i < 3}
                               sizes={isFeatured ? "(min-width: 1024px) 40vw, 100vw" : "(min-width: 1024px) 33vw, (min-width: 768px) 50vw, 100vw"}

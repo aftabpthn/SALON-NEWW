@@ -13,9 +13,12 @@ export async function generateMetadata({ params }: { params: Promise<{ product: 
   const { product } = await params;
   const page = CORE_PRODUCT_PAGES.find((item) => item.slug === product);
   if (!page) return { title: "Aura Salon CRM/POS" };
+  const cleanTitle = page.title.replace(/&/g, "and");
+  const title = `Best ${cleanTitle} in India`.slice(0, 50);
+  const description = `Best ${cleanTitle} in India. 5-sec GST billing, 0% commission booking and WhatsApp CRM in Mumbai, Pune and India.`;
   return {
-    title: `Best ${page.title} in India (2026) — 5s GST Billing, Booking & Pricing | Aura`,
-    description: `Compare the #1 ${page.title} in India for ${page.audience}. ${page.angle} Built for salons, beauty parlours, spas & skin clinics in Mumbai, Pune, Maharashtra, Bengaluru & pan-India with 0% booking commission.`,
+    title,
+    description: description.slice(0, 145),
     keywords: [
       page.title.toLowerCase(),
       `${page.title.toLowerCase()} india`,
@@ -30,8 +33,8 @@ export async function generateMetadata({ params }: { params: Promise<{ product: 
     ],
     alternates: { canonical: `${SITE_URL}/${page.slug}` },
     openGraph: {
-      title: `Best ${page.title} in India — Aura Salon CRM/POS`,
-      description: `${page.title} for ${page.audience} across Mumbai, Pune, Bengaluru & pan-India. ${page.angle}`,
+      title,
+      description: description.slice(0, 155),
       url: `${SITE_URL}/${page.slug}`,
       type: "website",
     },

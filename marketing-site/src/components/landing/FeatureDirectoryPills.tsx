@@ -12,7 +12,7 @@ const FEATURE_PILLS = [
   { label: "Gift Cards & Vouchers", href: "/features/billing" },
   { label: "Reporting", href: "/features/finance" },
   { label: "Inventory Control", href: "/features/inventory" },
-  { label: "Multi-location Support", href: "/features/multi-location" },
+  { label: "Multi-location Support", href: "/salon-chain-software" },
   { label: "Forms & Surveys", href: "/features/client-crm" },
   { label: "Targeted Marketing", href: "/features/marketing-ai" },
   { label: "Customer Segmentation", href: "/features/marketing-ai" },

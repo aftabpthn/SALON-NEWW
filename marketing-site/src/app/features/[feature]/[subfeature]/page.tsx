@@ -13,9 +13,12 @@ export async function generateMetadata({ params }: { params: Promise<{ feature: 
   const { feature, subfeature } = await params;
   const page = FEATURE_DETAIL_PAGES.find((item) => item.group === feature && item.slug === subfeature);
   if (!page) return { title: "Aura Features" };
+  const title = `${page.title} for Salons — Feature Guide`;
+  const cleanProblem = page.problem.replace(/&/g, "and");
+  const description = `Aura ${page.title} module: automated workflows, GST POS billing, WhatsApp CRM and staff control when ${cleanProblem}.`;
   return {
-    title: `${page.title} Module Specification (${feature.replaceAll("-", " ")}) — Aura Salon OS India`,
-    description: `Technical module specification for Aura's ${page.title} engine: how Indian hair salons, ladies beauty parlours, spas & skin clinics automate workflows when ${page.problem}. Supports GST POS, WhatsApp CRM & multi-branch control.`,
+    title,
+    description: description.replace(/&/g, "and").slice(0, 145),
     keywords: [
       `salon ${page.title.toLowerCase()} software`,
       `beauty parlour ${page.title.toLowerCase()}`,

@@ -5,9 +5,9 @@ import { breadcrumbJsonLd } from "@/lib/seo";
 import { COMPARISON_PAGES } from "@/lib/seo-enhancements";
 
 export const metadata: Metadata = {
-  title: "Why Aura — Best Zenoti, Fresha, Dingg, Invoay & Zylu Alternative in India (2026 Comparison)",
+  title: "Salon Software Comparison (2026) — Aura Alternatives",
   description:
-    "Compare Aura Salon OS against Zenoti, Fresha, Dingg, Invoay, Zylu, MioSalon, Vagaro, Tally & Excel for Indian salons, beauty parlours, spas & skin clinics. 0% booking commissions, 5-second GST POS & 2-way WhatsApp CRM.",
+    "Compare Aura against Zenoti, Fresha, Dingg, Invoay & Zylu for Indian salons. 0% booking commissions, 5-second GST POS billing & 2-way WhatsApp CRM.",
   alternates: {
     canonical: "https://aurashinecrm.com/compare",
   },

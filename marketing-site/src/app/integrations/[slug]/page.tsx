@@ -19,21 +19,23 @@ export async function generateMetadata({
   const item = INTEGRATIONS.find((entry) => entry.slug === slug);
   const name = item?.name ?? "Integration";
   const canonicalUrl = `${SITE_URL}/integrations/${slug}`;
+  const title = `${name} Integration for Salons`.replace(/&/g, "and");
+  const description = `Connect Aura Salon OS with ${name}. Automated data sync, appointment management, payment reconciliation and marketing workflows.`;
 
   return {
-    title: `${name} Integration for Salons & Spas — Aura CRM/POS`,
-    description: `Connect Aura Salon OS with ${name}. Automated data sync, appointment management, payment reconciliation, and marketing workflows.`,
+    title,
+    description: description.replace(/&/g, "and").slice(0, 145),
     alternates: { canonical: canonicalUrl },
     openGraph: {
-      title: `${name} Salon Software Integration — Aura`,
-      description: `Seamlessly connect ${name} with your salon billing, booking, and CRM operations.`,
+      title,
+      description: description.replace(/&/g, "and").slice(0, 145),
       url: canonicalUrl,
       type: "article",
     },
     twitter: {
       card: "summary",
-      title: `${name} Integration for Salons`,
-      description: `Connect ${name} with Aura Salon CRM/POS.`,
+      title,
+      description: description.replace(/&/g, "and").slice(0, 145),
     },
   };
 }

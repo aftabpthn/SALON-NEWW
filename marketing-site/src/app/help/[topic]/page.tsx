@@ -20,21 +20,23 @@ export async function generateMetadata({
   const rawTitle = item?.title ?? "Help Guide";
   const cleanTitle = rawTitle.replace(/\s+Setup$/i, "");
   const canonicalUrl = `${SITE_URL}/help/${topic}`;
+  const title = `How to Configure ${cleanTitle} — Setup Guide`;
+  const description = `Setup procedure, configuration rules, and troubleshooting for ${rawTitle.toLowerCase()} in Aura Salon OS.`;
 
   return {
-    title: `How to Configure ${cleanTitle} — Setup Guide & Admin SOP | Aura Help Center`,
-    description: `Step-by-step setup procedure, admin permissions, configuration best practices, and troubleshooting for ${rawTitle.toLowerCase()} in Aura Salon CRM/POS India.`,
+    title,
+    description: description.slice(0, 155),
     alternates: { canonical: canonicalUrl },
     openGraph: {
-      title: `${cleanTitle} Setup Guide — Aura Salon OS Help Center`,
-      description: `Learn how to configure ${rawTitle.toLowerCase()} in Aura Salon CRM/POS.`,
+      title,
+      description: description.slice(0, 155),
       url: canonicalUrl,
       type: "article",
     },
     twitter: {
       card: "summary",
-      title: `${cleanTitle} Setup Guide — Aura Help Center`,
-      description: `Step-by-step setup guide for ${rawTitle.toLowerCase()} in Aura.`,
+      title,
+      description: description.slice(0, 155),
     },
   };
 }

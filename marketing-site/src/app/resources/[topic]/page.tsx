@@ -19,23 +19,25 @@ export async function generateMetadata({
   const { topic } = await params;
   const hub = RESOURCE_HUBS.find((item) => item.slug === topic) ?? RESOURCE_HUBS[0];
   const canonicalUrl = `${SITE_URL}/resources/${hub.slug}`;
+  const title = `${hub.title} — Salon Resource Hub`;
+  const description = `Curated guides, SOP templates and playbooks for ${hub.title.toLowerCase()}. Master ${hub.focus} to scale your salon with Aura.`;
 
   return {
-    title: `${hub.title} — Salon Management Resource Hub | Aura`,
-    description: `Curated guides, SOP templates, and software playbooks for ${hub.title.toLowerCase()}. Master ${hub.focus} to scale your salon business.`,
+    title,
+    description: description.slice(0, 155),
     alternates: {
       canonical: canonicalUrl,
     },
     openGraph: {
-      title: `${hub.title} — Salon Resource Hub`,
-      description: hub.focus,
+      title,
+      description: description.slice(0, 155),
       url: canonicalUrl,
       type: "website",
     },
     twitter: {
       card: "summary",
-      title: hub.title,
-      description: hub.focus,
+      title,
+      description: description.slice(0, 155),
     },
   };
 }

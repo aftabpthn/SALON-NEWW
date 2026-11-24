@@ -7,7 +7,7 @@ export const AURA_AUTHOR = {
   title: "Salon operations, CRM and POS workflow specialists",
   url: `${SITE_URL}/authors/aura-editorial-team`,
   description:
-    "The Aura Editorial Team writes practical guidance for Indian salon owners across CRM, POS, GST billing, booking, staff, inventory, marketing automation and growth operations.",
+    "Practical guidance for Indian salon owners across CRM, GST POS billing, booking, staff rosters, inventory control and growth marketing operations.",
 };
 
 export const CITY_PAGES = [

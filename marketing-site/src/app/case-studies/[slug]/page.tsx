@@ -3,7 +3,19 @@ import { CASE_STUDIES } from "@/lib/authority-assets";
 import { SITE_URL } from "@/lib/site";
 
 export function generateStaticParams() { return CASE_STUDIES.map((item) => ({ slug: item.slug })); }
-export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }) { const { slug } = await params; const item = CASE_STUDIES.find((entry) => entry.slug === slug); return { title: item ? `${item.title} — Aura Case Study` : "Case Study", description: item?.outcome, alternates: { canonical: `${SITE_URL}/case-studies/${slug}` } }; }
+export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }) {
+  const { slug } = await params;
+  const item = CASE_STUDIES.find((entry) => entry.slug === slug);
+  const title = item ? `${item.title.length > 36 ? item.title.slice(0, 34).trim() + "..." : item.title} — Case Study` : "Case Study";
+  const description = item
+    ? `${item.title}: Discover how salons achieve ${item.outcome.toLowerCase()} with Aura operating workflows.`
+    : "Explore salon case studies and business transformation outcomes with Aura.";
+  return {
+    title,
+    description: description.replace(/&/g, "and").slice(0, 145),
+    alternates: { canonical: `${SITE_URL}/case-studies/${slug}` },
+  };
+}
 
 export default async function CaseStudyPage({ params }: { params: Promise<{ slug: string }> }) {
   const { slug } = await params; const item = CASE_STUDIES.find((entry) => entry.slug === slug) ?? CASE_STUDIES[0];

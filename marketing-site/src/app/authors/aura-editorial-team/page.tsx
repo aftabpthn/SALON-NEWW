@@ -4,7 +4,7 @@ import { AURA_AUTHOR } from "@/lib/seo-enhancements";
 import { SITE_URL } from "@/lib/site";
 
 export const metadata: Metadata = {
-  title: "Aura Editorial Team — Salon CRM, POS and Operations Expertise",
+  title: "Aura Editorial Team — Salon Experts",
   description: AURA_AUTHOR.description,
   alternates: { canonical: `${SITE_URL}/authors/aura-editorial-team` },
 };

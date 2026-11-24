@@ -21,14 +21,16 @@ export async function generateMetadata({
   const details = getCitySeoDetails(data.slug, data.name);
   const canonicalUrl = `${SITE_URL}/salon-software/${data.slug}`;
   const isIndia = details.country === "India";
+  const title = isIndia
+    ? `Best Salon Software in ${data.name} (${details.stateOrRegion})`
+    : `Best Salon Software in ${data.name} (${details.country})`;
+  const description = isIndia
+    ? `Best salon software in ${data.name}, ${details.stateOrRegion}. 5-sec GST billing, 0% commission booking and WhatsApp CRM in ${data.name}.`
+    : `Best salon software in ${data.name}, ${details.country}. Online booking, ${details.taxSystem} billing, POS and CRM for salons.`;
 
   return {
-    title: isIndia
-      ? `Best Salon, Spa, Beauty Parlour & Clinic Software in ${data.name} (${details.stateOrRegion}) — GST POS, CRM & Booking | Aura`
-      : `Best Salon, Spa & Medspa Software in ${data.name} (${details.country}) — POS, CRM & Booking | Aura`,
-    description: isIndia
-      ? `Aura helps hair salons, ladies beauty parlours, spas, barbershops, nail studios & skin clinics across ${data.name} (${details.neighborhoods}) run 5-second GST POS billing, 0% commission online booking, 2-way WhatsApp CRM, biometric staff payroll & recipe inventory.`
-      : `Aura helps salons, spas, barbershops, nail studios & aesthetic clinics across ${data.name} (${details.neighborhoods}) automate online booking, ${details.taxSystem}, ${details.paymentModes}, staff commissions & inventory.`,
+    title,
+    description: description.replace(/&/g, "and").slice(0, 145),
     keywords: [
       `salon software in ${data.name.toLowerCase()}`,
       `beauty parlour software ${data.name.toLowerCase()}`,
@@ -40,15 +42,15 @@ export async function generateMetadata({
     ],
     alternates: { canonical: canonicalUrl },
     openGraph: {
-      title: `Best Salon, Spa & Beauty Parlour Software in ${data.name} — Aura CRM/POS`,
-      description: `Complete salon, beauty parlour, spa & skin clinic operating system for ${data.name} (${details.neighborhoods}).`,
+      title,
+      description: description.slice(0, 155),
       url: canonicalUrl,
       type: "website",
     },
     twitter: {
       card: "summary",
-      title: `Salon, Spa & Beauty Parlour Software in ${data.name} | Aura`,
-      description: `Manage online booking, POS billing, WhatsApp CRM and staff commissions in ${data.name}.`,
+      title,
+      description: description.slice(0, 155),
     },
   };
 }

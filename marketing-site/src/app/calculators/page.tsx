@@ -5,8 +5,9 @@ import { TrustSignals } from "@/components/seo/TrustSignals";
 import { SITE_URL } from "@/lib/site";
 
 export const metadata = {
-  title: "Salon Calculators — Revenue, No-Show, Commission & Inventory",
-  description: "Free salon business calculators for revenue, no-show loss, staff commission and inventory reorder planning.",
+  title: "Salon Calculators — Revenue & Planning Tools",
+  description:
+    "Free salon business calculators for revenue projection, no-show loss, staff commission calculation and inventory reorder planning for Indian salons.",
   alternates: { canonical: `${SITE_URL}/calculators` },
 };
 

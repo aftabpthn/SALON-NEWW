@@ -19,21 +19,23 @@ export async function generateMetadata({
   const item = USE_CASES.find((entry) => entry.slug === slug);
   const title = item?.title ?? "Salon Use Case";
   const canonicalUrl = `${SITE_URL}/use-cases/${slug}`;
+  const seoTitle = `How to ${title} — Salon Playbook`;
+  const description = `Step-by-step salon playbook: how Indian salons & spas implement ${title.toLowerCase()} with automated workflows, SOPs & ROI tracking.`;
 
   return {
-    title: `How to ${title} — Step-by-Step Operational Playbook & ROI Guide | Aura`,
-    description: `Actionable operational playbook on how Indian hair salons, ladies beauty parlours, spas & skin clinics implement ${title.toLowerCase()} with Aura Salon OS. Includes SOP steps, ROI metrics & automated GST/WhatsApp tracking.`,
+    title: seoTitle,
+    description: description.slice(0, 155),
     alternates: { canonical: canonicalUrl },
     openGraph: {
-      title: `${title} — Salon Operations Use Case`,
-      description: item?.focus,
+      title: seoTitle,
+      description: description.slice(0, 155),
       url: canonicalUrl,
       type: "article",
     },
     twitter: {
       card: "summary",
-      title: title,
-      description: item?.focus,
+      title: seoTitle,
+      description: description.slice(0, 155),
     },
   };
 }

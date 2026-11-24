@@ -19,23 +19,25 @@ export async function generateMetadata({
   const { term } = await params;
   const item = GLOSSARY_TERMS.find((entry) => entry.slug === term) ?? GLOSSARY_TERMS[0];
   const canonicalUrl = `${SITE_URL}/glossary/${item.slug}`;
+  const title = `What is ${item.term}? Salon Definition`;
+  const description = `What is ${item.term} in salon management? ${item.definition} Formulas and benchmarks for Indian salons.`;
 
   return {
-    title: `What is ${item.term}? Salon Industry Definition, Formula & Benchmarks | Aura`,
-    description: `What does ${item.term} mean in salon, spa & beauty parlour management? ${item.definition} Learn calculation formulas, Indian salon benchmarks, and operational best practices.`,
+    title,
+    description: description.replace(/&/g, "and").slice(0, 145),
     alternates: {
       canonical: canonicalUrl,
     },
     openGraph: {
-      title: `${item.term} — Salon Software Glossary | Aura`,
-      description: item.definition,
+      title,
+      description: description.slice(0, 155),
       url: canonicalUrl,
       type: "article",
     },
     twitter: {
       card: "summary",
-      title: `${item.term} — Salon Software Definition`,
-      description: item.definition,
+      title,
+      description: description.slice(0, 155),
     },
   };
 }

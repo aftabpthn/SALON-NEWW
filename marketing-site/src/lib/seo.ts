@@ -39,11 +39,11 @@ export const PAGE_SEO: Record<string, Metadata> = {
   },
 
   "/platform": {
-    title: "Aura Platform — Salon CRM, Booking, Staff & Inventory in One System",
+    title: "Aura Platform — Salon CRM, Booking & Inventory",
     description:
-      "Aura connects owner CRM and POS, customer booking, staff operations, inventory and finance around the same salon day. No double entry, no gaps.",
+      "Aura connects owner CRM, POS billing, customer booking, staff operations, inventory and finance into one unified platform for Indian salons and spas.",
     openGraph: {
-      title: "Aura Platform — Salon CRM, Booking, Staff & Inventory",
+      title: "Aura Platform — Salon CRM, Booking & Inventory",
       description:
         "Owner CRM and POS, customer booking and staff operations connected around the same salon day.",
       url: `${SITE}/platform`,
@@ -51,20 +51,19 @@ export const PAGE_SEO: Record<string, Metadata> = {
     },
     twitter: {
       card: "summary_large_image",
-      title: "Aura Platform — Salon CRM, Booking, Staff & Inventory",
+      title: "Aura Platform — Salon CRM, Booking & Inventory",
       description: "Owner CRM, booking, staff and inventory connected.",
       images: ["/og?path=platform"],
     },
     alternates: {
       canonical: `${SITE}/platform`,
-      languages: { "en-IN": `${SITE}/platform`, "hi-IN": `${SITE}/platform?lang=hi` },
     },
   },
 
   "/owner-crm": {
-    title: "Owner CRM & POS — GST Billing, Client CRM, Inventory for Salons",
+    title: "Owner CRM & POS — GST Billing, Client CRM & Stock",
     description:
-      "GST-ready invoicing, UPI/card/cash split payments, thermal printing, client 360 profiles, inventory tracking and finance engine — the complete toolkit for salon owners.",
+      "GST invoicing, split UPI payments, thermal printing, client 360 profiles, recipe inventory and finance engine for Indian salon and spa owners.",
     openGraph: {
       title: "Owner CRM & POS — Aura Salon CRM/POS",
       description: "GST-ready billing, client CRM, inventory and finance for salon owners.",
@@ -83,9 +82,9 @@ export const PAGE_SEO: Record<string, Metadata> = {
   },
 
   "/customer-app": {
-    title: "Customer App — Pay-at-Salon Booking & Visit History for Salon Clients",
+    title: "Customer App — Pay-at-Salon Booking & History",
     description:
-      "A qualified customer journey for discovery, salon profiles, service and professional selection, pay-at-salon booking, visit management and read-only history.",
+      "Customer booking journey for discovery, salon profiles, stylist selection, 0% commission online booking, visit history and digital appointment reminders.",
     openGraph: {
       title: "Customer App — Aura Salon CRM/POS",
       description: "Pay-at-salon booking, visit management, saved salons and read-only history.",
@@ -104,9 +103,9 @@ export const PAGE_SEO: Record<string, Metadata> = {
   },
 
   "/staff-app": {
-    title: "Staff App — Attendance, Shift Scheduling & Commission Tracking for Salon Teams",
+    title: "Staff App — Attendance, Shift Roster & Commission",
     description:
-      "Secure face/biometric attendance, shift scheduling, commission tracking and performance dashboards — built for salon professionals.",
+      "Biometric staff attendance, shift rosters, commission tracking, payroll processing and daily performance dashboards for salon stylists and therapists.",
     openGraph: {
       title: "Staff App — Aura Salon CRM/POS",
       description: "Attendance, shift scheduling, commission tracking and performance dashboards.",
@@ -125,9 +124,9 @@ export const PAGE_SEO: Record<string, Metadata> = {
   },
 
   "/workflows": {
-    title: "Connected Workflows — How Booking, Billing & Staff Connect in Aura",
+    title: "Connected Workflows — Salon Booking, POS & Staff",
     description:
-      "See the eight-step flow from pay-at-salon booking through schedule, checkout, stock context, staff attribution and owner review.",
+      "See the end-to-end workflow from online booking through schedule, 5-second GST checkout, recipe inventory consumption and owner revenue reporting.",
     openGraph: {
       title: "Connected Workflows — Aura Salon CRM/POS",
       description: "Booking to billing to staff to inventory — all connected.",
@@ -146,9 +145,9 @@ export const PAGE_SEO: Record<string, Metadata> = {
   },
 
   "/pricing": {
-    title: "Aura Pricing — Salon Software Plans Starting at ₹999/month",
+    title: "Aura Pricing — Salon Software from ₹999/month",
     description:
-      "Published plan preview for salon operations: Starter at ₹999/mo, Growth at ₹2,499/mo and Enterprise with proposal-based pricing. Discuss trial access.",
+      "Transparent salon software plans: Starter ₹999/mo, Growth ₹2,499/mo & Enterprise with 0% booking commission, GST POS and 100% free migration in India.",
     openGraph: {
       title: "Aura Pricing — Salon Software Plans from ₹999/month",
       description: "Starter ₹999/mo, Growth ₹2,499/mo, Enterprise proposal-based. Discuss trial access.",
@@ -167,9 +166,9 @@ export const PAGE_SEO: Record<string, Metadata> = {
   },
 
   "/features": {
-    title: "Aura Features — Smart Booking, POS, CRM, Staff, Inventory & Marketing",
+    title: "Aura Features — Booking, POS, CRM & Inventory",
     description:
-      "Every feature your salon needs: smart booking, GST billing, client CRM, staff management, inventory tracking, marketing workflows, finance engine and compliance tools.",
+      "All-in-one salon platform: smart booking, 5-sec GST billing, client 360 CRM, staff biometric payroll, recipe inventory, WhatsApp marketing and finance.",
     openGraph: {
       title: "Aura Features — Complete Salon Platform",
       description: "Booking, POS, CRM, staff, inventory, marketing and finance.",
@@ -188,9 +187,9 @@ export const PAGE_SEO: Record<string, Metadata> = {
   },
 
   "/about": {
-    title: "About Aura — Built for Indian Salons by People Who Understand the Business",
+    title: "About Aura — Built for Indian Salons & Spas",
     description:
-      "Aura was built by a team that understands how Indian salons actually run — GST billing, UPI payments, multi-branch operations, staff management and client retention.",
+      "Aura was built for how Indian salons actually run: 5-sec GST billing, split UPI payments, multi-branch control, staff rosters and client retention.",
     openGraph: {
       title: "About Aura — Built for Indian Salons",
       description: "Understanding how Indian salons actually run.",
@@ -209,9 +208,9 @@ export const PAGE_SEO: Record<string, Metadata> = {
   },
 
   "/demo": {
-    title: "Request a Demo — See Aura Salon Software with Your Workflow",
+    title: "Request a Demo — See Aura Salon Software in Action",
     description:
-      "Request a focused walkthrough of Aura shaped around your salon, branches and current workflow. Preferred times are confirmed by the team.",
+      "Request a personalized 15-minute walkthrough of Aura Salon OS tailored to your salon, spa or clinic workflow in Mumbai, Pune, Bengaluru or pan-India.",
     openGraph: {
       title: "Request a Demo — Aura Salon CRM/POS",
       description: "A focused walkthrough of Aura for your salon workflow.",
@@ -230,9 +229,9 @@ export const PAGE_SEO: Record<string, Metadata> = {
   },
 
   "/contact": {
-    title: "Contact Aura — Get in Touch with Our Salon Software Team",
+    title: "Contact Aura — Salon Software Support & Sales",
     description:
-      "Questions about Aura? Use the contact form for demos, support, partnerships or enterprise enquiries. Response timing is confirmed with your proposal.",
+      "Contact the Aura team for salon software demos, data migration, support, API integrations and partnership enquiries across India.",
     openGraph: {
       title: "Contact Aura — Salon Software Support",
       description: "Questions, demos, support — reach our team.",
@@ -251,9 +250,9 @@ export const PAGE_SEO: Record<string, Metadata> = {
   },
 
   "/blog": {
-    title: "Aura Blog — Salon Business Tips, Guides & Industry Insights",
+    title: "Aura Blog — Salon Business Tips & Growth Guides",
     description:
-      "Practical guides for salon owners: increase revenue, manage staff, handle GST billing, automate marketing, and run inventory — with real examples.",
+      "Practical business guides for salon owners: boost revenue, retain stylists, automate 5-sec GST billing and run marketing in India.",
     openGraph: {
       title: "Aura Blog — Salon Business Insights",
       description: "Practical guides for salon owners on revenue, staff, GST and marketing.",
@@ -272,9 +271,9 @@ export const PAGE_SEO: Record<string, Metadata> = {
   },
 
   "/faq": {
-    title: "Frequently Asked Questions — Aura Salon CRM/POS",
+    title: "Frequently Asked Questions — Aura Salon Software",
     description:
-      "Answers about Aura: pricing, features, GST billing, multi-branch, staff payroll, data security, online booking, imports and getting started.",
+      "Answers about Aura: pricing, GST billing, UPI QR payments, biometric staff attendance, 0% commission online booking and free migration.",
     openGraph: {
       title: "FAQ — Aura Salon CRM/POS",
       description: "Answers about pricing, features, setup and security.",
@@ -293,9 +292,9 @@ export const PAGE_SEO: Record<string, Metadata> = {
   },
 
   "/customers": {
-    title: "Aura Proof Framework — What to Verify Before Choosing Salon Software",
+    title: "Aura Customers & Salon Evidence Framework",
     description:
-      "Review the evidence Aura will publish only with customer permission: identity, workflow, measured outcome and evidence period.",
+      "Discover how salons, spas & beauty parlours scale with Aura: verified workflows, measured outcomes, 5-sec GST billing and 0% booking commission.",
     openGraph: {
       title: "Aura Proof Framework — Evidence Before Claims",
       description: "How Aura qualifies customer evidence before publishing it.",
@@ -316,9 +315,11 @@ export const PAGE_SEO: Record<string, Metadata> = {
 
 /* ===== BLOG POST SEO ===== */
 export function getBlogPostSEO(slug: string, title: string, excerpt: string, date: string, category: string): Metadata {
+  const displayTitle = title.length > 58 ? title.slice(0, 55).replace(/[,: -]+$/, "") : title;
+  const displayDesc = excerpt.length > 155 ? excerpt.slice(0, 152).replace(/[,: -]+$/, "") + "..." : excerpt;
   return {
-    title,
-    description: excerpt,
+    title: displayTitle,
+    description: displayDesc,
     keywords: [
       `salon ${category.toLowerCase()}`, "salon tips India", "salon business guide",
       "salon software tips", title.split(" ").slice(0, 5).join(" ").toLowerCase(),
@@ -348,39 +349,39 @@ export function getBlogPostSEO(slug: string, title: string, excerpt: string, dat
 export function getFeaturePageSEO(slug: string): Metadata {
   const FEATURES: Record<string, { title: string; description: string }> = {
     appointments: {
-      title: "Smart Booking & Appointments — Online Salon Scheduling Software",
+      title: "Smart Booking & Online Salon Scheduling Software",
       description: "Calendar-aware booking with slot guidance, waitlists, QR check-ins and online booking portal — built for busy Indian salons.",
     },
     billing: {
-      title: "POS & GST Billing — Salon Invoicing with UPI, Cards & Cash Split Payments",
+      title: "POS & GST Billing Software for Salons",
       description: "GST-ready invoicing, HSN/SAC codes, split payments (UPI/card/cash/wallet), thermal printing and daily closing — all in one place.",
     },
     "client-crm": {
-      title: "Customer 360 CRM — Salon Client Profiles, Loyalty & WhatsApp History",
-      description: "Client profiles with visit history, preferences, consent, wallet records and configured follow-up context.",
+      title: "Customer 360 CRM & WhatsApp Marketing for Salons",
+      description: "Client profiles with visit history, preferences, consent, wallet records & WhatsApp follow-ups for Indian hair salons, spas & clinics.",
     },
     compliance: {
-      title: "Staff Compliance — PF, ESI, TDS, Gratuity & Bonus Calculation for Salons",
-      description: "Support PF, ESI, TDS, professional tax, gratuity and bonus calculation records for owner and professional review.",
+      title: "Staff Compliance & Payroll Calculation for Salons",
+      description: "Automate PF, ESI, TDS, professional tax, gratuity and bonus calculation records for salon owners and accountants across India.",
     },
     finance: {
-      title: "Finance Engine — Daily Closing, Expenses, Balance Sheet & GST Reports",
-      description: "Daily cash drawer closing, expense tracking, balance sheet, profit intelligence and GST-ready reports.",
+      title: "Salon Finance Engine, Daily Closing & GST Reports",
+      description: "Daily cash drawer closing, expense tracking, balance sheet, profit intelligence & GST-ready reports for Indian salons and spas.",
     },
     inventory: {
-      title: "Inventory Management — Batch Tracking, FIFO, Expiry Alerts & Reorder for Salons",
-      description: "Batch tracking, FIFO costing, expiry alerts, usage-based reorder context and waste records for stock review.",
+      title: "Salon Inventory Management, FIFO & Expiry Tracking",
+      description: "Batch tracking, FIFO costing, expiry alerts, usage-based reorder alerts & recipe wastage records for Indian salon inventory control.",
     },
     "marketing-ai": {
-      title: "Marketing Workflows — WhatsApp, Birthday Campaigns & Re-engagement for Salons",
+      title: "Salon Marketing Automation & WhatsApp Campaigns",
       description: "Rule-based birthday campaigns, message templates, re-engagement workflows and lead follow-up with provider disclosure.",
     },
     "staff-management": {
-      title: "Staff Management — Attendance, Scheduling, Commissions & Payroll for Salons",
+      title: "Salon Staff Attendance, Roster & Commission POS",
       description: "Face/biometric attendance, shift scheduling, commission tracking, payroll processing and performance dashboards.",
     },
     "white-label": {
-      title: "White Label — Custom Branding for Salon Chains & Franchises",
+      title: "White Label Salon Software for Chains & Franchises",
       description: "White-label the customer booking portal with your salon's logo, domain, colors and brand identity — Enterprise plan.",
     },
   };
