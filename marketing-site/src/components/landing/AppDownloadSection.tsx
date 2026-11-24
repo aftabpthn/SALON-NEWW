@@ -13,6 +13,7 @@ import {
   Smartphone,
   ShieldCheck,
   Sparkles,
+  X,
 } from "lucide-react";
 import { DOWNLOAD_CONFIG, DownloadVariant, DesktopPlatform } from "@/config/downloadLinks";
 
@@ -37,7 +38,6 @@ interface DesktopDownloadButtonProps {
   isOpen: boolean;
   isDetected: boolean;
   onToggle: () => void;
-  onClose: () => void;
 }
 
 function DesktopDownloadButton({
@@ -45,24 +45,8 @@ function DesktopDownloadButton({
   isOpen,
   isDetected,
   onToggle,
-  onClose,
 }: DesktopDownloadButtonProps) {
-  const containerRef = useRef<HTMLDivElement>(null);
   const recommended = platform.variants.find((v) => v.isRecommended) || platform.variants[0];
-
-  useEffect(() => {
-    function handleClickOutside(event: MouseEvent) {
-      if (containerRef.current && !containerRef.current.contains(event.target as Node)) {
-        onClose();
-      }
-    }
-    if (isOpen) {
-      document.addEventListener("mousedown", handleClickOutside);
-    }
-    return () => {
-      document.removeEventListener("mousedown", handleClickOutside);
-    };
-  }, [isOpen, onClose]);
 
   const renderIcon = () => {
     switch (platform.id) {
@@ -78,11 +62,11 @@ function DesktopDownloadButton({
   };
 
   return (
-    <div ref={containerRef} className="relative inline-block text-left">
+    <div className="relative inline-block text-left">
       <div
         className={`inline-flex rounded-2xl bg-[#18181B] text-white shadow-md transition-all duration-300 hover:bg-zinc-800 hover:-translate-y-0.5 ${
           isDetected ? "ring-2 ring-purple-500/60 ring-offset-2 ring-offset-[#FCFBF8]" : ""
-        }`}
+        } ${isOpen ? "ring-2 ring-purple-400 bg-zinc-800" : ""}`}
       >
         {/* Main Click Button (downloads recommended architecture) */}
         <Link
@@ -112,66 +96,16 @@ function DesktopDownloadButton({
           onClick={onToggle}
           aria-expanded={isOpen}
           aria-haspopup="true"
-          title={`Select ${platform.name} architecture & version`}
-          className="flex items-center justify-center border-l border-zinc-700/70 px-2.5 sm:px-3 text-zinc-400 hover:text-white hover:bg-zinc-700/50 rounded-r-2xl transition-colors"
+          title={`View ${platform.name} versions & architectures`}
+          className={`flex items-center justify-center border-l border-zinc-700/70 px-2.5 sm:px-3 text-zinc-400 hover:text-white hover:bg-zinc-700/50 rounded-r-2xl transition-colors ${
+            isOpen ? "bg-zinc-700 text-white" : ""
+          }`}
         >
           <ChevronDown
             className={`h-4 w-4 transition-transform duration-200 ${isOpen ? "rotate-180 text-white" : ""}`}
           />
         </button>
       </div>
-
-      {/* Floating Architectures Dropdown Popover */}
-      {isOpen && (
-        <div className="absolute left-0 mt-2 w-72 sm:w-84 max-w-[calc(100vw-2rem)] rounded-2xl bg-zinc-900 border border-zinc-700/80 p-2.5 shadow-2xl z-50 animate-in fade-in zoom-in-95 duration-150 backdrop-blur-md">
-          <div className="px-3 py-2 border-b border-zinc-800 mb-1 flex items-center justify-between">
-            <span className="text-xs font-semibold uppercase tracking-wider text-zinc-400">
-              {platform.name} Configurations
-            </span>
-            <span className="text-[10px] rounded bg-purple-900/60 text-purple-300 px-1.5 py-0.5 font-mono">
-              {DOWNLOAD_CONFIG.version}
-            </span>
-          </div>
-
-          <div className="space-y-1">
-            {platform.variants.map((v: DownloadVariant) => (
-              <Link
-                key={v.id}
-                href={v.url}
-                onClick={onClose}
-                className={`group flex items-center justify-between p-2.5 rounded-xl transition-all ${
-                  v.isRecommended
-                    ? "bg-zinc-800/90 border border-purple-500/30 hover:bg-purple-950/40"
-                    : "hover:bg-zinc-800/60"
-                }`}
-              >
-                <div className="text-left pr-2">
-                  <div className="flex items-center gap-1.5">
-                    <p className="text-xs font-semibold text-white group-hover:text-purple-300">
-                      {v.label}
-                    </p>
-                    {v.isRecommended && (
-                      <span className="text-[9px] uppercase font-bold tracking-wider bg-emerald-500/20 text-emerald-400 px-1.5 py-0.2 rounded">
-                        Recommended
-                      </span>
-                    )}
-                  </div>
-                  <p className="text-[11px] text-zinc-400 mt-0.5 flex items-center gap-2">
-                    <span>{v.arch}</span>
-                    {v.size && <span className="text-zinc-500 font-mono text-[10px]">{v.size}</span>}
-                  </p>
-                </div>
-                <div className="shrink-0 flex items-center gap-1.5">
-                  <span className="text-[10px] font-mono font-bold text-zinc-400 uppercase bg-zinc-800 px-1.5 py-0.5 rounded border border-zinc-700">
-                    {v.ext}
-                  </span>
-                  <Download className="h-3.5 w-3.5 text-zinc-400 group-hover:text-white group-hover:translate-y-0.5 transition-transform" />
-                </div>
-              </Link>
-            ))}
-          </div>
-        </div>
-      )}
     </div>
   );
 }
@@ -203,8 +137,12 @@ export function AppDownloadSection() {
     setActiveDropdown(null);
   };
 
+  const currentPlatform: DesktopPlatform | null = activeDropdown
+    ? DOWNLOAD_CONFIG.desktop[activeDropdown]
+    : null;
+
   return (
-    <section className="relative bg-[#FCFBF8] py-20 md:py-28 overflow-hidden border-t border-[var(--aura-border)]">
+    <section className="relative bg-[#FCFBF8] py-20 md:py-28 border-t border-[var(--aura-border)]">
       <div className="extreme-split-shell">
         <div className="extreme-split">
           
@@ -314,6 +252,7 @@ export function AppDownloadSection() {
                     </span>
                   </p>
                   
+                  {/* Desktop Platform Buttons */}
                   <div className="flex flex-wrap items-center gap-3">
                     {/* Windows */}
                     <DesktopDownloadButton
@@ -321,7 +260,6 @@ export function AppDownloadSection() {
                       isOpen={activeDropdown === "windows"}
                       isDetected={detectedOS === "windows"}
                       onToggle={() => toggleDropdown("windows")}
-                      onClose={closeDropdown}
                     />
 
                     {/* macOS */}
@@ -330,7 +268,6 @@ export function AppDownloadSection() {
                       isOpen={activeDropdown === "mac"}
                       isDetected={detectedOS === "mac"}
                       onToggle={() => toggleDropdown("mac")}
-                      onClose={closeDropdown}
                     />
 
                     {/* Linux */}
@@ -339,16 +276,82 @@ export function AppDownloadSection() {
                       isOpen={activeDropdown === "linux"}
                       isDetected={detectedOS === "linux"}
                       onToggle={() => toggleDropdown("linux")}
-                      onClose={closeDropdown}
                     />
                   </div>
 
+                  {/* Inline Expandable Drawer (Naturally pushes content, NEVER overlaps or clips) */}
+                  {currentPlatform && (
+                    <div className="mt-3.5 max-w-xl rounded-2xl bg-zinc-950 border border-zinc-700/80 p-3.5 sm:p-4 shadow-xl animate-in fade-in slide-in-from-top-2 duration-200">
+                      <div className="px-1.5 pb-2.5 border-b border-zinc-800 flex items-center justify-between">
+                        <span className="text-xs font-semibold uppercase tracking-wider text-zinc-300 flex items-center gap-2">
+                          <span className="text-white font-bold">{currentPlatform.name}</span>
+                          <span className="text-zinc-400">Architecture Configurations</span>
+                        </span>
+                        <div className="flex items-center gap-2">
+                          <span className="text-[10px] rounded bg-purple-900/60 text-purple-300 px-2 py-0.5 font-mono">
+                            {DOWNLOAD_CONFIG.version}
+                          </span>
+                          <button
+                            type="button"
+                            onClick={closeDropdown}
+                            className="inline-flex items-center gap-1 text-xs text-zinc-400 hover:text-white px-2 py-0.5 rounded hover:bg-zinc-800 transition-colors"
+                          >
+                            <X className="h-3 w-3" />
+                            <span>Close</span>
+                          </button>
+                        </div>
+                      </div>
+
+                      <div className="space-y-1.5 mt-2.5">
+                        {currentPlatform.variants.map((v: DownloadVariant) => (
+                          <Link
+                            key={v.id}
+                            href={v.url}
+                            className={`group flex items-center justify-between p-2.5 sm:p-3 rounded-xl transition-all ${
+                              v.isRecommended
+                                ? "bg-zinc-900/90 border border-purple-500/40 hover:bg-purple-950/40"
+                                : "hover:bg-zinc-900/80 bg-zinc-900/40 border border-zinc-800/60"
+                            }`}
+                          >
+                            <div className="text-left pr-3">
+                              <div className="flex items-center gap-2">
+                                <p className="text-xs sm:text-sm font-semibold text-white group-hover:text-purple-300">
+                                  {v.label}
+                                </p>
+                                {v.isRecommended && (
+                                  <span className="text-[9px] uppercase font-bold tracking-wider bg-emerald-500/20 text-emerald-400 px-1.5 py-0.5 rounded">
+                                    Recommended
+                                  </span>
+                                )}
+                              </div>
+                              <p className="text-[11px] text-zinc-400 mt-0.5 flex items-center gap-2">
+                                <span>{v.arch}</span>
+                                {v.size && <span className="text-zinc-500 font-mono text-[10px]">• {v.size}</span>}
+                              </p>
+                            </div>
+                            <div className="shrink-0 flex items-center gap-2">
+                              <span className="text-[11px] font-mono font-bold text-zinc-300 uppercase bg-zinc-800 px-2 py-1 rounded border border-zinc-700">
+                                {v.ext}
+                              </span>
+                              <span className="p-1.5 rounded-lg bg-zinc-800 group-hover:bg-purple-600 text-zinc-300 group-hover:text-white transition-colors">
+                                <Download className="h-4 w-4" />
+                              </span>
+                            </div>
+                          </Link>
+                        ))}
+                      </div>
+                    </div>
+                  )}
+
                   {/* Switch to mobile prompt */}
-                  <p className="text-xs text-zinc-500 pt-1">
-                    On your phone or looking for mobile apps?{" "}
+                  <p className="text-xs text-zinc-500 pt-2">
+                    On your phone or looking for staff apps?{" "}
                     <button
                       type="button"
-                      onClick={() => setDeviceTab("mobile")}
+                      onClick={() => {
+                        setDeviceTab("mobile");
+                        closeDropdown();
+                      }}
                       className="text-[var(--aura-purple)] font-semibold underline underline-offset-2 hover:opacity-80"
                     >
                       View Google Play &amp; App Store links
@@ -424,7 +427,7 @@ export function AppDownloadSection() {
                   </div>
 
                   {/* Switch to desktop prompt */}
-                  <p className="text-xs text-zinc-500 pt-1">
+                  <p className="text-xs text-zinc-500 pt-2">
                     Looking for desktop billing for salon counter?{" "}
                     <button
                       type="button"
@@ -449,7 +452,7 @@ export function AppDownloadSection() {
           {/* Right Column: Devices Composition Preview */}
           <div className="extreme-split-visual relative flex items-center justify-center lg:justify-end">
             {/* Ambient Background glow */}
-            <div className="absolute h-80 w-80 rounded-full bg-[var(--aura-purple)]/15 blur-3xl" />
+            <div className="absolute h-80 w-80 rounded-full bg-[var(--aura-purple)]/15 blur-3xl pointer-events-none" />
 
             {/* Combined Devices Composition (Desktop + Phone) */}
             <div className="relative z-10 flex w-full items-end justify-center lg:justify-end gap-3 sm:gap-4 lg:gap-5">
