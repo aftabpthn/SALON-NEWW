@@ -3,7 +3,17 @@
 import { useState, useRef, useEffect } from "react";
 import Link from "next/link";
 import Image from "next/image";
-import { Apple, Play, CheckCircle2, ChevronDown, Download, Monitor, ShieldCheck } from "lucide-react";
+import {
+  Apple,
+  Play,
+  CheckCircle2,
+  ChevronDown,
+  Download,
+  Monitor,
+  Smartphone,
+  ShieldCheck,
+  Sparkles,
+} from "lucide-react";
 import { DOWNLOAD_CONFIG, DownloadVariant, DesktopPlatform } from "@/config/downloadLinks";
 
 function WindowsLogo({ className = "h-5 w-5" }: { className?: string }) {
@@ -25,11 +35,18 @@ function LinuxLogo({ className = "h-5 w-5" }: { className?: string }) {
 interface DesktopDownloadButtonProps {
   platform: DesktopPlatform;
   isOpen: boolean;
+  isDetected: boolean;
   onToggle: () => void;
   onClose: () => void;
 }
 
-function DesktopDownloadButton({ platform, isOpen, onToggle, onClose }: DesktopDownloadButtonProps) {
+function DesktopDownloadButton({
+  platform,
+  isOpen,
+  isDetected,
+  onToggle,
+  onClose,
+}: DesktopDownloadButtonProps) {
   const containerRef = useRef<HTMLDivElement>(null);
   const recommended = platform.variants.find((v) => v.isRecommended) || platform.variants[0];
 
@@ -62,19 +79,30 @@ function DesktopDownloadButton({ platform, isOpen, onToggle, onClose }: DesktopD
 
   return (
     <div ref={containerRef} className="relative inline-block text-left">
-      <div className="inline-flex rounded-2xl bg-[#18181B] text-white shadow-md transition-all duration-300 hover:bg-zinc-800 hover:-translate-y-0.5">
+      <div
+        className={`inline-flex rounded-2xl bg-[#18181B] text-white shadow-md transition-all duration-300 hover:bg-zinc-800 hover:-translate-y-0.5 ${
+          isDetected ? "ring-2 ring-purple-500/60 ring-offset-2 ring-offset-[#FCFBF8]" : ""
+        }`}
+      >
         {/* Main Click Button (downloads recommended architecture) */}
         <Link
           href={recommended.url}
-          className="inline-flex items-center gap-3 px-4 py-3.5 sm:px-5"
+          className="inline-flex items-center gap-3 px-4 py-3 sm:px-5"
           title={`Download for ${platform.name} (${recommended.arch})`}
         >
           {renderIcon()}
           <div className="text-left">
-            <p className="text-[10px] uppercase font-medium tracking-wider text-zinc-400">
-              Download for
-            </p>
-            <p className="text-sm font-bold leading-none">{platform.name}</p>
+            <div className="flex items-center gap-1.5">
+              <p className="text-[10px] uppercase font-medium tracking-wider text-zinc-400">
+                Download for
+              </p>
+              {isDetected && (
+                <span className="text-[9px] uppercase font-bold tracking-wider bg-purple-500/25 text-purple-300 px-1.5 py-0.2 rounded">
+                  Your OS
+                </span>
+              )}
+            </div>
+            <p className="text-sm font-bold leading-none mt-0.5">{platform.name}</p>
           </div>
         </Link>
 
@@ -95,7 +123,7 @@ function DesktopDownloadButton({ platform, isOpen, onToggle, onClose }: DesktopD
 
       {/* Floating Architectures Dropdown Popover */}
       {isOpen && (
-        <div className="absolute left-0 sm:left-auto sm:right-0 mt-2 w-72 sm:w-80 rounded-2xl bg-zinc-900 border border-zinc-700/80 p-2.5 shadow-2xl z-50 animate-in fade-in zoom-in-95 duration-150 backdrop-blur-md">
+        <div className="absolute left-0 mt-2 w-72 sm:w-84 max-w-[calc(100vw-2rem)] rounded-2xl bg-zinc-900 border border-zinc-700/80 p-2.5 shadow-2xl z-50 animate-in fade-in zoom-in-95 duration-150 backdrop-blur-md">
           <div className="px-3 py-2 border-b border-zinc-800 mb-1 flex items-center justify-between">
             <span className="text-xs font-semibold uppercase tracking-wider text-zinc-400">
               {platform.name} Configurations
@@ -149,7 +177,23 @@ function DesktopDownloadButton({ platform, isOpen, onToggle, onClose }: DesktopD
 }
 
 export function AppDownloadSection() {
+  const [deviceTab, setDeviceTab] = useState<"desktop" | "mobile">("desktop");
+  const [detectedOS, setDetectedOS] = useState<"windows" | "mac" | "linux" | "android" | "ios" | null>(null);
   const [activeDropdown, setActiveDropdown] = useState<"windows" | "mac" | "linux" | null>(null);
+
+  // Auto-detect whether user is on desktop or mobile device on mount
+  useEffect(() => {
+    if (typeof window === "undefined") return;
+    const ua = navigator.userAgent || "";
+    const isMobile = /Android|iPhone|iPad|iPod|BlackBerry|IEMobile|Opera Mini/i.test(ua) || window.innerWidth < 768;
+    setDeviceTab(isMobile ? "mobile" : "desktop");
+
+    if (/Windows/i.test(ua)) setDetectedOS("windows");
+    else if (/Macintosh|Mac OS X/i.test(ua)) setDetectedOS("mac");
+    else if (/Linux/i.test(ua) && !/Android/i.test(ua)) setDetectedOS("linux");
+    else if (/Android/i.test(ua)) setDetectedOS("android");
+    else if (/iPhone|iPad|iPod/i.test(ua)) setDetectedOS("ios");
+  }, []);
 
   const toggleDropdown = (platform: "windows" | "mac" | "linux") => {
     setActiveDropdown((prev) => (prev === platform ? null : platform));
@@ -164,11 +208,18 @@ export function AppDownloadSection() {
       <div className="extreme-split-shell">
         <div className="extreme-split">
           
-          {/* Left Column: Text & App Store Badges */}
+          {/* Left Column: Text & Dynamic Download Area */}
           <div className="extreme-split-text">
-            <p className="font-serif italic text-base md:text-lg text-[var(--aura-purple)] font-medium mb-3">
-              Download App
-            </p>
+            <div className="flex items-center gap-2 mb-3">
+              <span className="font-serif italic text-base md:text-lg text-[var(--aura-purple)] font-medium">
+                Download App
+              </span>
+              <span className="inline-flex items-center gap-1 rounded-full bg-purple-100 text-purple-800 text-[11px] font-semibold px-2.5 py-0.5">
+                <Sparkles className="h-3 w-3" />
+                {deviceTab === "desktop" ? "Desktop Edition" : "Mobile Edition"}
+              </span>
+            </div>
+
             <h2 className="text-[clamp(2.2rem,4.8vw,3.6rem)] font-extrabold tracking-[-0.04em] text-[var(--aura-heading)] leading-[1.12]">
               Scale Your Salon Business Everywhere
             </h2>
@@ -176,7 +227,9 @@ export function AppDownloadSection() {
               Aura spells the growth of your brand.
             </p>
             <p className="mt-4 text-base text-[var(--aura-body)] leading-relaxed">
-              Run your salon on the go with dedicated mobile apps for Owners, Managers, Stylists, and Clients. Or operate high-speed counter billing and salon management on Windows, Mac, and Linux desktops.
+              {deviceTab === "desktop"
+                ? "Run lightning-fast counter billing, offline-ready appointments, GST billing, and multi-staff rosters directly from your Windows, Mac, or Linux desktop."
+                : "Manage your salon on the go with dedicated mobile apps for Owners, Managers, Stylists, and Clients. Access live rosters, sales, and commissions right from your phone."}
             </p>
 
             {/* Feature Bullets */}
@@ -215,87 +268,179 @@ export function AppDownloadSection() {
               </div>
             </div>
 
-            {/* Platform Download Hub */}
-            <div className="mt-8 space-y-4">
-              {/* Mobile Apps Row */}
-              <div>
-                <p className="text-xs uppercase tracking-wider font-semibold text-zinc-500 mb-2.5">
-                  Mobile Apps (iOS &amp; Android)
-                </p>
-                <div className="flex flex-wrap items-center gap-3">
-                  {/* Google Play */}
-                  <Link
-                    href={DOWNLOAD_CONFIG.mobile.android.url}
-                    className="inline-flex items-center gap-3 rounded-2xl bg-[#18181B] px-5 py-3 text-white shadow-md transition-all duration-300 hover:bg-zinc-800 hover:-translate-y-0.5"
-                  >
-                    <Play className="h-5 w-5 fill-white" />
-                    <div className="text-left">
-                      <p className="text-[10px] uppercase font-medium tracking-wider text-zinc-400">
-                        {DOWNLOAD_CONFIG.mobile.android.subtext}
-                      </p>
-                      <p className="text-sm font-bold leading-none">
-                        {DOWNLOAD_CONFIG.mobile.android.storeName}
-                      </p>
-                    </div>
-                  </Link>
-
-                  {/* App Store */}
-                  <Link
-                    href={DOWNLOAD_CONFIG.mobile.ios.url}
-                    className="inline-flex items-center gap-3 rounded-2xl bg-[#18181B] px-5 py-3 text-white shadow-md transition-all duration-300 hover:bg-zinc-800 hover:-translate-y-0.5"
-                  >
-                    <Apple className="h-5 w-5 fill-white text-white" />
-                    <div className="text-left">
-                      <p className="text-[10px] uppercase font-medium tracking-wider text-zinc-400">
-                        {DOWNLOAD_CONFIG.mobile.ios.subtext}
-                      </p>
-                      <p className="text-sm font-bold leading-none">
-                        {DOWNLOAD_CONFIG.mobile.ios.storeName}
-                      </p>
-                    </div>
-                  </Link>
-                </div>
+            {/* Smart Device Tab Switcher & Download Options */}
+            <div className="mt-8">
+              {/* Device Selector Pill */}
+              <div className="inline-flex items-center p-1 rounded-2xl bg-zinc-200/80 border border-zinc-300/80 text-xs font-semibold mb-4 shadow-inner">
+                <button
+                  type="button"
+                  onClick={() => {
+                    setDeviceTab("desktop");
+                    closeDropdown();
+                  }}
+                  className={`flex items-center gap-2 px-3.5 py-2 rounded-xl transition-all ${
+                    deviceTab === "desktop"
+                      ? "bg-white text-[var(--aura-heading)] shadow-sm font-bold"
+                      : "text-zinc-600 hover:text-zinc-900"
+                  }`}
+                >
+                  <Monitor className="h-3.5 w-3.5" />
+                  <span>Desktop App (PC / Mac / Linux)</span>
+                </button>
+                <button
+                  type="button"
+                  onClick={() => {
+                    setDeviceTab("mobile");
+                    closeDropdown();
+                  }}
+                  className={`flex items-center gap-2 px-3.5 py-2 rounded-xl transition-all ${
+                    deviceTab === "mobile"
+                      ? "bg-white text-[var(--aura-heading)] shadow-sm font-bold"
+                      : "text-zinc-600 hover:text-zinc-900"
+                  }`}
+                >
+                  <Smartphone className="h-3.5 w-3.5" />
+                  <span>Mobile App (iOS &amp; Android)</span>
+                </button>
               </div>
 
-              {/* Desktop Apps Row */}
-              <div className="pt-2">
-                <p className="text-xs uppercase tracking-wider font-semibold text-zinc-500 mb-2.5 flex items-center gap-2">
-                  <span>Desktop Counter POS &amp; CRM</span>
-                  <span className="text-[10px] bg-zinc-200 text-zinc-700 px-2 py-0.5 rounded-full font-medium">
-                    All Architectures
-                  </span>
-                </p>
-                <div className="flex flex-wrap items-center gap-3">
-                  {/* Windows */}
-                  <DesktopDownloadButton
-                    platform={DOWNLOAD_CONFIG.desktop.windows}
-                    isOpen={activeDropdown === "windows"}
-                    onToggle={() => toggleDropdown("windows")}
-                    onClose={closeDropdown}
-                  />
+              {/* View 1: Desktop Downloads (Shown when on Desktop or Desktop tab active) */}
+              {deviceTab === "desktop" && (
+                <div className="space-y-3">
+                  <p className="text-xs uppercase tracking-wider font-semibold text-zinc-500 flex items-center gap-2">
+                    <span>Desktop POS &amp; CRM Downloads</span>
+                    <span className="text-[10px] bg-zinc-200 text-zinc-700 px-2 py-0.5 rounded-full font-medium">
+                      All Architectures
+                    </span>
+                  </p>
+                  
+                  <div className="flex flex-wrap items-center gap-3">
+                    {/* Windows */}
+                    <DesktopDownloadButton
+                      platform={DOWNLOAD_CONFIG.desktop.windows}
+                      isOpen={activeDropdown === "windows"}
+                      isDetected={detectedOS === "windows"}
+                      onToggle={() => toggleDropdown("windows")}
+                      onClose={closeDropdown}
+                    />
 
-                  {/* macOS */}
-                  <DesktopDownloadButton
-                    platform={DOWNLOAD_CONFIG.desktop.mac}
-                    isOpen={activeDropdown === "mac"}
-                    onToggle={() => toggleDropdown("mac")}
-                    onClose={closeDropdown}
-                  />
+                    {/* macOS */}
+                    <DesktopDownloadButton
+                      platform={DOWNLOAD_CONFIG.desktop.mac}
+                      isOpen={activeDropdown === "mac"}
+                      isDetected={detectedOS === "mac"}
+                      onToggle={() => toggleDropdown("mac")}
+                      onClose={closeDropdown}
+                    />
 
-                  {/* Linux */}
-                  <DesktopDownloadButton
-                    platform={DOWNLOAD_CONFIG.desktop.linux}
-                    isOpen={activeDropdown === "linux"}
-                    onToggle={() => toggleDropdown("linux")}
-                    onClose={closeDropdown}
-                  />
+                    {/* Linux */}
+                    <DesktopDownloadButton
+                      platform={DOWNLOAD_CONFIG.desktop.linux}
+                      isOpen={activeDropdown === "linux"}
+                      isDetected={detectedOS === "linux"}
+                      onToggle={() => toggleDropdown("linux")}
+                      onClose={closeDropdown}
+                    />
+                  </div>
+
+                  {/* Switch to mobile prompt */}
+                  <p className="text-xs text-zinc-500 pt-1">
+                    On your phone or looking for mobile apps?{" "}
+                    <button
+                      type="button"
+                      onClick={() => setDeviceTab("mobile")}
+                      className="text-[var(--aura-purple)] font-semibold underline underline-offset-2 hover:opacity-80"
+                    >
+                      View Google Play &amp; App Store links
+                    </button>
+                  </p>
                 </div>
-              </div>
+              )}
+
+              {/* View 2: Mobile Downloads (Shown when on Phone or Mobile tab active) */}
+              {deviceTab === "mobile" && (
+                <div className="space-y-3">
+                  <p className="text-xs uppercase tracking-wider font-semibold text-zinc-500 flex items-center gap-2">
+                    <span>Mobile App Stores</span>
+                    <span className="text-[10px] bg-purple-100 text-purple-700 px-2 py-0.5 rounded-full font-medium">
+                      iOS &amp; Android
+                    </span>
+                  </p>
+
+                  <div className="flex flex-wrap items-center gap-3">
+                    {/* Google Play */}
+                    <Link
+                      href={DOWNLOAD_CONFIG.mobile.android.url}
+                      className={`inline-flex items-center gap-3 rounded-2xl bg-[#18181B] px-5 py-3 text-white shadow-md transition-all duration-300 hover:bg-zinc-800 hover:-translate-y-0.5 ${
+                        detectedOS === "android"
+                          ? "ring-2 ring-emerald-500/60 ring-offset-2 ring-offset-[#FCFBF8]"
+                          : ""
+                      }`}
+                    >
+                      <Play className="h-5 w-5 fill-white" />
+                      <div className="text-left">
+                        <div className="flex items-center gap-1.5">
+                          <p className="text-[10px] uppercase font-medium tracking-wider text-zinc-400">
+                            {DOWNLOAD_CONFIG.mobile.android.subtext}
+                          </p>
+                          {detectedOS === "android" && (
+                            <span className="text-[9px] uppercase font-bold tracking-wider bg-emerald-500/20 text-emerald-400 px-1.5 py-0.2 rounded">
+                              Your Phone
+                            </span>
+                          )}
+                        </div>
+                        <p className="text-sm font-bold leading-none mt-0.5">
+                          {DOWNLOAD_CONFIG.mobile.android.storeName}
+                        </p>
+                      </div>
+                    </Link>
+
+                    {/* App Store */}
+                    <Link
+                      href={DOWNLOAD_CONFIG.mobile.ios.url}
+                      className={`inline-flex items-center gap-3 rounded-2xl bg-[#18181B] px-5 py-3 text-white shadow-md transition-all duration-300 hover:bg-zinc-800 hover:-translate-y-0.5 ${
+                        detectedOS === "ios"
+                          ? "ring-2 ring-purple-500/60 ring-offset-2 ring-offset-[#FCFBF8]"
+                          : ""
+                      }`}
+                    >
+                      <Apple className="h-5 w-5 fill-white text-white" />
+                      <div className="text-left">
+                        <div className="flex items-center gap-1.5">
+                          <p className="text-[10px] uppercase font-medium tracking-wider text-zinc-400">
+                            {DOWNLOAD_CONFIG.mobile.ios.subtext}
+                          </p>
+                          {detectedOS === "ios" && (
+                            <span className="text-[9px] uppercase font-bold tracking-wider bg-purple-500/25 text-purple-300 px-1.5 py-0.2 rounded">
+                              Your iPhone
+                            </span>
+                          )}
+                        </div>
+                        <p className="text-sm font-bold leading-none mt-0.5">
+                          {DOWNLOAD_CONFIG.mobile.ios.storeName}
+                        </p>
+                      </div>
+                    </Link>
+                  </div>
+
+                  {/* Switch to desktop prompt */}
+                  <p className="text-xs text-zinc-500 pt-1">
+                    Looking for desktop billing for salon counter?{" "}
+                    <button
+                      type="button"
+                      onClick={() => setDeviceTab("desktop")}
+                      className="text-[var(--aura-purple)] font-semibold underline underline-offset-2 hover:opacity-80"
+                    >
+                      View Windows, Mac &amp; Linux downloads
+                    </button>
+                  </p>
+                </div>
+              )}
 
               {/* Security & Offline note */}
-              <div className="pt-2 flex items-center gap-2 text-xs text-zinc-500">
+              <div className="mt-4 flex items-center gap-2 text-xs text-zinc-500">
                 <ShieldCheck className="h-4 w-4 text-emerald-600 shrink-0" />
-                <span>All builds digitally signed. Works seamlessly offline and syncs automatically with cloud.</span>
+                <span>All builds digitally signed. Works offline and syncs automatically with cloud.</span>
               </div>
             </div>
 
