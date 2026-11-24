@@ -2,9 +2,6 @@
 
 import { useRef, useEffect, useState } from "react";
 import Image from "next/image";
-import { useGSAP } from "@gsap/react";
-import gsap from "gsap";
-import { ScrollTrigger } from "gsap/ScrollTrigger";
 import {
   Bot,
   Boxes,
@@ -18,8 +15,6 @@ import {
   VolumeX,
 } from "lucide-react";
 import { Container } from "@/components/ui/Container";
-
-gsap.registerPlugin(ScrollTrigger);
 
 const CAPABILITIES = [
   {
@@ -62,19 +57,20 @@ export function VideoDemo() {
   const [showControls, setShowControls] = useState(true);
   const controlsTimeoutRef = useRef<NodeJS.Timeout | null>(null);
 
-  useGSAP(() => {
+  useEffect(() => {
     if (!containerRef.current) return;
-    gsap.from(containerRef.current, {
-      y: 60,
-      opacity: 0,
-      duration: 1.2,
-      ease: "power4.out",
-      scrollTrigger: {
-        trigger: containerRef.current,
-        start: "top 80%",
-        toggleActions: "play none none reverse",
+    const observer = new IntersectionObserver(
+      ([entry]) => {
+        if (entry.isIntersecting) {
+          containerRef.current?.classList.add("opacity-100", "translate-y-0");
+          containerRef.current?.classList.remove("opacity-0", "translate-y-12");
+          observer.disconnect();
+        }
       },
-    });
+      { threshold: 0.1 }
+    );
+    observer.observe(containerRef.current);
+    return () => observer.disconnect();
   }, []);
 
   const togglePlay = () => {
@@ -136,7 +132,7 @@ export function VideoDemo() {
   return (
     <section
       ref={containerRef}
-      className="relative bg-[#0D0A14] py-20 md:py-28 lg:py-32 overflow-hidden"
+      className="relative bg-[#0D0A14] py-20 md:py-28 lg:py-32 overflow-hidden transition-all duration-700 ease-out"
       onMouseMove={handleMouseMove}
       onMouseLeave={() => setShowControls(false)}
     >

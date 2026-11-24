@@ -203,43 +203,56 @@ export function GoogleTranslate({ id = "google_translate_element", tone = "dark"
   }, []);
 
   useEffect(() => {
-    if (!document.getElementById(ENGINE_ID)) {
-      const engine = document.createElement("div");
-      engine.id = ENGINE_ID;
-      engine.className = "google-translate-engine";
-      engine.setAttribute("aria-hidden", "true");
-      document.body.appendChild(engine);
+    // Only fetch Google Translate script if language is non-English, if user opened dropdown, or on deferred idle
+    const currentLang = getCurrentGoogleLanguage();
+    if (currentLang === "en" && !open) {
+      const idleTimer = window.setTimeout(() => {
+        loadScript();
+      }, 5000);
+      return () => window.clearTimeout(idleTimer);
     }
 
-    const initWidget = () => {
-      if (!window.google?.translate) return;
-      if (document.getElementById(ENGINE_ID)?.childNodes.length) return;
+    loadScript();
 
-      new window.google.translate.TranslateElement(
-        {
-          pageLanguage: "en",
-          includedLanguages: INCLUDED_LANGUAGES,
-          layout: window.google.translate.TranslateElement.InlineLayout.SIMPLE,
-        },
-        ENGINE_ID
-      );
-    };
+    function loadScript() {
+      if (!document.getElementById(ENGINE_ID)) {
+        const engine = document.createElement("div");
+        engine.id = ENGINE_ID;
+        engine.className = "google-translate-engine";
+        engine.setAttribute("aria-hidden", "true");
+        document.body.appendChild(engine);
+      }
 
-    window.googleTranslateElementInit = initWidget;
+      const initWidget = () => {
+        if (!window.google?.translate) return;
+        if (document.getElementById(ENGINE_ID)?.childNodes.length) return;
 
-    if (window.google?.translate) {
-      initWidget();
-      return;
+        new window.google.translate.TranslateElement(
+          {
+            pageLanguage: "en",
+            includedLanguages: INCLUDED_LANGUAGES,
+            layout: window.google.translate.TranslateElement.InlineLayout.SIMPLE,
+          },
+          ENGINE_ID
+        );
+      };
+
+      window.googleTranslateElementInit = initWidget;
+
+      if (window.google?.translate) {
+        initWidget();
+        return;
+      }
+
+      if (document.getElementById(SCRIPT_ID)) return;
+
+      const script = document.createElement("script");
+      script.id = SCRIPT_ID;
+      script.src = "https://translate.google.com/translate_a/element.js?cb=googleTranslateElementInit";
+      script.async = true;
+      document.body.appendChild(script);
     }
-
-    if (document.getElementById(SCRIPT_ID)) return;
-
-    const script = document.createElement("script");
-    script.id = SCRIPT_ID;
-    script.src = "https://translate.google.com/translate_a/element.js?cb=googleTranslateElementInit";
-    script.async = true;
-    document.body.appendChild(script);
-  }, []);
+  }, [open]);
 
   useEffect(() => {
     if (!open) return;

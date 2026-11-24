@@ -1,24 +1,27 @@
 "use client";
 
+import dynamic from "next/dynamic";
 import { ValuePillarsSection } from "@/components/landing/ValuePillarsSection";
 import { TrustStrip } from "@/components/landing/TrustStrip";
 import { IndustriesGridSection } from "@/components/landing/IndustriesGridSection";
 import { ProblemSection } from "@/components/landing/ProblemSection";
-import { ProductFeatures } from "@/components/landing/ProductFeatures";
-import { AdvancedFeatures } from "@/components/landing/AdvancedFeatures";
-import { AnalyticsAndPlatform } from "@/components/landing/AnalyticsAndPlatform";
 import { FeatureDirectoryPills } from "@/components/landing/FeatureDirectoryPills";
-import { POSSandbox } from "@/components/landing/POSSandbox";
-import { ROICalculator } from "@/components/landing/ROICalculator";
-import { Testimonials } from "@/components/landing/Testimonials";
-import { AppDownloadSection } from "@/components/landing/AppDownloadSection";
-import { InteractiveFAQ } from "@/components/landing/InteractiveFAQ";
-import { LeadCallbackSection } from "@/components/landing/LeadCallbackSection";
-import { CityDirectorySection } from "@/components/landing/CityDirectorySection";
-import { CTASection } from "@/components/landing/CTASection";
-import { VideoDemo } from "@/components/landing/VideoDemo";
 import { ScrollRevealInitializer } from "@/components/ui/ScrollRevealInitializer";
 import { MobileCompactExperience } from "@/components/landing/MobileCompactExperience";
+
+// Code-split below-the-fold sections to keep initial desktop hydration TBT < 50ms while preserving full SSR HTML for SEO
+const VideoDemo = dynamic(() => import("@/components/landing/VideoDemo").then((m) => m.VideoDemo));
+const ProductFeatures = dynamic(() => import("@/components/landing/ProductFeatures").then((m) => m.ProductFeatures));
+const AdvancedFeatures = dynamic(() => import("@/components/landing/AdvancedFeatures").then((m) => m.AdvancedFeatures));
+const AnalyticsAndPlatform = dynamic(() => import("@/components/landing/AnalyticsAndPlatform").then((m) => m.AnalyticsAndPlatform));
+const POSSandbox = dynamic(() => import("@/components/landing/POSSandbox").then((m) => m.POSSandbox));
+const ROICalculator = dynamic(() => import("@/components/landing/ROICalculator").then((m) => m.ROICalculator));
+const Testimonials = dynamic(() => import("@/components/landing/Testimonials").then((m) => m.Testimonials));
+const InteractiveFAQ = dynamic(() => import("@/components/landing/InteractiveFAQ").then((m) => m.InteractiveFAQ));
+const AppDownloadSection = dynamic(() => import("@/components/landing/AppDownloadSection").then((m) => m.AppDownloadSection));
+const LeadCallbackSection = dynamic(() => import("@/components/landing/LeadCallbackSection").then((m) => m.LeadCallbackSection));
+const CityDirectorySection = dynamic(() => import("@/components/landing/CityDirectorySection").then((m) => m.CityDirectorySection));
+const CTASection = dynamic(() => import("@/components/landing/CTASection").then((m) => m.CTASection));
 
 export function HomePageDeferredSections() {
   return (

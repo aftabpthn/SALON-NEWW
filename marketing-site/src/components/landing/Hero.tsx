@@ -9,10 +9,7 @@ import { LiquidButton } from "@/components/ui/liquid-glass-button";
 import { LandingDecor } from "./LandingDecor";
 import { MagneticElement } from "@/components/ui/MagneticElement";
 
-const HeroThreeScene = dynamic(
-  () => import("./HeroThreeScene").then((m) => m.HeroThreeScene),
-  { ssr: false }
-);
+import { HeroThreeScene } from "./HeroThreeScene";
 
 function ScrollIndicator() {
   return (

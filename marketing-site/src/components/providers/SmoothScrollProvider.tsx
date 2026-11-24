@@ -1,64 +1,80 @@
 "use client";
 
-import { useLayoutEffect } from "react";
-import gsap from "gsap";
-import { ScrollTrigger } from "gsap/ScrollTrigger";
-import Lenis from "lenis";
-
-gsap.registerPlugin(ScrollTrigger);
+import { useEffect } from "react";
 
 export function SmoothScrollProvider({ children }: { children: React.ReactNode }) {
-  useLayoutEffect(() => {
+  useEffect(() => {
     // On touch/mobile devices, native 120Hz GPU momentum scrolling eliminates TBT and main-thread blocking
-    if (typeof window !== "undefined" && (window.matchMedia("(pointer: coarse)").matches || window.innerWidth < 768)) {
+    if (typeof window === "undefined" || window.matchMedia("(pointer: coarse)").matches || window.innerWidth < 768) {
       return;
     }
 
-    const lenis = new Lenis({
-      lerp: 0.08,
-      smoothWheel: true,
-      touchMultiplier: 2,
-    });
+    let destroyed = false;
+    let lenisInstance: unknown = null;
+    let tickFn: ((time: number) => void) | null = null;
+    let refreshFn: (() => void) | null = null;
+    let gsapModule: typeof import("gsap") | null = null;
+    let scrollTriggerModule: typeof import("gsap/ScrollTrigger") | null = null;
 
-    (window as unknown as { __lenis?: Lenis }).__lenis = lenis;
+    const initLenis = async () => {
+      if (destroyed || lenisInstance) return;
+      window.removeEventListener("wheel", initLenis);
+      window.removeEventListener("scroll", initLenis);
+      window.removeEventListener("keydown", initLenis);
 
-    lenis.on("scroll", ScrollTrigger.update);
+      try {
+        const [{ default: Lenis }, { default: gsap }, { ScrollTrigger }] = await Promise.all([
+          import("lenis"),
+          import("gsap"),
+          import("gsap/ScrollTrigger"),
+        ]);
 
-    const tick = (time: number) => lenis.raf(time * 1000);
-    gsap.ticker.add(tick);
-    gsap.ticker.lagSmoothing(0);
+        if (destroyed) return;
 
-    const onRefresh = () => lenis.resize();
-    ScrollTrigger.addEventListener("refresh", onRefresh);
-    ScrollTrigger.refresh();
+        gsapModule = { default: gsap } as typeof import("gsap");
+        scrollTriggerModule = { ScrollTrigger } as typeof import("gsap/ScrollTrigger");
+        gsap.registerPlugin(ScrollTrigger);
 
-    let lastHeight = document.documentElement.scrollHeight;
-    let resizeFrame = 0;
-    const syncHeight = () => {
-      const height = document.documentElement.scrollHeight;
-      if (height === lastHeight) return;
-      lastHeight = height;
-      cancelAnimationFrame(resizeFrame);
-      resizeFrame = requestAnimationFrame(() => {
-        lenis.resize();
+        const lenis = new Lenis({
+          lerp: 0.08,
+          smoothWheel: true,
+          touchMultiplier: 2,
+        });
+        lenisInstance = lenis;
+        (window as unknown as { __lenis?: unknown }).__lenis = lenis;
+
+        lenis.on("scroll", ScrollTrigger.update);
+
+        tickFn = (time: number) => lenis.raf(time * 1000);
+        gsap.ticker.add(tickFn);
+        gsap.ticker.lagSmoothing(0);
+
+        refreshFn = () => lenis.resize();
+        ScrollTrigger.addEventListener("refresh", refreshFn);
         ScrollTrigger.refresh();
-      });
+      } catch {}
     };
-    const heightObserver = new ResizeObserver(syncHeight);
-    heightObserver.observe(document.body);
-    window.addEventListener("load", syncHeight);
-    const heightTimers = [window.setTimeout(syncHeight, 600), window.setTimeout(syncHeight, 2000)];
+
+    window.addEventListener("wheel", initLenis, { once: true, passive: true });
+    window.addEventListener("scroll", initLenis, { once: true, passive: true });
+    window.addEventListener("keydown", initLenis, { once: true, passive: true });
 
     return () => {
-      gsap.ticker.remove(tick);
-      ScrollTrigger.removeEventListener("refresh", onRefresh);
-      heightObserver.disconnect();
-      window.removeEventListener("load", syncHeight);
-      cancelAnimationFrame(resizeFrame);
-      heightTimers.forEach(clearTimeout);
-      delete (window as unknown as { __lenis?: Lenis }).__lenis;
-      lenis.destroy();
-      ScrollTrigger.getAll().forEach((t) => t.kill());
+      destroyed = true;
+      window.removeEventListener("wheel", initLenis);
+      window.removeEventListener("scroll", initLenis);
+      window.removeEventListener("keydown", initLenis);
+      if (gsapModule?.default?.ticker && tickFn) {
+        gsapModule.default.ticker.remove(tickFn);
+      }
+      if (scrollTriggerModule?.ScrollTrigger && refreshFn) {
+        scrollTriggerModule.ScrollTrigger.removeEventListener("refresh", refreshFn);
+        scrollTriggerModule.ScrollTrigger.getAll().forEach((t) => t.kill());
+      }
+      if (lenisInstance && typeof (lenisInstance as { destroy?: () => void }).destroy === "function") {
+        (lenisInstance as { destroy: () => void }).destroy();
+      }
+      delete (window as unknown as { __lenis?: unknown }).__lenis;
     };
   }, []);
 

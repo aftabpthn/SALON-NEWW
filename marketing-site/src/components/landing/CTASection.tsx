@@ -1,129 +1,41 @@
 "use client";
 
-import { useRef } from "react";
-import { useGSAP } from "@gsap/react";
-import gsap from "gsap";
-import { ScrollTrigger } from "gsap/ScrollTrigger";
 import Link from "next/link";
 import { ArrowRight, Check, Sparkles } from "lucide-react";
-import { Canvas } from "@react-three/fiber";
-import { Float, MeshDistortMaterial } from "@react-three/drei";
-import * as THREE from "three";
 import { CTA_LINKS } from "@/lib/constants";
 import { Container } from "@/components/ui/Container";
 import { LandingDecor } from "./LandingDecor";
 import { MagneticElement } from "@/components/ui/MagneticElement";
-import { TextReveal } from "@/components/ui/TextReveal";
-
-gsap.registerPlugin(ScrollTrigger);
 
 function CTABackgroundOrbs() {
   return (
-    <>
-      <Float speed={0.3} rotationIntensity={0.2} floatIntensity={0.4}>
-        <mesh position={[-3, 1, -4]} scale={1.5}>
-          <sphereGeometry args={[1.2, 32, 32]} />
-          <MeshDistortMaterial
-            color="#5D3FC2"
-            distort={0.4}
-            speed={0.3}
-            transparent
-            opacity={0.15}
-          />
-        </mesh>
-      </Float>
-
-      <Float speed={0.5} rotationIntensity={0.4} floatIntensity={0.6}>
-        <mesh position={[3, -1.5, -5]} scale={1}>
-          <torusGeometry args={[1, 0.4, 16, 32]} />
-          <MeshDistortMaterial
-            color="#7B57EA"
-            distort={0.5}
-            speed={0.5}
-            transparent
-            opacity={0.12}
-          />
-        </mesh>
-      </Float>
-
-      <Float speed={0.4} rotationIntensity={0.3} floatIntensity={0.5}>
-        <mesh position={[0, 2, -6]} scale={0.8}>
-          <icosahedronGeometry args={[1, 0]} />
-          <MeshDistortMaterial
-            color="#9B7FE6"
-            distort={0.3}
-            speed={0.4}
-            transparent
-            opacity={0.1}
-          />
-        </mesh>
-      </Float>
-    </>
+    <div className="absolute inset-0 overflow-hidden pointer-events-none -z-10" aria-hidden="true">
+      {/* Primary ambient floating aura */}
+      <div
+        className="absolute -top-12 -left-20 w-[480px] h-[480px] rounded-full bg-[radial-gradient(circle_at_center,rgba(93,63,194,0.32)_0%,rgba(123,87,234,0.18)_40%,transparent_70%)] blur-3xl animate-float-slow"
+        style={{ transform: "translate3d(0,0,0)" }}
+      />
+      {/* Secondary accent orb */}
+      <div
+        className="absolute -bottom-16 -right-16 w-[420px] h-[420px] rounded-full bg-[radial-gradient(circle_at_center,rgba(155,127,230,0.25)_0%,rgba(93,63,194,0.12)_45%,transparent_70%)] blur-3xl animate-float-slow"
+        style={{ animationDelay: "-3.5s", transform: "translate3d(0,0,0)" }}
+      />
+      {/* Center subtle glow */}
+      <div
+        className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[600px] h-[300px] rounded-full bg-[radial-gradient(ellipse_at_center,rgba(93,63,194,0.18)_0%,transparent_70%)] blur-3xl"
+        style={{ transform: "translate3d(-50%,-50%,0)" }}
+      />
+    </div>
   );
-}
-
-function CTAThreeScene() {
-  return (
-    <Canvas
-      className="absolute inset-0 -z-10"
-      camera={{ position: [0, 0, 5], fov: 45 }}
-      gl={{ antialias: true, alpha: true }}
-      style={{ touchAction: "none" }}
-    >
-      <ambientLight intensity={0.5} />
-      <directionalLight position={[5, 10, 7]} intensity={0.6} />
-      <directionalLight position={[-5, -5, -5]} intensity={0.3} />
-      <CTABackgroundOrbs />
-    </Canvas>
-  );
-}
-
-function ParallaxLayer({ children, speed = 0.3 }: { children: React.ReactNode; speed?: number }) {
-  const ref = useRef<HTMLDivElement>(null);
-
-  useGSAP(() => {
-    if (!ref.current) return;
-    gsap.to(ref.current, {
-      yPercent: -50 * speed,
-      ease: "none",
-      scrollTrigger: {
-        trigger: ref.current,
-        start: "top bottom",
-        end: "bottom top",
-        scrub: 1,
-      },
-    });
-  }, [speed]);
-
-  return <div ref={ref} className="absolute inset-0" style={{ transformStyle: "preserve-3d" }}>{children}</div>;
 }
 
 export function CTASection() {
-  const sectionRef = useRef<HTMLDivElement>(null);
-
-  useGSAP(() => {
-    if (!sectionRef.current) return;
-    const ctx = gsap.context(() => {
-      // Section parallax
-      gsap.to(sectionRef.current!, {
-        yPercent: 10,
-        ease: "none",
-        scrollTrigger: {
-          trigger: sectionRef.current!,
-          start: "top bottom",
-          end: "bottom top",
-          scrub: 1,
-        },
-      });
-    }, sectionRef);
-    return () => ctx.revert();
-  }, []);
-
   return (
-    <section ref={sectionRef} className="relative py-24 md:py-32 overflow-hidden bg-gradient-to-br from-[#1D1B2F] via-[#1A1230] to-[#0D0A14]">
-      {/* Three.js Background */}
-      <CTAThreeScene />
-      {/* Gradient mesh (moved from Html in Canvas) */}
+    <section className="relative py-24 md:py-32 overflow-hidden bg-gradient-to-br from-[#1D1B2F] via-[#1A1230] to-[#0D0A14]">
+      {/* Hardware-accelerated CSS Background */}
+      <CTABackgroundOrbs />
+
+      {/* Gradient mesh */}
       <div
         className="absolute inset-0 pointer-events-none -z-10"
         aria-hidden="true"
@@ -131,37 +43,27 @@ export function CTASection() {
         <div className="absolute inset-0 bg-[linear-gradient(135deg,rgba(93,63,194,0.08)_0%,rgba(123,87,234,0.05)_50%,rgba(155,127,230,0.03)_100%)]" />
       </div>
 
-      {/* Parallax gradient mesh layers */}
-      <ParallaxLayer speed={0.15}>
-        <div className="absolute inset-0 bg-[radial-gradient(ellipse_80%_50%_at_20%_20%,rgba(93,63,194,0.15)_0%,transparent_50%),radial-gradient(ellipse_60%_40%_at_80%_80%,rgba(123,87,234,0.1)_0%,transparent_50%)]" />
-      </ParallaxLayer>
-
-      <ParallaxLayer speed={0.1}>
-        <div className="absolute inset-0 opacity-30" style={{ backgroundImage: "radial-gradient(circle, #5D3FC2 1px, transparent 1px)", backgroundSize: "60px 60px" }} />
-      </ParallaxLayer>
+      {/* Subtle grid pattern */}
+      <div
+        className="absolute inset-0 opacity-20 pointer-events-none -z-10"
+        style={{ backgroundImage: "radial-gradient(circle, #5D3FC2 1px, transparent 1px)", backgroundSize: "60px 60px" }}
+        aria-hidden="true"
+      />
 
       <LandingDecor variant="cta" />
 
       <Container className="relative z-10">
         <div className="relative mx-auto max-w-4xl text-center">
-          {/* Floating glow orbs */}
-          <div className="absolute -top-20 -left-20 w-64 h-64 rounded-full bg-[var(--aura-purple)]/10 blur-3xl pointer-events-none animate-float-slow" />
-          <div className="absolute -bottom-20 -right-20 w-64 h-64 rounded-full bg-[var(--aura-purple)]/10 blur-3xl pointer-events-none animate-float-slow" style={{ animationDelay: "-3s" }} />
-
           {/* Badge */}
           <span className="inline-flex items-center rounded-full border border-white/15 bg-white/8 px-3.5 py-1 text-xs font-semibold uppercase tracking-[.14em] text-white mb-6 backdrop-blur-sm relative z-10">
             START YOUR TRANSFORMATION
           </span>
 
-          {/* Headline - Clip-path reveal */}
+          {/* Headline */}
           <h2 className="text-[clamp(2.5rem,6vw,5rem)] font-extrabold leading-[1.02] tracking-[-0.04em] text-white !text-white text-balance relative z-10">
-            <TextReveal
-              text="Ready to transform how you run your salon?"
-              as="span"
-              className="block"
-              delay={0.2}
-              stagger={0.08}
-            />
+            <span className="block">
+              Ready to transform how you run your salon?
+            </span>
           </h2>
 
           {/* Subheadline */}

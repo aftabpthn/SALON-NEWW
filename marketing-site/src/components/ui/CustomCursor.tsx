@@ -1,14 +1,14 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import { useGSAP } from "@gsap/react";
-import gsap from "gsap";
 
 interface CursorElements {
   dot: HTMLDivElement | null;
   glow: HTMLDivElement | null;
   trail: (HTMLDivElement | null)[];
 }
+
+const lerp = (a: number, b: number, t: number) => a + (b - a) * t;
 
 export function CustomCursor() {
   const [isMobile, setIsMobile] = useState(true);
@@ -17,8 +17,8 @@ export function CustomCursor() {
     glow: null,
     trail: Array(8).fill(null),
   });
-  const mousePos = useRef({ x: 0, y: 0 });
-  const targetPos = useRef({ x: 0, y: 0 });
+  const mousePos = useRef({ x: -100, y: -100 });
+  const targetPos = useRef({ x: -100, y: -100 });
   const magneticTarget = useRef<{ x: number; y: number } | null>(null);
 
   useEffect(() => {
@@ -37,65 +37,37 @@ export function CustomCursor() {
     mousePos.current = { x: e.clientX, y: e.clientY };
   };
 
-  const onMouseEnterMagnetic = (
-    e: React.MouseEvent<HTMLElement>,
-    strength: number = 1
-  ) => {
-    const rect = e.currentTarget.getBoundingClientRect();
-    magneticTarget.current = {
-      x: rect.left + rect.width / 2,
-      y: rect.top + rect.height / 2,
-    };
-  };
-
-  const onMouseLeaveMagnetic = () => {
-    magneticTarget.current = null;
-  };
-
   useEffect(() => {
     if (isMobile) return;
     window.addEventListener("mousemove", onMove, { passive: true });
     return () => window.removeEventListener("mousemove", onMove);
   }, [isMobile]);
 
-  useGSAP(() => {
+  useEffect(() => {
     if (isMobile) return;
 
+    let rafId: number;
     const animate = () => {
       if (magneticTarget.current) {
-        targetPos.current.x = gsap.utils.interpolate(
-          targetPos.current.x,
-          magneticTarget.current.x,
-          0.15
-        );
-        targetPos.current.y = gsap.utils.interpolate(
-          targetPos.current.y,
-          magneticTarget.current.y,
-          0.15
-        );
+        targetPos.current.x = lerp(targetPos.current.x, magneticTarget.current.x, 0.15);
+        targetPos.current.y = lerp(targetPos.current.y, magneticTarget.current.y, 0.15);
       } else {
-        targetPos.current.x = gsap.utils.interpolate(
-          targetPos.current.x,
-          mousePos.current.x,
-          0.2
-        );
-        targetPos.current.y = gsap.utils.interpolate(
-          targetPos.current.y,
-          mousePos.current.y,
-          0.2
-        );
+        targetPos.current.x = lerp(targetPos.current.x, mousePos.current.x, 0.2);
+        targetPos.current.y = lerp(targetPos.current.y, mousePos.current.y, 0.2);
       }
 
       if (elements.current.dot) {
-        elements.current.dot.style.transform = `translate(${targetPos.current.x - 6}px, ${targetPos.current.y - 6}px)`;
+        elements.current.dot.style.transform = `translate3d(${targetPos.current.x - 6}px, ${targetPos.current.y - 6}px, 0)`;
       }
       if (elements.current.glow) {
-        elements.current.glow.style.transform = `translate(${targetPos.current.x - 48}px, ${targetPos.current.y - 48}px)`;
+        elements.current.glow.style.transform = `translate3d(${targetPos.current.x - 48}px, ${targetPos.current.y - 48}px, 0)`;
       }
 
-      requestAnimationFrame(animate);
+      rafId = requestAnimationFrame(animate);
     };
-    animate();
+    rafId = requestAnimationFrame(animate);
+
+    return () => cancelAnimationFrame(rafId);
   }, [isMobile]);
 
   if (isMobile) return null;
@@ -108,7 +80,7 @@ export function CustomCursor() {
       style={{
         willChange: "transform, opacity",
         opacity: 1 - i * 0.12,
-        transform: `translate(${mousePos.current.x}px, ${mousePos.current.y}px) scale(${1 - i * 0.1})`,
+        transform: `translate3d(${mousePos.current.x}px, ${mousePos.current.y}px, 0) scale(${1 - i * 0.1})`,
       }}
     />
   ));

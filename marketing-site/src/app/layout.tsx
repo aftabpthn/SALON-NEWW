@@ -8,7 +8,6 @@ import { SkipLink } from "@/components/ui/SkipLink";
 import { DeferredMarketingWidgets } from "@/components/ui/DeferredMarketingWidgets";
 import { SmoothScrollProvider } from "@/components/providers/SmoothScrollProvider";
 import { CustomCursor } from "@/components/ui/CustomCursor";
-import { WipeTransition } from "@/components/ui/WipeTransition";
 import { organizationJsonLd, websiteJsonLd } from "@/lib/seo";
 import { SITE_URL } from "@/lib/site";
 

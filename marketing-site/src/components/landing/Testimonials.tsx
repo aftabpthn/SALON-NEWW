@@ -1,8 +1,6 @@
 "use client";
 
 import { useState, useRef, useEffect, useCallback } from "react";
-import { useGSAP } from "@gsap/react";
-import gsap from "gsap";
 import { Star, ChevronLeft, ChevronRight, Quote, CheckCircle2 } from "lucide-react";
 import { Container } from "@/components/ui/Container";
 
@@ -66,35 +64,21 @@ interface TestimonialCardProps {
 }
 
 function TestimonialCard({ review, index, isActive, isPrev, isNext }: TestimonialCardProps) {
-  const cardRef = useRef<HTMLDivElement>(null);
-
-  useGSAP(() => {
-    if (!cardRef.current) return;
-    const ctx = gsap.context(() => {
-      const z = isActive ? 0 : isPrev || isNext ? -100 : -200;
-      const scale = isActive ? 1 : isPrev || isNext ? 0.9 : 0.8;
-      const opacity = isActive ? 1 : isPrev || isNext ? 0.7 : 0.4;
-      const blur = isActive ? 0 : isPrev || isNext ? 4 : 8;
-      const rotateY = isPrev ? -15 : isNext ? 15 : 0;
-
-      gsap.set(cardRef.current!, {
-        z,
-        scale,
-        opacity,
-        filter: `blur(${blur}px)`,
-        rotateY,
-        transformPerspective: 1000,
-        transformStyle: "preserve-3d",
-      });
-    }, cardRef);
-    return () => ctx.revert();
-  }, [isActive, isPrev, isNext]);
+  const z = isActive ? 0 : isPrev || isNext ? -100 : -200;
+  const scale = isActive ? 1 : isPrev || isNext ? 0.9 : 0.8;
+  const opacity = isActive ? 1 : isPrev || isNext ? 0.7 : 0.4;
+  const blur = isActive ? 0 : isPrev || isNext ? 4 : 8;
+  const rotateY = isPrev ? -15 : isNext ? 15 : 0;
 
   return (
     <div
-      ref={cardRef}
       className="relative overflow-hidden rounded-3xl border border-[var(--aura-border)] bg-[#FCFBF8] p-6 sm:p-8 md:p-9 max-w-4xl mx-auto shadow-[0_12px_40px_rgba(0,0,0,0.04)] transition-all duration-500"
-      style={{ transformStyle: "preserve-3d" }}
+      style={{
+        transform: `perspective(1000px) translate3d(0, 0, ${z}px) rotateY(${rotateY}deg) scale(${scale})`,
+        opacity,
+        filter: blur > 0 ? `blur(${blur}px)` : "none",
+        transformStyle: "preserve-3d",
+      }}
     >
       {/* Top Bar with Brand and Stars */}
       <div className="flex flex-wrap items-center justify-between gap-4 border-b border-[var(--aura-border)] pb-6">
@@ -198,22 +182,20 @@ export function Testimonials() {
   const prevIdx = currentIdx === 0 ? total - 1 : currentIdx - 1;
   const nextIdx = currentIdx === total - 1 ? 0 : currentIdx + 1;
 
-  useGSAP(() => {
+  useEffect(() => {
     if (!containerRef.current) return;
-    const ctx = gsap.context(() => {
-      gsap.from(containerRef.current!, {
-        y: 60,
-        opacity: 0,
-        duration: 1,
-        ease: "power3.out",
-        scrollTrigger: {
-          trigger: containerRef.current,
-          start: "top 80%",
-          toggleActions: "play none none reverse",
-        },
-      });
-    }, containerRef);
-    return () => ctx.revert();
+    const observer = new IntersectionObserver(
+      ([entry]) => {
+        if (entry.isIntersecting) {
+          containerRef.current?.classList.add("opacity-100", "translate-y-0");
+          containerRef.current?.classList.remove("opacity-0", "translate-y-12");
+          observer.disconnect();
+        }
+      },
+      { threshold: 0.1 }
+    );
+    observer.observe(containerRef.current);
+    return () => observer.disconnect();
   }, []);
 
   return (
