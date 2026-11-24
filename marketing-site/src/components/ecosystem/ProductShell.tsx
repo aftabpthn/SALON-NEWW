@@ -29,8 +29,8 @@ export function ProductShell({ role, label, eyebrow, title, body, points, note, 
   return (
     <figure className="min-w-0">
       <div className="mb-3 flex flex-wrap items-center justify-between gap-2 text-[10px] font-bold uppercase tracking-[.12em] text-aura-primary">
-        <span>{language === "hi" ? "Demo media — launch से पहले replace करें" : "Demo media — replace before launch"}</span>
-        <span>{role === "customer" || role === "staff" ? "4:5" : "16:10"}</span>
+        <span>{language === "hi" ? "उत्पाद इंटरफ़ेस पूर्वावलोकन" : "Product Interface Preview"}</span>
+        <span>{role === "customer" || role === "staff" ? "Mobile View" : "Desktop View"}</span>
       </div>
       <div className={`grid overflow-hidden rounded-[1.5rem] border border-aura-border bg-aura-bg ${role === "customer" || role === "staff" ? "md:grid-cols-[.72fr_1.28fr]" : "md:grid-cols-[1.15fr_.85fr]"}`}>
         <div className="relative min-h-72 bg-aura-surface-muted">

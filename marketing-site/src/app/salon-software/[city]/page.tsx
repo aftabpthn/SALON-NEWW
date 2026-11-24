@@ -19,8 +19,8 @@ export async function generateMetadata({
   const data = CITY_PAGES.find((item) => item.slug === city);
   if (!data) return { title: "Salon Software in India" };
   const details = getCitySeoDetails(data.slug, data.name);
-  const canonicalUrl = `${SITE_URL}/salon-software/${data.slug}`;
   const isIndia = details.country === "India";
+  const canonicalUrl = `${SITE_URL}/salon-software/${data.slug}`;
   const title = isIndia
     ? `Best Salon Software in ${data.name} (${details.stateOrRegion})`
     : `Best Salon Software in ${data.name} (${details.country})`;
@@ -63,6 +63,7 @@ export default async function CityPage({
   const { city } = await params;
   const data = CITY_PAGES.find((item) => item.slug === city) ?? CITY_PAGES[0];
   const details = getCitySeoDetails(data.slug, data.name);
+  const isIndia = details.country === "India";
   const canonicalUrl = `${SITE_URL}/salon-software/${data.slug}`;
 
   const crumbs = [
@@ -149,13 +150,13 @@ export default async function CityPage({
           <div className="mt-6">
             <span className="inline-flex items-center gap-1.5 rounded-full bg-purple-100 px-3 py-1 text-xs font-bold uppercase tracking-wider text-[var(--aura-purple,#6b21a8)]">
               <MapPin className="h-3.5 w-3.5" />
-              <span>Location: {data.name}, India</span>
+              <span>Location: {data.name}, {isIndia ? details.stateOrRegion : details.country}</span>
             </span>
             <h1 className="mt-4 text-3xl font-extrabold tracking-tight sm:text-5xl text-[var(--aura-heading,#1e1b4b)] leading-tight">
               Salon Software in {data.name}
             </h1>
             <p className="mt-5 text-base sm:text-lg leading-relaxed text-neutral-700">
-              Run seamless online appointments, 5-second GST billing, transparent stylist commissions, and recipe-level stock control from one connected system built specifically for beauty studios, premium hair salons, and spas in <strong>{data.name}</strong>.
+              Run seamless online appointments, {isIndia ? "5-second GST billing" : details.taxSystem}, transparent stylist commissions, and recipe-level stock control from one connected system built specifically for beauty studios, premium hair salons, and spas in <strong>{data.name}</strong>.
             </p>
 
             <div className="mt-8 flex flex-wrap gap-3">
@@ -190,9 +191,11 @@ export default async function CityPage({
               <div className="flex h-9 w-9 items-center justify-center rounded-2xl bg-purple-100 text-purple-700 mb-3">
                 <Receipt className="h-5 w-5" />
               </div>
-              <h2 className="font-bold text-base text-neutral-900">100% Indian GST & UPI</h2>
+              <h2 className="font-bold text-base text-neutral-900">{isIndia ? "100% Indian GST & UPI" : `${details.currency} & ${details.taxSystem.split(" ")[0]} Invoicing`}</h2>
               <p className="mt-2 text-xs text-neutral-600 leading-relaxed">
-                Generate compliant tax invoices with SAC codes, accept QR UPI split payments, and send paperless WhatsApp receipts.
+                {isIndia
+                  ? "Generate compliant tax invoices with SAC codes, accept QR UPI split payments, and send paperless WhatsApp receipts."
+                  : `Generate compliant ${details.taxSystem} invoices, accept ${details.paymentModes}, and send paperless digital receipts.`}
               </p>
             </div>
 
@@ -263,8 +266,8 @@ export default async function CityPage({
 
           {/* Nearby / Regional Cities Directory (Internal Link Equity) */}
           <section className="mt-8 rounded-3xl bg-white p-7 sm:p-9 shadow-sm border border-neutral-100">
-            <h2 className="text-lg font-bold text-[var(--aura-heading,#1e1b4b)]">Other Supported Indian Cities</h2>
-            <p className="mt-1 text-xs text-neutral-500">Explore Aura salon operating systems across other regional hubs:</p>
+            <h2 className="text-lg font-bold text-[var(--aura-heading,#1e1b4b)]">{isIndia ? "Other Supported Indian Cities" : "Other Supported Cities"}</h2>
+            <p className="mt-1 text-xs text-neutral-500">{isIndia ? "Explore Aura salon operating systems across other regional hubs in India:" : "Explore Aura salon operating systems across other regional and metropolitan hubs:"}</p>
             <div className="mt-4 flex flex-wrap gap-2">
               {nearbyCities.map((nc) => (
                 <Link
