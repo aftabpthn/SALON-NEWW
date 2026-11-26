@@ -1,0 +1,87 @@
+================================================================================
+AURA SALON CRM — FREE TRIAL INTEGRATION & BUTTON EMBED GUIDE
+================================================================================
+
+1. DYNAMIC TRIAL DURATION CONFIGURATION (URL QUERY PARAM)
+--------------------------------------------------------------------------------
+Aap kisi bhi link me ?trial=X query parameter laga kar dynamic duration set 
+kar sakte hain:
+
+• 7 din ka trial:   https://srv2150597.hstgr.cloud/signup?trial=7
+• 15 din ka trial:  https://srv2150597.hstgr.cloud/signup?trial=15
+• 30 din (1 month): https://srv2150597.hstgr.cloud/signup?trial=30
+
+(Note: Agar koi link bina ?trial ke open hoti hai toh default 7 din set hoga)
+
+
+2. READY-TO-PASTE BUTTON HTML CODE (Har website par chalega)
+--------------------------------------------------------------------------------
+Neeche diye gaye code ko apni doosri website pe jahan bhi button lagana ho paste karein:
+
+<a href="https://srv2150597.hstgr.cloud/signup?trial=15"
+   style="display:inline-flex;align-items:center;gap:8px;background:#5d3fc2;color:#ffffff;padding:14px 28px;border-radius:14px;font-weight:700;font-family:system-ui,-apple-system,sans-serif;text-decoration:none;box-shadow:0 10px 24px rgba(93,63,194,0.3);">
+  Start Free Trial &rarr;
+</a>
+
+
+3. KISI BHI PURANE BUTTON PAR LAGANA
+--------------------------------------------------------------------------------
+Agar aapki website me pehle se koi button bana hua hai, toh bas uska href badal dein:
+
+• Agar <a> tag hai:
+  <a href="https://srv2150597.hstgr.cloud/signup?trial=15" class="aapka-purana-class">
+    Start Free Trial
+  </a>
+
+• Agar <button> tag hai:
+  <button onclick="window.location.href='https://srv2150597.hstgr.cloud/signup?trial=15'" class="aapka-purana-class">
+    Start Free Trial
+  </button>
+
+
+4. NAYE TAB MEIN KHOLNA (target="_blank")
+--------------------------------------------------------------------------------
+Agar chahte hain ki visitor purani website par rahe aur trial form naye tab me khule:
+
+<a href="https://srv2150597.hstgr.cloud/signup?trial=15" target="_blank" rel="noopener noreferrer">
+  Start Free Trial &rarr;
+</a>
+
+
+5. FILES COPY KAREIN (Agar poora form doosri website me embed karna ho):
+--------------------------------------------------------------------------------
+ZIP ko extract karke files ko apne target project ke respective folders:
+  - pages/trial/page.tsx        --> src/app/trial/page.tsx
+  - pages/signup/page.tsx       --> src/app/signup/page.tsx
+  - api/trial/route.ts          --> src/app/api/trial/route.ts
+  - components/trial/*          --> src/components/trial/
+  - components/ui/*             --> src/components/ui/
+  - lib/trial-validation.ts     --> src/lib/trial-validation.ts
+  - scripts/provision-trial.mjs --> scripts/provision-trial.mjs
+
+
+6. PACKAGES INSTALL KAREIN:
+--------------------------------------------------------------------------------
+npm install lucide-react resend
+
+
+7. .env.local CONFIGURE KAREIN:
+--------------------------------------------------------------------------------
+# Live Aura CRM Backend URL
+AURA_API_URL="https://srv2150597.hstgr.cloud"
+
+# Email & OTP delivery
+RESEND_API_KEY="your_resend_api_key"
+RESEND_FROM="Aura Salon OS <onboarding@resend.dev>"
+
+# Google reCAPTCHA
+NEXT_PUBLIC_RECAPTCHA_SITE_KEY="6LcwyCkuAAAAAIUPyCyqp_2K-7FKrzTOAMAl6toF"
+
+
+8. KAISE KAAM KAREGA:
+--------------------------------------------------------------------------------
+Jab user form fill karke OTP verify karega, /api/trial/route.ts seedhe aapke
+CRM backend endpoint https://srv2150597.hstgr.cloud/api/trial-provision ko call
+karega. CRM database me naya Salon Workspace + Branch + Owner Login + 
+requested duration (7, 15 ya 30 din) ka License automatically create ho jayega!
+================================================================================

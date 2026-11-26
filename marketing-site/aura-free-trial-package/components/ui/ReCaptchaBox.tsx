@@ -1,0 +1,126 @@
+"use client";
+
+import { useEffect, useRef, useState, useCallback } from "react";
+
+declare global {
+  interface Window {
+    grecaptcha?: {
+      render: (
+        container: HTMLElement | string,
+        parameters: {
+          sitekey: string;
+          callback?: (token: string) => void;
+          "expired-callback"?: () => void;
+          "error-callback"?: () => void;
+          theme?: "light" | "dark";
+          size?: "normal" | "compact";
+        }
+      ) => number;
+      reset: (widgetId?: number) => void;
+      getResponse: (widgetId?: number) => string;
+      ready: (callback: () => void) => void;
+    };
+  }
+}
+
+interface ReCaptchaBoxProps {
+  onVerify: (token: string) => void;
+  onExpire?: () => void;
+}
+
+const RECAPTCHA_SITE_KEY =
+  process.env.NEXT_PUBLIC_RECAPTCHA_SITE_KEY ||
+  "6LcwyCkuAAAAAIUPyCyqp_2K-7FKrzTOAMAl6toF";
+
+export function ReCaptchaBox({ onVerify, onExpire }: ReCaptchaBoxProps) {
+  const containerRef = useRef<HTMLDivElement>(null);
+  const widgetIdRef = useRef<number | null>(null);
+  const [isLoaded, setIsLoaded] = useState(false);
+
+  const onVerifyRef = useRef(onVerify);
+  onVerifyRef.current = onVerify;
+
+  const onExpireRef = useRef(onExpire);
+  onExpireRef.current = onExpire;
+
+  useEffect(() => {
+    const scriptId = "google-recaptcha-script";
+
+    const tryRender = () => {
+      if (
+        !containerRef.current ||
+        widgetIdRef.current !== null ||
+        typeof window === "undefined" ||
+        !window.grecaptcha ||
+        typeof window.grecaptcha.render !== "function"
+      ) {
+        return false;
+      }
+
+      try {
+        containerRef.current.innerHTML = "";
+        const id = window.grecaptcha.render(containerRef.current, {
+          sitekey: RECAPTCHA_SITE_KEY,
+          callback: (token: string) => {
+            if (onVerifyRef.current) {
+              onVerifyRef.current(token);
+            }
+          },
+          "expired-callback": () => {
+            if (onExpireRef.current) {
+              onExpireRef.current();
+            }
+          },
+          "error-callback": () => {
+            if (onExpireRef.current) {
+              onExpireRef.current();
+            }
+          },
+          theme: "light",
+        });
+        widgetIdRef.current = id;
+        setIsLoaded(true);
+        return true;
+      } catch (err) {
+        console.error("reCAPTCHA render error:", err);
+        return false;
+      }
+    };
+
+    let script = document.getElementById(scriptId) as HTMLScriptElement | null;
+    if (!script) {
+      script = document.createElement("script");
+      script.id = scriptId;
+      script.src = "https://www.google.com/recaptcha/api.js?render=explicit";
+      script.async = true;
+      script.defer = true;
+      document.head.appendChild(script);
+    }
+
+    if (!tryRender()) {
+      const interval = setInterval(() => {
+        if (tryRender()) {
+          clearInterval(interval);
+        }
+      }, 150);
+      return () => {
+        clearInterval(interval);
+      };
+    }
+  }, []);
+
+  return (
+    <div className="flex flex-col items-center justify-center transition-all min-h-[78px] py-1">
+      <div
+        ref={containerRef}
+        className="min-h-[78px] min-w-[304px] flex items-center justify-center"
+      />
+      {!isLoaded && (
+        <div className="text-xs text-[#8F84A8] py-2 flex items-center gap-2">
+          <span className="h-4 w-4 animate-spin rounded-full border-2 border-[#5D3FC2] border-t-transparent" />
+          Loading Google reCAPTCHA...
+        </div>
+      )}
+    </div>
+  );
+}

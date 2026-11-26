@@ -17,7 +17,7 @@ const PROBLEMS = [
   {
     icon: CalendarX,
     key: "home.problem.item.appointments",
-    image: "/images/salon-reality/appointment-notebooks.jpg",
+    image: "/images/salon-reality/appointment-notebooks.webp",
     alt: "A cluttered desk covered with notebooks, sticky notes and loose papers",
     status: "Manual",
     detail: "2:30 PM · two names, one slot",
@@ -25,7 +25,7 @@ const PROBLEMS = [
   {
     icon: CreditCard,
     key: "home.problem.item.payments",
-    image: "/images/salon-reality/payment-records.jpg",
+    image: "/images/salon-reality/payment-records.webp",
     alt: "Paper receipts and documents spread across a desk",
     status: "Disconnected",
     detail: "UPI here · books over there",
@@ -33,7 +33,7 @@ const PROBLEMS = [
   {
     icon: FileSpreadsheet,
     key: "home.problem.item.inventory",
-    image: "/images/salon-reality/inventory-shelves.jpg",
+    image: "/images/salon-reality/inventory-shelves.webp",
     alt: "Salon haircare products lined up on a shelf",
     status: "Untracked",
     detail: "Reorder after it runs out",
@@ -41,7 +41,7 @@ const PROBLEMS = [
   {
     icon: UserX,
     key: "home.problem.item.staff",
-    image: "/images/salon-reality/staff-attendance.jpg",
+    image: "/images/salon-reality/staff-attendance.webp",
     alt: "An old punch-clock and a stack of paper time cards",
     status: "Paper register",
     detail: "Late in · missing out",
@@ -49,7 +49,7 @@ const PROBLEMS = [
   {
     icon: BellOff,
     key: "home.problem.item.followups",
-    image: "/images/salon-reality/followup-notifications.jpg",
+    image: "/images/salon-reality/followup-notifications.webp",
     alt: "A smartphone showing a screen full of unread notifications",
     status: "Forgotten",
     detail: "Repeat clients · no reminders",
@@ -57,7 +57,7 @@ const PROBLEMS = [
   {
     icon: BarChart3,
     key: "home.problem.item.reports",
-    image: "/images/salon-reality/late-reports.jpg",
+    image: "/images/salon-reality/late-reports.webp",
     alt: "Printed business reports and charts beside a laptop",
     status: "Delayed",
     detail: "Yesterday's numbers, too late",

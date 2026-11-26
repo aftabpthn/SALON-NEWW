@@ -98,12 +98,7 @@ export default function RootLayout({
   return (
     <html lang="en-IN" className={`h-full ${editorial.variable}`} data-scroll-behavior="smooth" suppressHydrationWarning>
       <head>
-        <link rel="preconnect" href="https://translate.google.com" />
-        <link rel="preconnect" href="https://translate.googleapis.com" />
-        <link rel="preconnect" href="https://www.gstatic.com" />
-        <link rel="dns-prefetch" href="https://translate.google.com" />
-        <link rel="dns-prefetch" href="https://translate.googleapis.com" />
-        <link rel="dns-prefetch" href="https://www.gstatic.com" />
+        <link rel="preload" href="/logo.webp" as="image" type="image/webp" fetchPriority="high" />
       </head>
 <body className="min-h-full flex flex-col font-sans antialiased">
          {/* Structured data lives at the top of <body>, not <head>: browser

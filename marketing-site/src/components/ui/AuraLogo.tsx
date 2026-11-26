@@ -31,18 +31,26 @@ export function AuraLogo({
 
   return (
     <span
+      style={{ display: "inline-flex", height: "100%", maxHeight: `${height}px`, maxWidth: `${width}px` }}
       className={cn(
         "relative inline-flex shrink-0 items-center justify-center",
         className
       )}
     >
-      <img
-        src="/logo.png"
-        alt={alt}
-        width={width}
-        height={height}
-        className={cn("block h-full w-auto object-contain", imgClassName)}
-      />
+      <picture>
+        <source srcSet="/logo.webp" type="image/webp" />
+        <img
+          src="/logo.webp"
+          alt={alt}
+          width={width}
+          height={height}
+          loading="eager"
+          decoding="async"
+          fetchPriority="high"
+          style={{ maxWidth: `${width}px`, maxHeight: `${height}px`, width: "auto", height: "100%", aspectRatio: `${width}/${height}` }}
+          className={cn("block h-full w-auto object-contain", imgClassName)}
+        />
+      </picture>
       <svg
         viewBox="0 0 1362 733"
         aria-hidden="true"

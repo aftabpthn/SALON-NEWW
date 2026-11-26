@@ -13,7 +13,7 @@ const PILLARS = [
     title: "Enhance Customer Engagement",
     description:
       "Loyalty programs, smart packages, memberships, and digital wallet credits that keep your clients excited and recurring.",
-    image: "/images/value-pillars/customer-engagement.jpg",
+    image: "/images/value-pillars/customer-engagement.webp",
     alt: "A hairstylist consulting a client in a salon",
     labelClass: "bg-[var(--aura-purple)] shadow-[0_10px_26px_rgba(111,79,216,0.32)]",
     iconClass: "text-purple-200",
@@ -28,7 +28,7 @@ const PILLARS = [
     title: "Drive Business With Data",
     description:
       "Get real-time insights and track progress, staff time, product consumption, and net profit margins across all chairs.",
-    image: "/images/value-pillars/business-data.jpg",
+    image: "/images/value-pillars/business-data.webp",
     alt: "A salon receptionist working at the front desk computer",
     labelClass: "bg-indigo-600 shadow-[0_10px_26px_rgba(79,70,229,0.32)]",
     iconClass: "text-indigo-200",
@@ -43,7 +43,7 @@ const PILLARS = [
     title: "Increase Revenue",
     description:
       "Automate marketing, boost average ticket size, and recover lost clients with 2-way WhatsApp nudges and smart upsells.",
-    image: "/images/value-pillars/revenue-growth.jpg",
+    image: "/images/value-pillars/revenue-growth.webp",
     alt: "A client paying at a salon checkout with a card reader",
     labelClass: "bg-emerald-600 shadow-[0_10px_26px_rgba(5,150,105,0.32)]",
     iconClass: "text-emerald-200",

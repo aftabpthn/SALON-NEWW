@@ -1,16 +1,18 @@
 "use client";
 
 import { useEffect, useState, useRef } from "react";
+import dynamic from "next/dynamic";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { Menu, X, ChevronDown, ArrowRight, Bot } from "lucide-react";
 import { CTA_LINKS } from "@/lib/constants";
 import { cn } from "@/lib/utils";
 import { AuraLogo } from "@/components/ui/AuraLogo";
-import { MobileMenu } from "./MobileMenu";
 import { useLanguage } from "@/components/providers/LanguageProvider";
 import { GoogleTranslate } from "@/components/ui/GoogleTranslate";
 import { LiquidButton } from "@/components/ui/liquid-glass-button";
+
+const MobileMenu = dynamic(() => import("./MobileMenu").then((m) => m.MobileMenu), { ssr: false });
 
 /* ── Navigation Structure ──
    Maps old destinations into the new IA:
@@ -228,7 +230,7 @@ export function Navbar() {
               width={160}
               height={56}
               className="my-auto h-12 sm:h-14 lg:h-16 xl:h-[4.25rem] max-h-[80%] transition-transform duration-200 group-hover:scale-105"
-              imgClassName="filter contrast-110 drop-shadow-[0_4px_12px_rgba(0,0,0,0.4)]"
+              imgClassName="filter contrast-105 sm:drop-shadow-[0_4px_12px_rgba(0,0,0,0.35)]"
             />
           </Link>
 
