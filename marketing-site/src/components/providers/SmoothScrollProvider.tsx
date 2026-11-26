@@ -5,7 +5,7 @@ import { useEffect } from "react";
 export function SmoothScrollProvider({ children }: { children: React.ReactNode }) {
   useEffect(() => {
     // On touch/mobile devices, native 120Hz GPU momentum scrolling eliminates TBT and main-thread blocking
-    if (typeof window === "undefined" || window.matchMedia("(pointer: coarse)").matches || window.innerWidth < 768) {
+    if (typeof window === "undefined" || window.matchMedia("(pointer: coarse)").matches || window.matchMedia("(max-width: 767px)").matches) {
       return;
     }
 

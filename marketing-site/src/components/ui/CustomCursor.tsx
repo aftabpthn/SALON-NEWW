@@ -25,7 +25,7 @@ export function CustomCursor() {
     const checkMobile = () => {
       setIsMobile(
         window.matchMedia("(pointer: coarse)").matches ||
-        window.innerWidth < 768
+        window.matchMedia("(max-width: 767px)").matches
       );
     };
     checkMobile();

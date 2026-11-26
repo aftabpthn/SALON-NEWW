@@ -464,7 +464,7 @@ export function AppDownloadSection() {
                   width={1396}
                   height={1003}
                   className="w-full h-auto object-contain select-none"
-                  priority
+                  loading="lazy"
                 />
               </div>
 
@@ -476,7 +476,7 @@ export function AppDownloadSection() {
                   width={1024}
                   height={1536}
                   className="w-full h-auto object-contain select-none"
-                  priority
+                  loading="lazy"
                 />
               </div>
             </div>

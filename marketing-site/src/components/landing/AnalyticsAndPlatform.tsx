@@ -623,7 +623,7 @@ function OnePlatformVisual({ isVisible }: { isVisible?: boolean }) {
                 width={500}
                 height={225}
                 className="h-28 sm:h-32 md:h-36 w-auto object-contain filter drop-shadow-[0_22px_60px_rgba(45,23,111,0.6)] select-none"
-                priority
+                loading="lazy"
               />
             </div>
           </div>
@@ -697,12 +697,12 @@ function OnePlatformVisual({ isVisible }: { isVisible?: boolean }) {
           <div className="relative flex items-center justify-center p-2">
             <div className="absolute -inset-6 rounded-full bg-gradient-to-tr from-amber-400/25 via-purple-500/20 to-pink-400/15 blur-2xl animate-pulse" />
             <Image
-              src="/logo.png"
+              src="/logo.webp"
               alt="Aura Salon OS Logo"
               width={260}
               height={140}
               className="h-28 w-auto object-contain filter drop-shadow-[0_16px_40px_rgba(45,23,111,0.5)] select-none"
-              priority
+              loading="lazy"
             />
           </div>
         </div>
