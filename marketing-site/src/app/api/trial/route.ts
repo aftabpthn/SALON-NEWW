@@ -120,7 +120,10 @@ export async function POST(request: NextRequest) {
         fullName = "",
         address = "",
         branchesCount = "1 branch",
+        trialDays: rawTrialDays = 7,
       } = body;
+
+      const trialDays = Number(rawTrialDays) > 0 ? Number(rawTrialDays) : 7;
 
       // A. Business Name Check
       if (!businessName || String(businessName).trim().length < 2) {
@@ -188,6 +191,7 @@ export async function POST(request: NextRequest) {
           fullName: String(fullName).trim() || String(businessName).trim(),
           address: String(address).trim(),
           branchesCount,
+          trialDays,
         },
       });
 
@@ -278,9 +282,12 @@ export async function POST(request: NextRequest) {
         branchesCount: "1 branch",
       };
 
-      // 7-day trial validity calculation
+      const trialDays = Number(trialData.trialDays || body.trialDays) > 0 ? Number(trialData.trialDays || body.trialDays) : 7;
+      trialData.trialDays = trialDays;
+
+      // Dynamic trial validity calculation based on trialDays (7, 14, 15, 30 days)
       const now = new Date();
-      const expiryDate = new Date(now.getTime() + 7 * 24 * 60 * 60 * 1000);
+      const expiryDate = new Date(now.getTime() + trialDays * 24 * 60 * 60 * 1000);
       const expiryFormatted = expiryDate.toLocaleDateString("en-IN", {
         weekday: "short",
         day: "numeric",
@@ -337,12 +344,12 @@ export async function POST(request: NextRequest) {
           await resend.emails.send({
             from: process.env.RESEND_FROM || "Aura Salon OS <onboarding@resend.dev>",
             to: normalizedEmail,
-            subject: `Welcome to Aura Salon OS! Your 7-Day Trial Credentials 🚀`,
+            subject: `Welcome to Aura Salon OS! Your ${trialDays}-Day Trial Credentials 🚀`,
             html: `
               <div style="font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; max-width: 600px; margin: 0 auto; padding: 36px 24px; background: #ffffff; border: 1px solid #E7DFF3; border-radius: 24px;">
                 <div style="text-align: center; margin-bottom: 28px;">
                   <span style="display: inline-block; padding: 6px 14px; border-radius: 999px; background: #F1ECFE; color: #5D3FC2; font-size: 12px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.1em; margin-bottom: 12px;">
-                    ✨ 7-Day Free Trial Activated
+                    ✨ ${trialDays}-Day Free Trial Activated
                   </span>
                   <h1 style="font-size: 26px; font-weight: 800; color: #1E1535; margin: 0 0 8px; letter-spacing: -0.5px;">
                     Welcome to Aura, ${trialData.fullName || trialData.businessName}!
@@ -371,7 +378,7 @@ export async function POST(request: NextRequest) {
                     </tr>
                     <tr>
                       <td style="padding: 6px 0; color: rgba(255,255,255,0.8);">Trial Validity:</td>
-                      <td style="padding: 6px 0; font-weight: 700; text-align: right; color: #52FFA8;">7 Days (Valid till ${expiryFormatted})</td>
+                      <td style="padding: 6px 0; font-weight: 700; text-align: right; color: #52FFA8;">${trialDays} Days (Valid till ${expiryFormatted})</td>
                     </tr>
                   </table>
                   <div style="margin-top: 20px; text-align: center;">
@@ -383,7 +390,7 @@ export async function POST(request: NextRequest) {
 
                 <div style="border-top: 1px solid #F0EAF8; padding-top: 20px; margin-bottom: 24px;">
                   <h3 style="font-size: 14px; font-weight: 700; color: #1E1535; margin: 0 0 12px; text-transform: uppercase; letter-spacing: 0.05em;">
-                    Everything included in your 7-day trial:
+                    Everything included in your ${trialDays}-day trial:
                   </h3>
                   <ul style="margin: 0; padding-left: 20px; color: #5F5474; font-size: 14px; line-height: 24px;">
                     <li>Unlimited Bookable Staff & Stylist Rosters</li>
@@ -410,13 +417,13 @@ export async function POST(request: NextRequest) {
 
       return NextResponse.json({
         success: true,
-        message: "Your 7-Day Free Trial is live! Automated login credentials have been sent to your email and provisioned into the CRM database.",
+        message: `Your ${trialDays}-Day Free Trial is live! Automated login credentials have been sent to your email and provisioned into the CRM database.`,
         credentials: {
           tenantId: provisionedTenantId,
           username,
           password,
           loginUrl,
-          trialDays: 7,
+          trialDays,
           validUntil: expiryFormatted,
         },
         salon: {

@@ -17,6 +17,18 @@ import { Step6Otp } from "./steps/Step6Otp";
 import { Step7ActiveTrial } from "./steps/Step7ActiveTrial";
 
 export default function TrialSignupWizard() {
+  // Dynamic Trial Duration: Defaults to 7, can be overridden via ?trial=7 / ?trial=15 / ?trial=30
+  const [trialDays, setTrialDays] = useState<number>(7);
+
+  useEffect(() => {
+    if (typeof window === "undefined") return;
+    const params = new URLSearchParams(window.location.search);
+    const t = Number(params.get("trial"));
+    if (t > 0 && !isNaN(t)) {
+      setTrialDays(t);
+    }
+  }, []);
+
   // Step state: 1 to 7
   const [step, setStep] = useState<StepNumber>(1);
 
@@ -192,7 +204,7 @@ export default function TrialSignupWizard() {
 
     const statusUpdates = [
       "Configuring salon services & category catalog...",
-      "Generating 7-day trial license...",
+      `Generating ${trialDays}-day trial license...`,
       "Provisioning CRM owner credentials...",
       "Dispatching verification code...",
     ];
@@ -211,6 +223,7 @@ export default function TrialSignupWizard() {
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
           action: "send-otp",
+          trialDays,
           businessName: businessName.trim(),
           email: email.trim(),
           phone: phoneValidation.cleanDigits,
@@ -307,6 +320,7 @@ export default function TrialSignupWizard() {
           email: email.trim(),
           otp: code,
           fallbackData: {
+            trialDays,
             businessName,
             email,
             phone: phoneValidation.cleanDigits,
@@ -347,6 +361,7 @@ export default function TrialSignupWizard() {
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
           action: "send-otp",
+          trialDays,
           businessName,
           email,
           phone: phoneValidation.cleanDigits,
@@ -399,7 +414,10 @@ export default function TrialSignupWizard() {
         {/* TOP BRAND HEADER & TRIAL VALUE PROPOSITION */}
         <div className="mb-8 text-center sm:mb-12">
           <h1 className="text-3xl sm:text-4xl font-extrabold tracking-tight text-[#1E1535]">
-            Enjoy your free <span className="bg-gradient-to-r from-[#5D3FC2] to-[#B02A6A] bg-clip-text text-transparent">7-day trial</span>
+            Enjoy your free{" "}
+            <span className="bg-gradient-to-r from-[#5D3FC2] to-[#B02A6A] bg-clip-text text-transparent">
+              {trialDays}-day trial
+            </span>
           </h1>
           <p className="mt-2 text-xs sm:text-sm font-medium text-[#6A607F]">
             Unlimited staff, one price &bull; No credit card required &bull; No obligations or contracts
@@ -537,6 +555,7 @@ export default function TrialSignupWizard() {
             email={email}
             copiedKey={copiedKey}
             copyToClipboard={copyToClipboard}
+            trialDays={trialDays}
           />
         )}
       </div>

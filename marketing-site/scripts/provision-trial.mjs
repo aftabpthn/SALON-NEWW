@@ -53,7 +53,7 @@ try {
 
   const now = new Date();
   const nowIso = now.toISOString();
-  const trialDays = 7;
+  const trialDays = Number(payload.trialDays) > 0 ? Number(payload.trialDays) : 7;
   const trialEndsAt = new Date(now.getTime() + trialDays * 24 * 60 * 60 * 1000).toISOString();
 
   const salt = randomBytes(16).toString("base64url");

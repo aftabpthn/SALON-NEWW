@@ -8,6 +8,7 @@ interface Step7ActiveTrialProps {
   email: string;
   copiedKey: string;
   copyToClipboard: (text: string, key: string) => void;
+  trialDays?: number;
 }
 
 export function Step7ActiveTrial({
@@ -15,7 +16,10 @@ export function Step7ActiveTrial({
   email,
   copiedKey,
   copyToClipboard,
+  trialDays = 7,
 }: Step7ActiveTrialProps) {
+  const activeDays = credentials.trialDays || trialDays || 7;
+
   return (
     <div className="mx-auto max-w-xl animate-in zoom-in-95 duration-300">
       <div className="overflow-hidden rounded-[2.5rem] border border-[#ECE5F6] bg-white p-6 sm:p-10 text-center shadow-[0_24px_80px_rgba(93,63,194,0.14)]">
@@ -29,7 +33,7 @@ export function Step7ActiveTrial({
         </span>
 
         <h2 className="text-2xl sm:text-3xl font-extrabold tracking-tight text-[#1E1535]">
-          Your 7-Day Free Trial is Live!
+          Your {activeDays}-Day Free Trial is Live!
         </h2>
         <p className="mt-2 text-xs sm:text-sm text-[#6A607F] leading-relaxed">
           An automated email with your login credentials and instant access link has been sent to{" "}
@@ -43,7 +47,7 @@ export function Step7ActiveTrial({
               Aura CRM Login Details
             </span>
             <span className="rounded-full bg-emerald-400/20 px-2.5 py-0.5 text-[11px] font-bold text-emerald-300">
-              7 Days Active
+              {activeDays} Days Active
             </span>
           </div>
 

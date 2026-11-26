@@ -34,4 +34,5 @@ export interface TrialFormData {
   phone: string;
   countryCode: string;
   password: string;
+  trialDays?: number;
 }
