@@ -414,9 +414,24 @@ export function getFeaturePageSEO(slug: string): Metadata {
 export const organizationJsonLd = {
   "@context": "https://schema.org",
   "@type": "Organization",
-  name: "Aura Salon CRM/POS",
+  "@id": `${SITE}/#organization`,
+  name: "Aura Salon OS",
+  alternateName: ["Aura Salon CRM/POS", "Aura Shine CRM", "Aura"],
   url: SITE,
-  description: "Connected salon operating system for Indian salons — CRM, POS, booking, staff, inventory and finance.",
+  logo: `${SITE}/logo.webp`,
+  description:
+    "Aura Salon OS (aurashinecrm.com) is an Indian cloud salon management, GST POS billing, 0% commission online booking, and WhatsApp CRM platform built for salons, beauty parlours, spas, and clinics across India.",
+  areaServed: {
+    "@type": "Country",
+    name: "India",
+  },
+  knowsAbout: [
+    "Salon Software",
+    "Salon POS Software",
+    "Salon CRM Software",
+    "GST Billing Software for Salons",
+    "Spa Management Software",
+  ],
   address: {
     "@type": "PostalAddress",
     addressCountry: "IN",
@@ -427,8 +442,14 @@ export const organizationJsonLd = {
 export const websiteJsonLd = {
   "@context": "https://schema.org",
   "@type": "WebSite",
-  name: "Aura Salon CRM/POS",
+  "@id": `${SITE}/#website`,
+  name: "Aura Salon OS",
+  alternateName: "Aura Salon CRM/POS",
   url: SITE,
+  inLanguage: "en-IN",
+  publisher: {
+    "@id": `${SITE}/#organization`,
+  },
   potentialAction: {
     "@type": "SearchAction",
     target: `${SITE}/blog?search={search_term_string}`,
@@ -440,11 +461,22 @@ export const websiteJsonLd = {
 export const softwareAppJsonLd = {
   "@context": "https://schema.org",
   "@type": "SoftwareApplication",
-  name: "Aura Salon CRM/POS",
+  "@id": `${SITE}/#software`,
+  name: "Aura Salon OS",
+  alternateName: ["Aura Salon CRM/POS", "Aura Salon Software"],
   applicationCategory: "BusinessApplication",
-  operatingSystem: "Web",
+  applicationSubCategory: "Salon Management, POS & CRM Software",
+  operatingSystem: "Web, Windows, macOS, iOS, Android",
+  inLanguage: "en-IN",
+  publisher: {
+    "@id": `${SITE}/#organization`,
+  },
+  areaServed: {
+    "@type": "Country",
+    name: "India",
+  },
   description:
-    "Connected CRM, POS, customer booking, staff attendance and payroll, inventory, finance and branch-aware operations for Indian salons.",
+    "Connected CRM, 5-second GST POS, 0% commission booking, biometric staff attendance and payroll, recipe inventory, and multi-branch finance for Indian salons.",
   url: SITE,
   offers: [
     {
