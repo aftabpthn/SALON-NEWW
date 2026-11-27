@@ -2,7 +2,7 @@
 
 import dynamic from "next/dynamic";
 import Link from "next/link";
-import { ArrowRight, Star, Sparkles, CheckCircle2, TrendingUp, Calendar, UserCheck } from "lucide-react";
+import { ArrowRight, Sparkles, CheckCircle2, TrendingUp, Calendar, UserCheck } from "lucide-react";
 import { Container } from "@/components/ui/Container";
 import { CTA_LINKS } from "@/lib/constants";
 import { LiquidButton } from "@/components/ui/liquid-glass-button";
@@ -38,51 +38,27 @@ export function Hero() {
 
       <Container size="wide" className="relative z-10">
         <div className="flex flex-col items-center text-center">
-          {/* Rating Badges Strip */}
+          {/* Verifiable Product Trust Strip */}
           <div className="mt-0 mb-3 flex flex-wrap items-center justify-center gap-2 sm:gap-2.5 sm:mb-4">
-            {/* Capterra */}
-            <div className="inline-flex items-center gap-2 rounded-full border border-white/70 bg-white/72 px-3.5 py-1.5 shadow-[0_10px_26px_rgba(82,58,138,0.08)] backdrop-blur-md ring-1 ring-[var(--aura-purple)]/8">
-              <span className="font-semibold text-xs text-[var(--aura-heading)]">Capterra</span>
-              <div className="flex items-center gap-0.5" aria-label="4.8 out of 5 stars">
-                <span className="text-xs font-bold text-amber-600">4.8</span>
-                <div className="flex text-amber-400">
-                  {Array.from({ length: 5 }).map((_, i) => (
-                    <Star key={i} className="h-3 w-3 fill-amber-400 text-amber-400" aria-hidden="true" />
-                  ))}
-                </div>
-              </div>
+            <div className="inline-flex items-center gap-1.5 rounded-full border border-white/70 bg-white/72 px-3.5 py-1.5 shadow-[0_10px_26px_rgba(82,58,138,0.08)] backdrop-blur-md ring-1 ring-[var(--aura-purple)]/8">
+              <CheckCircle2 className="h-3.5 w-3.5 text-emerald-600" aria-hidden="true" />
+              <span className="font-semibold text-xs text-[var(--aura-heading)]">0% Booking Commission</span>
             </div>
 
-            {/* GetApp */}
-            <div className="inline-flex items-center gap-2 rounded-full border border-white/70 bg-white/72 px-3.5 py-1.5 shadow-[0_10px_26px_rgba(82,58,138,0.08)] backdrop-blur-md ring-1 ring-[var(--aura-purple)]/8">
-              <span className="font-semibold text-xs text-[var(--aura-heading)]">GetApp</span>
-              <div className="flex items-center gap-0.5" aria-label="4.8 out of 5 stars">
-                <span className="text-xs font-bold text-amber-600">4.8</span>
-                <div className="flex text-amber-400">
-                  {Array.from({ length: 5 }).map((_, i) => (
-                    <Star key={i} className="h-3 w-3 fill-amber-400 text-amber-400" aria-hidden="true" />
-                  ))}
-                </div>
-              </div>
+            <div className="inline-flex items-center gap-1.5 rounded-full border border-white/70 bg-white/72 px-3.5 py-1.5 shadow-[0_10px_26px_rgba(82,58,138,0.08)] backdrop-blur-md ring-1 ring-[var(--aura-purple)]/8">
+              <CheckCircle2 className="h-3.5 w-3.5 text-emerald-600" aria-hidden="true" />
+              <span className="font-semibold text-xs text-[var(--aura-heading)]">5-Sec GST &amp; UPI POS</span>
             </div>
 
-            {/* Google Reviews */}
-            <div className="inline-flex items-center gap-2 rounded-full border border-white/70 bg-white/72 px-3.5 py-1.5 shadow-[0_10px_26px_rgba(82,58,138,0.08)] backdrop-blur-md ring-1 ring-[var(--aura-purple)]/8">
-              <span className="font-semibold text-xs text-[var(--aura-heading)]">Google</span>
-              <div className="flex items-center gap-0.5" aria-label="4.9 out of 5 stars">
-                <span className="text-xs font-bold text-amber-600">4.9</span>
-                <div className="flex text-amber-400">
-                  {Array.from({ length: 5 }).map((_, i) => (
-                    <Star key={i} className="h-3 w-3 fill-amber-400 text-amber-400" aria-hidden="true" />
-                  ))}
-                </div>
-              </div>
+            <div className="inline-flex items-center gap-1.5 rounded-full border border-white/70 bg-white/72 px-3.5 py-1.5 shadow-[0_10px_26px_rgba(82,58,138,0.08)] backdrop-blur-md ring-1 ring-[var(--aura-purple)]/8">
+              <Sparkles className="h-3.5 w-3.5 text-[var(--aura-purple)]" aria-hidden="true" />
+              <span className="font-semibold text-xs text-[var(--aura-heading)]">Built for Indian Salons</span>
             </div>
           </div>
 
           {/* Main Headline */}
           <h1 className="max-w-3xl text-[clamp(1.9rem,6.5vw,2.5rem)] font-extrabold leading-[1.08] tracking-[-0.035em] text-[#1D1B20] sm:text-[clamp(2.2rem,3.8vw,3.4rem)] sm:leading-[1.06]">
-            Automate, Manage &amp; Grow Your Salon and Med Spa with Aura
+            Salon Software to Automate, Manage &amp; Grow Your Salon
           </h1>
 
           {/* Subtitle */}
