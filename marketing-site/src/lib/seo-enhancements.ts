@@ -338,32 +338,11 @@ export const SEGMENT_PAGES = [
 ] as const;
 
 export const COMPARISON_PAGES = [
-  { slug: "fresha", name: "Fresha" },
-  { slug: "zoho", name: "Zoho" },
   { slug: "spreadsheet", name: "Spreadsheets" },
-  { slug: "dingg", name: "Dingg" },
-  { slug: "zenoti", name: "Zenoti" },
-  { slug: "vagaro", name: "Vagaro" },
-  { slug: "square", name: "Square" },
-  { slug: "miosalon", name: "MioSalon" },
-  { slug: "goeasypos", name: "GoEasyPOS" },
-  { slug: "booksy", name: "Booksy" },
-  { slug: "glossgenius", name: "GlossGenius" },
-  { slug: "mindbody", name: "Mindbody" },
-  { slug: "treatwell", name: "Treatwell" },
-  { slug: "simple-salon", name: "Simple Salon" },
-  { slug: "shortcuts", name: "Shortcuts" },
-  { slug: "shedul", name: "Shedul" },
   { slug: "generic-booking-app", name: "Generic Booking Apps" },
   { slug: "whatsapp-and-excel", name: "WhatsApp and Excel" },
   { slug: "manual-salon-management", name: "Manual Salon Management" },
   { slug: "tally-only", name: "Tally-only Workflows" },
-  { slug: "invoay", name: "Invoay" },
-  { slug: "cleomitra", name: "Cleomitra" },
-  { slug: "zylu", name: "Zylu" },
-  { slug: "boulevard", name: "Boulevard" },
-  { slug: "phorest", name: "Phorest" },
-  { slug: "timely", name: "Timely" },
 ] as const;
 
 const CATEGORY_FEATURE_LINKS: Record<string, { href: string; label: string }[]> = {

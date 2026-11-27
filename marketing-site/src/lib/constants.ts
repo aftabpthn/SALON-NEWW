@@ -205,7 +205,7 @@ export const PRICING_FAQ = [
   },
   {
     question: "Can we migrate data from our current software or Excel?",
-    answer: "Yes — switching is free and guided. Our team migrates your clients, services, staff and inventory history from Excel or any salon software (Fresha, Zenoti, Dingg, Salonist and more), usually within a week, with zero downtime for your front desk.",
+    answer: "Yes — switching is free and guided. Our team migrates your clients, services, staff and inventory history from Excel or any legacy salon software and booking app, usually within a week, with zero downtime for your front desk.",
   },
 ];
 
@@ -239,7 +239,7 @@ export const TESTIMONIALS: Testimonial[] = [
     rating: 5,
   },
   {
-    quote: "We switched from Fresha to Aura and never looked back. The Indian GST billing, UPI payments, and WhatsApp integration make it perfect for salons in Jaipur. Earlier we were juggling three different apps — one for billing, one for appointments, one for messages. Now it's all in one place and our front desk team actually has time to greet clients properly.",
+    quote: "We switched from our old booking app to Aura and never looked back. The Indian GST billing, UPI payments, and WhatsApp integration make it perfect for salons in Jaipur. Earlier we were juggling three different apps — one for billing, one for appointments, one for messages. Now it's all in one place and our front desk team actually has time to greet clients properly.",
     name: "Vikram Singh",
     role: "Owner",
     salon: "Royal Men's Grooming",

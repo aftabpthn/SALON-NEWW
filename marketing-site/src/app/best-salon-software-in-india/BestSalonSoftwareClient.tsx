@@ -130,7 +130,7 @@ const FAQS = [
   },
   {
     q: "Can I migrate my client database and product inventory from my old software?",
-    a: "Yes. Aura's onboarding team provides free 1-on-1 data migration. We transfer your client phone numbers, visit history, service menus, packages, and inventory from Excel, Zenoti, Invoay, Salonify, or any previous software in under 15 minutes.",
+    a: "Yes. Aura's onboarding team provides free 1-on-1 data migration. We transfer your client phone numbers, visit history, service menus, packages, and inventory from Excel or any previous salon software in under 15 minutes.",
   },
   {
     q: "Can I manage multiple salon branches from one owner account?",

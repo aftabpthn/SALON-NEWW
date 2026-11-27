@@ -23,11 +23,11 @@ export const metadata: Metadata = {
     "salon booking app india",
     "gst billing software for salon",
     "salon biometric staff attendance",
-    "zenoti alternative india",
-    "dingg alternative",
-    "fresha alternative india",
-    "invoay alternative",
-    "zylu alternative",
+    "all in one salon software india",
+    "zero commission salon booking software",
+    "cloud salon pos india",
+    "salon management system india",
+    "multi branch salon software",
   ],
   openGraph: {
     title: "Aura — #1 Salon Software in India | POS, CRM & Booking",
@@ -70,7 +70,7 @@ const homeFaqJsonLd = {
     },
     {
       "@type": "Question",
-      name: "How does Aura compare to Zenoti, Fresha, Dingg, Invoay, and Zylu in India?",
+      name: "How does Aura compare to marketplace apps and legacy salon POS tools in India?",
       acceptedAnswer: {
         "@type": "Answer",
         text: "Unlike marketplace apps that charge 15%–25% commission on bookings or legacy tools that require complex setup, Aura charges 0% booking commission, deploys in 15 minutes with 100% free data migration from Excel or legacy POS, and works across Windows PC, Mac, iPad, Android tablets, and iOS/Android mobile apps.",
