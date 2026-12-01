@@ -20,14 +20,15 @@ export async function generateMetadata({
   const item = COMPARISON_PAGES.find((entry) => entry.slug === competitor);
   const name = item?.name ?? "Conventional Salon Software";
   const canonicalUrl = `${SITE_URL}/compare/${competitor}`;
-  const title = `Best ${name} Alternative in India (2026)`;
-  const description = `Compare Aura vs ${name} in India. 0% booking commission, 5-sec GST billing, WhatsApp CRM & free migration across Mumbai, Pune & India.`;
+  const title = `Best ${name} Alternative in India (2027)`;
+  const description = `Compare Aura vs ${name} in India for 2027. 0% booking commission, 5-sec GST billing, WhatsApp CRM & free migration across Mumbai, Pune & India.`;
 
   return {
     title,
     description: description.slice(0, 155),
     keywords: [
       `${name.toLowerCase()} alternative`,
+      `${name.toLowerCase()} alternative 2027`,
       `${name.toLowerCase()} alternative india`,
       `aura vs ${name.toLowerCase()}`,
       `${name.toLowerCase()} pricing vs aura`,

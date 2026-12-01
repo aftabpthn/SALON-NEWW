@@ -5,7 +5,7 @@ import { breadcrumbJsonLd } from "@/lib/seo";
 import { COMPARISON_PAGES } from "@/lib/seo-enhancements";
 
 export const metadata: Metadata = {
-  title: "Salon Software Comparison (2026) — Aura Alternatives",
+  title: "Salon Software Comparison (2027) — Aura Alternatives",
   description:
     "Compare Aura against marketplace booking apps, spreadsheets, and legacy salon POS tools for Indian salons. 0% booking commissions, 5-second GST POS billing & 2-way WhatsApp CRM.",
   alternates: {

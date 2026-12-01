@@ -9,6 +9,8 @@ export const metadata: Metadata = {
     "India's #1 salon software for salons, spas and beauty parlours: 5-sec GST billing, 0% commission booking and WhatsApp CRM in Mumbai, Pune and India.",
   keywords: [
     "salon software india",
+    "best salon software india 2027",
+    "salon pos software 2027",
     "salon pos software",
     "salon crm software",
     "beauty parlour billing software",

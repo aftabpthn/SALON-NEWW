@@ -164,7 +164,7 @@ export function BestSalonSoftwareClient() {
                 <Star className="h-4 w-4 fill-amber-400 text-amber-400" />
               </span>
               <span className="text-xs font-bold text-purple-900 tracking-wide uppercase">
-                #1 Rated Salon Software in India (2026)
+                #1 Rated Salon Software in India (2027)
               </span>
             </div>
           </div>

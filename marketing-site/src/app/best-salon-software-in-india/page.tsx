@@ -6,11 +6,13 @@ import { BestSalonSoftwareClient } from "./BestSalonSoftwareClient";
 const CANONICAL_URL = `${SITE_URL}/best-salon-software-in-india`;
 
 export const metadata: Metadata = {
-  title: "Best Salon Software in India (2026)",
+  title: "Best Salon Software in India (2027)",
   description:
-    "Discover India's best salon software in 2026: 0% booking commission, 5-sec GST billing, WhatsApp CRM and staff payroll in Mumbai, Pune and India.",
+    "Discover India's best salon software in 2027: 0% booking commission, 5-sec GST billing, WhatsApp CRM and staff payroll in Mumbai, Pune and India.",
   keywords: [
     "best salon software in india",
+    "best salon software in india 2027",
+    "salon software 2027",
     "best salon software india",
     "salon software in india",
     "salon management software india",
@@ -28,9 +30,9 @@ export const metadata: Metadata = {
     },
   },
   openGraph: {
-    title: "Best Salon Software in India (2026)",
+    title: "Best Salon Software in India (2027)",
     description:
-      "India's #1 Salon OS: 0% booking commission, 5-second GST & UPI billing, automated WhatsApp reminders, and multi-branch management. Starting ₹999/mo.",
+      "India's #1 Salon OS for 2027: 0% booking commission, 5-second GST & UPI billing, automated WhatsApp reminders, and multi-branch management. Starting ₹999/mo.",
     url: CANONICAL_URL,
     type: "website",
     locale: "en_IN",
@@ -39,9 +41,9 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: "summary_large_image",
-    title: "Best Salon Software in India (2026)",
+    title: "Best Salon Software in India (2027)",
     description:
-      "India's complete salon operating system: 0% commission booking, 5-second GST billing, and automated WhatsApp CRM.",
+      "India's complete salon operating system for 2027: 0% commission booking, 5-second GST billing, and automated WhatsApp CRM.",
     images: ["/og?path=best-salon-software-in-india"],
   },
 };
@@ -62,7 +64,7 @@ export default function BestSalonSoftwareIndiaPage() {
     description:
       "The #1 salon management, GST billing, client CRM, online appointment booking, and multi-branch operating system for Indian salons.",
     url: CANONICAL_URL,
-    softwareVersion: "2026.2",
+    softwareVersion: "2027.1",
     aggregateRating: {
       "@type": "AggregateRating",
       ratingValue: "4.9",
@@ -97,7 +99,7 @@ export default function BestSalonSoftwareIndiaPage() {
         name: "Which is the best salon software in India?",
         acceptedAnswer: {
           "@type": "Answer",
-          text: "Aura is rated as the #1 salon software in India for 2026. It provides zero-commission online booking, 5-second GST billing, automated WhatsApp notifications, staff commission calculations, and multi-branch inventory starting at ₹999/month.",
+          text: "Aura is rated as the #1 salon software in India for 2027. It provides zero-commission online booking, 5-second GST billing, automated WhatsApp notifications, staff commission calculations, and multi-branch inventory starting at ₹999/month.",
         },
       },
       {
