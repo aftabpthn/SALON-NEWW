@@ -9,27 +9,42 @@ export function generateStaticParams() {
   return CORE_PRODUCT_PAGES.map((item) => ({ product: item.slug }));
 }
 
+const PRODUCT_KEYWORD_MAP: Record<string, string[]> = {
+  "salon-pos-software": ["salon pos software", "salon pos systems", "hair salon pos software", "beauty salon pos software", "best salon pos software"],
+  "salon-crm-software": ["salon crm software", "crm system for beauty salon", "salon client management app", "beauty salon crm software"],
+  "salon-booking-software": ["salon booking software", "best salon booking software", "salon reservation software", "salon booking platform", "online salon booking software"],
+  "salon-management-software": ["salon management software", "salon management app", "salon management system", "online salon management system", "salon management program"],
+  "beauty-salon-software": ["beauty salon software", "beauty salon appointment software", "beauty salon management software", "beauty salon booking app", "beauty salon scheduling software"],
+  "spa-management-software": ["spa management software india", "salon and spa software", "salon spa software", "software for spas", "spa online booking system", "day spa software"],
+  "barber-shop-software": ["barber shop software", "men salon software india", "grooming studio booking software", "barber appointment app"],
+  "salon-chain-software": ["salon chain software", "multi branch salon software", "centralized salon pos india", "salon chain management system"],
+  "salon-franchise-software": ["salon franchise software", "franchise salon management system", "multi outlet salon billing"],
+  "hair-salon-software": ["hair salon software", "hair salon scheduling software", "hair salon appointment software", "hairdressing salon software", "hair salon booking app", "hair salon management software"],
+  "nail-salon-software": ["nail salon software", "nail salon management software", "nail salon scheduling software", "nail salon booking software", "nail salon appointment app", "nail salon pos"],
+  "skin-clinic-software": ["skin clinic management software", "skin clinic software india", "dermatology appointment software", "aesthetic clinic software"],
+  "bridal-salon-software": ["bridal salon software", "bridal makeup booking software", "bridal package management system"],
+  "salon-inventory-software": ["salon inventory software", "salon stock tracking software", "salon recipe inventory system"],
+  "beauty-parlour-software": ["beauty parlour software", "beauty parlour management software", "beauty parlour booking app", "parlour booking app", "online parlour booking app"],
+  "ladies-beauty-parlour-software": ["ladies beauty parlour software", "beauty parlour appointment app", "beauty parlor management system"],
+  "dermatology-clinic-software": ["dermatology clinic emr software", "dermatologist clinic software india", "skin care clinic crm"],
+  "aesthetic-clinic-emr-software": ["aesthetic clinic emr software", "medspa software india", "cosmetology clinic management software"],
+};
+
 export async function generateMetadata({ params }: { params: Promise<{ product: string }> }): Promise<Metadata> {
   const { product } = await params;
   const page = CORE_PRODUCT_PAGES.find((item) => item.slug === product);
   if (!page) return { title: "Aura Salon CRM/POS" };
   const cleanTitle = page.title.replace(/&/g, "and");
-  const title = `Best ${cleanTitle} in India`.slice(0, 50);
+  const title = `Best ${cleanTitle} in India (2027)`.slice(0, 58);
   const description = `Best ${cleanTitle} in India. 5-sec GST billing, 0% commission booking and WhatsApp CRM in Mumbai, Pune and India.`;
+  const mappedKeywords = PRODUCT_KEYWORD_MAP[page.slug] ?? [page.title.toLowerCase()];
   return {
     title,
     description: description.slice(0, 145),
     keywords: [
-      page.title.toLowerCase(),
+      ...mappedKeywords,
       `${page.title.toLowerCase()} india`,
       `${page.title.toLowerCase()} price in india`,
-      `${page.title.toLowerCase()} mumbai`,
-      `${page.title.toLowerCase()} pune`,
-      `${page.title.toLowerCase()} bangalore`,
-      `best ${page.title.toLowerCase()}`,
-      "beauty parlour billing software",
-      "gst pos software for salon",
-      "salon software with whatsapp",
     ],
     alternates: { canonical: `${SITE_URL}/${page.slug}` },
     openGraph: {

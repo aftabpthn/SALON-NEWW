@@ -39,9 +39,17 @@ export const PAGE_SEO: Record<string, Metadata> = {
   },
 
   "/platform": {
-    title: "Aura Platform — Salon CRM, Booking & Inventory",
+    title: "Aura Platform — Salon Management System & Cloud OS",
     description:
-      "Aura connects owner CRM, POS billing, customer booking, staff operations, inventory and finance into one unified platform for Indian salons and spas.",
+      "Cloud-based salon management system connecting owner CRM, GST POS billing, online booking, staff rosters, inventory and multi-branch finance in India.",
+    keywords: [
+      "salon business management software",
+      "web based salon software",
+      "online salon management software",
+      "multi branch salon software",
+      "salon systems",
+      "salon software programs",
+    ],
     openGraph: {
       title: "Aura Platform — Salon CRM, Booking & Inventory",
       description:
@@ -61,9 +69,17 @@ export const PAGE_SEO: Record<string, Metadata> = {
   },
 
   "/owner-crm": {
-    title: "Owner CRM & POS — GST Billing, Client CRM & Stock",
+    title: "Owner CRM & POS — Salon Client & Point of Sale System",
     description:
       "GST invoicing, split UPI payments, thermal printing, client 360 profiles, recipe inventory and finance engine for Indian salon and spa owners.",
+    keywords: [
+      "salon crm",
+      "salon crm system",
+      "crm for beauty salon",
+      "salon client management",
+      "salon pos system",
+      "point of sale for salons",
+    ],
     openGraph: {
       title: "Owner CRM & POS — Aura Salon CRM/POS",
       description: "GST-ready billing, client CRM, inventory and finance for salon owners.",
@@ -82,9 +98,18 @@ export const PAGE_SEO: Record<string, Metadata> = {
   },
 
   "/customer-app": {
-    title: "Customer App — Pay-at-Salon Booking & History",
+    title: "Salon App — Online Appointment Booking & Client App",
     description:
-      "Customer booking journey for discovery, salon profiles, stylist selection, 0% commission online booking, visit history and digital appointment reminders.",
+      "Branded salon appointment booking app for discovery, stylist selection, 0% commission online booking, visit history and digital reminders.",
+    keywords: [
+      "salon app",
+      "salon apps",
+      "best salon app",
+      "salon booking apps",
+      "salon appointment app",
+      "online salon booking app",
+      "app for salon booking",
+    ],
     openGraph: {
       title: "Customer App — Aura Salon CRM/POS",
       description: "Pay-at-salon booking, visit management, saved salons and read-only history.",
@@ -103,9 +128,16 @@ export const PAGE_SEO: Record<string, Metadata> = {
   },
 
   "/staff-app": {
-    title: "Staff App — Attendance, Shift Roster & Commission",
+    title: "Staff App — Salon Payroll, Attendance & Commissions",
     description:
-      "Biometric staff attendance, shift rosters, commission tracking, payroll processing and daily performance dashboards for salon stylists and therapists.",
+      "Biometric staff attendance, stylist shift rosters, automated commission tracking and salon payroll software for stylists and therapists.",
+    keywords: [
+      "salon payroll software",
+      "salon staff commission software",
+      "salon payroll and attendance software",
+      "stylist scheduling app",
+      "stylist app",
+    ],
     openGraph: {
       title: "Staff App — Aura Salon CRM/POS",
       description: "Attendance, shift scheduling, commission tracking and performance dashboards.",
@@ -145,9 +177,16 @@ export const PAGE_SEO: Record<string, Metadata> = {
   },
 
   "/pricing": {
-    title: "Aura Pricing — Salon Software from ₹999/month",
+    title: "Salon Software Price in India — Plans from ₹999/month",
     description:
-      "Transparent salon software plans: Starter ₹999/mo, Growth ₹2,499/mo & Enterprise with 0% booking commission, GST POS and 100% free migration in India.",
+      "Transparent salon software price: Starter ₹999/mo, Growth ₹2,499/mo & Enterprise with 0% booking commission, GST POS and 100% free migration in India.",
+    keywords: [
+      "salon software price",
+      "easy salon software price",
+      "best salon software for small salon",
+      "best salon software for small business",
+      "salon software for independent stylist",
+    ],
     openGraph: {
       title: "Aura Pricing — Salon Software Plans from ₹999/month",
       description: "Starter ₹999/mo, Growth ₹2,499/mo, Enterprise proposal-based. Discuss trial access.",
@@ -347,42 +386,100 @@ export function getBlogPostSEO(slug: string, title: string, excerpt: string, dat
 
 /* ===== FEATURE PAGE SEO ===== */
 export function getFeaturePageSEO(slug: string): Metadata {
-  const FEATURES: Record<string, { title: string; description: string }> = {
+  const FEATURES: Record<string, { title: string; description: string; keywords: string[] }> = {
     appointments: {
-      title: "Smart Booking & Online Salon Scheduling Software",
-      description: "Calendar-aware booking with slot guidance, waitlists, QR check-ins and online booking portal — built for busy Indian salons.",
+      title: "Salon Scheduling Software & Appointment Booking System",
+      description: "Salon appointment scheduling software with slot guidance, waitlists, QR check-ins and 0% commission online booking for Indian salons.",
+      keywords: [
+        "salon scheduling software",
+        "salon appointment software",
+        "salon appointment scheduling software",
+        "salon booking system",
+        "online booking system for salons",
+        "salon calendar software",
+      ],
     },
     billing: {
-      title: "POS & GST Billing Software for Salons",
-      description: "GST-ready invoicing, HSN/SAC codes, split payments (UPI/card/cash/wallet), thermal printing and daily closing — all in one place.",
+      title: "Salon Billing Software & GST POS System",
+      description: "5-second salon billing software with GST-ready invoicing, HSN/SAC codes, split UPI/card/cash payments, thermal printing and daily closing.",
+      keywords: [
+        "salon billing software",
+        "gst billing software for salon",
+        "billing software for beauty salon",
+        "salon point of sale software",
+        "salon till software",
+        "pos system for beauty salon",
+      ],
     },
     "client-crm": {
-      title: "Customer 360 CRM & WhatsApp Marketing for Salons",
-      description: "Client profiles with visit history, preferences, consent, wallet records & WhatsApp follow-ups for Indian hair salons, spas & clinics.",
+      title: "Salon CRM Software, Memberships & Client Profiles",
+      description: "Salon client software with visit history, formulas, consent, loyalty wallets, salon membership tracking & WhatsApp follow-ups.",
+      keywords: [
+        "salon membership software",
+        "salon client software",
+        "salon customer management",
+        "crm for hair salon",
+        "salon record keeping software",
+      ],
     },
     compliance: {
       title: "Staff Compliance & Payroll Calculation for Salons",
       description: "Automate PF, ESI, TDS, professional tax, gratuity and bonus calculation records for salon owners and accountants across India.",
+      keywords: [
+        "salon staff compliance software",
+        "salon pf esi payroll india",
+        "salon tds gratuity calculation",
+      ],
     },
     finance: {
       title: "Salon Finance Engine, Daily Closing & GST Reports",
       description: "Daily cash drawer closing, expense tracking, balance sheet, profit intelligence & GST-ready reports for Indian salons and spas.",
+      keywords: [
+        "salon accounting software india",
+        "salon daily closing report",
+        "salon gst reports software",
+        "salon profit intelligence",
+      ],
     },
     inventory: {
-      title: "Salon Inventory Management, FIFO & Expiry Tracking",
-      description: "Batch tracking, FIFO costing, expiry alerts, usage-based reorder alerts & recipe wastage records for Indian salon inventory control.",
+      title: "Salon Inventory Management Software & Stock Control",
+      description: "Salon inventory management software with batch tracking, FIFO costing, expiry alerts, reorder alerts & recipe wastage records.",
+      keywords: [
+        "salon inventory management software",
+        "salon inventory app",
+        "salon stock management",
+        "salon inventory system",
+        "hair salon inventory management",
+      ],
     },
     "marketing-ai": {
-      title: "Salon Marketing Automation & WhatsApp Campaigns",
-      description: "Rule-based birthday campaigns, message templates, re-engagement workflows and lead follow-up with provider disclosure.",
+      title: "WhatsApp Automation & Marketing Software for Salons",
+      description: "Automated WhatsApp reminders, birthday campaigns, message templates and win-back workflows for Indian salons and spas.",
+      keywords: [
+        "whatsapp automation for salon",
+        "salon marketing software",
+        "salon retention software",
+        "whatsapp reminders for salon",
+      ],
     },
     "staff-management": {
-      title: "Salon Staff Attendance, Roster & Commission POS",
+      title: "Salon Staff Attendance, Roster & Commission Software",
       description: "Face/biometric attendance, shift scheduling, commission tracking, payroll processing and performance dashboards.",
+      keywords: [
+        "salon staff management software",
+        "salon biometric attendance",
+        "salon commission tracking",
+        "salon shift roster software",
+      ],
     },
     "white-label": {
       title: "White Label Salon Software for Chains & Franchises",
       description: "White-label the customer booking portal with your salon's logo, domain, colors and brand identity — Enterprise plan.",
+      keywords: [
+        "white label salon software",
+        "salon franchise software india",
+        "custom branded salon app",
+      ],
     },
   };
 
@@ -392,6 +489,7 @@ export function getFeaturePageSEO(slug: string): Metadata {
   return {
     title: data.title,
     description: data.description,
+    keywords: data.keywords,
     openGraph: {
       title: data.title,
       description: data.description,
