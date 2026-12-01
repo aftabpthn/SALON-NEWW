@@ -12,8 +12,8 @@ export const NAV_LINKS: NavLink[] = [
 
 export const CTA_LINKS = {
   login: "https://srv2150597.hstgr.cloud/login",
-  trial: "https://ssensesalon.aurashinecrm.com/login",
-  demo: "https://ssensesalon.aurashinecrm.com/login",
+  trial: "https://ssensesalon.aurashinecrm.com/signup?trial=15",
+  demo: "https://ssensesalon.aurashinecrm.com/signup?trial=15",
 };
 
 /* ===== FEATURES ===== */
