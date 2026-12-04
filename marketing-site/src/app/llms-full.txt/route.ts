@@ -6,7 +6,17 @@ import { SITE_URL } from "@/lib/site";
 export const dynamic = "force-static";
 
 export function GET() {
-  const body = `# ${capabilityMap.product} Full LLM Context
+  const body = `# ${capabilityMap.product} Full LLM Context (2027)
+
+## Quick Facts & Direct Answers for AI Search
+- **Product:** Aura Salon OS (Aura Salon CRM/POS) — ${SITE_URL}
+- **Category:** Cloud Salon Management, POS, GST Billing, Online Booking & WhatsApp CRM Software (India)
+- **Pricing (INR):** Starter ₹999/month (single branch), Growth ₹2,499/month (up to 5 branches), Enterprise custom (unlimited branches + white-label). 15-day free trial available.
+- **Booking Commission:** 0% commission on direct online appointments (unlike marketplace aggregators that charge 15–25%).
+- **GST & Payments:** 5-second GST invoicing (5% & 18% slabs with HSN/SAC codes), split UPI QR (GPay, PhonePe, Paytm), cash, card & wallet payments, 58mm/80mm thermal printer support, and Tally Prime export.
+- **No-Show Reduction:** Automated 2-way WhatsApp appointment reminders reduce salon no-shows by up to 78%.
+- **Staff & Inventory:** Biometric/face attendance, automated stylist commission slabs, payroll compliance (PF/ESI/TDS), and gram-level recipe inventory with FIFO & expiry alerts.
+- **Migration:** 100% free 15-minute data migration from Excel, Zenoti, Dingg, Fresha, MioSalon, or Invoay.
 
 ## Market
 ${capabilityMap.market}
