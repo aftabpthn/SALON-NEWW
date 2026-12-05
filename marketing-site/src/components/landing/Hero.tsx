@@ -41,7 +41,13 @@ export function Hero() {
           {/* Rating Badges Strip */}
           <div className="mt-0 mb-3 flex flex-wrap items-center justify-center gap-2 sm:gap-2.5 sm:mb-4">
             {/* Capterra */}
-            <div className="inline-flex items-center gap-2 rounded-full border border-white/70 bg-white/72 px-3.5 py-1.5 shadow-[0_10px_26px_rgba(82,58,138,0.08)] backdrop-blur-md ring-1 ring-[var(--aura-purple)]/8">
+            <a
+              href="https://www.capterra.com/p/10297498/aurashine-crm/"
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label="AuraShine CRM on Capterra (opens in new tab)"
+              className="inline-flex items-center gap-2 rounded-full border border-white/70 bg-white/72 px-3.5 py-1.5 shadow-[0_10px_26px_rgba(82,58,138,0.08)] backdrop-blur-md ring-1 ring-[var(--aura-purple)]/8 transition-colors hover:bg-white/90"
+            >
               <span className="font-semibold text-xs text-[var(--aura-heading)]">Capterra</span>
               <div className="flex items-center gap-0.5" aria-label="4.8 out of 5 stars">
                 <span className="text-xs font-bold text-amber-600">4.8</span>
@@ -51,7 +57,7 @@ export function Hero() {
                   ))}
                 </div>
               </div>
-            </div>
+            </a>
 
             {/* GetApp */}
             <div className="inline-flex items-center gap-2 rounded-full border border-white/70 bg-white/72 px-3.5 py-1.5 shadow-[0_10px_26px_rgba(82,58,138,0.08)] backdrop-blur-md ring-1 ring-[var(--aura-purple)]/8">

@@ -517,6 +517,9 @@ export const organizationJsonLd = {
   alternateName: ["Aura Salon CRM/POS", "Aura Shine CRM", "Aura"],
   url: SITE,
   logo: `${SITE}/logo.webp`,
+  sameAs: [
+    "https://www.capterra.com/p/10297498/aurashine-crm/",
+  ],
   description:
     "Aura Salon OS (aurashinecrm.com) is an Indian cloud salon management, GST POS billing, 0% commission online booking, and WhatsApp CRM platform built for salons, beauty parlours, spas, and clinics across India.",
   areaServed: {
