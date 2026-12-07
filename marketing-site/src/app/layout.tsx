@@ -96,7 +96,7 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en-IN" className={`h-full ${editorial.variable}`} data-scroll-behavior="smooth" suppressHydrationWarning>
+    <html lang="en-IN" className={`min-h-full ${editorial.variable}`} suppressHydrationWarning>
       <head>
         <link rel="preload" href="/logo.webp" as="image" type="image/webp" fetchPriority="high" />
       </head>

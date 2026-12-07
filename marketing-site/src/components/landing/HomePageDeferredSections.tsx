@@ -10,7 +10,7 @@ const MobileCompactExperience = dynamic(() => import("@/components/landing/Mobil
 const TrustStrip = dynamic(() => import("@/components/landing/TrustStrip").then((m) => m.TrustStrip));
 const ValuePillarsSection = dynamic(() => import("@/components/landing/ValuePillarsSection").then((m) => m.ValuePillarsSection));
 const IndustriesGridSection = dynamic(() => import("@/components/landing/IndustriesGridSection").then((m) => m.IndustriesGridSection));
-const VideoDemo = dynamic(() => import("@/components/landing/VideoDemo").then((m) => m.VideoDemo), { ssr: false });
+const VideoDemo = dynamic(() => import("@/components/landing/VideoDemo").then((m) => m.VideoDemo));
 const ProblemSection = dynamic(() => import("@/components/landing/ProblemSection").then((m) => m.ProblemSection));
 const ProductFeatures = dynamic(() => import("@/components/landing/ProductFeatures").then((m) => m.ProductFeatures));
 const AdvancedFeatures = dynamic(() => import("@/components/landing/AdvancedFeatures").then((m) => m.AdvancedFeatures));
