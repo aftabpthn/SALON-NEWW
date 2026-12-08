@@ -139,7 +139,7 @@ export function Hero() {
           </div>
 
           {/* Interactive Hero Dashboard Frame */}
-          <div className="relative mt-6 w-full max-w-5xl sm:mt-12 md:mt-16">
+          <div className="relative mt-6 w-full max-w-5xl 2xl:max-w-6xl sm:mt-12 md:mt-16">
             {/* Soft backdrop glow */}
             <div className="absolute left-1/2 top-1/2 h-[220px] sm:h-[350px] w-[85%] -translate-x-1/2 -translate-y-1/2 rounded-full bg-purple-500/20 blur-[60px] sm:blur-[90px] pointer-events-none" />
 

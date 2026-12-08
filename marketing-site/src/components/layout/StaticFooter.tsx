@@ -150,16 +150,26 @@ export function StaticFooter() {
         </div>
 
         {/* Bottom Legal & Copyright Bar */}
-        <div className="pt-6 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-white/50">
-          <p>© {new Date().getFullYear()} Aura Salon CRM/POS (AuraShine Infotech). All rights reserved.</p>
-          <div className="flex items-center gap-4">
-            <Link href="/privacy" className="hover:text-white transition-colors">Privacy</Link>
-            <span>•</span>
-            <Link href="/terms" className="hover:text-white transition-colors">Terms</Link>
-            <span>•</span>
-            <Link href="/cookies" className="hover:text-white transition-colors">Cookies</Link>
-            <span>•</span>
-            <Link href="/security" className="hover:text-white transition-colors">Security</Link>
+        <div className="pt-6 flex flex-col gap-3 text-xs text-white/50">
+          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 text-white/65">
+            <p>
+              <span className="font-semibold text-white/85">AuraShine Infotech</span> — Office No. 187, Ground Floor, Raghuleela Mall, Boraspada Road, Kandivali West, Mumbai, Maharashtra, India
+            </p>
+            <a href="mailto:info@aurashinecrm.com" className="text-purple-200 hover:text-white transition-colors shrink-0">
+              info@aurashinecrm.com
+            </a>
+          </div>
+          <div className="flex flex-col sm:flex-row items-center justify-between gap-4">
+            <p>© {new Date().getFullYear()} Aura Salon CRM/POS (AuraShine Infotech). All rights reserved.</p>
+            <div className="flex items-center gap-4">
+              <Link href="/privacy" className="hover:text-white transition-colors">Privacy</Link>
+              <span>•</span>
+              <Link href="/terms" className="hover:text-white transition-colors">Terms</Link>
+              <span>•</span>
+              <Link href="/cookies" className="hover:text-white transition-colors">Cookies</Link>
+              <span>•</span>
+              <Link href="/security" className="hover:text-white transition-colors">Security</Link>
+            </div>
           </div>
         </div>
       </div>

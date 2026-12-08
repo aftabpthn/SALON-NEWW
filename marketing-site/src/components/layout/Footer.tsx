@@ -2,7 +2,7 @@
 
 import { useState } from "react";
 import Link from "next/link";
-import { CheckCircle2, Globe } from "lucide-react";
+import { CheckCircle2, Globe, Mail, MapPin } from "lucide-react";
 import { AuraLogo } from "@/components/ui/AuraLogo";
 import { Container } from "@/components/ui/Container";
 
@@ -98,6 +98,15 @@ export function Footer() {
           <p className="text-[11px] text-white/60 leading-relaxed max-w-xs mx-auto">
             Connected Salon Operating System. Fast GST billing, online booking & WhatsApp marketing.
           </p>
+          <div className="text-[11px] text-white/60 leading-relaxed max-w-xs mx-auto space-y-1">
+            <p className="font-semibold text-white/80">AuraShine Infotech</p>
+            <p>Office No. 187, Ground Floor, Raghuleela Mall, Boraspada Road, Kandivali West, Mumbai, Maharashtra, India</p>
+            <p>
+              <a href="mailto:info@aurashinecrm.com" className="text-purple-200 hover:text-white underline-offset-2 hover:underline">
+                info@aurashinecrm.com
+              </a>
+            </p>
+          </div>
 
           {/* Quick Essential Mobile Links */}
           <div className="flex flex-wrap items-center justify-center gap-x-4 gap-y-2 text-xs font-semibold text-purple-200/90 pt-1">
@@ -144,6 +153,26 @@ export function Footer() {
               <p className="text-xs text-white/70 leading-relaxed max-w-sm">
                 The connected salon & spa operating system. Automate online bookings, 3-click GST billing, staff payroll, inventory recipes, and 2-way WhatsApp marketing.
               </p>
+
+              {/* Company Address & Email */}
+              <div className="space-y-2 pt-1 text-xs text-white/70 max-w-sm">
+                <div className="flex items-start gap-2">
+                  <MapPin className="h-3.5 w-3.5 text-purple-300 shrink-0 mt-0.5" aria-hidden="true" />
+                  <p className="leading-relaxed">
+                    <span className="font-semibold text-white/90">AuraShine Infotech:</span>{" "}
+                    Office No. 187, Ground Floor, Raghuleela Mall, Boraspada Road, Kandivali West, Mumbai, Maharashtra, India
+                  </p>
+                </div>
+                <div className="flex items-center gap-2">
+                  <Mail className="h-3.5 w-3.5 text-purple-300 shrink-0" aria-hidden="true" />
+                  <a
+                    href="mailto:info@aurashinecrm.com"
+                    className="text-purple-200 hover:text-white transition-colors"
+                  >
+                    info@aurashinecrm.com
+                  </a>
+                </div>
+              </div>
 
               {/* Newsletter Box */}
               <div className="pt-2">
@@ -248,11 +277,11 @@ export function Footer() {
                 <ul className="space-y-3">
                   {group.links.map((item) => (
                     <li key={item.label}>
-                      <Link href={item.href} className="group block">
+                      <Link href={item.href} className="group flex flex-col gap-0.5">
                         <p className="text-xs font-semibold text-white/90 group-hover:text-purple-300 transition-colors">
                           {item.label}
                         </p>
-                        <p className="text-[11px] text-white/50 group-hover:text-white/70 transition-colors line-clamp-1">
+                        <p className="text-[11px] text-white/50 group-hover:text-white/70 transition-colors line-clamp-2">
                           {item.desc}
                         </p>
                       </Link>
@@ -280,7 +309,7 @@ export function Footer() {
           </div>
 
           {/* Bottom Copyright Bar */}
-          <div className="pt-6 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-white/50">
+          <div className="pt-6 pb-10 sm:pr-44 2xl:pr-0 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-white/50">
             <p>© {new Date().getFullYear()} Aura. All rights reserved. Made for Indian & Global Salons.</p>
             <div className="flex items-center gap-5">
               <Link href="/privacy" className="hover:text-white transition-colors">Privacy Policy</Link>

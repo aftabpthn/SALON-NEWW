@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { useId, useState } from "react";
-import { Send, CheckCircle, FileCheck2, MessageSquareText, AlertCircle } from "lucide-react";
+import { Send, CheckCircle, FileCheck2, MessageSquareText, AlertCircle, MapPin, Mail } from "lucide-react";
 import { Container } from "@/components/ui/Container";
 import { GridBackground } from "@/components/ui/GridBackground";
 import { CTA_LINKS } from "@/lib/constants";
@@ -269,6 +269,28 @@ export default function ContactPage() {
                     </div>
                   </div>
                 ))}
+
+                {/* Office Address & Email */}
+                <div className="rounded-xl border border-[var(--aura-border)] bg-[var(--aura-off-white)] p-4 space-y-3">
+                  <div className="flex items-start gap-3">
+                    <MapPin className="w-5 h-5 text-[var(--aura-purple)] mt-0.5 shrink-0" />
+                    <div>
+                      <div className="text-xs font-bold uppercase tracking-wider text-[var(--aura-heading)]">AuraShine Infotech</div>
+                      <div className="text-xs text-[var(--aura-body)] mt-1 leading-relaxed">
+                        Office No. 187, Ground Floor, Raghuleela Mall, Boraspada Road, Kandivali West, Mumbai, Maharashtra, India
+                      </div>
+                    </div>
+                  </div>
+                  <div className="flex items-center gap-3 pt-1 border-t border-[var(--aura-border)]/70">
+                    <Mail className="w-4 h-4 text-[var(--aura-purple)] shrink-0" />
+                    <a
+                      href="mailto:info@aurashinecrm.com"
+                      className="text-xs font-semibold text-[var(--aura-purple)] hover:underline"
+                    >
+                      info@aurashinecrm.com
+                    </a>
+                  </div>
+                </div>
 
                 {/* Direct WhatsApp Quick Connect */}
                 <div className="pt-2">

@@ -534,8 +534,12 @@ export const organizationJsonLd = {
     "GST Billing Software for Salons",
     "Spa Management Software",
   ],
+  email: "info@aurashinecrm.com",
   address: {
     "@type": "PostalAddress",
+    streetAddress: "Office No. 187, Ground Floor, Raghuleela Mall, Boraspada Road, Kandivali West",
+    addressLocality: "Mumbai",
+    addressRegion: "Maharashtra",
     addressCountry: "IN",
   },
 };

@@ -47,26 +47,26 @@ const BRAND: Record<SocialId, string> = {
   whatsapp: "bg-[#25D366]",
 };
 
-/* One pill spec for every entry — mobile is round icon only (w-10 h-10 p-0 justify-center), sm+ expands to full pill with label */
+/* One pill spec for every entry — compact round icon on mobile and <1536px desktops so it never overlaps page content, expanding to full labeled pill on 2xl+ */
 const PILL =
-  "flex h-10 w-10 sm:w-full items-center justify-center sm:justify-start gap-2.5 rounded-full p-0 sm:px-3.5 text-[13px] font-semibold leading-none text-white shadow-[0_6px_18px_rgba(15,23,42,0.16)] transition-transform duration-200 hover:-translate-y-0.5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:ring-offset-white motion-reduce:transition-none motion-reduce:hover:translate-y-0";
+  "flex h-10 w-10 2xl:w-full items-center justify-center 2xl:justify-start gap-2.5 rounded-full p-0 2xl:px-3.5 text-[13px] font-semibold leading-none text-white shadow-[0_6px_18px_rgba(15,23,42,0.16)] transition-transform duration-200 hover:-translate-y-0.5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:ring-offset-white motion-reduce:transition-none motion-reduce:hover:translate-y-0";
 
 export function FloatingSocials({ socials }: { socials: SocialLink[] }) {
   return (
-    /* sm:w-max: on mobile, stack is compact (icon only), on desktop it stretches to label width */
-    <ul className="flex w-auto sm:w-max flex-col gap-1.5 items-end">
+    /* 2xl:w-max: compact icon-only stack below 1536px, full labeled stack on wide 2xl+ screens */
+    <ul className="flex w-auto 2xl:w-max flex-col gap-1.5 items-end">
       {socials.map((social) => {
         const inner = (
           <>
             <span className="grid h-6 w-6 shrink-0 place-items-center rounded-full bg-white/20 [&>svg]:h-3.5 [&>svg]:w-3.5">
               {GLYPHS[social.id]}
             </span>
-            <span className="hidden sm:inline leading-none">{social.label}</span>
+            <span className="hidden 2xl:inline leading-none">{social.label}</span>
           </>
         );
 
         return (
-          <li key={social.id} className="w-auto sm:w-full flex justify-end">
+          <li key={social.id} className="w-auto 2xl:w-full flex justify-end">
             <a
               href={social.href}
               target="_blank"
