@@ -6,7 +6,7 @@ const SITE = SITE_URL;
 /* ===== PAGE METADATA REGISTRY ===== */
 export const PAGE_SEO: Record<string, Metadata> = {
   "/": {
-    title: "Aura — Salon CRM, POS & Booking Software for India",
+    title: "AuraShine CRM — Salon CRM, POS & Booking Software for India",
     description:
       "Aura is a connected salon operating system. Run CRM, GST billing, online booking, staff payroll, inventory and finance from one platform — built for Indian salons.",
     keywords: [
@@ -16,7 +16,7 @@ export const PAGE_SEO: Record<string, Metadata> = {
       "best salon software India", "salon POS India",
     ],
     openGraph: {
-      title: "Aura — Salon CRM, POS & Booking Software for India",
+      title: "AuraShine CRM — Salon CRM, POS & Booking Software for India",
       description:
         "Connected CRM, POS, pay-at-salon booking, staff and inventory for Indian salons. Request a tailored demo.",
       url: SITE,
@@ -27,7 +27,7 @@ export const PAGE_SEO: Record<string, Metadata> = {
     },
     twitter: {
       card: "summary_large_image",
-      title: "Aura — Salon CRM, POS & Booking Software for India",
+      title: "AuraShine CRM — Salon CRM, POS & Booking Software for India",
       description:
         "Connected CRM, POS, booking, staff and inventory for Indian salons.",
       images: ["/og?path=/"],
@@ -39,7 +39,7 @@ export const PAGE_SEO: Record<string, Metadata> = {
   },
 
   "/platform": {
-    title: "Aura Platform — Salon Management System & Cloud OS",
+    title: "AuraShine CRM Platform — Salon Management System & Cloud OS",
     description:
       "Cloud-based salon management system connecting owner CRM, GST POS billing, online booking, staff rosters, inventory and multi-branch finance in India.",
     keywords: [
@@ -51,7 +51,7 @@ export const PAGE_SEO: Record<string, Metadata> = {
       "salon software programs",
     ],
     openGraph: {
-      title: "Aura Platform — Salon CRM, Booking & Inventory",
+      title: "AuraShine CRM Platform — Salon CRM, Booking & Inventory",
       description:
         "Owner CRM and POS, customer booking and staff operations connected around the same salon day.",
       url: `${SITE}/platform`,
@@ -59,7 +59,7 @@ export const PAGE_SEO: Record<string, Metadata> = {
     },
     twitter: {
       card: "summary_large_image",
-      title: "Aura Platform — Salon CRM, Booking & Inventory",
+      title: "AuraShine CRM Platform — Salon CRM, Booking & Inventory",
       description: "Owner CRM, booking, staff and inventory connected.",
       images: ["/og?path=platform"],
     },
@@ -188,14 +188,14 @@ export const PAGE_SEO: Record<string, Metadata> = {
       "salon software for independent stylist",
     ],
     openGraph: {
-      title: "Aura Pricing — Salon Software Plans from ₹999/month",
+      title: "AuraShine CRM Pricing — Salon Software Plans from ₹999/month",
       description: "Starter ₹999/mo, Growth ₹2,499/mo, Enterprise proposal-based. Discuss trial access.",
       url: `${SITE}/pricing`,
       images: [{ url: "/og?path=pricing", width: 1200, height: 630 }],
     },
     twitter: {
       card: "summary_large_image",
-      title: "Aura Pricing — Plans from ₹999/month",
+      title: "AuraShine CRM Pricing — Plans from ₹999/month",
       description: "Starter ₹999/mo, Growth ₹2,499/mo, Enterprise custom.",
       images: ["/og?path=pricing"],
     },
@@ -205,18 +205,18 @@ export const PAGE_SEO: Record<string, Metadata> = {
   },
 
   "/features": {
-    title: "Aura Features — Booking, POS, CRM & Inventory",
+    title: "AuraShine CRM Features — Booking, POS, CRM & Inventory",
     description:
       "All-in-one salon platform: smart booking, 5-sec GST billing, client 360 CRM, staff biometric payroll, recipe inventory, WhatsApp marketing and finance.",
     openGraph: {
-      title: "Aura Features — Complete Salon Platform",
+      title: "AuraShine CRM Features — Complete Salon Platform",
       description: "Booking, POS, CRM, staff, inventory, marketing and finance.",
       url: `${SITE}/features`,
       images: [{ url: "/og?path=features", width: 1200, height: 630 }],
     },
     twitter: {
       card: "summary_large_image",
-      title: "Aura Features — Complete Salon Platform",
+      title: "AuraShine CRM Features — Complete Salon Platform",
       description: "Booking, POS, CRM, staff, inventory, marketing and finance.",
       images: ["/og?path=features"],
     },
@@ -289,18 +289,18 @@ export const PAGE_SEO: Record<string, Metadata> = {
   },
 
   "/blog": {
-    title: "Aura Blog — Salon Business Tips & Growth Guides",
+    title: "AuraShine CRM Blog — Salon Business Tips & Growth Guides",
     description:
       "Practical business guides for salon owners: boost revenue, retain stylists, automate 5-sec GST billing and run marketing in India.",
     openGraph: {
-      title: "Aura Blog — Salon Business Insights",
+      title: "AuraShine CRM Blog — Salon Business Insights",
       description: "Practical guides for salon owners on revenue, staff, GST and marketing.",
       url: `${SITE}/blog`,
       images: [{ url: "/og?path=blog", width: 1200, height: 630 }],
     },
     twitter: {
       card: "summary_large_image",
-      title: "Aura Blog — Salon Business Insights",
+      title: "AuraShine CRM Blog — Salon Business Insights",
       description: "Practical guides for salon owners.",
       images: ["/og?path=blog"],
     },
@@ -331,18 +331,18 @@ export const PAGE_SEO: Record<string, Metadata> = {
   },
 
   "/customers": {
-    title: "Aura Customers & Salon Evidence Framework",
+    title: "AuraShine CRM Customers & Salon Evidence Framework",
     description:
       "Discover how salons, spas & beauty parlours scale with Aura: verified workflows, measured outcomes, 5-sec GST billing and 0% booking commission.",
     openGraph: {
-      title: "Aura Proof Framework — Evidence Before Claims",
+      title: "AuraShine CRM Proof Framework — Evidence Before Claims",
       description: "How Aura qualifies customer evidence before publishing it.",
       url: `${SITE}/customers`,
       images: [{ url: "/og?path=customers", width: 1200, height: 630 }],
     },
     twitter: {
       card: "summary_large_image",
-      title: "Aura Proof Framework — Evidence Before Claims",
+      title: "AuraShine CRM Proof Framework — Evidence Before Claims",
       description: "Customer evidence is published only after approval.",
       images: ["/og?path=customers"],
     },

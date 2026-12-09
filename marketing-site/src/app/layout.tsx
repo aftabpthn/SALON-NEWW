@@ -24,11 +24,11 @@ const editorial = Fraunces({
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
   title: {
-    default: "Aura — Salon CRM, POS & Booking Software for India",
-    template: "%s | Aura",
+    default: "AuraShine CRM — Salon CRM, POS & Booking Software for India",
+    template: "%s | AuraShine CRM",
   },
   description:
-    "Aura is the cloud salon software for salons, spas & beauty parlours. Manage online booking, GST POS billing, staff rosters & CRM from one screen.",
+    "AuraShine CRM by AuraShine Infotech is the cloud salon software for salons, spas & beauty parlours. Manage online booking, GST POS billing, staff rosters & CRM from one screen.",
   keywords: [
     "salon software", "salon CRM", "salon POS system", "all in one salon software",
     "salon booking software", "spa management software", "salon appointment app",

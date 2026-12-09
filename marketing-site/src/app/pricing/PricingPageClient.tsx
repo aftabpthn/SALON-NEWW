@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import Image from "next/image";
 import { Check, X, ArrowRight, ChevronDown, Sparkles, Zap, ShieldCheck, Clock } from "lucide-react";
 import * as Accordion from "@radix-ui/react-accordion";
 import Link from "next/link";
@@ -375,7 +376,7 @@ export default function PricingPage() {
         </Container>
       </section>
 
-      {/* ═══ REPLACE YOUR TOOL STACK (Zenoti-style consolidation) ═══ */}
+      {/* ═══ REPLACE YOUR TOOL STACK ═══ */}
       <section className="py-12 md:py-20 bg-white border-y border-[var(--aura-border)]">
         <Container>
           <div className="text-center max-w-2xl mx-auto mb-8 md:mb-10">
@@ -472,6 +473,40 @@ export default function PricingPage() {
                 <div className="font-bold text-sm text-[var(--aura-heading)] mb-1.5">{item.title}</div>
                 <p className="text-xs text-[var(--aura-body)] leading-relaxed">{item.body}</p>
               </div>
+            ))}
+          </div>
+
+          <div className="mt-10 grid gap-6 md:grid-cols-2 max-w-4xl mx-auto">
+            {[
+              {
+                src: "/media/screenshots/invoice-details.png",
+                caption: language === "hi" ? "5-सेकंड GST इनवॉइस और स्प्लिट UPI बिलिंग" : "5-Second GST Invoicing & Split UPI Checkout",
+                alt: "AuraShine CRM salon GST invoice details and billing screen",
+              },
+              {
+                src: "/media/screenshots/staff-availability.png",
+                caption: language === "hi" ? "स्टाफ रोस्टर, अटेंडेंस और लाइव कमीशन" : "Staff Roster, Attendance & Live Commissions",
+                alt: "AuraShine CRM salon staff availability and roster management screen",
+              },
+            ].map((item) => (
+              <figure
+                key={item.src}
+                className="overflow-hidden rounded-2xl border border-[var(--aura-border)] bg-[var(--aura-off-white)] shadow-xs"
+              >
+                <div className="relative aspect-[16/10] w-full bg-white">
+                  <Image
+                    src={item.src}
+                    alt={item.alt}
+                    fill
+                    loading="lazy"
+                    sizes="(max-width: 768px) 100vw, 448px"
+                    className="object-cover object-top"
+                  />
+                </div>
+                <figcaption className="px-4 py-3 text-xs font-semibold text-[var(--aura-heading)] border-t border-[var(--aura-border)] bg-white">
+                  {item.caption}
+                </figcaption>
+              </figure>
             ))}
           </div>
         </Container>

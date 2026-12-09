@@ -4,9 +4,9 @@ import { breadcrumbJsonLd, softwareAppJsonLd } from "@/lib/seo";
 import { SITE_URL } from "@/lib/site";
 
 export const metadata: Metadata = {
-  title: "Aura — #1 Salon Software in India | POS, CRM & Booking",
+  title: "AuraShine CRM — #1 Salon Software in India | POS, CRM & Booking",
   description:
-    "India's #1 salon software for salons, spas and beauty parlours: 5-sec GST billing, 0% commission booking and WhatsApp CRM in Mumbai, Pune and India.",
+    "AuraShine CRM by AuraShine Infotech: salon software for salons, spas and beauty parlours with 5-sec GST billing, 0% commission booking and WhatsApp CRM in India.",
   keywords: [
     "salon software",
     "salon software india",
@@ -20,7 +20,7 @@ export const metadata: Metadata = {
     "salon software 2027",
   ],
   openGraph: {
-    title: "Aura — #1 Salon Software in India | POS, CRM & Booking",
+    title: "AuraShine CRM — #1 Salon Software in India | POS, CRM & Booking",
     description:
       "Connected CRM, 5-second GST POS, pay-at-salon booking, biometric staff payroll and recipe inventory for salons across Mumbai, Pune, Bengaluru & pan-India.",
     url: SITE_URL,
@@ -28,7 +28,7 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: "summary_large_image",
-    title: "Aura — #1 Salon Software in India | POS, CRM & Booking",
+    title: "AuraShine CRM — #1 Salon Software in India | POS, CRM & Booking",
     description:
       "Connected CRM, GST POS, booking, staff and inventory for Indian salons, beauty parlours, spas & clinics.",
     images: ["/og?path=/"],
