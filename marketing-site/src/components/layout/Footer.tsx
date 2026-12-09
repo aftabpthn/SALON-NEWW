@@ -129,7 +129,7 @@ export function Footer() {
               <span>·</span>
               <Link href="/cookies" className="hover:text-white">Cookies</Link>
             </div>
-            <p>© {new Date().getFullYear()} Aura. All rights reserved.</p>
+            <p>© {new Date().getFullYear()} AuraShine CRM by AuraShine Infotech. All rights reserved.</p>
           </div>
         </div>
 
@@ -310,7 +310,7 @@ export function Footer() {
 
           {/* Bottom Copyright Bar */}
           <div className="pt-6 pb-10 sm:pr-44 2xl:pr-0 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-white/50">
-            <p>© {new Date().getFullYear()} Aura. All rights reserved. Made for Indian & Global Salons.</p>
+            <p>© {new Date().getFullYear()} AuraShine CRM by AuraShine Infotech. All rights reserved. Made for Indian & Global Salons.</p>
             <div className="flex items-center gap-5">
               <Link href="/privacy" className="hover:text-white transition-colors">Privacy Policy</Link>
               <Link href="/terms" className="hover:text-white transition-colors">Terms of Use</Link>

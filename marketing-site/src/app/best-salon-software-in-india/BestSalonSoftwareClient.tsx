@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import Image from "next/image";
 import Link from "next/link";
 import {
   Check,
@@ -268,6 +269,67 @@ export function BestSalonSoftwareClient() {
                 </div>
               );
             })}
+          </div>
+        </Container>
+      </section>
+
+      {/* Product Screens Showcase */}
+      <section className="py-16 sm:py-20 bg-white border-t border-purple-100/60">
+        <Container>
+          <div className="text-center max-w-2xl mx-auto">
+            <span className="text-xs font-bold uppercase tracking-wider text-purple-700">
+              Inside AuraShine CRM by AuraShine Infotech
+            </span>
+            <h2 className="mt-2 text-3xl sm:text-4xl font-extrabold tracking-tight text-neutral-900">
+              Built for Fast Indian Salon Counters
+            </h2>
+            <p className="mt-3 text-neutral-600">
+              See the live owner dashboard, appointment calendar, GST split-UPI POS checkout, and membership tracking inside AuraShine CRM.
+            </p>
+          </div>
+
+          <div className="mt-12 grid gap-6 md:grid-cols-2">
+            {[
+              {
+                src: "/media/screenshots/dashboard-overview.png",
+                title: "Live Owner & Multi-Branch Dashboard",
+                alt: "AuraShine CRM live salon owner dashboard overview showing daily revenue and appointments",
+              },
+              {
+                src: "/media/screenshots/appointments-calendar.png",
+                title: "Smart Stylist Appointment Calendar",
+                alt: "AuraShine CRM salon appointment calendar with stylist slots and walk-in tracking",
+              },
+              {
+                src: "/media/screenshots/split-payment-dashboard.png",
+                title: "5-Second GST & Split UPI POS Checkout",
+                alt: "AuraShine CRM GST billing and split UPI card cash POS checkout screen",
+              },
+              {
+                src: "/media/screenshots/memberships-overview.png",
+                title: "Memberships, Packages & Client Loyalty",
+                alt: "AuraShine CRM salon memberships prepaid packages and client retention screen",
+              },
+            ].map((screen) => (
+              <figure
+                key={screen.src}
+                className="overflow-hidden rounded-3xl border border-purple-100 bg-purple-50/30 shadow-sm"
+              >
+                <div className="relative aspect-[16/10] w-full bg-white">
+                  <Image
+                    src={screen.src}
+                    alt={screen.alt}
+                    fill
+                    loading="lazy"
+                    sizes="(max-width: 768px) 100vw, 50vw"
+                    className="object-cover object-top"
+                  />
+                </div>
+                <figcaption className="px-5 py-3.5 text-sm font-semibold text-neutral-800 border-t border-purple-100/70 bg-white">
+                  {screen.title}
+                </figcaption>
+              </figure>
+            ))}
           </div>
         </Container>
       </section>

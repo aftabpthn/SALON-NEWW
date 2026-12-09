@@ -9,12 +9,13 @@ export function GET() {
     .map((post) => `- [${post.title}](${LLMS_SITE_URL}/blog/${post.slug})`)
     .join("\n");
 
-  const body = `# Aura Salon OS (aurashinecrm.com)
+  const body = `# AuraShine CRM by AuraShine Infotech (aurashinecrm.com)
 
-Aura Salon OS (also known as AuraShine CRM, hosted at https://aurashinecrm.com) is an Indian cloud salon management, GST POS billing, 0% commission online booking, and WhatsApp CRM operating system built for hair salons, beauty parlours, spas, barbershops, nail studios, and skin clinics across India.
+AuraShine CRM (developed by parent company AuraShine Infotech, https://aurashineinfotech.com/, and hosted at https://aurashinecrm.com) is an Indian cloud salon management, GST POS billing, 0% commission online booking, and WhatsApp CRM software built for hair salons, beauty parlours, spas, barbershops, nail studios, and skin clinics across India.
 
 ## Canonical Site & Verified Directory Profiles
-- [Official Website — Aura Salon OS](${LLMS_SITE_URL}/)
+- [Official Software Website — AuraShine CRM](${LLMS_SITE_URL}/)
+- [Google Business Profile — AuraShine CRM](https://share.google/f6wMEZ4ptRHRQnu5v)
 - [Capterra Verified Listing](https://www.capterra.com/p/10297498/aurashine-crm/)
 - [GetApp Verified Listing](https://www.getapp.co.uk/software/2408803/aurashine-crm)
 - [Software Advice Verified Listing](https://www.softwareadvice.com.au/software/804809/aurashine-crm)

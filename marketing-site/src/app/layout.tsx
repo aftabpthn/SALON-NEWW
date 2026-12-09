@@ -35,16 +35,16 @@ export const metadata: Metadata = {
     "cloud salon pos", "salon staff management", "salon marketing automation",
     "salon billing software", "hair salon POS", "aesthetic clinic software", "best salon software",
   ],
-  authors: [{ name: "Aura" }],
-  creator: "Aura",
-  publisher: "Aura",
+  authors: [{ name: "AuraShine Infotech", url: "https://aurashineinfotech.com/" }],
+  creator: "AuraShine Infotech",
+  publisher: "AuraShine Infotech",
   formatDetection: { telephone: false },
   openGraph: {
-    title: "Aura — Salon CRM, POS & Booking Software for India",
+    title: "AuraShine CRM — Salon CRM, POS & Booking Software for India",
     description:
-      "Connected CRM, POS, pay-at-salon booking, staff and inventory for Indian salons. Request a demo.",
+      "Connected CRM, POS, pay-at-salon booking, staff and inventory for Indian salons by AuraShine Infotech. Request a demo.",
     url: SITE_URL,
-    siteName: "Aura Salon CRM/POS",
+    siteName: "AuraShine CRM",
     locale: "en_IN",
     type: "website",
     images: [
