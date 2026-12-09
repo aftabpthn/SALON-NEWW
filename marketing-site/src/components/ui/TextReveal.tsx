@@ -47,7 +47,7 @@ export function TextReveal({
 
   return (
     <Tag
-      ref={ref as React.Ref<any>}
+      ref={ref as React.Ref<never>}
       className={`relative inline-block overflow-hidden ${className}`}
       aria-label={text}
     >

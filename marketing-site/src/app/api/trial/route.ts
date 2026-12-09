@@ -14,7 +14,7 @@ import {
 type OtpRecord = {
   code: string;
   expiresAt: number;
-  data: any;
+  data: Record<string, unknown>;
 };
 
 const otpStore = new Map<string, OtpRecord>();
@@ -59,8 +59,8 @@ async function verifyEmailDomainMx(email: string): Promise<{ valid: boolean; err
       valid: true,
       mxHost: mxRecords[0].exchange,
     };
-  } catch (dnsErr: any) {
-    const code = dnsErr.code || "";
+  } catch (dnsErr: unknown) {
+    const code = (dnsErr as { code?: string })?.code || "";
     if (code === "ENOTFOUND" || code === "ENODATA" || code === "SERVFAIL") {
       return {
         valid: false,

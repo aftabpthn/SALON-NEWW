@@ -118,15 +118,18 @@ export function AppDownloadSection() {
   // Auto-detect whether user is on desktop or mobile device on mount
   useEffect(() => {
     if (typeof window === "undefined") return;
-    const ua = navigator.userAgent || "";
-    const isMobile = /Android|iPhone|iPad|iPod|BlackBerry|IEMobile|Opera Mini/i.test(ua) || window.innerWidth < 768;
-    setDeviceTab(isMobile ? "mobile" : "desktop");
+    const id = window.setTimeout(() => {
+      const ua = navigator.userAgent || "";
+      const isMobile = /Android|iPhone|iPad|iPod|BlackBerry|IEMobile|Opera Mini/i.test(ua) || window.innerWidth < 768;
+      setDeviceTab(isMobile ? "mobile" : "desktop");
 
-    if (/Windows/i.test(ua)) setDetectedOS("windows");
-    else if (/Macintosh|Mac OS X/i.test(ua)) setDetectedOS("mac");
-    else if (/Linux/i.test(ua) && !/Android/i.test(ua)) setDetectedOS("linux");
-    else if (/Android/i.test(ua)) setDetectedOS("android");
-    else if (/iPhone|iPad|iPod/i.test(ua)) setDetectedOS("ios");
+      if (/Windows/i.test(ua)) setDetectedOS("windows");
+      else if (/Macintosh|Mac OS X/i.test(ua)) setDetectedOS("mac");
+      else if (/Linux/i.test(ua) && !/Android/i.test(ua)) setDetectedOS("linux");
+      else if (/Android/i.test(ua)) setDetectedOS("android");
+      else if (/iPhone|iPad|iPod/i.test(ua)) setDetectedOS("ios");
+    }, 0);
+    return () => window.clearTimeout(id);
   }, []);
 
   const toggleDropdown = (platform: "windows" | "mac" | "linux") => {

@@ -154,7 +154,7 @@ export function Step6Otp({
           {/* Resend Link */}
           <div className="mt-6 text-center text-xs text-[#7B7291]">
             <p>
-              If you haven't received it, please check your inbox or spam folder, or{" "}
+              If you haven&apos;t received it, please check your inbox or spam folder, or{" "}
               <button
                 type="button"
                 onClick={handleResendOtp}

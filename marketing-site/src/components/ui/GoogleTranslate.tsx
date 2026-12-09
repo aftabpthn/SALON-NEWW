@@ -199,7 +199,10 @@ export function GoogleTranslate({ id = "google_translate_element", tone = "dark"
   }, [language, query]);
 
   useEffect(() => {
-    setLanguage(getCurrentGoogleLanguage());
+    const id = window.setTimeout(() => {
+      setLanguage(getCurrentGoogleLanguage());
+    }, 0);
+    return () => window.clearTimeout(id);
   }, []);
 
   useEffect(() => {

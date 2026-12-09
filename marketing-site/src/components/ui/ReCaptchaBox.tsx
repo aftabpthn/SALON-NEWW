@@ -38,10 +38,12 @@ export function ReCaptchaBox({ onVerify, onExpire }: ReCaptchaBoxProps) {
   const [isLoaded, setIsLoaded] = useState(false);
 
   const onVerifyRef = useRef(onVerify);
-  onVerifyRef.current = onVerify;
-
   const onExpireRef = useRef(onExpire);
-  onExpireRef.current = onExpire;
+
+  useEffect(() => {
+    onVerifyRef.current = onVerify;
+    onExpireRef.current = onExpire;
+  }, [onVerify, onExpire]);
 
   useEffect(() => {
     const scriptId = "google-recaptcha-script";

@@ -80,7 +80,7 @@ export function CustomCursor() {
       style={{
         willChange: "transform, opacity",
         opacity: 1 - i * 0.12,
-        transform: `translate3d(${mousePos.current.x}px, ${mousePos.current.y}px, 0) scale(${1 - i * 0.1})`,
+        transform: `translate3d(0px, 0px, 0) scale(${1 - i * 0.1})`,
       }}
     />
   ));

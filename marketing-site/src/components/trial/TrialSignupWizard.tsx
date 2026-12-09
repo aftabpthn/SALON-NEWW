@@ -25,7 +25,8 @@ export default function TrialSignupWizard() {
     const params = new URLSearchParams(window.location.search);
     const t = Number(params.get("trial"));
     if (t > 0 && !isNaN(t)) {
-      setTrialDays(t);
+      const id = window.setTimeout(() => setTrialDays(t), 0);
+      return () => window.clearTimeout(id);
     }
   }, []);
 
@@ -97,30 +98,33 @@ export default function TrialSignupWizard() {
 
   // Timer Effect for Step 6 OTP
   useEffect(() => {
-    let interval: NodeJS.Timeout;
-    if (isTimerRunning && timerSeconds > 0) {
-      interval = setInterval(() => {
-        setTimerSeconds((prev) => prev - 1);
-      }, 1000);
-    } else if (timerSeconds === 0) {
-      setIsTimerRunning(false);
-    }
+    if (!isTimerRunning) return;
+    const interval = setInterval(() => {
+      setTimerSeconds((prev) => {
+        if (prev <= 1) {
+          setIsTimerRunning(false);
+          return 0;
+        }
+        return prev - 1;
+      });
+    }, 1000);
     return () => clearInterval(interval);
-  }, [isTimerRunning, timerSeconds]);
+  }, [isTimerRunning]);
 
   // Real-time check for duplicate business name
   useEffect(() => {
-    if (!businessName.trim()) {
-      setBusinessNameError("");
-      return;
-    }
+    const trimmed = businessName.trim();
     const timer = setTimeout(async () => {
+      if (!trimmed) {
+        setBusinessNameError("");
+        return;
+      }
       setIsCheckingBusiness(true);
       try {
         const res = await fetch("/api/trial", {
           method: "POST",
           headers: { "Content-Type": "application/json" },
-          body: JSON.stringify({ action: "check-business", businessName: businessName.trim() }),
+          body: JSON.stringify({ action: "check-business", businessName: trimmed }),
         });
         const data = await res.json();
         if (!data.available) {
@@ -133,28 +137,30 @@ export default function TrialSignupWizard() {
       } finally {
         setIsCheckingBusiness(false);
       }
-    }, 400);
+    }, trimmed ? 400 : 0);
 
     return () => clearTimeout(timer);
   }, [businessName]);
 
   // Real-time DNS MX check for email domain existence & mail servers
   useEffect(() => {
-    if (!email.trim() || !emailValidation.valid) {
-      setEmailMxError("");
-      setIsMxVerified(false);
-      setIsCheckingMx(false);
-      return;
-    }
+    const trimmed = email.trim();
+    const isValidFormat = Boolean(trimmed && emailValidation.valid);
 
     const timer = setTimeout(async () => {
+      if (!isValidFormat) {
+        setEmailMxError("");
+        setIsMxVerified(false);
+        setIsCheckingMx(false);
+        return;
+      }
       setIsCheckingMx(true);
       setEmailMxError("");
       try {
         const res = await fetch("/api/trial", {
           method: "POST",
           headers: { "Content-Type": "application/json" },
-          body: JSON.stringify({ action: "verify-email", email: email.trim() }),
+          body: JSON.stringify({ action: "verify-email", email: trimmed }),
         });
         const data = await res.json();
         if (!data.valid) {

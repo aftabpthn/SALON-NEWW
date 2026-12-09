@@ -1,7 +1,5 @@
 import { ImageResponse } from "next/og";
 
-export const runtime = "edge";
-
 const titles: Record<string, string> = {
   "/": "Aura — The Living Salon Operating System",
   "/platform": "Aura Platform — Owner CRM, Customer App, Staff App",

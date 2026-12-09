@@ -55,6 +55,8 @@ export function VideoDemo() {
   const [isMuted, setIsMuted] = useState(true);
   const [isFullscreen, setIsFullscreen] = useState(false);
   const [showControls, setShowControls] = useState(true);
+  const [currentTime, setCurrentTime] = useState(0);
+  const [duration, setDuration] = useState(0);
   const controlsTimeoutRef = useRef<NodeJS.Timeout | null>(null);
 
   useEffect(() => {
@@ -190,6 +192,8 @@ export function VideoDemo() {
                 onEnded={handleVideoEnd}
                 onPlay={() => setIsPlaying(true)}
                 onPause={() => setIsPlaying(false)}
+                onTimeUpdate={(e) => setCurrentTime(e.currentTarget.currentTime)}
+                onLoadedMetadata={(e) => setDuration(e.currentTarget.duration || 0)}
               >
                 {hasStarted && <source src="/demo-video.mp4" type="video/mp4" />}
                 <div className="absolute inset-0 flex items-center justify-center bg-zinc-900 text-zinc-400 p-8 text-center">
@@ -234,8 +238,8 @@ export function VideoDemo() {
                     </div>
                     <div className="flex items-center gap-2">
                       <span className="text-xs text-zinc-400 font-mono">
-                        {videoRef.current
-                          ? `${Math.floor(videoRef.current.currentTime / 60)}:${String(Math.floor(videoRef.current.currentTime) % 60).padStart(2, "0")} / ${Math.floor(videoRef.current.duration / 60)}:${String(Math.floor(videoRef.current.duration) % 60).padStart(2, "0")}`
+                        {duration > 0
+                          ? `${Math.floor(currentTime / 60)}:${String(Math.floor(currentTime) % 60).padStart(2, "0")} / ${Math.floor(duration / 60)}:${String(Math.floor(duration) % 60).padStart(2, "0")}`
                           : "0:00 / 0:00"}
                       </span>
                       <button
@@ -250,7 +254,7 @@ export function VideoDemo() {
                   <div className="mt-2 h-1 bg-zinc-700 rounded-full overflow-hidden cursor-pointer relative">
                     <div
                       className="h-full bg-[var(--aura-purple)] transition-all duration-100"
-                      style={{ width: videoRef.current ? `${(videoRef.current.currentTime / videoRef.current.duration) * 100}%` : "0%" }}
+                      style={{ width: duration > 0 ? `${(currentTime / duration) * 100}%` : "0%" }}
                     />
                   </div>
                 </div>

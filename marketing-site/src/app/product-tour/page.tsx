@@ -14,7 +14,7 @@ export default function ProductTourPage() {
       <Container>
         <h1 className="text-4xl font-bold tracking-[-0.04em]">Aura Product Tour</h1>
         <p className="mt-4 max-w-2xl text-[var(--aura-body)]">
-          Explore Aura's core modules: smart scheduling, 5-second GST POS billing, client CRM, biometric staff attendance, and recipe inventory designed for modern Indian salons and spas.
+          Explore Aura&rsquo;s core modules: smart scheduling, 5-second GST POS billing, client CRM, biometric staff attendance, and recipe inventory designed for modern Indian salons and spas.
         </p>
         <div className="mt-10 grid gap-5 md:grid-cols-3">
           {PRODUCT_TOUR_ITEMS.map((item) => (

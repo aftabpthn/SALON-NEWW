@@ -224,16 +224,16 @@ export function EmbedButtonGenerator() {
                 3. Button Styling Theme
               </label>
               <div className="grid grid-cols-2 gap-2">
-                {[
+                {([
                   { id: "purple", label: "Aura Purple" },
                   { id: "dark", label: "Dark Onyx" },
                   { id: "emerald", label: "Emerald Green" },
                   { id: "outline", label: "Clean Outline" },
-                ].map((th) => (
+                ] as const).map((th) => (
                   <button
                     key={th.id}
                     type="button"
-                    onClick={() => setButtonStyle(th.id as any)}
+                    onClick={() => setButtonStyle(th.id)}
                     className={`py-2 px-3 rounded-xl text-xs font-bold border transition-all cursor-pointer ${
                       buttonStyle === th.id
                         ? "bg-zinc-900 text-white border-zinc-900 shadow-sm"
@@ -259,7 +259,7 @@ export function EmbedButtonGenerator() {
                   className="h-4 w-4 rounded text-[#5D3FC2] focus:ring-[#5D3FC2] cursor-pointer"
                 />
                 <span className="text-xs font-medium text-zinc-700">
-                  Open in New Tab (<code>target="_blank"</code>)
+                  Open in New Tab (<code>target=&quot;_blank&quot;</code>)
                 </span>
               </label>
             </div>

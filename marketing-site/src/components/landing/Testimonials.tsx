@@ -258,8 +258,19 @@ export function Testimonials() {
             onMouseMove={onMouseMove}
             onMouseUp={onMouseUp}
             onMouseLeave={onMouseUp}
-            onTouchStart={(e) => onMouseDown(e as any)}
-            onTouchMove={(e) => onMouseMove(e as any)}
+            onTouchStart={(e) => {
+              const touch = e.touches[0];
+              if (touch) {
+                setIsDragging(true);
+                dragStart.current = { x: touch.clientX, idx: currentIdx };
+              }
+            }}
+            onTouchMove={(e) => {
+              const touch = e.touches[0];
+              if (touch && isDragging && dragStart.current) {
+                setDragOffset(touch.clientX - dragStart.current.x);
+              }
+            }}
             onTouchEnd={onMouseUp}
           >
             {/* Previous card */}
