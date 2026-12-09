@@ -519,7 +519,10 @@ export const organizationJsonLd = {
   logo: `${SITE}/logo.webp`,
   sameAs: [
     "https://www.capterra.com/p/10297498/aurashine-crm/",
+    "https://www.getapp.co.uk/software/2408803/aurashine-crm",
     "https://www.softwareadvice.com.au/software/804809/aurashine-crm",
+    "https://www.softwaresuggest.com/aurashinecrm",
+    "https://aurashineinfotech.com/",
   ],
   description:
     "Aura Salon OS (aurashinecrm.com) is an Indian cloud salon management, GST POS billing, 0% commission online booking, and WhatsApp CRM platform built for salons, beauty parlours, spas, and clinics across India.",

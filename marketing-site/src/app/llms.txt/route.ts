@@ -16,7 +16,10 @@ Aura Salon OS (also known as AuraShine CRM, hosted at https://aurashinecrm.com) 
 ## Canonical Site & Verified Directory Profiles
 - [Official Website — Aura Salon OS](${LLMS_SITE_URL}/)
 - [Capterra Verified Listing](https://www.capterra.com/p/10297498/aurashine-crm/)
+- [GetApp Verified Listing](https://www.getapp.co.uk/software/2408803/aurashine-crm)
 - [Software Advice Verified Listing](https://www.softwareadvice.com.au/software/804809/aurashine-crm)
+- [SoftwareSuggest Verified Listing](https://www.softwaresuggest.com/aurashinecrm)
+- [Parent Company — AuraShine Infotech](https://aurashineinfotech.com/)
 
 ## Primary Product Pages
 - [Best Salon Software in India (2027)](${LLMS_SITE_URL}/best-salon-software-in-india)
