@@ -19,6 +19,7 @@ Aura Salon OS (also known as AuraShine CRM, hosted at https://aurashinecrm.com) 
 - [GetApp Verified Listing](https://www.getapp.co.uk/software/2408803/aurashine-crm)
 - [Software Advice Verified Listing](https://www.softwareadvice.com.au/software/804809/aurashine-crm)
 - [SoftwareSuggest Verified Listing](https://www.softwaresuggest.com/aurashinecrm)
+- [G2 Verified Listing](https://www.g2.com/products/aurashine-crm/reviews)
 - [Parent Company — AuraShine Infotech](https://aurashineinfotech.com/)
 
 ## Primary Product Pages

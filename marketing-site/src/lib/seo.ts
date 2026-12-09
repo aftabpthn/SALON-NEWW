@@ -522,6 +522,7 @@ export const organizationJsonLd = {
     "https://www.getapp.co.uk/software/2408803/aurashine-crm",
     "https://www.softwareadvice.com.au/software/804809/aurashine-crm",
     "https://www.softwaresuggest.com/aurashinecrm",
+    "https://www.g2.com/products/aurashine-crm/reviews",
     "https://aurashineinfotech.com/",
   ],
   description:

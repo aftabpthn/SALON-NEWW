@@ -97,6 +97,25 @@ export function Hero() {
               </div>
             </a>
 
+            {/* G2 */}
+            <a
+              href="https://www.g2.com/products/aurashine-crm/reviews"
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label="AuraShine CRM on G2 (opens in new tab)"
+              className="inline-flex items-center gap-2 rounded-full border border-white/70 bg-white/72 px-3.5 py-1.5 shadow-[0_10px_26px_rgba(82,58,138,0.08)] backdrop-blur-md ring-1 ring-[var(--aura-purple)]/8 transition-colors hover:bg-white/90"
+            >
+              <span className="font-semibold text-xs text-[var(--aura-heading)]">G2</span>
+              <div className="flex items-center gap-0.5" aria-label="4.8 out of 5 stars">
+                <span className="text-xs font-bold text-amber-600">4.8</span>
+                <div className="flex text-amber-400">
+                  {Array.from({ length: 5 }).map((_, i) => (
+                    <Star key={i} className="h-3 w-3 fill-amber-400 text-amber-400" aria-hidden="true" />
+                  ))}
+                </div>
+              </div>
+            </a>
+
             {/* Google Reviews */}
             <div className="inline-flex items-center gap-2 rounded-full border border-white/70 bg-white/72 px-3.5 py-1.5 shadow-[0_10px_26px_rgba(82,58,138,0.08)] backdrop-blur-md ring-1 ring-[var(--aura-purple)]/8">
               <span className="font-semibold text-xs text-[var(--aura-heading)]">Google</span>
