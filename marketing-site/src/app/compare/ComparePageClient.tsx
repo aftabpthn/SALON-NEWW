@@ -1,5 +1,6 @@
 "use client";
 
+import Image from "next/image";
 import Link from "next/link";
 import { Check, X, Sparkles, ArrowRight, ShieldCheck, Zap, HeartHandshake, PhoneCall, Layers, TrendingUp } from "lucide-react";
 import { Container } from "@/components/ui/Container";
@@ -161,6 +162,31 @@ export function ComparePageClient() {
                 Direct WhatsApp and call support with dedicated migration managers who import all your existing records for free.
               </p>
             </div>
+          </div>
+
+          {/* Product Screens Strip */}
+          <div className="mb-12 grid gap-6 md:grid-cols-2">
+            {[
+              {
+                src: "/media/screenshots/invoice-details.png",
+                caption: "5-Second GST Billing & Split UPI Checkout",
+                alt: "AuraShine CRM GST invoice details and split payment POS screen",
+              },
+              {
+                src: "/media/screenshots/reschedule-booking.png",
+                caption: "1-Tap Rescheduling & Zero-Commission Booking",
+                alt: "AuraShine CRM appointment rescheduling and calendar screen",
+              },
+            ].map((item) => (
+              <figure key={item.src} className="overflow-hidden rounded-3xl border border-[var(--aura-border)] bg-[var(--aura-off-white)] shadow-xs">
+                <div className="relative aspect-[16/10] w-full bg-white">
+                  <Image src={item.src} alt={item.alt} fill loading="lazy" sizes="(max-width: 768px) 100vw, 50vw" className="object-cover object-top" />
+                </div>
+                <figcaption className="px-5 py-3 text-xs font-semibold text-[var(--aura-heading)] border-t border-[var(--aura-border)] bg-white">
+                  {item.caption}
+                </figcaption>
+              </figure>
+            ))}
           </div>
 
           {/* Detailed Side-by-Side Comparison */}

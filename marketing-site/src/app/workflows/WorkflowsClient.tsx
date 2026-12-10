@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import Image from "next/image";
 import Link from "next/link";
 import {
   ArrowRight,
@@ -547,6 +548,43 @@ export function WorkflowsClient() {
                 </Link>
               );
             })}
+          </div>
+        </Container>
+      </section>
+
+      {/* ═══ 4B. WORKFLOW SCREENS PREVIEW ═══ */}
+      <section className="py-16 md:py-20 bg-white border-t border-[var(--aura-border)]">
+        <Container>
+          <div className="text-center max-w-2xl mx-auto mb-10">
+            <h2 className="text-2xl md:text-3xl font-extrabold text-[var(--aura-heading)] tracking-tight">
+              Every Step Synced in Real Time
+            </h2>
+            <p className="mt-2 text-sm md:text-base text-[var(--aura-body)]">
+              From walk-in queue check-in to GST billing and stylist tip &amp; commission registers.
+            </p>
+          </div>
+          <div className="grid gap-6 md:grid-cols-2 max-w-5xl mx-auto">
+            {[
+              {
+                src: "/media/screenshots/walk-in.png",
+                caption: "Front-Desk Walk-In & Chair Assignment",
+                alt: "AuraShine CRM walk-in queue and chair workflow",
+              },
+              {
+                src: "/media/screenshots/tip-register-dashboard.png",
+                caption: "Automated Tip Register & Staff Attribution",
+                alt: "AuraShine CRM tip register and staff commission workflow",
+              },
+            ].map((item) => (
+              <figure key={item.src} className="overflow-hidden rounded-2xl border border-[var(--aura-border)] bg-[var(--aura-off-white)] shadow-xs">
+                <div className="relative aspect-[16/10] w-full bg-white">
+                  <Image src={item.src} alt={item.alt} fill loading="lazy" sizes="(max-width: 768px) 100vw, 50vw" className="object-cover object-top" />
+                </div>
+                <figcaption className="px-4 py-3 text-xs font-semibold text-[var(--aura-heading)] border-t border-[var(--aura-border)] bg-white">
+                  {item.caption}
+                </figcaption>
+              </figure>
+            ))}
           </div>
         </Container>
       </section>

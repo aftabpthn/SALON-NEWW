@@ -1,5 +1,6 @@
 "use client";
 
+import Image from "next/image";
 import Link from "next/link";
 import { ArrowRight, Check, Monitor, Smartphone, UsersRound, Workflow } from "lucide-react";
 import { Container } from "@/components/ui/Container";
@@ -66,6 +67,34 @@ export function EcosystemRoutePage({ route }: { route: EcosystemRoute }) {
 
         <section className="border-y border-aura-border bg-aura-bg-warm py-16">
           <Container><div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-4">{routeLinks.map((item) => { const Icon = item.icon; const linkedPage = copy.route[item.key]; return <Link key={item.key} href={item.href} className="group flex min-h-24 items-center gap-4 rounded-2xl border border-aura-border bg-aura-surface p-4 transition-colors hover:border-aura-border-strong"><span className="grid h-11 w-11 shrink-0 place-items-center rounded-xl bg-aura-primary-soft text-aura-primary"><Icon className="h-5 w-5" aria-hidden="true" /></span><span className="min-w-0"><strong className="block text-sm text-aura-text">{linkedPage.eyebrow}</strong><span className="mt-1 block text-xs text-aura-text-muted">{copy.common.explore}</span></span><ArrowRight className="ml-auto h-4 w-4 shrink-0 text-aura-text-muted transition-transform group-hover:translate-x-1" aria-hidden="true" /></Link>; })}</div></Container>
+        </section>
+
+        <section className="bg-white py-16 border-b border-aura-border">
+          <Container>
+            <div className="grid gap-6 md:grid-cols-2 max-w-5xl mx-auto">
+              {[
+                {
+                  src: "/media/screenshots/staff-availability.png",
+                  caption: "Stylist Shift Roster & Availability",
+                  alt: "AuraShine CRM staff availability and roster screen",
+                },
+                {
+                  src: "/media/screenshots/tip-register-dashboard.png",
+                  caption: "Live Commission & Tip Ledger",
+                  alt: "AuraShine CRM live staff commission and tip register",
+                },
+              ].map((item) => (
+                <figure key={item.src} className="overflow-hidden rounded-2xl border border-aura-border bg-aura-surface shadow-xs">
+                  <div className="relative aspect-[16/10] w-full bg-white">
+                    <Image src={item.src} alt={item.alt} fill loading="lazy" sizes="(max-width: 768px) 100vw, 50vw" className="object-cover object-top" />
+                  </div>
+                  <figcaption className="px-4 py-3 text-xs font-semibold text-aura-text border-t border-aura-border bg-white">
+                    {item.caption}
+                  </figcaption>
+                </figure>
+              ))}
+            </div>
+          </Container>
         </section>
       </div>
 

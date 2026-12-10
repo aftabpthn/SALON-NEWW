@@ -1,6 +1,7 @@
 "use client";
 
 import { useState, useMemo } from "react";
+import Image from "next/image";
 import Link from "next/link";
 import {
   ArrowRight,
@@ -249,6 +250,40 @@ export function SolutionsHubClient() {
               </div>
             </>
           )}
+        </Container>
+      </section>
+
+      {/* Industry Visuals Strip */}
+      <section className="bg-[var(--aura-off-white)] pb-12">
+        <Container>
+          <div className="grid gap-5 md:grid-cols-3">
+            {[
+              {
+                src: "/images/industries/1.webp",
+                caption: "Hair Salons & Unisex Studios",
+                alt: "Modern hair salon powered by AuraShine CRM",
+              },
+              {
+                src: "/images/industries/2.webp",
+                caption: "Spas, Massage & Wellness",
+                alt: "Luxury spa and wellness studio using AuraShine CRM",
+              },
+              {
+                src: "/images/industries/3.webp",
+                caption: "Nail Bars, Skin & Aesthetic Clinics",
+                alt: "Nail and aesthetic beauty clinic running on AuraShine CRM",
+              },
+            ].map((item) => (
+              <figure key={item.src} className="overflow-hidden rounded-2xl border border-[var(--aura-border)] bg-white shadow-xs">
+                <div className="relative aspect-[16/10] w-full bg-[var(--aura-off-white)]">
+                  <Image src={item.src} alt={item.alt} fill loading="lazy" sizes="(max-width: 768px) 100vw, 33vw" className="object-cover" />
+                </div>
+                <figcaption className="px-4 py-3 text-xs font-semibold text-[var(--aura-heading)] border-t border-[var(--aura-border)]">
+                  {item.caption}
+                </figcaption>
+              </figure>
+            ))}
+          </div>
         </Container>
       </section>
 
