@@ -1,5 +1,6 @@
 "use client";
 
+import Image from "next/image";
 import Link from "next/link";
 import { Heart, Target, Users, Lightbulb, ArrowRight, Sparkles, Check } from "lucide-react";
 import { CTA_LINKS } from "@/lib/constants";
@@ -163,6 +164,34 @@ export default function AboutPage() {
                 </div>
               ))}
             </div>
+          </div>
+        </Container>
+      </section>
+
+      <section className="py-16 bg-white border-t border-aura-border/60">
+        <Container>
+          <div className="grid gap-6 md:grid-cols-2 max-w-4xl mx-auto">
+            {[
+              {
+                src: "/images/why-aura/salon-first.jpg",
+                caption: "Built on the Salon Floor — AuraShine CRM",
+                alt: "Modern salon floor operations powered by AuraShine CRM",
+              },
+              {
+                src: "/images/why-aura/india-ready.jpg",
+                caption: "Made for Indian Salons by AuraShine Infotech",
+                alt: "Indian beauty and hair salon using AuraShine CRM by AuraShine Infotech",
+              },
+            ].map((item) => (
+              <figure key={item.src} className="overflow-hidden rounded-2xl border border-aura-border bg-[#faf9fc] shadow-xs">
+                <div className="relative aspect-[16/10] w-full bg-white">
+                  <Image src={item.src} alt={item.alt} fill loading="lazy" sizes="(max-width: 768px) 100vw, 50vw" className="object-cover" />
+                </div>
+                <figcaption className="px-4 py-3 text-xs font-semibold text-aura-text border-t border-aura-border bg-white">
+                  {item.caption}
+                </figcaption>
+              </figure>
+            ))}
           </div>
         </Container>
       </section>

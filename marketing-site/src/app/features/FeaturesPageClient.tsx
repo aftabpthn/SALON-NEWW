@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import Image from "next/image";
 import Link from "next/link";
 import {
   Calendar, CreditCard, Users, UserCheck, Package, Megaphone,
@@ -204,6 +205,35 @@ export default function FeaturesPage() {
                   Direct 2-way WhatsApp API for reminders, receipts, and client chat.
                 </p>
               </div>
+            </div>
+
+            <div className="mt-12 grid gap-6 md:grid-cols-3 text-left">
+              {[
+                {
+                  src: "/media/screenshots/appointments-calendar.png",
+                  caption: "Smart Appointment Calendar",
+                  alt: "AuraShine CRM appointment scheduling calendar",
+                },
+                {
+                  src: "/media/screenshots/invoice-details.png",
+                  caption: "GST Billing & Invoicing",
+                  alt: "AuraShine CRM GST invoice and POS checkout",
+                },
+                {
+                  src: "/media/screenshots/staff-availability.png",
+                  caption: "Staff Shifts & Availability",
+                  alt: "AuraShine CRM staff availability and roster",
+                },
+              ].map((item) => (
+                <figure key={item.src} className="overflow-hidden rounded-2xl border border-[var(--aura-border)] bg-[var(--aura-off-white)] shadow-xs">
+                  <div className="relative aspect-[16/10] w-full bg-white">
+                    <Image src={item.src} alt={item.alt} fill loading="lazy" sizes="(max-width: 768px) 100vw, 33vw" className="object-cover object-top" />
+                  </div>
+                  <figcaption className="px-4 py-3 text-xs font-semibold text-[var(--aura-heading)] border-t border-[var(--aura-border)] bg-white">
+                    {item.caption}
+                  </figcaption>
+                </figure>
+              ))}
             </div>
           </div>
         </Container>
