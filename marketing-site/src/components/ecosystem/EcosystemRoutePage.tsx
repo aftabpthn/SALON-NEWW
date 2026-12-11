@@ -71,8 +71,13 @@ export function EcosystemRoutePage({ route }: { route: EcosystemRoute }) {
 
         <section className="bg-white py-16 border-b border-aura-border">
           <Container>
-            <div className="grid gap-6 md:grid-cols-2 max-w-5xl mx-auto">
+            <div className="grid gap-6 md:grid-cols-3 max-w-6xl mx-auto">
               {[
+                {
+                  src: "/images/pages/staff-commission-hero.jpg",
+                  caption: "Stylist Mobile Workday & Live Schedule",
+                  alt: "Indian hairstylist checking daily salon appointments on mobile",
+                },
                 {
                   src: "/media/screenshots/staff-availability.png",
                   caption: "Stylist Shift Roster & Availability",
@@ -86,7 +91,7 @@ export function EcosystemRoutePage({ route }: { route: EcosystemRoute }) {
               ].map((item) => (
                 <figure key={item.src} className="overflow-hidden rounded-2xl border border-aura-border bg-aura-surface shadow-xs">
                   <div className="relative aspect-[16/10] w-full bg-white">
-                    <Image src={item.src} alt={item.alt} fill loading="lazy" sizes="(max-width: 768px) 100vw, 50vw" className="object-cover object-top" />
+                    <Image src={item.src} alt={item.alt} fill loading="lazy" sizes="(max-width: 768px) 100vw, 33vw" className="object-cover object-top" />
                   </div>
                   <figcaption className="px-4 py-3 text-xs font-semibold text-aura-text border-t border-aura-border bg-white">
                     {item.caption}

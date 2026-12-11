@@ -616,8 +616,13 @@ export function CustomerAppClient() {
               Keep every client&apos;s bookings, packages, and loyalty balance synced in real time.
             </p>
           </div>
-          <div className="grid gap-6 md:grid-cols-2 max-w-5xl mx-auto">
+          <div className="grid gap-6 md:grid-cols-3 max-w-6xl mx-auto">
             {[
+              {
+                src: "/images/pages/customer-booking-hero.jpg",
+                caption: "Effortless 3-Tap Client Self-Booking",
+                alt: "Indian salon client booking her appointment on the AuraShine CRM app",
+              },
               {
                 src: "/media/screenshots/walk-in.png",
                 caption: "Instant Walk-In & Appointment Queue",
@@ -631,7 +636,7 @@ export function CustomerAppClient() {
             ].map((item) => (
               <figure key={item.src} className="overflow-hidden rounded-2xl border border-[var(--aura-border)] bg-[var(--aura-off-white)] shadow-xs">
                 <div className="relative aspect-[16/10] w-full bg-white">
-                  <Image src={item.src} alt={item.alt} fill loading="lazy" sizes="(max-width: 768px) 100vw, 50vw" className="object-cover object-top" />
+                  <Image src={item.src} alt={item.alt} fill loading="lazy" sizes="(max-width: 768px) 100vw, 33vw" className="object-cover object-top" />
                 </div>
                 <figcaption className="px-4 py-3 text-xs font-semibold text-[var(--aura-heading)] border-t border-[var(--aura-border)] bg-white">
                   {item.caption}

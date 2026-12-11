@@ -288,7 +288,20 @@ export function BestSalonSoftwareClient() {
             </p>
           </div>
 
-          <div className="mt-12 grid gap-6 md:grid-cols-2">
+          <div className="mt-10 overflow-hidden rounded-3xl border border-purple-100 bg-white shadow-sm">
+            <div className="relative aspect-[16/7] w-full bg-purple-50">
+              <Image
+                src="/images/pages/best-salon-india-hero.jpg"
+                alt="Modern Indian unisex salon and aesthetic studio powered by AuraShine CRM"
+                fill
+                loading="lazy"
+                sizes="(max-width: 1280px) 100vw, 1200px"
+                className="object-cover"
+              />
+            </div>
+          </div>
+
+          <div className="mt-8 grid gap-6 md:grid-cols-2">
             {[
               {
                 src: "/media/screenshots/dashboard-overview.png",

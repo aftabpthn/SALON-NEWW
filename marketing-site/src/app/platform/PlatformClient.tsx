@@ -909,8 +909,13 @@ export function PlatformClient() {
               Real product views from the connected owner dashboard and appointment calendar.
             </p>
           </div>
-          <div className="grid gap-6 md:grid-cols-2 max-w-5xl mx-auto">
+          <div className="grid gap-6 md:grid-cols-3 max-w-6xl mx-auto">
             {[
+              {
+                src: "/images/pages/platform-ecosystem.jpg",
+                caption: "Luxury Salon Reception & POS Counter",
+                alt: "Modern luxury Indian salon front desk powered by AuraShine CRM POS",
+              },
               {
                 src: "/media/screenshots/dashboard-overview.png",
                 caption: "Unified Owner & Multi-Branch Dashboard",
@@ -924,7 +929,7 @@ export function PlatformClient() {
             ].map((item) => (
               <figure key={item.src} className="overflow-hidden rounded-2xl border border-[var(--aura-border)] bg-[var(--aura-off-white)] shadow-xs">
                 <div className="relative aspect-[16/10] w-full bg-white">
-                  <Image src={item.src} alt={item.alt} fill loading="lazy" sizes="(max-width: 768px) 100vw, 50vw" className="object-cover object-top" />
+                  <Image src={item.src} alt={item.alt} fill loading="lazy" sizes="(max-width: 768px) 100vw, 33vw" className="object-cover object-top" />
                 </div>
                 <figcaption className="px-4 py-3 text-xs font-semibold text-[var(--aura-heading)] border-t border-[var(--aura-border)] bg-white">
                   {item.caption}

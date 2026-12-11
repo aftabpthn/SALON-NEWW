@@ -476,8 +476,13 @@ export default function PricingPage() {
             ))}
           </div>
 
-          <div className="mt-10 grid gap-6 md:grid-cols-2 max-w-4xl mx-auto">
+          <div className="mt-10 grid gap-6 md:grid-cols-3 max-w-5xl mx-auto">
             {[
+              {
+                src: "/images/pages/pricing-multi-branch.jpg",
+                caption: language === "hi" ? "मल्टी-ब्रांच ओनर रेवेन्यू व्यू" : "Multi-Branch Owner Revenue Control",
+                alt: "Indian salon owner reviewing multi-branch analytics on AuraShine CRM",
+              },
               {
                 src: "/media/screenshots/invoice-details.png",
                 caption: language === "hi" ? "5-सेकंड GST इनवॉइस और स्प्लिट UPI बिलिंग" : "5-Second GST Invoicing & Split UPI Checkout",
@@ -499,7 +504,7 @@ export default function PricingPage() {
                     alt={item.alt}
                     fill
                     loading="lazy"
-                    sizes="(max-width: 768px) 100vw, 448px"
+                    sizes="(max-width: 768px) 100vw, 33vw"
                     className="object-cover object-top"
                   />
                 </div>
