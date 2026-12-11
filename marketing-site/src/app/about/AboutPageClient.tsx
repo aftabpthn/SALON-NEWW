@@ -170,8 +170,13 @@ export default function AboutPage() {
 
       <section className="py-16 bg-white border-t border-aura-border/60">
         <Container>
-          <div className="grid gap-6 md:grid-cols-2 max-w-4xl mx-auto">
+          <div className="grid gap-6 md:grid-cols-3 max-w-6xl mx-auto">
             {[
+              {
+                src: "/images/pages/about-aurashine-team.jpg",
+                caption: "AuraShine Infotech Product & Engineering Team (Mumbai)",
+                alt: "AuraShine Infotech product and engineering team collaborating in Mumbai office",
+              },
               {
                 src: "/images/why-aura/salon-first.jpg",
                 caption: "Built on the Salon Floor — AuraShine CRM",
@@ -185,7 +190,7 @@ export default function AboutPage() {
             ].map((item) => (
               <figure key={item.src} className="overflow-hidden rounded-2xl border border-aura-border bg-[#faf9fc] shadow-xs">
                 <div className="relative aspect-[16/10] w-full bg-white">
-                  <Image src={item.src} alt={item.alt} fill loading="lazy" sizes="(max-width: 768px) 100vw, 50vw" className="object-cover" />
+                  <Image src={item.src} alt={item.alt} fill loading="lazy" sizes="(max-width: 768px) 100vw, 33vw" className="object-cover" />
                 </div>
                 <figcaption className="px-4 py-3 text-xs font-semibold text-aura-text border-t border-aura-border bg-white">
                   {item.caption}
