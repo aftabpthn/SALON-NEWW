@@ -93,7 +93,7 @@ export default async function CompetitorComparePage({
         name: `What devices and POS hardware work when switching from ${item.name} to Aura?`,
         acceptedAnswer: {
           "@type": "Answer",
-          text: "Aura runs seamlessly on your existing Windows PCs, Macs, iPads, Android tablets, and iOS/Android smartphones, and supports 58mm/80mm thermal receipt printers, USB/wireless barcode scanners, biometric attendance hardware, and Tally Prime GST export.",
+          text: "Aura runs directly on your existing Windows PCs, Macs, iPads, Android tablets, and iOS/Android smartphones, and supports 58mm/80mm thermal receipt printers, USB/wireless barcode scanners, biometric attendance hardware, and Tally Prime GST export.",
         },
       },
     ],

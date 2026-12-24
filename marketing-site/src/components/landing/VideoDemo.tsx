@@ -150,8 +150,8 @@ export function VideoDemo() {
             See Aura in Action
           </h2>
           <p className="mt-4 max-w-2xl mx-auto text-lg text-zinc-400">
-            Watch how Aura streamlines your salon operations — from booking to billing,
-            inventory to insights — in one seamless flow.
+            Watch how Aura connects your salon operations, from booking to billing
+            and inventory to insights, in one daily flow.
           </p>
         </div>
 

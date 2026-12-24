@@ -223,7 +223,7 @@ export const TESTIMONIALS: Testimonial[] = [
     rating: 5,
   },
   {
-    quote: "The staff management module is a game-changer for our three locations across Delhi NCR. Attendance tracking, payroll, commissions — everything automated. We save 15 hours every week on admin tasks that used to be spreadsheet nightmares. Our stylists love seeing their commission breakdown in real time.",
+    quote: "The staff management module changed how we run our three locations across Delhi NCR. Attendance tracking, payroll, commissions — everything automated. We save 15 hours every week on admin tasks that used to be spreadsheet nightmares. Our stylists love seeing their commission breakdown in real time.",
     name: "Rahul Mehta",
     role: "Director",
     salon: "The Style Lounge",
@@ -356,7 +356,7 @@ export const BLOG_POSTS: BlogPost[] = [
   },
   {
     slug: "salon-customer-app-benefits",
-    title: "Customer Booking App Benefits: Make Rebooking Feel Effortless",
+    title: "Customer Booking App Benefits: Make Rebooking Simple",
     excerpt: "A branded booking app can reduce calls, improve rebooking and give loyal clients a smoother way to manage visits.",
     date: "2025-12-01",
     readTime: "6 min read",
@@ -709,7 +709,7 @@ export const FEATURE_PAGES: Record<string, FeaturePageData> = {
     ],
     solutions: [
       "Auto-calculated GST with HSN/SAC codes on every invoice",
-      "Seamless split payments across UPI, cards, cash, wallet & gift cards",
+      "Split payments across UPI, cards, cash, wallet & gift cards",
       "Automated daily closing with Z-reports and complete audit trails",
     ],
     capabilities: [

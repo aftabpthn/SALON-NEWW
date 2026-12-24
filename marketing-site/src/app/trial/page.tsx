@@ -32,6 +32,7 @@ export default function TrialPage() {
       <div className="sr-only">
         <Link href="/signup">Direct Salon OS Account Sign Up</Link>
         <Link href="/embed-button">Embed Free Trial Button on your website</Link>
+        <Link href="/trial/embed">Embeddable Trial Signup Widget</Link>
       </div>
     </>
   );

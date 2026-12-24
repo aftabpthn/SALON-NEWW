@@ -58,7 +58,7 @@ export function ROICalculator() {
               Calculate your salon&apos;s monthly upside
             </h2>
             <p className="mt-4 text-base leading-relaxed text-[var(--aura-body)]">
-              See how automated WhatsApp reminders and streamlined front desk operations translate into recovered revenue and saved admin hours.
+              See how automated WhatsApp reminders and faster front desk billing translate into recovered revenue and saved admin hours.
             </p>
 
             <div className="mt-8 rounded-xl border border-white/50 bg-white/30 p-4 flex items-start gap-3 text-left shadow-[0_24px_80px_rgba(109,63,209,0.16)] backdrop-blur-xl ring-1 ring-white/35">

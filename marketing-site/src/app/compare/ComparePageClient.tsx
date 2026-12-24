@@ -107,7 +107,7 @@ export function ComparePageClient() {
               </span>
             </h1>
             <p className="mx-auto mt-5 max-w-2xl text-base leading-relaxed text-[var(--aura-body)] md:text-lg">
-              Compare how Aura’s unified salon operating system protects your revenue, saves front desk hours, and keeps stylists happy compared to conventional generic software.
+              Compare how Aura&apos;s unified salon operating system protects your revenue, saves front desk hours, and keeps stylists happy compared to conventional generic software.
             </p>
 
             <div className="mt-8 flex flex-wrap items-center justify-center gap-3.5">

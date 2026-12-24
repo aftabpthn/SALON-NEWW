@@ -60,7 +60,7 @@ export function Step6Otp({
               The Modern Operating System for Indian Salons
             </h3>
             <p className="mt-2 text-xs text-white/80 leading-relaxed">
-              Fast bookings, WhatsApp automated client flows, POS billing & seamless team management.
+              Fast bookings, automated WhatsApp client flows, POS billing, and team management.
             </p>
           </div>
         </div>

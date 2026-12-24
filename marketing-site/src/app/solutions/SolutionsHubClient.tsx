@@ -292,7 +292,7 @@ export function SolutionsHubClient() {
         <Container className="text-center">
           <h2 className="text-2xl font-bold md:text-3xl">Don&apos;t see your exact business model listed?</h2>
           <p className="mx-auto mt-3 max-w-xl text-sm leading-relaxed text-white/85">
-            Aura&apos;s modular architecture connects custom booking rules, POS tax policies, and staff commission ledgers for any bespoke salon or clinic concept.
+            Aura&apos;s modular architecture connects custom booking rules, POS tax policies, and staff commission ledgers for any specialized salon or clinic concept.
           </p>
           <div className="mt-6 flex justify-center gap-3">
             <Link

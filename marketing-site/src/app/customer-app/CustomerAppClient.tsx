@@ -141,7 +141,7 @@ export function CustomerAppClient() {
               Test how clients book & manage visits in seconds
             </h2>
             <p className="mt-3 text-sm md:text-base text-[var(--aura-body)]">
-              Interact with the mobile screen below to experience seamless booking, digital passbook review, and 1-tap appointment reschedule.
+              Interact with the mobile screen below to try 3-tap booking, digital passbook review, and 1-tap appointment reschedule.
             </p>
 
             {/* Screen View Mode Switcher - Single line pill layout */}
@@ -610,7 +610,7 @@ export function CustomerAppClient() {
         <Container>
           <div className="text-center max-w-2xl mx-auto mb-10">
             <h2 className="text-2xl md:text-3xl font-extrabold text-[var(--aura-heading)] tracking-tight">
-              Seamless Walk-Ins, Bookings &amp; Memberships
+              Walk-Ins, Bookings &amp; Memberships in Sync
             </h2>
             <p className="mt-2 text-sm md:text-base text-[var(--aura-body)]">
               Keep every client&apos;s bookings, packages, and loyalty balance synced in real time.
@@ -620,7 +620,7 @@ export function CustomerAppClient() {
             {[
               {
                 src: "/images/pages/customer-booking-hero.jpg",
-                caption: "Effortless 3-Tap Client Self-Booking",
+                caption: "Quick 3-Tap Client Self-Booking",
                 alt: "Indian salon client booking her appointment on the AuraShine CRM app",
               },
               {
@@ -658,7 +658,7 @@ export function CustomerAppClient() {
               <Smartphone className="h-8 w-8 text-emerald-700" />
             </div>
             <h2 className="text-[clamp(2rem,4.5vw,3.5rem)] font-extrabold text-[var(--aura-heading)] tracking-tight text-balance leading-tight">
-              Give your clients an effortless booking experience
+              Give your clients a faster booking experience
             </h2>
             <p className="mt-4 text-base text-[var(--aura-body)] leading-relaxed max-w-xl mx-auto">
               Launch your direct booking widget and customer app with zero commission and instant WhatsApp notifications.

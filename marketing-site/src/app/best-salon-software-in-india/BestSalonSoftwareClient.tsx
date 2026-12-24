@@ -179,7 +179,7 @@ export function BestSalonSoftwareClient() {
               </span>
             </h1>
             <p className="mt-6 text-lg sm:text-xl text-neutral-600 leading-relaxed max-w-3xl mx-auto">
-              Replace slow spreadsheets and commission-heavy aggregators. Aura is India’s complete
+              Replace slow spreadsheets and commission-heavy aggregators. Aura is India&apos;s complete
               salon operating system: <strong>0% commission AI booking</strong>, <strong>5-second GST & UPI billing</strong>,
               <strong>automated WhatsApp reminders</strong>, and <strong>transparent stylist commissions</strong>.
             </p>
@@ -422,7 +422,7 @@ export function BestSalonSoftwareClient() {
               Trusted by Salon Chains Across India
             </h2>
             <p className="mt-2 text-xs sm:text-sm text-neutral-500">
-              Explore city-specific salon management solutions tailored for local footfall and operations:
+              Explore city-specific salon management workflows built for local footfall and operations:
             </p>
           </div>
 
@@ -491,7 +491,7 @@ export function BestSalonSoftwareClient() {
               <span>Zero Risk • Free 1-on-1 Onboarding • Setup in 15 Minutes</span>
             </div>
             <h2 className="text-3xl sm:text-4xl lg:text-5xl font-black tracking-tight text-white leading-tight">
-              Ready to Upgrade to India’s Best Salon Operating System?
+              Ready to Upgrade to India&apos;s Best Salon Operating System?
             </h2>
             <p className="mt-5 text-base sm:text-lg text-purple-200 leading-relaxed max-w-2xl mx-auto">
               Join 1,200+ salon owners saving hours every day, eliminating no-shows, and maximizing profits with Aura.

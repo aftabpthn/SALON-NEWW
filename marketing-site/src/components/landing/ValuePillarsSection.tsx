@@ -10,7 +10,7 @@ const PILLARS = [
   {
     icon: Magnet,
     label: "Loyalty",
-    title: "Enhance Customer Engagement",
+    title: "Boost Repeat Visits",
     description:
       "Loyalty programs, smart packages, memberships, and digital wallet credits that keep your clients excited and recurring.",
     image: "/images/value-pillars/customer-engagement.webp",
@@ -68,7 +68,7 @@ export function ValuePillarsSection() {
             The Best software in the industry
           </p>
           <h2 className="text-[clamp(2.2rem,4.8vw,3.6rem)] font-extrabold tracking-[-0.04em] text-[var(--aura-heading)] leading-[1.12]">
-            Effortless Management, Unmatched Expansion
+            Simple Daily Control, Room to Grow
           </h2>
           <p className="mt-5 text-base md:text-lg text-[var(--aura-body)] leading-relaxed max-w-2xl mx-auto">
             Aura equips you with the tools to run your business smoothly and profitably. With multi-channel booking, customer loyalty features and easy lead management, we are your partner in scaling your business with precision and ease.
@@ -93,7 +93,7 @@ export function ValuePillarsSection() {
                   See how top salons scale with Aura OS.
                 </h3>
                 <p className="mt-3 text-sm text-purple-200/80 leading-relaxed">
-                  Watch how 3-click POS billing, automated WhatsApp reminders, and multi-chair staff scheduling work seamlessly together.
+                  Watch how 3-click POS billing, automated WhatsApp reminders, and multi-chair staff scheduling work together.
                 </p>
                 <div className="mt-6 flex flex-wrap items-center gap-4 text-xs text-white/80">
                   <span className="flex items-center gap-1.5 font-medium">

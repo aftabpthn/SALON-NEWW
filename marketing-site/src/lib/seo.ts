@@ -8,7 +8,7 @@ export const PAGE_SEO: Record<string, Metadata> = {
   "/": {
     title: "AuraShine CRM — Salon CRM, POS & Booking Software for India",
     description:
-      "Aura is a connected salon operating system. Run CRM, GST billing, online booking, staff payroll, inventory and finance from one platform — built for Indian salons.",
+      "Aura is a connected salon operating system. Run CRM, GST billing, online booking, staff payroll, inventory and finance from one platform, built for Indian salons.",
     keywords: [
       "salon software India", "salon CRM", "salon POS", "salon billing software",
       "salon management app", "salon booking software", "salon staff management",
@@ -18,7 +18,7 @@ export const PAGE_SEO: Record<string, Metadata> = {
     openGraph: {
       title: "AuraShine CRM — Salon CRM, POS & Booking Software for India",
       description:
-        "Connected CRM, POS, pay-at-salon booking, staff and inventory for Indian salons. Request a tailored demo.",
+        "Connected CRM, POS, pay-at-salon booking, staff and inventory for Indian salons. Request a custom demo.",
       url: SITE,
       images: [{ url: "/og?path=/", width: 1200, height: 630 }],
       type: "website",
@@ -161,7 +161,7 @@ export const PAGE_SEO: Record<string, Metadata> = {
       "See the end-to-end workflow from online booking through schedule, 5-second GST checkout, recipe inventory consumption and owner revenue reporting.",
     openGraph: {
       title: "Connected Workflows — Aura Salon CRM/POS",
-      description: "Booking to billing to staff to inventory — all connected.",
+      description: "Booking to billing to staff to inventory, all connected.",
       url: `${SITE}/workflows`,
       images: [{ url: "/og?path=workflows", width: 1200, height: 630 }],
     },
@@ -249,7 +249,7 @@ export const PAGE_SEO: Record<string, Metadata> = {
   "/demo": {
     title: "Request a Demo — See Aura Salon Software in Action",
     description:
-      "Request a personalized 15-minute walkthrough of Aura Salon OS tailored to your salon, spa or clinic workflow in Mumbai, Pune, Bengaluru or pan-India.",
+      "Request a 15-minute walkthrough of Aura Salon OS matched to your salon, spa or clinic workflow in Mumbai, Pune, Bengaluru or pan-India.",
     openGraph: {
       title: "Request a Demo — Aura Salon CRM/POS",
       description: "A focused walkthrough of Aura for your salon workflow.",
@@ -273,14 +273,14 @@ export const PAGE_SEO: Record<string, Metadata> = {
       "Contact the Aura team for salon software demos, data migration, support, API integrations and partnership enquiries across India.",
     openGraph: {
       title: "Contact Aura — Salon Software Support",
-      description: "Questions, demos, support — reach our team.",
+      description: "Questions, demos, and support: reach our team.",
       url: `${SITE}/contact`,
       images: [{ url: "/og?path=contact", width: 1200, height: 630 }],
     },
     twitter: {
       card: "summary_large_image",
       title: "Contact Aura — Get in Touch",
-      description: "Questions, demos, support — reach our team.",
+      description: "Questions, demos, and support: reach our team.",
       images: ["/og?path=contact"],
     },
     alternates: {
@@ -474,7 +474,7 @@ export function getFeaturePageSEO(slug: string): Metadata {
     },
     "white-label": {
       title: "White Label Salon Software for Chains & Franchises",
-      description: "White-label the customer booking portal with your salon's logo, domain, colors and brand identity — Enterprise plan.",
+      description: "White-label the customer booking portal with your salon's logo, domain, colors and brand identity (Enterprise plan).",
       keywords: [
         "white label salon software",
         "salon franchise software india",
@@ -619,7 +619,7 @@ export const softwareAppJsonLd = {
             priceCurrency: "INR",
             billingDuration: "P1M",
           },
-          description: "For single-branch salons — CRM, booking, POS, basic reports",
+          description: "For single-branch salons: CRM, booking, POS, and basic reports",
         },
         {
           "@type": "Offer",
@@ -632,14 +632,14 @@ export const softwareAppJsonLd = {
             priceCurrency: "INR",
             billingDuration: "P1M",
           },
-          description: "Up to 5 branches — Staff OS, inventory, marketing, finance, Customer 360",
+          description: "Up to 5 branches: Staff OS, inventory, marketing, finance, and Customer 360",
         },
         {
           "@type": "Offer",
           name: "Enterprise",
           price: "0",
           priceCurrency: "INR",
-          description: "Custom pricing for unlimited branches — white label, compliance, franchise management",
+          description: "Custom pricing for unlimited branches: white label, compliance, and franchise management",
         },
       ],
     },

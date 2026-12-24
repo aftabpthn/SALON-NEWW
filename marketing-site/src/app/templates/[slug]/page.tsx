@@ -141,7 +141,7 @@ export default async function TemplatePage({
                 <div>
                   <h3 className="font-bold text-sm text-neutral-900">Digitize via Aura Operating System</h3>
                   <p className="mt-0.5 text-xs text-neutral-600 leading-relaxed">
-                    Replace physical clipboards with Aura’s integrated staff app, digital consultation records, and automated inventory reconciliation.
+                    Replace physical clipboards with Aura&apos;s integrated staff app, digital consultation records, and automated inventory reconciliation.
                   </p>
                 </div>
               </div>

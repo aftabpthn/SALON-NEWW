@@ -28,7 +28,7 @@ export default async function CaseStudyPage({ params }: { params: Promise<{ slug
           <p className="text-xs font-bold uppercase tracking-[.16em] text-[var(--aura-purple)]">Salon Transformation Case Study</p>
           <h1 className="mt-4 text-4xl font-bold tracking-[-0.04em]">{item.title}</h1>
           <p className="mt-5 text-lg leading-8 text-[var(--aura-body)]">
-            {item.outcome}. Designed for single-outlet and multi-branch salons aiming to systematically eliminate operational leakage and elevate profitability.
+            {item.outcome}. Built for single-outlet and multi-branch salons aiming to cut operational leakage and improve profitability.
           </p>
           <div className="mt-10 grid gap-4">
             <article className="rounded-3xl bg-white p-6">

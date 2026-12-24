@@ -53,7 +53,7 @@ export default async function PersonaPage({ params }: { params: Promise<{ person
           <div className="sr-only">
             <h2>Role-Based Workspace &amp; Daily SOPs for the {item.title} in Indian Salons, Beauty Parlours, Spas &amp; Clinics</h2>
             <p>
-              Aura Salon OS provides a dedicated, role-scoped interface tailored for the {item.title}, focusing on {item.focus}. Whether operating a flagship hair studio, ladies beauty parlour, luxury day spa, or dermatology aesthetic clinic in Mumbai, Pune, Maharashtra, Bengaluru, or across India, the {item.title} gains real-time control without spreadsheet clutter.
+              Aura Salon OS provides a dedicated, role-scoped interface built for the {item.title}, focusing on {item.focus}. Whether operating a flagship hair studio, ladies beauty parlour, luxury day spa, or dermatology aesthetic clinic in Mumbai, Pune, Maharashtra, Bengaluru, or across India, the {item.title} gains real-time control without spreadsheet clutter.
             </p>
             <h3>Key Daily Workflows &amp; Permissions for {item.title}</h3>
             <ul>

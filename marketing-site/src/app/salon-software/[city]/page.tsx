@@ -85,7 +85,7 @@ export default async function CityPage({
         name: `Does Aura support hair salons, beauty parlours, spas, and skin clinics in ${data.name}?`,
         acceptedAnswer: {
           "@type": "Answer",
-          text: `Yes. Aura provides comprehensive salon appointment booking, ${details.taxSystem} POS billing, client 360 CRM, biometric staff payroll, and gram-level recipe inventory for beauty businesses across ${data.name} (${details.neighborhoods}).`,
+          text: `Yes. Aura includes salon appointment booking, ${details.taxSystem} POS billing, client 360 CRM, biometric staff payroll, and gram-level recipe inventory for beauty businesses across ${data.name} (${details.neighborhoods}).`,
         },
       },
       {
@@ -156,7 +156,7 @@ export default async function CityPage({
               Salon Software in {data.name}
             </h1>
             <p className="mt-5 text-base sm:text-lg leading-relaxed text-neutral-700">
-              Run seamless online appointments, {isIndia ? "5-second GST billing" : details.taxSystem}, transparent stylist commissions, and recipe-level stock control from one connected system built specifically for beauty studios, premium hair salons, and spas in <strong>{data.name}</strong>.
+              Run online appointments, {isIndia ? "5-second GST billing" : details.taxSystem}, transparent stylist commissions, and recipe-level stock control from one connected system built for beauty studios, hair salons, and spas in <strong>{data.name}</strong>.
             </p>
 
             <div className="mt-8 flex flex-wrap gap-3">
@@ -183,7 +183,7 @@ export default async function CityPage({
               </div>
               <h2 className="font-bold text-base text-neutral-900">Weekend Rush Control</h2>
               <p className="mt-2 text-xs text-neutral-600 leading-relaxed">
-                Seamlessly manage walk-ins and booked chairs side-by-side to eliminate front desk chaos during peak {data.name} footfall hours.
+                Manage walk-ins and booked chairs side-by-side to cut front desk wait times during peak {data.name} footfall hours.
               </p>
             </div>
 
@@ -213,7 +213,7 @@ export default async function CityPage({
           {/* Detailed Local Overview */}
           <section className="mt-10 rounded-3xl bg-white p-7 sm:p-9 shadow-sm border border-neutral-100 space-y-4">
             <h2 className="text-2xl font-bold text-[var(--aura-heading,#1e1b4b)]">
-              Tailored for Modern Salons in {data.name}
+              Built for Modern Salons in {data.name}
             </h2>
             <p className="text-neutral-700 leading-relaxed text-sm sm:text-base">
               Operating a profitable salon in {data.name} requires keeping client no-shows low, controlling product shrinkage in the back bar, and maintaining high rebooking rates. With Aura, your front desk receptionist, service specialists, and central management work from the same live data.
@@ -258,7 +258,7 @@ export default async function CityPage({
               <div className="p-4 rounded-2xl bg-neutral-50 border border-neutral-100">
                 <h3 className="font-bold text-neutral-900">Does Aura support multi-location salons?</h3>
                 <p className="mt-1 text-neutral-600 leading-relaxed">
-                  Yes, Aura is specifically architected for multi-branch salon owners. You can monitor branch revenues, transfer stock between outlets, and share client profiles across all your branches seamlessly.
+                  Yes, Aura is built for multi-branch salon owners. You can monitor branch revenues, transfer stock between outlets, and share client profiles across all your branches from one login.
                 </p>
               </div>
             </div>

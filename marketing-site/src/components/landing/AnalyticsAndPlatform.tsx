@@ -336,7 +336,7 @@ const WHY_AURA_CARDS = [
   {
     icon: Building,
     title: "Made to grow with you",
-    description: "Effortlessly scale from an independent single-outlet boutique to multi-location chains with unified owner controls.",
+    description: "Scale from an independent single-outlet boutique to multi-location chains with unified owner controls.",
     chips: ["1 to many", "Owner view", "Branches"],
     image: "/images/why-aura/grow-with-you.jpg",
     alt: "Spacious salon with styling chairs and mirrors",

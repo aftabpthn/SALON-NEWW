@@ -97,7 +97,7 @@ export default async function IntegrationPage({
               {item.name} Integration for Salons
             </h1>
             <p className="mt-4 text-base sm:text-lg text-neutral-600 leading-relaxed">
-              Connect <strong>{item.name}</strong> with your Aura Salon CRM/POS system to streamline front desk operations, eliminate double entry, automate client notifications, and reconcile transaction data in real time.
+              Connect <strong>{item.name}</strong> with your Aura Salon CRM/POS system to cut manual front desk work, eliminate double entry, automate client notifications, and reconcile transaction data in real time.
             </p>
           </div>
 
@@ -127,7 +127,7 @@ export default async function IntegrationPage({
                 <div>
                   <h3 className="font-bold text-sm text-neutral-900">Zero Technical Maintenance</h3>
                   <p className="mt-0.5 text-xs text-neutral-600 leading-relaxed">
-                    Cloud-native architecture ensures API connections remain reliable with automatic version updates and robust webhook handling.
+                    Cloud-native architecture keeps API connections reliable with automatic version updates and dependable webhook handling.
                   </p>
                 </div>
               </div>

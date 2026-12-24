@@ -88,7 +88,7 @@ export default async function HelpTopicPage({
         "@type": "HowToStep",
         position: 4,
         name: "Train Front Desk & Deploy",
-        text: "Publish the settings to your reception tablets and mobile staff apps, ensuring front-of-house consistency.",
+        text: "Publish the settings to your reception tablets and mobile staff apps so the front desk stays in sync.",
       },
     ],
   };
@@ -183,7 +183,7 @@ export default async function HelpTopicPage({
                 <div>
                   <h3 className="font-bold text-neutral-900 text-base">Set Business Rules & Parameters</h3>
                   <p className="mt-1 text-neutral-600 leading-relaxed">
-                    Configure your salon’s specific parameters—including timing intervals, tax splits (5% or 18% GST), notification templates, or staff attribution rules. Avoid leaving optional fallback fields blank to prevent front desk errors.
+                    Configure your salon&apos;s specific settings, including timing intervals, tax splits (5% or 18% GST), notification templates, and staff attribution rules. Avoid leaving optional fallback fields blank to prevent front desk errors.
                   </p>
                 </div>
               </li>

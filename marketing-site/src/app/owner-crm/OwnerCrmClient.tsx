@@ -620,7 +620,7 @@ export function OwnerCrmClient() {
               <Monitor className="h-8 w-8 text-[var(--aura-purple)]" />
             </div>
             <h2 className="text-[clamp(2rem,4.5vw,3.5rem)] font-extrabold text-[var(--aura-heading)] tracking-tight text-balance leading-tight">
-              Ready to streamline your salon floor?
+              Ready to run a tighter salon floor?
             </h2>
             <p className="mt-4 text-base text-[var(--aura-body)] leading-relaxed max-w-xl mx-auto">
               Get an interactive demo customized for your salon chairs, inventory catalogs, and daily billing volume.

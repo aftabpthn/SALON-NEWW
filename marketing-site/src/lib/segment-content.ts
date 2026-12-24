@@ -339,7 +339,7 @@ export const SEGMENT_CONTENT: SegmentContent[] = [
       {
         title: "Stylist books unevenly",
         problem: "Some stylists are overloaded while chairs sit empty.",
-        fix: "Load-balanced calendar views highlight gaps so the desk can fill them proactively.",
+        fix: "Load-balanced calendar views show open slots so the desk can fill them early.",
       },
     ],
     outcomes: [
@@ -829,7 +829,7 @@ export const SEGMENT_CONTENT: SegmentContent[] = [
       {
         title: "Quiet luxury needs quiet ops",
         problem: "Front-desk friction is visible to discerning clients.",
-        fix: "Streamlined check-in, discreet billing flows and pre-scheduled follow-ups remove friction.",
+        fix: "Quick check-in, discreet billing, and pre-scheduled follow-ups cut front-desk wait times.",
       },
     ],
     outcomes: [
@@ -945,7 +945,7 @@ export const SEGMENT_CONTENT: SegmentContent[] = [
       {
         question: "Does Aura support mobile grooming vans and home grooming routes?",
         answer:
-          "Yes. Manage appointment zones, travel buffers, and mobile POS checkouts seamlessly.",
+          "Yes. Manage appointment zones, travel buffers, and mobile POS checkouts from one screen.",
       },
       SHARED_FAQ_TAIL("Pet grooming salon"),
     ],
@@ -1053,7 +1053,7 @@ export const SEGMENT_CONTENT: SegmentContent[] = [
     icon: Gem,
     tagline: "Private client lists. Chair rent tracking. Independent payouts.",
     intro:
-      "The perfect solution for booth rental salons, chair leasing studios, and salon suites. Give independent stylists their own private booking link, client notes, and payouts while owners manage chair lease rents effortlessly.",
+      "Built for booth rental salons, chair leasing studios, and salon suites. Give independent stylists their own private booking link, client notes, and payouts while owners track chair lease rents automatically.",
     stats: [
       { value: "100%", label: "Private client privacy" },
       { value: "Auto", label: "Weekly chair rent billing" },
@@ -1151,7 +1151,7 @@ export const SEGMENT_CONTENT: SegmentContent[] = [
     icon: Eye,
     tagline: "Refill cycle reminders. Mapping photo logs. Patch test alerts.",
     intro:
-      "Tailored for lash extension artists, microblading clinics, and brow lamination studios. Automate 2-3 week infill recall sequences, track glue batch humidity and patch tests, and showcase high-resolution lash mapping.",
+      "Built for lash extension artists, microblading clinics, and brow lamination studios. Automate 2-3 week infill recall sequences, track glue batch humidity and patch tests, and save high-resolution lash mapping.",
     stats: [
       { value: "2-3w", label: "Infill cycle automation" },
       { value: "100%", label: "Patch test compliance" },
@@ -1363,7 +1363,7 @@ export const SEGMENT_CONTENT: SegmentContent[] = [
       {
         title: "Remembering sensory triggers and favorite cartoons",
         problem: "Stylists unaware of child sensory sensitivities (sound/clippers) cause meltdowns.",
-        fix: "Child personality notes highlighting favorite characters, clipper fears, and sensory tips.",
+        fix: "Child notes listing favorite characters, clipper fears, and sensory tips.",
       },
       {
         title: "Creating memorable first haircut milestone keepsakes",
@@ -1396,7 +1396,7 @@ export const SEGMENT_CONTENT: SegmentContent[] = [
     icon: Smile,
     tagline: "Smile makeover packages. Before/After shade logs. Consultation waivers.",
     intro:
-      "Tailored for cosmetic teeth whitening lounges, smile aesthetics bars, and dental spa clinics. Manage shade guide improvements (e.g. VITA shade A1-D4), treatment series, consent waivers, and clinical product inventory.",
+      "Built for cosmetic teeth whitening lounges, smile aesthetics bars, and dental spa clinics. Manage shade guide improvements (e.g. VITA shade A1-D4), treatment series, consent waivers, and clinical product inventory.",
     stats: [
       { value: "VITA", label: "Shade guide scale tracker" },
       { value: "100%", label: "Medical consent logging" },
@@ -1471,7 +1471,7 @@ export const SEGMENT_CONTENT: SegmentContent[] = [
     ],
     outcomes: [
       "Multi-session body area laser package and payment tracking",
-      "Comprehensive laser parameter dossier (Joules, Spot Size, Pulses)",
+      "Full laser parameter log (Joules, Spot Size, Pulses)",
       "Fitzpatrick skin typing and pre-treatment safety waiver integration",
       "Automated 4-6 week interval appointment reminders for optimal hair growth cycles",
     ],
@@ -1543,7 +1543,7 @@ export const SEGMENT_CONTENT: SegmentContent[] = [
     icon: Feather,
     tagline: "PMU touch-up cycles. Pigment batch logs. Medical consent waivers.",
     intro:
-      "Tailored for permanent makeup artists, microblading studios, lip blush technicians, and powder brow specialists. Track pigment lot numbers, 6-week touch-up recall cycles, and digital medical consent agreements.",
+      "Built for permanent makeup artists, microblading studios, lip blush technicians, and powder brow specialists. Track pigment lot numbers, 6-week touch-up recall cycles, and digital medical consent agreements.",
     stats: [
       { value: "6-Week", label: "Touch-up cycle recall" },
       { value: "Lot #", label: "Pigment batch compliance" },
@@ -1564,13 +1564,13 @@ export const SEGMENT_CONTENT: SegmentContent[] = [
       {
         title: "Strict contraindication and medical consent compliance",
         problem: "Treating clients on blood thinners, keloid-prone skin, or pregnancy leads to legal risk.",
-        fix: "Comprehensive digital PMU consent forms with mandatory medical pre-clearance questions.",
+        fix: "Full digital PMU consent forms with mandatory medical pre-clearance questions.",
       },
     ],
     outcomes: [
       "Automated initial + 6-week perfecting session paired bookings",
       "Pigment color formula, needle cartridge, and depth logging",
-      "Comprehensive digital consent waiver and photo release archive",
+      "Full digital consent waiver and photo release archive",
       "Annual color boost recall campaigns sent via WhatsApp",
     ],
     faqs: [
@@ -1788,7 +1788,7 @@ export const SEGMENT_CONTENT: SegmentContent[] = [
     icon: Hotel,
     tagline: "Guest room billing. Concierge booking. Spa facility management.",
     intro:
-      "Tailored for luxury hotel spas, 5-star resort wellness pavilions, and boutique destination properties. Post spa invoices directly to guest room folios, empower hotel concierges to book slots, and manage premium hydrotherapy facilities.",
+      "Built for luxury hotel spas, 5-star resort wellness pavilions, and boutique destination properties. Post spa invoices directly to guest room folios, let hotel concierges book slots directly, and manage hydrotherapy facilities.",
     stats: [
       { value: "Room", label: "Folio charge posting" },
       { value: "Concierge", label: "1-Click guest booking portal" },
@@ -1827,7 +1827,7 @@ export const SEGMENT_CONTENT: SegmentContent[] = [
       {
         question: "Can the hotel concierge book spa treatments directly for VIP guests?",
         answer:
-          "Yes. A streamlined Concierge Portal allows front desk and concierge staff to reserve slots instantly.",
+          "Yes. A dedicated Concierge Portal lets front desk and concierge staff reserve slots in seconds.",
       },
       SHARED_FAQ_TAIL("Hotel resort spa"),
     ],

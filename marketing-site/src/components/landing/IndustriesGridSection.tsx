@@ -94,7 +94,7 @@ export function IndustriesGridSection() {
             Booking Software for All Types of Businesses &amp; Sizes
           </h2>
           <p className="mt-4 text-base md:text-lg text-[var(--aura-body)] leading-relaxed max-w-2xl mx-auto">
-            Select your business type to explore tailored features and get started on your free trial.
+            Select your business type to explore matching features and get started on your free trial.
           </p>
         </div>
 

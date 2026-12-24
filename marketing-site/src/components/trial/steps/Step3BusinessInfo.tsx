@@ -46,7 +46,7 @@ export function Step3BusinessInfo({
           TELL US ABOUT YOUR BUSINESS
         </h2>
         <p className="mt-1 text-xs text-[#7B7291]">
-          Enter your details to generate your tailored salon workspace
+          Enter your details to generate your salon workspace
         </p>
       </div>
 

@@ -142,7 +142,7 @@ const FAQ_ITEMS = [
   },
   {
     q: "Does Aura require expensive proprietary hardware?",
-    a: "No. Aura runs seamlessly in any modern web browser on laptops, iPads, Android tablets, standard desktop PCs, thermal receipt printers, and Android/iOS smartphones.",
+    a: "No. Aura runs directly in any modern web browser on laptops, iPads, Android tablets, standard desktop PCs, thermal receipt printers, and Android/iOS smartphones.",
   },
   {
     q: "Can we migrate our existing customer data and booking history?",
